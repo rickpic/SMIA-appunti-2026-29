@@ -6,7 +6,7 @@ Appunti del corso di laurea SMIA (Sapienza), scritti in LaTeX. Vengono aggiornat
 
 - **1 anno**
   - **1 semestre**
-    - `algebra - Malvenuto`: *algebra - latex.pdf* (appunti completi) e *Teoremi Algebra.pdf*
+    - `algebra - Malvenuto`: *algebra con esempi ed esercizi.pdf* (appunti completi) e *Teoremi Algebra.pdf*
     - `analisi - Orsina`: *analisi 1 orsina 1-2.pdf* (appunti completi) e *Teoremi Analisi.pdf*
   - **2 semestre**
 - **2 anno**: 1 semestre, 2 semestre
@@ -19,12 +19,12 @@ I file «Teoremi» contengono solo definizioni, teoremi, proposizioni, osservazi
 Ogni materia ha una cartella `latex/` con tutto quello che serve per ricompilare i due PDF. Basta compilare il file principale due volte (per l'indice), per esempio:
 
 ```
-pdflatex "algebra - latex.tex"
+pdflatex "algebra con esempi ed esercizi.tex"
 ```
 
 - **Algebra:**
   - le lezioni sono in `algebra_parti/` (`a01.tex`, `a02.tex`, …);
-  - `algebra - latex.tex` le mette insieme.
+  - `algebra con esempi ed esercizi.tex` le mette insieme.
 - **Analisi:**
   - la seconda parte è in `analisi_lezioni/` (`l1.tex`, …);
   - la prima parte è in `parte1_indice/`;
