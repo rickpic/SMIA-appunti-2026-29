@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb,cancel}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{tocloft}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.4cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex}
+\setcounter{tocdepth}{2}
+
+% Titoli scritti in rosso negli appunti
+\newcommand{\lab}[1]{\par\smallskip{\color{red!65!black}\bfseries #1}\par\nopagebreak}
+\newcommand{\h}[1]{\par\medskip{\color{red!65!black}\bfseries #1}\par\smallskip}
+% Asterisco di refuso nel testo
+\newcommand{\mk}{\textsuperscript{\textcolor{red!70!black}{\bfseries *}}}
+% Refuso o correzione, sotto al punto a cui si riferisce
+\newtcolorbox{nota}{enhanced,breakable,colback=red!3,colframe=red!45!black,
+  boxrule=0.4pt,left=5pt,right=5pt,top=2pt,bottom=2pt,
+  before upper={\small\textcolor{red!65!black}{\bfseries *}\ }}
+% Spiegazione aggiunta dove gli appunti non sono esaustivi
+\newtcolorbox{spieg}{enhanced,breakable,colback=green!4,colframe=green!40!black,
+  boxrule=0.4pt,left=5pt,right=5pt,top=2pt,bottom=2pt,
+  before upper={\small\textcolor{green!40!black}{\bfseries Spiegazione.}\ }}
+% Parti da fare per esercizio / da dimostrare autonomamente: SOLO queste sono in blu
+\newtcolorbox{eserc}{enhanced,breakable,colback=blue!18,colframe=blue!70!black,
+  boxrule=0.6pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newcommand{\blu}[1]{#1}
+\newcommand{\gr}[1]{\textcolor{gray!40!black}{#1}}
+% Pagina degli appunti originali
+\newcommand{\pg}[1]{\par\noindent\hfill{\scriptsize\textcolor{gray}{[appunti p.~#1]}}\par}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\MCD}{\mathrm{MCD}}
+
+% Indice
+\renewcommand{\contentsname}{Indice}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{red!65!black}}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecfont}{\small}
+\renewcommand{\cftsubsecpagefont}{\small}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{1.1ex}
+\setlength{\cftbeforesubsecskip}{0.1ex}
+\setlength{\cftsubsecindent}{2em}
+% Voce dell'indice (porta alla pagina del PDF)
+\newcommand{\voce}[1]{\phantomsection\addcontentsline{toc}{subsection}{#1}}
+
+% macro usate negli appunti di analisi
+\usepackage{listings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{rosso}{rgb}{0.70,0.08,0.08}
+\newtcolorbox{riq}{enhanced,breakable,colback=white,colframe=black,boxrule=0.6pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newcommand{\limn}{\lim_{n\to+\infty}}
+\newcommand{\limk}{\lim_{k\to+\infty}}
+% nella prima parte i titoli \h diventano anche voci dell'indice
+\renewcommand{\h}[1]{\par\medskip\phantomsection\addcontentsline{toc}{subsection}{#1}{\color{red!65!black}\bfseries #1}\par\smallskip}
+% titoli della prima parte: con voce nell'indice (\hv), senza (\hn), solo voce (\tocv)
+\newcommand{\hv}[2]{\par\medskip\phantomsection\addcontentsline{toc}{subsection}{#1}{\color{red!65!black}\bfseries #2}\par\smallskip}
+\newcommand{\hn}[1]{\par\medskip{\color{red!65!black}\bfseries #1}\par\smallskip}
+\newcommand{\tocv}[1]{\phantomsection\addcontentsline{toc}{subsection}{#1}}
+\providecommand{\qed}{}
+\renewcommand{\qed}{}
+
+\newcommand{\corso}{Analisi I \textperiodcentered{} Orsina}
+\input{intestazione}
+\renewcommand{\subsectionmark}[1]{\InsertMark{argomento}{#1}}% a destra: il sottoargomento corrente
+\title{Teoremi Analisi\\[0.5ex]\large Analisi I (prof.\ Orsina) -- definizioni, teoremi, lemmi, proposizioni, osservazioni e dimostrazioni}
+\date{}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{center}\small
+Raccolta per l'orale: definizioni, enunciati e dimostrazioni copiati dagli appunti (prima e seconda parte), passo per passo, senza esempi né esercizi.\\
+I titoli in \textcolor{red!65!black}{\bfseries rosso} sono definizioni, enunciati e dimostrazioni.
+\end{center}
+
+\tableofcontents
+
+\newpage
+\phantomsection\addcontentsline{toc}{section}{\textcolor{red!65!black}{Prima parte: numeri reali, successioni, serie}}
+\begin{center}\Large\bfseries\color{red!65!black} Prima parte: numeri reali, successioni, serie\end{center}
+\input{teoremi_analisi/estratto}
+\end{document}

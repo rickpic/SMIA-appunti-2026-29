@@ -1,0 +1,177 @@
+%====================================================================
+\subsection{Massimi e minimi assoluti su un intervallo chiuso}
+%====================================================================
+Per $f:\R\to\R$ si studiano i punti stazionari, cioè le soluzioni di $f'(x)=0$. Su un intervallo chiuso $[a,b]$, però, il massimo e il minimo possono
+trovarsi anche in punti dove $f'$ non è zero:
+\begin{itemize}[nosep]
+  \item in un punto ``a spigolo'' dove $f$ non è derivabile ($\nexists f'(x_m)$, $\nexists f'(x_M)$);
+  \item in un estremo dell'intervallo, dove può essere $f'(x_m)\neq0\neq f'(x_M)$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw (0,0)--(4,0); \draw (0,0)--(0,2.4); \draw (4,0)--(4,2.4);
+  \draw[thick] (0,0.8)--(1.4,2)--(2.6,0.6)--(4,1.3);
+  \node[below] at (1.4,0) {$x_M$}; \node[below] at (2.6,0) {$x_m$};
+  \draw[dashed] (1.4,0)--(1.4,2); \draw[dashed] (2.6,0)--(2.6,0.6);
+  \begin{scope}[xshift=6cm]
+  \draw (0,0)--(4,0); \draw (0,0)--(0,2.4); \draw (4,0)--(4,2.4);
+  \draw[thick] (0,2)--(4,0.4); \draw[thick,dashed] (0,0.4)--(4,2);
+  \node[left] at (0,2) {$M$}; \node[left] at (0,0.4) {$m$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Se $f:[a,b]\to\R$ è continua, per il teorema di Weierstrass esistono il minimo $m$ e il massimo $M$. Dove sono?
+
+\lab{Metodo}
+Sia $f:[a,b]\to\R$ continua. Per trovare massimi e minimi relativi e assoluti si considerano gli insiemi
+\[
+  A=\{a,b\},\qquad B=\{x_0\in(a,b):\ f'(x_0)=0\},\qquad C=\{x_1\in(a,b):\ \nexists f'(x_1)\},
+\]
+cioè gli estremi, i punti stazionari e i punti di non derivabilità. Se $E=A\cup B\cup C$ è finito, allora
+\[
+  \max_{[a,b]}f=\max\{f(y):\ y\in E\},\qquad \min_{[a,b]}f=\min\{f(y):\ y\in E\}.
+\]
+Infatti, se il massimo fosse in un punto interno in cui $f$ è derivabile, per il teorema di Fermat lì sarebbe $f'=0$, quindi il punto starebbe in
+$B$; tutti gli altri punti possibili sono in $A$ o in $C$.
+
+Per capire quali punti sono di massimo o minimo \emph{relativo}:
+\begin{itemize}[nosep]
+  \item negli estremi $a$ e $b$ si guarda il segno di $f'$: per esempio se $f'(a)>0$, $f$ cresce partendo da $a$, quindi $a$ è un minimo relativo;
+  \item nei punti di $B$ e di $C$ si guarda se $f'$ cambia segno.
+\end{itemize}
+
+\lab{Esempio}
+Sia $f(x)=\dfrac{x^3}3-\dfrac32x^2+2x-1$.
+
+\emph{Punti stazionari su $\R$ e loro natura.}
+\[
+  f'(x)=x^2-3x+2=(x-1)(x-2)\ge0\iff x\le1\ \text{oppure}\ x\ge2 .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (0,0)--(6,0);
+  \node[above] at (1,0.05) {$+$}; \node[above] at (3,0.05) {$-$}; \node[above] at (5,0.05) {$+$};
+  \draw (2,-0.1)--(2,0.1) node[below=4pt] {$1$}; \draw (4,-0.1)--(4,0.1) node[below=4pt] {$2$};
+  \draw[->] (0.4,-0.7)--(1.6,-0.3); \draw[->] (2.4,-0.3)--(3.6,-0.7); \draw[->] (4.4,-0.7)--(5.6,-0.3);
+\end{tikzpicture}
+\end{center}
+$x_1=1$ è un punto di massimo relativo, $x_2=2$ è un punto di minimo relativo.
+
+\emph{Massimi e minimi assoluti e relativi su $[0,3]$.}
+\[
+  A=\{0,3\},\qquad B=\{\bar x:\ f'(\bar x)=0\}=\{1,2\},\qquad C=\{\bar x:\ \nexists f'(\bar x)\}=\emptyset,\qquad E=\{0,1,2,3\}.
+\]
+\[
+  f(0)=-1,\qquad f(1)=\frac13-\frac32+2-1=-\frac16,
+\]
+\[
+  f(2)=\frac83-6+4-1=-\frac13,\qquad f(3)=9-\frac{27}2+6-1=\frac12 .
+\]
+\begin{itemize}[nosep]
+  \item $x_0=0$: $f'(0)=2>0$, quindi è un minimo relativo;
+  \item $x_1=1$: massimo relativo;
+  \item $x_2=2$: minimo relativo;
+  \item $x_3=3$: $f'(3)=2>0$, $f$ arriva crescendo, quindi è un massimo relativo.
+\end{itemize}
+Il massimo assoluto è $f(3)=\frac12$, il minimo assoluto è $f(0)=-1$.
+
+\lab{Quanti zeri ha una funzione?}
+Lo studio della monotonia serve anche a contare le soluzioni di $f(x)=0$. Su ogni intervallo dove $f$ è strettamente monotona, $f$ è iniettiva, quindi
+ha \emph{al più} uno zero. Se in più agli estremi dell'intervallo $f$ cambia segno, per il teorema di esistenza degli zeri c'è uno zero, ed è unico
+(per la monotonia, che rende $f$ iniettiva).
+
+Nell'esempio: su $(-\infty,1]$ $f$ cresce da $-\infty$ fino a $f(1)=-\frac16<0$, quindi non ha zeri ($\nexists x:\ f(x)=0$). Su $[1,2]$ decresce fino
+a $-\frac13$: nessuno zero. Su $[2,+\infty)$ cresce da $-\frac13$ a $+\infty$: esiste un solo $x_0$ con $f(x_0)=0$, e sta tra $2$ e $3$, perché
+$f(3)=\frac12>0$.
+
+%====================================================================
+\subsection{Quiz vero/falso}
+%====================================================================
+\begin{enumerate}[label=\arabic*.]
+  \item \emph{Esiste il massimo di $e^x-\sin x$ su $[0,3]$.} \textbf{Vero}: la funzione è continua su un intervallo chiuso e limitato (teorema di
+        Weierstrass).
+  \item \emph{Esiste il minimo di $x^4-3x^2$ su $\R$.} \textbf{Vero}: la funzione è continua e tende a $+\infty$ per $x\to\pm\infty$ (teorema di
+        Weierstrass generalizzato).
+  \item \emph{Se $f(x)=xe^x$, allora $f(\R)=\R$.} \textbf{Falso}: $f'(x)=(1+x)e^x$, quindi $f$ ha minimo in $x=-1$ e $f(\R)=[-\frac1e,+\infty)$.
+  \item \emph{$f(x)=x|x|$ non è derivabile in $0$.} \textbf{Falso}: il rapporto incrementale è
+        \[
+          \frac{f(h)-f(0)}{h}=\frac{h|h|}{h}=|h|\xrightarrow[h\to0]{}0,
+        \]
+        quindi $f$ è derivabile in $0$ con $f'(0)=0$.
+  \item \emph{$f(x)=\cos\!\big(3e^{\operatorname{arctg}(x^2+2)}\log(6x^4+2)\big)$ è derivabile.} \textbf{Vero}: è composizione e prodotto di funzioni
+        derivabili (e $6x^4+2>0$, quindi il logaritmo è definito ovunque).
+\end{enumerate}
+
+%====================================================================
+\section{L'integrale di Riemann}
+\subsection{Verso l'integrale: l'area sotto un grafico}
+%====================================================================
+Sia $f:[a,b]\to\R$ \textbf{limitata}, cioè
+\[
+  \exists\,M:\quad |f(x)|\le M\quad\forall x\in[a,b].
+\]
+Per ora supponiamo anche $0\le f(x)\le M$ per ogni $x\in[a,b]$. Il problema: qual è l'area della regione compresa tra il grafico di $f$, l'asse $x$ e le
+rette $x=a$, $x=b$? Vogliamo definire un numero reale che sia ``l'area dell'insieme''.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (-0.3,0)--(5.3,0); \draw[->] (0,-0.3)--(0,3.3);
+  \fill[gray!20] (0.8,0)--plot[domain=0.8:4.4,smooth] (\x,{1.2+0.8*sin(deg(\x-1))})--(4.4,0)--cycle;
+  \draw[thick,domain=0.3:4.9,smooth] plot (\x,{1.2+0.8*sin(deg(\x-1))}) node[right] {$f$};
+  \draw[dashed] (0,2.6)--(5,2.6) node[right] {$M$};
+  \node[below] at (0.8,0) {$a$}; \node[below] at (4.4,0) {$b$};
+\end{tikzpicture}
+\end{center}
+La regione sta dentro il rettangolo di base $b-a$ e altezza $M$, quindi la sua area, qualunque cosa sia, deve soddisfare
+\[
+  0\le\text{Area}\le M(b-a).
+\]
+
+\lab{Che cosa sappiamo già sulle aree}
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item L'area di un rettangolo di lati $a$ e $b$ è $a\cdot b$ (base per altezza).
+  \item L'area di un'unione di rettangoli (che non si sovrappongono) è la somma delle aree.
+  \item Se $A\subseteq B$, allora $0\le\text{Area}(A)\le\text{Area}(B)$.
+\end{enumerate}
+
+\lab{Una stima migliore}
+Usando al posto di $M$ e di $0$ i valori
+\[
+  M'=\sup\{f(x):\ x\in[a,b]\}\in\R,\qquad m'=\inf\{f(x):\ x\in[a,b]\}\in\R
+\]
+(che esistono perché $f$ è limitata), la regione contiene il rettangolo di altezza $m'$ ed è contenuta in quello di altezza $M'$. Per la proprietà 3:
+\[
+  m'(b-a)\le\text{Area}\le M'(b-a).
+\]
+
+\lab{L'idea: approssimare con i rettangoli}
+L'area non si sa calcolare direttamente: la si approssima con unioni di rettangoli, di cui l'area si sa calcolare (proprietà 1 e 2). Un'unione di
+rettangoli contenuta nella regione dà un'\emph{approssimazione per difetto}, una che la contiene dà un'\emph{approssimazione per eccesso}:
+\[
+  \text{approssimazione per difetto}\ \le\ \text{Area}\ \le\ \text{approssimazione per eccesso}.
+\]
+
+\lab{Passo 0}
+Un solo rettangolo, su tutto $[a,b]$. Siccome $\inf f([a,b])\le f(x)\le\sup f([a,b])$ per ogni $x$:
+\[
+  \inf f([a,b])\cdot(b-a)\ \le\ \text{Area}\ \le\ \sup f([a,b])\cdot(b-a).
+\]
+
+\lab{Passo 1}
+Si divide $[a,b]$ a metà, nel punto $\frac{a+b}2$, e su ciascuna metà si prendono il rettangolo inscritto (altezza uguale all'$\inf$ di $f$ su quella
+metà) e quello circoscritto (altezza uguale al $\sup$).
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (-0.3,0)--(5.3,0); \draw[->] (0,-0.3)--(0,3.3);
+  \draw (0.8,0) rectangle (2.6,1.13); \draw (2.6,0) rectangle (4.4,1.83);
+  \draw[dashed] (0.8,1.13) rectangle (2.6,1.83); \draw[dashed] (2.6,1.83) rectangle (4.4,2.53);
+  \draw[thick,domain=0.5:4.8,smooth] plot (\x,{1.1+1.45/(1+exp(-2.2*(\x-2.6)))});
+  \node[below] at (0.8,0) {$a$}; \node[below] at (2.6,0) {$\frac{a+b}2$}; \node[below] at (4.4,0) {$b$};
+\end{tikzpicture}
+\end{center}
+Chiamando $\text{Area}_d$ e $\text{Area}_e$ le approssimazioni per difetto e per eccesso:
+\[
+  \text{Area}_d(P_0)\ \le\ \text{Area}_d(P_1)\ \le\ \text{Area}\ \le\ \text{Area}_e(P_1)\ \le\ \text{Area}_e(P_0).
+\]
+Dividendo, le approssimazioni migliorano: quella per difetto cresce, quella per eccesso diminuisce. Infatti su ciascuna metà l'$\inf$ di $f$ è maggiore o
+uguale all'$\inf$ su tutto $[a,b]$, e il $\sup$ è minore o uguale. Continuando a dividere (in $4$, $8$, \ldots\ parti) i rettangoli seguono sempre meglio
+il grafico.

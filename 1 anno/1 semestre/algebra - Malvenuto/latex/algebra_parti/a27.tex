@@ -1,0 +1,456 @@
+\section{Conseguenze del teorema delle dimensioni e sistemi equivalenti}
+\voce{Trasformazioni iniettive}
+\lab{Oss:}
+Se $T$ è iniettiva, allora $\operatorname{Ker}T=\{0_V\}$, quindi $\dim_K\operatorname{Ker}T=0$. In questo caso dal teorema delle dimensioni segue che
+$\dim V=r=\dim\operatorname{Im}T$, e
+\[
+  T:V\to\operatorname{Im}T\quad\text{è biunivoca}.
+\]
+\lab{Esempio:}
+Se $f:A\to B$ è iniettiva, allora $f:A\to\operatorname{Im}f$ è biunivoca.
+
+\voce{Matrici riga-equivalenti}
+\lab{Teorema:}
+Se $A$ è una matrice $m\times n$ e $S$ è riga-equivalente ad $A$, $A\sim S$ (per esempio la sua ridotta a scala), allora:
+\begin{enumerate}[label=\arabic*),nosep]
+  \item $\mathrm{Sol}(AX=K)$ è uguale a $\mathrm{Sol}(SX=H)$, se $[A\,|\,K]\sim[S\,|\,H]$;
+  \item $\operatorname{Ker}A=\operatorname{Ker}S$ ($\Leftarrow$ $AX=0$ e $SX=0$ hanno le stesse soluzioni, per il punto 1);
+  \item $\operatorname{rg}A=\operatorname{rg}S$;
+  \item siano $S^{(j_1)}$, $S^{(j_2)}$, \ldots, $S^{(j_r)}$ le colonne di $S$ corrispondenti ai pivot. Allora le colonne $A^{(j_1)}$, \ldots,
+        $A^{(j_r)}$ sono indipendenti.
+\end{enumerate}
+
+\lab{Dim 4):}
+Le colonne $S^{(j_1)},\ldots,S^{(j_r)}$ sono un sottoinsieme della base canonica, quindi sono indipendenti, cioè se $c_{j_1},\ldots,c_{j_r}\in K$ con
+$c_{j_1}S^{(j_1)}+\cdots+c_{j_r}S^{(j_r)}=0$, allora $c_{j_1}=\cdots=c_{j_r}=0$.
+
+Siano $\alpha_{j_1},\ldots,\alpha_{j_r}$ con $\alpha_{j_1}A^{(j_1)}+\cdots+\alpha_{j_r}A^{(j_r)}=0$. Voglio mostrare che questi sono nulli. Pongo
+\[
+  X_0=(\alpha_{j_1},0,\ldots,\alpha_{j_2},0,\ldots,0,\alpha_{j_r},\ldots,0)\in K^n,
+\]
+con gli $\alpha$ nei posti $j_1,\ldots,j_r$ e $0$ altrove. È una soluzione con
+\[
+  AX_0=\alpha_{j_1}A^{(j_1)}+\cdots+\alpha_{j_r}A^{(j_r)}=0\ \Longrightarrow\ X_0\text{ è soluzione di }AX=0 .
+\]
+Allora $X_0$ è soluzione di $SX=0$ (punto 2), cioè $SX_0=0$:
+\[
+  \alpha_{j_1}S^{(j_1)}+\cdots+\alpha_{j_r}S^{(j_r)}=0\ \Longrightarrow\ \alpha_{j_1}=\cdots=\alpha_{j_r}=0 .
+\]
+In altre parole: voglio mostrare che sono tutti nulli; il vettore $\alpha'=(\alpha_1',\ldots,\alpha_n')$ con
+\[
+  \alpha_i'=\begin{cases}\alpha_i&\text{se }i\in\{j_1,\ldots,j_r\}\\0&\text{altrimenti}\end{cases}
+\]
+è soluzione di $AX=0$, quindi anche di $SX=0$, ma $S\alpha'=\alpha_{j_1}S^{(j_1)}+\cdots+\alpha_{j_r}S^{(j_r)}=0$, quindi
+$\alpha_{j_1}=\cdots=\alpha_{j_r}=0$.
+\begin{spieg}
+Le colonne $A^{(j_1)},\ldots,A^{(j_r)}$ generano anche $\operatorname{Im}A$: sono $r$ vettori indipendenti in $\operatorname{Im}A$, che ha dimensione
+$\operatorname{rg}(A)=r$, quindi sono una base (come nella dispensa di Galletti, teorema 7).
+\end{spieg}
+
+\section{Il teorema del calcolo}
+\voce{Gli usi dell'algoritmo di Gauss-Jordan}
+\lab{Teorema del calcolo:}
+\begin{enumerate}[label=\arabic*),nosep]
+  \item \begin{enumerate}[label=\alph*),nosep]
+          \item Per risolvere $AX=K$ si applica Gauss-Jordan alla matrice $[A\,|\,K]\sim[R\,|\,H]$, con $R$ ridotta a scala;
+          \item si risolve $RX=H$.
+        \end{enumerate}
+  \item Per trovare il rango di $A$: si applica Gauss-Jordan alla matrice $A$. Si trova la matrice ridotta a scala $R\sim A$. Il rango di $A$ è il
+        numero dei pivot.
+  \item Per trovare una base per $\operatorname{Im}A=\operatorname{Im}L_A$, $X\mapsto AX$: si applica Gauss-Jordan ad $A$, $A\sim R$. Allora
+        \[
+          \operatorname{Im}L_A=\operatorname{Span}\big(A^{(1)},\ldots,A^{(n)}\big)=\operatorname{Span}\big(A^{(j_1)},\ldots,A^{(j_r)}\big),
+        \]
+        dove $j_1<\cdots<j_r$ sono gli indici delle colonne pivot di $R$, con $A^{(j_1)},\ldots,A^{(j_r)}$ indipendenti $\Rightarrow$ una base di
+        $\operatorname{Im}A=\operatorname{Im}L_A$ sono le colonne della matrice corrispondenti ai pivot.
+  \item Per trovare una base per $\operatorname{Ker}A$: si applica Gauss-Jordan ad $A$, $A\sim R$, con $R$ la matrice ridotta a scala. Allora
+        \[
+          n(A)=\dim\operatorname{Ker}A=n-\text{numero dei pivot di }R=n-\operatorname{rg}(R)=n-\operatorname{rg}(A),
+        \]
+        e si risolve $RX=0$.
+  \item Per estrarre una base da un sistema di generatori $\{v_1,\ldots,v_k\}$: si applica il punto 3 alla matrice
+        $A=\big[v_1\,|\,v_2\,|\,\cdots\,|\,v_k\big]$. Se $A\sim R$ e $j_1,\ldots,j_r$ sono i pivot di $R$, allora $\{v_{j_1},\ldots,v_{j_r}\}$ sono una
+        base dello $\operatorname{Span}(v_1,\ldots,v_k)$. In particolare, se $r=k$, i vettori sono indipendenti.
+  \item Per completare un insieme di vettori indipendenti $\{v_1,\ldots,v_k\}$ di $\R^n$ ($k\le n$) a una base di $\R^n$: l'insieme
+        $\{v_1,\ldots,v_k,e_1,\ldots,e_n\}$ genera tutto $\R^n$. Allora si costruisce una matrice i cui vettori sono le colonne giustapposte:
+        \[
+          A=\big[v_1\,|\,v_2\,|\,\cdots\,|\,v_k\,|\,e_1\,|\,\cdots\,|\,e_n\big].
+        \]
+        Si applica Gauss-Jordan ad $A$, si trova $R$ la ridotta a scala, che ha $n$ pivot. Le colonne di $A$ corrispondenti ai pivot trovati (tra cui
+        $v_1,\ldots,v_k$, che sono le prime e sono indipendenti) sono una base di $\R^n$ che completa $\{v_1,\ldots,v_k\}$.
+  \item Per trovare una base e la dimensione di $U+V$, dati $U$ e $V$ generati da vettori: se $U=\operatorname{Span}(u_1,\ldots,u_s)$ e
+        $V=\operatorname{Span}(v_1,\ldots,v_k)$, allora $U+V=\operatorname{Span}(u_1,\ldots,u_s,v_1,\ldots,v_k)$, e si applica il punto 5.
+\end{enumerate}
+\lab{+ Formula di Grassmann} \gr{(negli appunti: ``vedere Galletti'')}
+\[
+  \dim(U+V)+\dim(U\cap V)=\dim U+\dim V .
+\]
+\begin{spieg}
+La formula, con la dimostrazione, è nella sezione sulla somma di sottospazi. Con il punto 7 si calcola $\dim(U+V)$, e da Grassmann si ottiene
+$\dim(U\cap V)=\dim U+\dim V-\dim(U+V)$ senza calcolare l'intersezione. Nella dispensa di Galletti c'è anche un ultimo punto: per trovare
+l'inversa di una matrice $A$ $n\times n$ invertibile si applica Gauss-Jordan a $[A\,|\,I_n]\sim[I_n\,|\,A^{-1}]$ (sez.~47).
+\end{spieg}
+
+\section{Isomorfismi e lo spazio delle applicazioni lineari}
+\voce{$V\cong K^n$}
+\lab{Isomorfismo:}
+$V\cong K^n$ perché
+\[
+  F_B:V\to K^n,\qquad v\mapsto F_B(v)=\begin{bmatrix}\alpha_1\\\vdots\\\alpha_n\end{bmatrix}
+\]
+e questa è invertibile:
+\[
+  F_B^{-1}:K^n\to V,\qquad c=\begin{bmatrix}\alpha_1\\\vdots\\\alpha_n\end{bmatrix}\mapsto F_B^{-1}(c)=\alpha_1v_1+\cdots+\alpha_nv_n .
+\]
+
+\voce{Lo spazio vettoriale $\mathcal L(V,W)$}
+\lab{Prop:}
+$(\mathcal L(V,W),+,\cdot)$ è uno spazio vettoriale, dove si definisce, per $T,S\in\mathcal L(V,W)$ e $\lambda\in K$:
+\[
+  T+S:V\to W,\quad v\mapsto(T+S)(v)=T(v)+S(v);\qquad\qquad \lambda\cdot T:V\to W,\quad v\mapsto(\lambda\cdot T)(v)=\lambda\,T(v).
+\]
+
+\lab{Dim:}
+Facciamo solo vedere che $T+S,\ \lambda T\in\mathcal L(V,W)$, e verifichiamo gli assiomi per esercizio.
+\begin{enumerate}[label=\alph*),nosep]
+  \item $T+S\in\mathcal L(V,W)$: $(T+S)(v_1+v_2)=T(v_1)+T(v_2)+S(v_1)+S(v_2)=T(v_1)+S(v_1)+T(v_2)+S(v_2)=(T+S)(v_1)+(T+S)(v_2)$;
+  \item $(T+S)(\lambda v)=T(\lambda v)+S(\lambda v)=\lambda T(v)+\lambda S(v)=\lambda\big(T(v)+S(v)\big)=\lambda(T+S)(v)$.
+\end{enumerate}
+\ldots\ Esercizio.
+\begin{spieg}
+Completamento. $\lambda T$ è lineare: $(\lambda T)(v_1+v_2)=\lambda\big(T(v_1)+T(v_2)\big)=(\lambda T)(v_1)+(\lambda T)(v_2)$ e
+$(\lambda T)(cv)=\lambda\,c\,T(v)=c\,(\lambda T)(v)$. Gli assiomi valgono perché valgono in $W$, punto per punto: per esempio
+$\big((T+S)+U\big)(v)=\big(T(v)+S(v)\big)+U(v)=T(v)+\big(S(v)+U(v)\big)$. L'elemento neutro è l'applicazione nulla $0:v\mapsto0_W$ (che è lineare),
+l'opposto di $T$ è $-T:v\mapsto-T(v)$, e così via per le proprietà distributive e $1\cdot T=T$.
+\end{spieg}
+
+\voce{Gli endomorfismi}
+\lab{Caso speciale:}
+$W=V$. Denotiamo $\operatorname{End}(V)=\mathcal L(V,V)$ gli \textbf{endomorfismi} di $V$. Dati $T$ ed $S$ in $\operatorname{End}(V)$ definiamo
+\[
+  T\circ S:V\to V,\qquad v\mapsto(T\circ S)(v)=T(S(v)) .
+\]
+
+\lab{Prop:}
+$T\circ S\in\operatorname{End}(V)$ (composizione di funzioni).
+
+\lab{Dim:}
+\begin{enumerate}[label=\alph*),nosep]
+  \item $(T\circ S)(v_1+v_2)=(T\circ S)(v_1)+(T\circ S)(v_2)$;
+  \item $(T\circ S)(\lambda v)=T(S(\lambda v))=T(\lambda S(v))=\lambda\,T(S(v))=\lambda\,(T\circ S)(v)$.
+\end{enumerate}
+La composizione di funzioni è associativa, quindi $\circ$ è associativa, allora $(\operatorname{End}(V),+,\circ)$ è un anello.
+$GL(V)=\{T\in\operatorname{End}V:\ T\text{ è invertibile}\}$ è un gruppo, e si chiama il \textbf{gruppo generale lineare}.
+\begin{spieg}
+Dimostrazione del punto a): $(T\circ S)(v_1+v_2)=T\big(S(v_1)+S(v_2)\big)=T(S(v_1))+T(S(v_2))$, usando prima la linearità di $S$ e poi quella di $T$.
+È un anello perché valgono le distributive: $\big(T\circ(S+U)\big)(v)=T(S(v)+U(v))=T(S(v))+T(U(v))$ (per la linearità di $T$) e
+$\big((S+U)\circ T\big)(v)=S(T(v))+U(T(v))$; l'unità è l'identità $\mathrm{id}_V$. Non è commutativo, come il prodotto di matrici. $GL(V)$ è un gruppo
+rispetto a $\circ$: l'inversa di un'applicazione lineare biunivoca è lineare, e la composizione di invertibili è invertibile.
+\end{spieg}
+
+\voce{Iniettiva, suriettiva e invertibile se le dimensioni sono uguali}
+\lab{Oss:}
+Sia $T:V\to W$ con $\dim W=\dim V$. Allora sono equivalenti:
+\begin{enumerate}[label=\arabic*),nosep]
+  \item $T$ è iniettiva;
+  \item $T$ è suriettiva;
+  \item $T$ è invertibile.
+\end{enumerate}
+Segue da $\dim V=\dim\operatorname{Ker}T+\dim\operatorname{Im}T$:
+\begin{itemize}[nosep]
+  \item $1)\Rightarrow2)$: $\dim\operatorname{Ker}T=0$, quindi $\dim\operatorname{Im}T=\dim V=\dim W\Rightarrow\operatorname{Im}T=W$;
+  \item $2)\Rightarrow1)$: $\dim\operatorname{Ker}T+\dim W=\dim V\Rightarrow\dim\operatorname{Ker}T=0$.
+\end{itemize}
+\begin{spieg}
+E $3)$ equivale a ``iniettiva e suriettiva insieme'', che per quanto visto equivale a una sola delle due.
+\end{spieg}
+
+\voce{Matrici e applicazioni lineari: $M_{m\times n}(K)\cong\mathcal L(K^n,K^m)$}
+\lab{Def:}
+Definiamo
+\[
+  L:M_{m\times n}(K)\to\mathcal L(K^n,K^m),\qquad A\mapsto L_A,\qquad\text{dove}\quad L_A:K^n\to K^m,\ x\mapsto Ax .
+\]
+
+\lab{Prop:}
+$L$ è un isomorfismo (di spazi vettoriali sul campo $K$).
+
+\lab{Dim:}
+\begin{enumerate}[label=\arabic*),nosep]
+  \item Verifico che $L_A\in\mathcal L(K^n,K^m)$: questo segue dalle proprietà del prodotto righe per colonne: $A(x+y)=Ax+Ay$ e
+        $A(\lambda x)=\lambda Ax$.
+  \item Verifico che $L$ è lineare: segue da $(A+B)x=Ax+Bx$ per ogni $A,B\in M_{m\times n}$ e per ogni $x\in K^n$ (e da $(\lambda A)x=\lambda(Ax)$).
+  \item Mostro che $\operatorname{Ker}L=\{0\}=\{\text{matrice nulla}\}$. Si ha $\operatorname{Ker}L=\{A\in M_{m\times n}(K):\ L_A=0\}$. Se
+        $L_A(x)=Ax=0$ per ogni $x\in K^n$, allora per $x=e_1$:
+        \[
+          \begin{bmatrix}a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{m1}&\cdots&a_{mn}\end{bmatrix}\begin{bmatrix}1\\0\\\vdots\\0\end{bmatrix}
+          =\begin{bmatrix}a_{11}\\\vdots\\a_{m1}\end{bmatrix}=0 .
+        \]
+        Se pongo $x=e_i$ (con $1$ nella riga $i$) per ogni $i=1,\ldots,n$, poiché $A\in\operatorname{Ker}L$:
+        \[
+          0=Ae_i=\begin{bmatrix}a_{1i}\\a_{2i}\\\vdots\\a_{mi}\end{bmatrix}\ \Longrightarrow\ \text{tutte le colonne di }A\text{ sono nulle}
+          \ \Longrightarrow\ A=0 .
+        \]
+  \item $L$ è suriettiva: dobbiamo far vedere che per ogni $T\in\mathcal L(K^n,K^m)$ esiste $A\in M_{m\times n}$ con $L(A)=L_A=T$, e
+        $A=\big[T(e_1)\,|\,T(e_2)\,|\,\cdots\,|\,T(e_n)\big]$. Infatti, se $x=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}$, allora
+        \[
+          \begin{aligned}
+          T(x)&=T(x_1e_1+\cdots+x_ne_n)=x_1T(e_1)+\cdots+x_nT(e_n)\\
+          &=A\begin{bmatrix}x_1\\0\\\vdots\\0\end{bmatrix}+\cdots+A\begin{bmatrix}0\\\vdots\\0\\x_n\end{bmatrix}=Ax=L_A(x),
+          \end{aligned}
+        \]
+        quindi $L_A=T$.
+\end{enumerate}
+\begin{nota}
+Negli appunti, al punto 3, la colonna $Ae_i$ è scritta $(a_{i1},\ldots,a_{in})$ e, al punto 4, l'ultima coordinata è $x_m$: la colonna $i$-esima è
+$(a_{1i},\ldots,a_{mi})$ e $x$ ha $n$ coordinate.
+\end{nota}
+
+\lab{Prop:}
+\[
+  \mathcal L(\R^n,\R^m)\cong M_{m\times n}(\R).
+\]
+
+\lab{Oss:}
+$M_{m\times n}$ è:
+\begin{itemize}[nosep]
+  \item un gruppo additivo;
+  \item uno spazio vettoriale ($A+B$, $\lambda A$);
+  \item $M_n(\R)$ è un anello:
+  \begin{itemize}[nosep]
+    \item somma $\to$ gruppo additivo;
+    \item prodotto: associativo, non commutativo, ha un'unità (la matrice identità) $\to$ $I_2=\begin{bmatrix}1&0\\0&1\end{bmatrix}$;
+    \item compatibilità rispetto alla somma (proprietà distributive).
+  \end{itemize}
+\end{itemize}
+\begin{nota}
+Negli appunti l'identità è scritta $\begin{bmatrix}0&1\\1&0\end{bmatrix}$: quella è la matrice che scambia le due righe; l'identità ha $1$ sulla
+diagonale. Inoltre l'anello è $M_n(\R)$, con matrici quadrate: per $m\neq n$ il prodotto $A\cdot B$ di due matrici $m\times n$ non è definito.
+\end{nota}
+
+\section{Ricapitolazione sull'invertibilità}
+\voce{Quindici condizioni equivalenti}
+\lab{Teorema:}
+Sono equivalenti per $A$ $n\times n$ a coefficienti in $\R$:
+\begin{enumerate}[label=\arabic*),nosep]
+  \item $A\in M_n(\R)$ è invertibile ($\exists B\in M_n(\R)$: $B\cdot A=A\cdot B=I$);
+  \item $L_A:\R^n\to\R^n$, $X\mapsto AX$, è invertibile;
+  \item $L_A:\R^n\to\R^n$ è iniettiva;
+  \item $\operatorname{Ker}A=\{0\}$;
+  \item $L_A:\R^n\to\R^n$ è suriettiva;
+  \item $\operatorname{Im}L_A=\R^n$;
+  \item $\operatorname{rg}(A)=n$;
+  \item le colonne di $A$ sono indipendenti;
+  \item le righe sono indipendenti ($\operatorname{rg}A=\operatorname{rg}A^t$);
+  \item $AX=0$ ha una sola soluzione, $X=0=\begin{bmatrix}0\\\vdots\\0\end{bmatrix}$;
+  \item per ogni $K\in\R^n$ il sistema $AX=K$ ha un'unica soluzione;
+  \item i pivot di una ridotta a scala sono $n$;
+  \item $\exists B\in M_n(\R)$: $B\cdot A=I_n$ (inversa a sinistra);
+  \item $\exists C\in M_n(\R)$: $A\cdot C=I_n$ (inversa a destra);
+  \item $\det A\neq0$.
+\end{enumerate}
+
+\lab{Dim $3)\Rightarrow2)$:}
+$L_A:\R^n\to\R^n$ è iniettiva, $n=\dim\operatorname{Ker}L_A+\dim\operatorname{Im}L_A$. Basta vedere che $L_A$ è suriettiva, cioè
+$\operatorname{Im}L_A=\R^n$. $L_A$ per ipotesi è iniettiva, quindi $\operatorname{Ker}L_A=\{0\}\iff\dim\operatorname{Ker}L_A=0$, e per il teorema delle
+dimensioni:
+\[
+  \dim_{\R}\R^n=\dim_{\R}\operatorname{Ker}L_A+\dim_{\R}\operatorname{Im}(L_A)\ \Longrightarrow\ \dim_{\R}\operatorname{Im}(L_A)=n
+  \ \Longrightarrow\ \operatorname{Im}L_A=\R^n .
+\]
+Per la $8)$: data $T:V\to W$, $\operatorname{Im}T=\operatorname{Span}(T(v_1),\ldots,T(v_n))$ con $\{v_1,\ldots,v_n\}$ base di $V$, e
+\[
+  \operatorname{Im}L_A=\operatorname{Span}(L_A(e_1),\ldots,L_A(e_n))=\operatorname{Span}\big(A^{(1)},\ldots,A^{(n)}\big).
+\]
+\begin{spieg}
+Schema delle altre equivalenze. $3)\iff4)$: $L_A$ iniettiva $\iff\operatorname{Ker}L_A=\operatorname{Ker}A=\{0\}$. $5)\iff6)$ per definizione, e
+$3)\iff5)$ per l'osservazione sulle dimensioni uguali; $2)\iff3)+5)$. $6)\iff7)$: $\dim\operatorname{Im}L_A=\operatorname{rg}(A)$. $7)\iff8)$: le $n$
+colonne generano $\operatorname{Im}L_A$, che ha dimensione $n$ esattamente quando sono indipendenti. $7)\iff9)$ perché $\operatorname{rg}A=\operatorname{rg}A^t$.
+$4)\iff10)$ per definizione di nucleo; $7)\iff11)$ per il corollario sui sistemi quadrati; $7)\iff12)$ per definizione di rango. $1)\iff2)$: se
+$AB=BA=I$, allora $L_B$ è l'inversa di $L_A$; viceversa l'inversa di $L_A$ è lineare, quindi è $L_B$ per qualche $B$, e $L_{AB}=L_A\circ L_B=\mathrm{id}=L_I$
+dà $AB=I$ (e così $BA=I$). $1)\Rightarrow13),14)$ è ovvio. $13)\Rightarrow10)$: se $AX=0$, allora $X=BAX=0$. $14)\Rightarrow11)$: $X=CK$ risolve
+$AX=K$, quindi $L_A$ è suriettiva. $15)$ si vedrà con le proprietà del determinante.
+\end{spieg}
+
+\lab{Per esempio:}
+$ax=b$ ha una sola soluzione $\iff a\neq0$: esiste $a^{-1}$ e $x_0=a^{-1}b$. Analogamente, il sistema $AX=K$, $K\in\R^n$, ha un'unica soluzione
+$\iff\det A\neq0$, e $X_0=A^{-1}K$.
+
+\par\vspace{0pt plus 10\baselineskip}\penalty-300\vspace{0pt plus -10\baselineskip}
+\section{Il determinante}
+\voce{Da dove viene il determinante}
+\lab{Come tiro fuori $\det A$?}
+$A$ è una matrice $n\times n$: $n$ equazioni in $n$ incognite, un sistema omogeneo $AX=0$, dove $A=[a_{ij}]_{\substack{i=1,\ldots,n\\j=1,\ldots,n}}$.
+
+Se $n=1$: $A=[a_{11}]\Rightarrow a_{11}x_1=0$. $A$ è invertibile $\iff AX=0$ ha un'unica soluzione. Il determinante della matrice $1\times1$ è il
+coefficiente $a_{11}\neq0$: $\det A=a_{11}$.
+
+Se $n=2$:
+\[
+  A=\begin{bmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{bmatrix},\qquad AX=0:\quad
+  \begin{cases}a_{11}x_1+a_{12}x_2=0&(1)\\a_{21}x_1+a_{22}x_2=0&(2)\end{cases}
+\]
+Se $a_{11}\neq0$ ricavo $x_1$ in $(1)$: $x_1=-\dfrac{a_{12}x_2}{a_{11}}$. O $a_{11}$ o $a_{21}\neq0$, quindi suppongo che $a_{11}\neq0$:
+\[
+  -\frac{a_{21}a_{12}}{a_{11}}x_2+a_{22}x_2=0\qquad\Longrightarrow\qquad x_2\left(-\frac{a_{21}a_{12}}{a_{11}}+a_{22}\right)=0,
+\]
+e c'è solo la soluzione nulla se
+\[
+  a_{11}a_{22}-a_{12}a_{21}\neq0\quad\Rightarrow\quad\text{questo è il }\det A:\qquad
+  \det\begin{bmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{bmatrix}=a_{11}a_{22}-a_{12}a_{21}.
+\]
+\begin{spieg}
+Perché ``o $a_{11}$ o $a_{21}\neq0$'': se la prima colonna è tutta nulla, $X=(1,0)$ è una soluzione non nulla di $AX=0$, e $A$ non è invertibile (e
+infatti $a_{11}a_{22}-a_{12}a_{21}=0$). Se $a_{11}=0$ ma $a_{21}\neq0$ si scambiano le due equazioni.
+\end{spieg}
+
+Per $n=3$?
+\[
+  \begin{cases}
+    a_{11}x_1+a_{12}x_2+a_{13}x_3=0\\
+    a_{21}x_1+a_{22}x_2+a_{23}x_3=0\\
+    a_{31}x_1+a_{32}x_2+a_{33}x_3=0
+  \end{cases}
+\]
+\[
+  \begin{cases}
+    x_1=-\dfrac{a_{12}}{a_{11}}x_2-\dfrac{a_{13}}{a_{11}}x_3\\[1ex]
+    a_{21}\cdot(\ldots)+a_{22}x_2+a_{23}x_3=0\\
+    a_{31}\cdot(\ldots)+a_{32}x_2+a_{33}x_3=0
+  \end{cases}
+  \qquad
+  \begin{cases}\ \cdots\\\ \cdots\\ \left(\dfrac{\text{num}}{\cdots}\right)x_3=0\end{cases}
+\]
+num? Com'è fatto?
+\[
+  \det A=\text{num}=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}.
+\]
+I secondi indici sono le \textbf{permutazioni} di $S_3$ ($3!=6$):
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|ccc|ccc}
+  & \multicolumn{3}{c|}{pari} & \multicolumn{3}{c}{dispari}\\\hline
+  ciclo & $(1)(2)(3)$ & $(1\,2\,3)$ & $(1\,3\,2)$ & $(1\,3)$ & $(2\,3)$ & $(1\,2)$\\
+  $\sigma(1)\,\sigma(2)\,\sigma(3)$ & $1\,2\,3$ & $2\,3\,1$ & $3\,1\,2$ & $3\,2\,1$ & $1\,3\,2$ & $2\,1\,3$
+\end{tabular}
+\end{center}
+
+\voce{La formula del determinante}
+\[
+  n=3\ \Longrightarrow\ \det A=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}\quad\text{in generale per ogni }n,
+\]
+\[
+  \sigma=\begin{pmatrix}1&2&\cdots&n\\\sigma(1)&\sigma(2)&\cdots&\sigma(n)\end{pmatrix}.
+\]
+
+\lab{Def:}
+Si definisce il \textbf{segno} della permutazione $\sigma$ in $S_n$ come
+\[
+  \varepsilon(\sigma)=\begin{cases}+1&\text{se }\sigma\text{ è pari}\\-1&\text{se }\sigma\text{ è dispari}\end{cases}
+\]
+(pari e dispari come nella sezione sugli scambi).
+
+\lab{Esempi:}
+$n=1$: $\begin{pmatrix}1\\1\end{pmatrix}$, $\det A=+1\cdot a_{11}$.
+
+$n=2$: $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ con $\varepsilon((1\,2))=-1$ e $\begin{pmatrix}1&2\\1&2\end{pmatrix}$ con $\varepsilon(\mathrm{id})=+1$:
+$\det A=+a_{11}a_{22}-a_{12}a_{21}$.
+\[
+  \det\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}=1 .
+\]
+In generale
+\[
+  \det I_n=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{1\sigma(1)}\cdots a_{n\sigma(n)}=1=a_{11}a_{22}\cdots a_{nn}.
+\]
+
+\voce{Primi casi e proprietà}
+\lab{Prop:}
+\begin{itemize}[nosep]
+  \item Se $A=\begin{bmatrix}d_1&0&\cdots&0\\0&d_2&\cdots&\vdots\\\vdots&&\ddots&\\0&\cdots&0&d_n\end{bmatrix}$ è diagonale, allora in $\det A$ gli
+        addendi $\varepsilon(\sigma)a_{1\sigma(1)}\cdots a_{n\sigma(n)}$ contengono tutti un fattore $0$, se esiste $i$ con $i\neq\sigma(i)$:
+        $\det A=\prod a_{ii}=a_{11}a_{22}\cdots a_{nn}$.
+  \item Se $A$ ha una riga nulla, allora $\det A=0$.
+\end{itemize}
+\begin{spieg}
+Perché: ogni addendo $a_{1\sigma(1)}\cdots a_{n\sigma(n)}$ contiene esattamente un elemento di ogni riga, quindi anche uno della riga nulla.
+\end{spieg}
+
+\lab{$\det A=\det A^t$}
+\[
+  \det A^t=\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n}
+  \quad\longrightarrow\quad\sum_{\sigma\in S_n}\varepsilon(\sigma)\,a_{1\sigma(1)}\cdots a_{n\sigma(n)}=\det A .
+\]
+\begin{spieg}
+Perché le due somme coincidono: riordinando i fattori secondo l'indice di riga,
+$a_{\sigma(1)1}\cdots a_{\sigma(n)n}=a_{1\sigma^{-1}(1)}\cdots a_{n\sigma^{-1}(n)}$, e $\varepsilon(\sigma^{-1})=\varepsilon(\sigma)$ ($\sigma$ e $\sigma^{-1}$
+si scrivono con lo stesso numero di scambi). Quando $\sigma$ percorre $S_n$, anche $\sigma^{-1}$ percorre tutto $S_n$.
+\end{spieg}
+
+\begin{enumerate}[label=\arabic*),nosep,start=4]
+  \item Se $A$ è una matrice triangolare superiore,
+        $A=\begin{bmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\0&a_{22}&\cdots&a_{2n}\\\vdots&&\ddots&\vdots\\0&\cdots&0&a_{nn}\end{bmatrix}$, allora
+        $\det A=$ prodotto della diagonale di $A$.
+\end{enumerate}
+\begin{spieg}
+Perché: $a_{i\sigma(i)}=0$ se $\sigma(i)<i$. Un addendo non nullo ha $\sigma(i)\ge i$ per ogni $i$: allora $\sigma(n)=n$, poi $\sigma(n-1)=n-1$, e così
+via, quindi $\sigma=\mathrm{id}$ e resta solo $a_{11}a_{22}\cdots a_{nn}$.
+\end{spieg}
+
+\voce{Proprietà caratteristiche del determinante}
+\lab{Proprietà caratteristiche del $\det A$:}
+$\det:M_n(K)\to K$, $A\mapsto\det(A)$, ha le seguenti proprietà:
+\begin{itemize}[nosep]
+  \item[(A)] $\det\big[A^{(1)},A^{(2)},\ldots,A^{(n)}\big]=0$ se $A^{(i)}=A^{(j)}$ con $i\neq j$;
+  \item[(B)] $\det\big[A^{(1)},\ldots,\lambda A^{(j)},\ldots,A^{(n)}\big]=\lambda\cdot\det\big[A^{(1)},\ldots,A^{(j)},\ldots,A^{(n)}\big]$: è omogeneo in
+        ogni colonna;
+  \item[(C)] \parbox[t]{\linewidth}{$\det\big[A^{(1)},\ldots,A'^{(j)}+A''^{(j)},\ldots,A^{(n)}\big]$\\
+        $\quad=\det\big[A^{(1)},\ldots,A'^{(j)},\ldots,A^{(n)}\big]+\det\big[A^{(1)},\ldots,A''^{(j)},\ldots,A^{(n)}\big]$,\\
+        cioè il $\det A$ è additivo in ogni colonna.}
+\end{itemize}
+(B)$+$(C): è lineare in ogni colonna, quindi il det è \textbf{multilineare}: se $A^{(j)}=\lambda A'^{(j)}+\mu A''^{(j)}$,
+\[
+  \begin{aligned}
+  \det\big[A^{(1)},\ldots,\lambda A'^{(j)}+\mu A''^{(j)},\ldots,A^{(n)}\big]&=\lambda\det\big[A^{(1)},\ldots,A'^{(j)},\ldots,A^{(n)}\big]\\
+  &\quad+\mu\det\big[A^{(1)},\ldots,A''^{(j)},\ldots,A^{(n)}\big].
+  \end{aligned}
+\]
+\begin{itemize}[nosep]
+  \item[(D)] $\det(I_n)=1$.
+\end{itemize}
+
+\section{Lo sviluppo di Laplace}
+\voce{Sottomatrici}
+\lab{Sviluppo del det secondo Laplace (regola ricorsiva)}
+\lab{Def:}
+Data $A$ $m\times n$, una \textbf{sottomatrice} di $A$ $k\times k$ è determinata dalla scelta di $m-k$ righe da cancellare e di $n-k$ colonne da
+cancellare.
+
+\lab{Es:}
+\[
+  A=\begin{bmatrix}1&0&3\\1&1&-1\\2&4&6\\0&2&1\end{bmatrix}
+  \ \xrightarrow{\text{cancello le righe 1, 3 e la colonna 1}}\
+  \begin{bmatrix}1&-1\\2&1\end{bmatrix}.
+\]
+\lab{Def:}
+Per le matrici $n\times n$ consideriamo le sottomatrici $(n-1)\times(n-1)$ cancellando $1$ riga e $1$ colonna: $A_{ij}$ è la sottomatrice ottenuta
+cancellando la riga $i$ e la colonna $j$.
+
+\voce{La formula di Laplace}
+\lab{Teorema (sviluppo di Laplace):}
+Definito come prima $\det(A)=\sum_{\sigma\in S_n}\varepsilon(\sigma)a_{1\sigma(1)}\cdots a_{n\sigma(n)}$, allora vale:
+\[
+  \det A=(-1)^{1+1}a_{11}\det(A_{11})+(-1)^{1+2}a_{12}\det(A_{12})+\cdots+(-1)^{1+n}a_{1n}\det(A_{1n}),
+\]
+e in generale
+\[
+  \det A=\sum_{j=1}^{n}a_{ij}\,(-1)^{i+j}\det(A_{ij})\qquad\to\ \text{sviluppo rispetto alla }i\text{-esima riga}.
+\]
+
+\lab{Esempio:}
+\[
+  A=\begin{bmatrix}1&0&2\\3&-1&1\\0&1&2\end{bmatrix},\qquad\text{segni }\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}.
+\]
+\[
+  \det A=+1\cdot\det\begin{bmatrix}-1&1\\1&2\end{bmatrix}-0\cdot\det\begin{bmatrix}3&1\\0&2\end{bmatrix}+2\det\begin{bmatrix}3&-1\\0&1\end{bmatrix}
+  =-3-0+2\cdot(3)=3 .
+\]

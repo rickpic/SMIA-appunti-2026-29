@@ -1,0 +1,248 @@
+%=====================================================  pp. 7--12
+\hv{Il buon ordinamento in $\Z$}{Vale anche per $\Z$}
+Sia $E\subseteq\Z$, $E\neq\emptyset$
+\[
+  \left.\begin{array}{l}
+    \text{se } M(E)\neq\emptyset\ \Rightarrow\ \exists\min\big(M(E)\big)=\max(E)\\
+    \text{se } m(E)\neq\emptyset\ \Rightarrow\ \exists\max\big(m(E)\big)=\min(E)
+  \end{array}\right\}
+\]
+$\hookrightarrow$ è importante il ``se'', obbligatorio (in $\Z$ i maggioranti o i minoranti possono non esistere).
+
+\hv{Il buon ordinamento non vale in $\Q$}{Vale per $\Q$?}
+Sia $E\subseteq\Q$, $E\neq\emptyset$.
+
+Se $\boldsymbol{E=\{q\in\Q:\ 0\le q\le1\}\neq\emptyset}$
+\[
+  m(E)=\{r\in\Q:\ r\le q\ \ \forall q\in E\}=\{r\in\Q:\ r\le0\}\neq\emptyset
+\]
+$\hookrightarrow$ il massimo di $m(E)$ esiste ed è $0$:\quad $\min(E)=0$.
+
+\medskip\hrule height 0.4pt\medskip
+
+Se levo gli uguali:\quad $E=\{q\in\Q:\ 0<q<1\}$
+
+$0$ è un minorante in questo caso, ma nessun razionale positivo è minorante.
+\[
+  m(E)=\{r\in\Q:\ r\le0\}\qquad\max\big(m(E)\big)=0
+\]
+In questo caso non c'è il minimo di $E$: \ $\min(E)$ non esiste (perché $0\notin E$).
+
+E $E\subseteq\Q$ è tale che, se $M(E)\neq\emptyset$, esiste sempre $\min\big(M(E)\big)$?
+
+\textbf{$\triangle$ Esistono dei sottoinsiemi dei razionali non vuoti, con maggioranti, ma senza minimo dei maggioranti.}
+
+es.:\quad $E=\{q\in\Q:\ q^2\le2\}$\qquad
+\begin{tabular}[t]{l}
+  \textbullet\ $E\neq\emptyset$\\
+  \textbullet\ $2\in M(E)$:\ \ $q\in E\Rightarrow q<2$
+\end{tabular}
+
+%-----------------------------------------------------  p. 8
+$E\neq\emptyset$ e $M(E)\neq\emptyset$\quad ($2\in M(E)$)
+
+Se valesse il teorema, allora esisterebbe un minimo dei maggioranti.
+\[
+  Q=\min\big(M(E)\big)
+\]
+Se esiste, si dimostra che $Q^2=2$, perché se:
+\begin{itemize}[nosep]
+  \item $Q^2<2$ allora $Q\notin M(E)$ (ci sono elementi di $E$ più grandi di $Q$);
+  \item $Q^2>2$ allora $Q\neq\min\big(M(E)\big)$ (c'è un maggiorante più piccolo di $Q$).
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+  \draw[red!70!black,thick] (-1,0) -- (3,0);
+  \draw[thick] (0,0) rectangle (1,1);
+  \draw[thick] (0,0) -- (1,1);
+  \node[below] at (0.5,0) {$1$};
+  \node[right] at (1,0.5) {$1$};
+  \draw[red!70!black,->,thick] (0.45,0.5) to[out=100,in=180] (1.1,1.4);
+  \node[red!70!black,right] at (1.1,1.4) {$\boldsymbol{Q^2=2}$};
+\end{tikzpicture}
+\end{center}
+(la diagonale del quadrato di lato 1 ha lunghezza $Q$ con $Q^2=2$)
+\[
+  \exists\,Q\,/\,Q^2=2\iff\exists\,p,q:\ (p/q)^2=2,\qquad Q>0
+\]
+\[
+  \exists\,Q\in\Q:\ Q^2=2\ \Longrightarrow\ \exists\,p,q\in\N\setminus\{0\}:\quad
+  \Big(\frac pq\Big)^2=\frac{p^2}{q^2}=2
+\]
+Dato $p/q$ t.c.\ $(p/q)^2=2$, $\exists$ infinite frazioni t.c.\ $p^2/s^2=2$ (tutte le frazioni equivalenti).
+
+$\hookrightarrow$ Suppongo per assurdo che esista, e considero
+\[
+  G=\Big\{p\in\N\setminus\{0\}\ \text{t.c.}\ (p/q)^2=2\ \text{per qualche } q\in\N\setminus\{0\}\Big\}
+\]
+$G\neq\emptyset$,\quad $G\subseteq\N$\quad (buon ordinamento) $\Rightarrow$
+\[
+  \exists\,p_0\in\N\setminus\{0\},\ p_0\in G:\ p_0=\min(G)
+\]
+\hfill($\nearrow$ tra le frazioni con quadrato 2, quella col numeratore più piccolo di tutte)
+
+%-----------------------------------------------------  p. 9
+So che $\dfrac{p_0^2}{q_0^2}=2$, allora $p_0^2=2q_0^2$.
+
+$p_0^2$ è pari, quindi $p_0$ è pari (il quadrato di un dispari è dispari). Ma allora $p_0=2p_1$ ($p_1\in\N$).
+\begin{align*}
+  p_0^2&=4p_1^2=2q_0^2\\
+  q_0^2&=2p_1^2\ \Longrightarrow\ q_0^2\ \text{è pari}\\
+  &\Longrightarrow\ q_0\ \text{è pari}\ \Longrightarrow\ q_0=2q_1\\
+  \frac{p_0}{q_0}&=\frac{p_1}{q_1}\qquad\text{ma } p_1<p_0\qquad\underline{\text{È un assurdo}}
+\end{align*}
+(perché $p_1\in G$ e $p_0$ era il minimo di $G$).
+
+Il numero il cui quadrato è due non è quindi un razionale.
+
+\blu{$\to$} {\color{red!65!black}Dimostrare che non esiste un numero razionale tale che $n^2=3$.}
+
+\textbf{Dim:} se fosse $\big(\frac{p_0}{q_0}\big)^2=3$ con $p_0$ minimo, allora $p_0^2=3q_0^2$, quindi $3\mid p_0^2$ e
+(3 è primo) $3\mid p_0$: $p_0=3p_1$. Allora $9p_1^2=3q_0^2$, cioè $q_0^2=3p_1^2$, quindi anche $3\mid q_0$,
+$q_0=3q_1$. Ma $\frac{p_1}{q_1}=\frac{p_0}{q_0}$ con $p_1<p_0$: assurdo, come per il 2.
+
+Nemmeno $\big(\frac pq\big)^n=2$ con $n\ge3$ è risolubile nei razionali, dato che
+\[
+  \Big(\frac pq\Big)^n=2\iff p^n=2q^n\iff p^n=q^n+q^n
+\]
+\underline{Impossibile} per il teorema di Fermat.
+
+Decido che $\R$ (insieme dei numeri reali) è un oggetto ``reale'' con
+\[
+  \le,\ +/-,\ 0,\ \cdot/:,\ 1,\ \ldots
+\]
+\section{Numeri reali: completezza, estremo superiore e inferiore}
+\hv{Assioma di completezza}{Assioma di completezza}
+\[
+  \boldsymbol{\forall E\subseteq\R,\ E\neq\emptyset\ \mid\ M(E)\neq\emptyset\ \Longrightarrow\ \exists\min\big(M(E)\big)\in\R}
+\]
+L'oggetto dei reali è un oggetto mentale con queste proprietà. Tuttavia ora devo trovare dei
+numeri che ne facciano parte. Sicuramente 1 ne fa parte. Così come 0, i numeri ottenuti dalle
+divisioni.
+
+%-----------------------------------------------------  p. 10
+$E\subseteq\R$ si dice \textbf{induttivo} se ha queste proprietà:
+\begin{itemize}[nosep]
+  \item $0\in E$\quad (con $0\neq1$)
+  \item $\forall x\in E$, $(x+1)\in E$
+\end{itemize}
+Esempi di induttivi: tutti gli insiemi studiati finora ($\Z,\Q,\N,\R$).
+
+$\N=\bigcap$ insiemi induttivi. È il più piccolo degli insiemi induttivi.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw (-1,0) -- (7,0);
+  \foreach \x in {0,...,6} {\draw (\x,0.12) -- (\x,-0.12); \node[below] at (\x,-0.12) {\x};}
+  \foreach \x in {0,...,5} \foreach \d in {0.2,0.35,0.5,0.65,0.8}
+    {\draw[green!55!black] (\x+\d,0.07) -- (\x+\d,-0.07);}
+  \node[green!55!black] at (3,0.5) {$\Q$};
+  \draw[->] (1,-0.55) -- (1,-0.95) node[below] {\small$0+1$};
+  \draw[->] (2,-0.55) -- (2,-0.95) node[below] {\small$1+1$};
+  \draw[->] (3,-0.55) -- (3,-0.95) node[below] {\small$2+1$};
+\end{tikzpicture}
+\end{center}
+Gli elementi di $\R$ sono quindi un punto qualsiasi sulla retta. Su ogni punto della retta
+applico l'assioma di completezza.
+\[
+  \forall x\in\R,\ x\ge0,\ \exists\ \text{almeno un } n\in\N:\ n>x
+\]
+\tocv{Proprietà archimedea}\textbf{Proprietà archimedea} dei numeri reali (si dimostra a partire dall'assioma di completezza).
+
+\textbf{Dim:} se per assurdo esistesse $x\ge0$ con $n\le x$ per ogni $n\in\N$, allora $M(\N)\neq\emptyset$ e per
+completezza esiste $S=\sup(\N)\in\R$. Siccome $S-1<S$, $S-1$ non è un maggiorante: esiste $n\in\N$ con
+$n>S-1$, cioè $n+1>S$. Ma $n+1\in\N$: contraddice che $S$ sia un maggiorante di $\N$.
+
+L'insieme dei maggioranti dei naturali è vuoto. Qualunque sequenza (decimale) è un numero reale.
+Date due sequenze posso confrontarle per capire quale è più grande.
+
+Per esempio, come stabilisco dove si trova $0{,}245$? Divido in 10 parti uguali la distanza
+$0\to1$. A questo punto poi continuo a dividere e dividere e trovo il numero che cerco.
+\[
+  \left\{\begin{array}{l}
+    \R:\ \{\text{rappresentazioni decimali}\}\\
+    \Q:\ \{\text{rappresentazioni decimali finite o periodiche}\}
+  \end{array}\right.
+\]
+
+%-----------------------------------------------------  p. 11
+\[
+  A\ge0\qquad E=\{x\in\R:\ x^2\le A\}
+\]
+\begin{itemize}
+  \item $E\neq\emptyset$: \ $0$ è elemento di $E$. $0\in\R$, $0^2=0$ ed è $\le A$.\\
+        Se $A<0$, $E=\emptyset$.
+  \item $M(E)\neq\emptyset$:
+  \begin{itemize}[nosep]
+    \item se $A\le1$: se $x>1\Rightarrow x^2>1\Rightarrow x^2>A\Rightarrow x\notin E$
+          $\Rightarrow$ per ogni $x\in E$, $x\le1$. $1$ è quindi un maggiorante di $E$.
+    \item se $A\ge1$, $A$ stesso è un maggiorante: $A\in M(E)$.
+          ($x\in E\Rightarrow x\le A$: se fosse $x>A\ge1$ si avrebbe $x^2>A^2\ge A$.)
+  \end{itemize}
+\end{itemize}
+\[
+  \exists\,S=\min\big(M(E)\big)\in\R
+\]
+\tocv{Teorema: esistenza della radice quadrata}\textbf{TEOREMA}\qquad $S^2=A$
+
+\textbf{Dim:} (per $A=0$ è $S=0$; sia $A>0$, così $S>0$.)
+\begin{itemize}[nosep]
+  \item Se fosse $S^2<A$: per $0<h<1$, $(S+h)^2=S^2+h(2S+h)<S^2+h(2S+1)\le A$ scegliendo
+        $h\le\frac{A-S^2}{2S+1}$. Allora $S+h\in E$ e $S+h>S$: assurdo, $S$ è un maggiorante.
+  \item Se fosse $S^2>A$: per $0<h<S$, $(S-h)^2>S^2-2Sh\ge A$ scegliendo $h\le\frac{S^2-A}{2S}$.
+        Allora ogni $x\in E$ ha $x^2\le A<(S-h)^2$, cioè $x<S-h$: $S-h$ è un maggiorante più piccolo di $S$, assurdo.
+\end{itemize}
+Quindi $S^2=A$. \textbf{Unicità:} se $S,T\ge0$ e $S^2=T^2$, allora $(S-T)(S+T)=0$, quindi $S=T$.
+\[
+  \forall A\ge0\ \exists!\,S\in\R,\ S\ge0:\ S^2=A\qquad(\nearrow\ \text{è unico})
+\]
+Chiamo quindi $S=\sqrt A$.
+
+\hn{Lezione 8-10-26}
+\phantomsection\addcontentsline{toc}{subsection}{Def.: estremo superiore}
+\lab{Definizione (estremo superiore)}
+Se $M(E)\neq\emptyset$ lo chiamo estremo superiore di $E$
+\[
+  \sup(E)=\min\big(M(E)\big)
+\]
+Se $m(E)\neq\emptyset$ lo chiamo estremo inferiore di $E$
+\[
+  \inf(E)=\max\big(m(E)\big)
+\]
+(esistono per l'assioma di completezza)
+\[
+  \sup(E)\in E\iff\sup(E)=\max(E)\qquad(\text{se e solo se})
+\]
+
+%-----------------------------------------------------  p. 12
+Ma che significa che $\sup(E)=\min\big(M(E)\big)=S$?
+\begin{itemize}[nosep]
+  \item $S\in M(E)$\ $\to$\ $\forall x\in E:\ x\le S$
+  \item $\forall M\in M(E)$, $S\le M$\\
+        $\hookrightarrow$\ equivalentemente: $\forall\varepsilon>0\ \exists\,x_\varepsilon\in E:\ x_\varepsilon>S-\varepsilon$
+\end{itemize}
+E invece che $\inf(E)=\max\big(m(E)\big)$:\quad $I=\inf(E)$ se
+\begin{itemize}[nosep]
+  \item $\forall x\in E$, $I\le x$
+  \item $\forall\varepsilon>0\ \exists\,x_\varepsilon\in E:\ x_\varepsilon<I+\varepsilon$
+\end{itemize}
+
+\hv{Def.: insieme limitato}{Altre definizioni:}
+\[
+  \emptyset\neq E\subseteq\R\ \text{si dice \textbf{limitato}}\
+  \begin{cases}\text{superiormente} & M(E)\neq\emptyset\\ \text{inferiormente} & m(E)\neq\emptyset\end{cases}
+\]
+$E\subseteq\R$ si dice \textbf{limitato} se $\begin{cases}M(E)\neq\emptyset\\ m(E)\neq\emptyset\end{cases}$
+
+$E\subseteq\R$ si dice \textbf{limitato} $\iff\exists\,M>0:\ x\in E\Rightarrow -M\le x\le M$
+\[
+  \emptyset\neq E\subseteq\R\ \text{si dice \textbf{illimitato}}\
+  \begin{cases}\text{superiormente} & M(E)=\emptyset\\ \text{inferiormente} & m(E)=\emptyset\end{cases}
+\]
+\[
+  \left.\begin{array}{ll}
+    \text{Se } M(E)=\emptyset, & \sup(E)=+\infty\\
+    \text{Se } m(E)=\emptyset, & \inf(E)=-\infty
+  \end{array}\right\}\ \text{per definizione}
+\]
+$\pm\infty$ sono due simboli, non sono numeri reali. È un modo compatto di dire che non ci sono
+maggioranti (o minoranti).

@@ -1,0 +1,252 @@
+%=====================================================  pp. 39--44
+\hn{E se $a_n$ non è monotona?}
+Se $a_n$ è crescente da un certo $n_0$ in poi (definitivamente crescente):
+\[
+  \Longrightarrow\ \limn a_n=\sup\big(\{a_n,\ n\ge n_0\}\big)
+\]
+(per una successione qualsiasi è falso: $a_n=\frac{(-1)^n}{n+1}\to0$, ma il sup è $>0$).
+\[
+  E=\left\{\frac{2n+3}{2n+5},\ n\in\N\right\}
+\]
+1) è un intervallo? \underline{NO}
+
+2) è limitato? Sì poiché $\displaystyle\limn a_n=L=1$ (una successione convergente è limitata).
+Infatti $a_n=1-\frac{2}{2n+5}$, quindi $|a_n-1|=\frac{2}{2n+5}$:
+\[
+  \frac{2}{2n+5}<\varepsilon\quad\forall n\ge n_\varepsilon
+  \qquad
+  2<(2n+5)\,\varepsilon=2n\varepsilon+5\varepsilon\iff
+  2n\varepsilon>2-5\varepsilon\iff n>\frac{2-5\varepsilon}{2\varepsilon}
+\]
+
+%-----------------------------------------------------
+\hn{Altro teorema}
+Presa $a_n$ limitata: $\exists M>0:\ |a_n|\le M\ \ \forall n\in\N$.
+
+Non è detto che esiste il suo limite per $n\to+\infty$.
+
+Per esempio
+\[
+  (-1)^n=a_n=\begin{cases}1&\text{se $n$ pari}\\-1&\text{se $n$ dispari}\end{cases}
+  \ \longrightarrow\ \text{non esiste il limite}
+\]
+e $a_n$ non converge.
+
+Se però prendo solo $n$ pari, allora $\limn a_{2n}=1$. Se prendo invece $n$ dispari: $\limn(-1)^{2n+1}=-1$.
+
+Posso prendere un $E\subseteq\N$ per cui $a_n$ ammette limite.
+\[
+  b_n=a_{2n}\qquad\limn a_{2n}=\limn b_n=1
+\]
+
+%-----------------------------------------------------  p. 40
+\textbf{La composizione è una successione.}
+\[
+  c:\ \N\to\N\xrightarrow{\ a\ }\R,\qquad n\longmapsto 2n+1\longmapsto(-1)^{2n+1}=-1
+\]
+$\exists?\ \limn b_n$?\ \ $\limn c_n$? Queste sono estrazioni di una sottosuccessione da
+una successione. È un'operazione che agisce sul dominio, prendendo $n\in\N$ e
+associandone un altro.
+
+\phantomsection\addcontentsline{toc}{subsection}{Def.: sottosuccessione}
+\lab{Definizione (sottosuccessione)}
+Sia $a_n$ una successione. Una sottosuccessione estratta da $a_n$, $a_{k(n)}$, si
+ottiene componendo la successione con una funzione (fissata) $k:\N\to\N$.
+
+Serve che $k$ sia $\nearrow$ \emph{strettamente} crescente.
+
+Ha senso chiedersi, data una sottosuccessione $a_{k(n)}$, se esiste
+$\limn a_{k(n)}$? Sì, perché $k(n)\to+\infty$.
+
+\hv{Teorema: $k(n)\ge n$ per $k$ strettamente crescente}{Teorema:}
+Se $k:\N\to\N$ è strettamente crescente $\Longrightarrow\ k(n)\ge n\ \ \forall n\ \Longrightarrow\ \limn k(n)=+\infty$
+
+(con $k$ solo crescente, ad esempio costante, è falso).
+
+\hn{Dim:}
+$k(n)\ge n\ \ \forall n\in\N$ $\to$ dimostro per induzione.
+
+$k(0)\ge0$ \checkmark
+
+$k(n+1)\ge n+1$?
+\[
+  k(n+1)\underset{\substack{\text{poiché}\\ k\ \nearrow}}{>}\underbrace{k(n)\ge n}_{\text{hyp.\ induttiva}}
+  \ \longrightarrow\ k(n+1)>n\ \Rightarrow\ k(n+1)\ge n+1\ \checkmark
+\]
+(l'ultimo passaggio vale perché $k(n+1)$ è un intero).
+
+Quindi il limite: dato $M>0$, per ogni $n\ge M$ si ha $k(n)\ge n\ge M$, cioè $k(n)\to+\infty$.
+
+%-----------------------------------------------------  p. 41
+\textcircled{\small 1}\ \ $a_{n+B}$ con $B\in\N$
+\[
+  k:\N\to\N,\quad n\mapsto n+B\qquad\quad \{a_{n+B}\}\subseteq\{a_n\}
+\]
+Se $a_{k(n)}$ è una sottosuccessione, $\exists\ \limn a_{k(n)}$?
+
+\hv{Teorema: limite delle sottosuccessioni}{Teorema:}
+Se $\exists\ \limn a_n$ $\left(\begin{smallmatrix}+\infty\\ L\\ -\infty\end{smallmatrix}\right)$,
+allora $\limn a_{k(n)}=\limn a_n$ per ogni sottosuccessione.
+
+\hn{IL TEOREMA PIÙ IMPORTANTE}
+Se $a_n$ è limitata, da questa posso estrarne una sottosuccessione convergente. Se
+$a_n$ non è limitata superiormente, ne estraggo una che va a $+\infty$; se non è limitata
+inferiormente, una che va a $-\infty$.
+
+\hv{Teorema di Bolzano--Weierstrass}{Il teorema (Bolzano--Weierstrass)}
+Sia $a_n$ una successione limitata, esiste una sottosuccessione convergente.
+\[
+  k:\N\to\N\ \nearrow\qquad\quad \exists\ \limn a_{k(n)}=L\in\R
+\]
+
+\hn{Dim:}
+\[
+  |a_n|\le M\ \ \forall n\in\N,\qquad -M\le a_n\le M
+\]
+\[
+  E_0=\{n\in\N:\ a_n\in[-M;M]\}=\N
+\]
+\[
+  I_0=[-M;M]=[\alpha_0,\beta_0]\qquad I_0^+=[0;M];\quad I_0^-=[-M;0[
+\]
+$I_0=I_0^+\cup I_0^-$, e sono disgiunti.
+
+%-----------------------------------------------------  p. 42
+\[
+  E_0^+=\{n\in E_0:\ a_n\in I_0^+\}\qquad
+  E_0^-=\{n\in E_0:\ a_n\in I_0^-\}
+\]
+\begin{center}
+\begin{tikzpicture}
+  \fill[gray!20] (-3,-0.12) rectangle (3,0.12);
+  \draw[thick] (-3,0) -- (3,0);
+  \foreach \x/\l in {-3/{-M},0/0,3/M} \draw (\x,0.15) -- (\x,-0.15) node[above=6pt] {$\l$};
+  \node[red!70!black] at (-1.5,-0.45) {$I_0^-$};
+  \node[red!70!black] at (1.5,-0.45) {$I_0^+$};
+\end{tikzpicture}
+\end{center}
+\[
+  E_0^+\cup E_0^-=E_0\qquad
+  E_0^+\cap E_0^-=\emptyset\ \to\ \text{poiché $I_0^-$ e $I_0^+$ sono disgiunti}
+\]
+$\N=E_0=E_0^-\cup E_0^+$. Almeno uno tra $E_0^-$ e $E_0^+$ è infinito (se fossero finiti
+tutti e due, sarebbe finito anche $\N$).
+
+Scelgo: $E_1=E_0^+$ o $E_0^-$ (quello infinito), \ $I_1=I_0^+$ o $I_0^-$ (quello corrispondente).
+
+$I_1=[\alpha_1;\beta_1]$ dove $\beta_1-\alpha_1=\dfrac{\beta_0-\alpha_0}{2}$
+
+Definisco $k(0)=0$ e $k(1)=\min\{n\in E_1:\ n>k(0)\}$ $\to$ per il principio di buon ordinamento.
+\[
+  I_1^+=\Big[\frac{\alpha_1+\beta_1}{2},\ \beta_1\Big]\quad\text{e}\quad
+  I_1^-=\Big[\alpha_1;\ \frac{\alpha_1+\beta_1}{2}\Big[
+\]
+$E_1^\pm=\{n\in E_1:\ a_n\in I_1^\pm\}$: uno dei due è infinito.
+
+$E_2=E_1^+$ o $E_1^-$ (quello infinito) e $I_2=I_1^+$ o $I_1^-$ corrispondente.
+
+Se $I_2=[\alpha_2,\beta_2]\Rightarrow\beta_2-\alpha_2=\dfrac{\beta_1-\alpha_1}{2}$
+
+Ma $\alpha_0\le\alpha_1\le\alpha_2\le\beta_2\le\beta_1\le\beta_0$
+
+Prendo
+\[
+  k(2)=\min\{n\in E_2:\ n>k(1)\}
+\]
+e questo è per forza $>k(1)$. Ma come so che l'insieme non è vuoto? Poiché siamo nei
+naturali ed $E_2$ è infinito (quindi contiene indici grandi quanto voglio).
+Inoltre, $\alpha_2\le a_{k(2)}\le\beta_2$ e $\alpha_1\le a_{k(1)}\le\beta_1$.
+
+%-----------------------------------------------------  p. 43
+Quindi ho un sottoinsieme infinito di $\N$ e un intervallo.
+
+$\forall m\in\N$, $m\ge1$ ho:
+\begin{itemize}[nosep]
+  \item insieme infinito $E_m\subseteq\N$
+  \item intervallo $I_m=[\alpha_m,\beta_m]\subseteq\R$
+  \item intero $k(m)=\min\{n\in E_m:\ n>k(m-1)\}$
+\end{itemize}
+\[
+  \beta_m-\alpha_m=\frac{\beta_{m-1}-\alpha_{m-1}}{2}
+  \qquad
+  \alpha_{m-1}\le\alpha_m\le\beta_m\le\beta_{m-1}
+  \qquad
+  \alpha_m\le a_{k(m)}\le\beta_m
+\]
+Ho quindi costruito una sottosuccessione tale che $k:\N\to\N\ \nearrow$
+($\Rightarrow a_{k(m)}$ sottosuccessione di $a_n$)
+\[
+  \alpha_m\le a_{k(m)}\le\beta_m\quad\forall m\in\N
+\]
+\begin{itemize}[nosep]
+  \item $\alpha_m$ (monotona crescente) e $\beta_m$ (monotona decrescente)
+\end{itemize}
+\[
+  \beta_m-\alpha_m=\frac{\beta_{m-1}-\alpha_{m-1}}{2}=\frac{\beta_0-\alpha_0}{2^m}
+\]
+Ma $\alpha_m$ è una successione monotona crescente, quindi ha limite.
+\[
+  \exists\ \lim_{m\to+\infty}\alpha_m=
+  \begin{cases}+\infty\ \ \times\ \ \text{\color{red!65!black}poiché $\alpha_m\le\beta_0$}\\
+  L\in\R\end{cases}
+\]
+{\color{red!65!black}E quindi $\beta_m\searrow$, $\beta_m\ge\alpha_0$ e
+$\exists\ \lim_{m\to+\infty}\beta_m=R$}
+\[
+  \alpha_m\le a_{k(m)}\le\beta_m
+  \qquad
+  \beta_m-\alpha_m=\frac{\beta_0-\alpha_0}{2^m}\ \xrightarrow[m\to+\infty]{}\ 0
+\]
+Quindi la differenza $\beta_m-\alpha_m$ tende a $0$, cioè $R-L=0$:
+\[
+  \Longrightarrow\ \boxed{L=R}
+\]
+
+%-----------------------------------------------------  p. 44
+\[
+  \begin{array}{ccccc}
+    \alpha_m&\le&a_{k(m)}&\le&\beta_m\\
+    \downarrow&&\downarrow&&\downarrow\\
+    L&\Rightarrow&L&\Leftarrow&L
+  \end{array}
+\]
+{\color{blue!60!black}Ho ``imbrogliato'', ho usato il teorema dei carabinieri $\to$ DOBBIAMO DIMOSTRARLO}
+
+Il $\displaystyle\lim_{m\to+\infty}a_{k(m)}=L$
+
+\section{Carabinieri, algebra dei limiti e limiti notevoli}
+\hv{Teorema dei carabinieri}{TEOREMA DEI CARABINIERI}
+Siano $a_n$, $b_n$ e $c_n$ tre successioni:
+\[
+  a_n\le b_n\le c_n\quad\forall n\ge n_0
+\]
+se $a_n\to L$ e $c_n\to L$, allora
+\[
+  b_n\to L
+\]
+\hn{Dim:}
+$\forall\varepsilon>0\ \ \exists n_\varepsilon^1\in\N;\ \exists n_\varepsilon^2\in\N$:
+\[
+  L-\varepsilon\le a_n\le L+\varepsilon\quad\forall n\ge n_\varepsilon^1
+\]
+\[
+  L-\varepsilon\le c_n\le L+\varepsilon\quad\forall n\ge n_\varepsilon^2
+\]
+se $n\ge n_\varepsilon=\max\{n_0,n^1_\varepsilon,n^2_\varepsilon\}$:\quad $L-\varepsilon\le a_n\le b_n\le c_n\le L+\varepsilon$
+
+Quindi $L-\varepsilon\le b_n\le L+\varepsilon$, quindi anche $b_n\to L$.
+
+\hv{Teorema: limitata per infinitesima}{TEOREMA:}
+Siano $a_n$ e $b_n$ due successioni
+\[
+  \left.\begin{array}{l}\bullet\ a_n\text{ è limitata}\\ \bullet\ b_n\to0\end{array}\right\}
+  \ a_n\cdot b_n\to0
+\]
+\hn{Dim:}
+\[
+  |a_n|\le M\ \text{per ipotesi}
+\]
+\[
+  0\le|a_nb_n|=|a_n|\cdot|b_n|\le M\cdot|b_n|\ \to0
+\]
+quindi per i carabinieri $|a_nb_n|\to0$, cioè $a_nb_n\to0$.

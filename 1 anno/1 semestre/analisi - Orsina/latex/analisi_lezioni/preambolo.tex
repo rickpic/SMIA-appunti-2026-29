@@ -1,0 +1,29 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.4cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex}
+\setcounter{tocdepth}{2}
+\definecolor{rosso}{rgb}{0.70,0.08,0.08}
+% Titoli (Teorema, Definizione, Lemma, Dimostrazione, Esempio...) in rosso, testo a capo
+\newcommand{\lab}[1]{\par\medskip{\color{rosso}\bfseries #1}\par\nopagebreak\smallskip}
+\newcommand{\gr}[1]{{\normalfont\small #1}}
+\newcommand{\voce}[1]{}
+\providecommand{\qed}{}
+\renewcommand{\qed}{}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\contentsname}{Indice}
+\newcommand{\corso}{Analisi I \textperiodcentered{} Orsina}
+\input{intestazione}
+\renewcommand{\subsectionmark}[1]{\InsertMark{argomento}{#1}}% a destra: il sottoargomento corrente

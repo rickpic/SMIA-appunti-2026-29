@@ -1,0 +1,267 @@
+\pg{7}
+In generale, se $A=\{a_1,\ldots,a_k\}$ ha $k$ elementi, allora l'insieme delle parti ha $2^k$ elementi.
+
+Per dimostrarlo, abbiamo bisogno di un algoritmo per contare i sottoinsiemi.
+
+\textsc{Dim:} dato $B\subseteq A$ costruiamo $x_B=(x_1\ldots x_k)$ dove gli elementi di $x_B$ sono solo 0 o 1.
+\[
+  x_i=\begin{cases}1 & \text{se } a_i\in B\\ 0 & \text{se } a_i\notin B\end{cases}
+  \qquad\Big\}\ \text{stringa caratteristica di un sottoinsieme.}
+\]
+\begin{spieg}
+Conclusione che manca: $B\mapsto x_B$ è una biiezione tra i sottoinsiemi di $A$ e le stringhe di 0 e 1 lunghe $k$ (ogni
+stringa dice esattamente quali elementi prendere). Le stringhe sono $2\cdot2\cdots2=2^k$, quindi anche i sottoinsiemi.
+\end{spieg}
+
+\section{Prodotto cartesiano e relazioni}
+\h{Come costruire un insieme da due insiemi $A$ e $B$}
+Prodotto cartesiano tra insiemi.
+
+Dati $A$ e $B$ il p.c.\ è l'insieme\quad $A\times B=\{(a,b):\ a\in A,\ b\in B\}$
+
+\begin{minipage}{0.4\textwidth}
+\[
+  A=\{1,2,3\}\qquad B=\{\triangle,\square\}
+\]
+\end{minipage}
+\begin{minipage}{0.55\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.75]
+  \draw[->] (-0.3,0) -- (4.6,0) node[below] {$A$};
+  \draw[->] (0,-0.3) -- (0,2.6) node[left] {$B$};
+  \foreach \x in {1,2,3} {\draw (\x,0.08) -- (\x,-0.08) node[below] {\small\x};
+    \fill (\x,1) circle (1.5pt); \fill (\x,2) circle (1.5pt);}
+  \node[left] at (0,1) {$\triangle$}; \node[left] at (0,2) {$\square$};
+  \node[right] at (3.3,1.5) {$\}\ A\times B$};
+\end{tikzpicture}
+\end{minipage}
+
+Se $A$ ha $h$ elementi e $B$ ha $k$ elementi, $A\times B$ ha $h\cdot k$ coppie.
+
+\voce{Relazioni}
+\h{Relazione tra insiemi}
+È un sottoinsieme del prodotto cartesiano. $\rho$ di $A$ in $B$ è una terna
+\[
+  (\rho,A,B)
+\]
+dove $A$ e $B$ sono insiemi e $\rho\subseteq(A\times B)$
+
+Se $\rho=\emptyset\subseteq A\times B$
+
+$(a,b)\in\rho$ e a volte si legge $a\rho b$. ($a$ in relazione con $b$)
+
+\pg{8}
+diciamo quindi che $\rho\in\cP(A\times B)$
+
+\textcircled{\small2}\ \ $A=\N^*=\{1,2,3,4,\ldots\}$
+
+definiamo $A$ in $A$ come relazione.
+
+Pongo $a\rho b$ se $a\le b$ $\forall a,b\in\N^*$
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.75]
+  \draw[->] (-0.3,0) -- (5,0) node[right] {$b\ (\N^*)$};
+  \draw[->] (0,-0.3) -- (0,3) node[left] {$(\N^*)\ a$};
+  \foreach \x in {1,2,3,4} {\draw (\x,0.08) -- (\x,-0.08) node[below] {\small\x};}
+  \foreach \y in {1,2} {\draw (0.08,\y) -- (-0.08,\y) node[left] {\small\y};}
+  \foreach \x in {1,2,3,4} {\fill (\x,1) circle (1.5pt);}
+  \foreach \x in {2,3,4} {\fill (\x,2) circle (1.5pt);}
+  \node[right] at (4.1,1) {\small$(1,4)$}; \node[right] at (4.1,2) {\small$(2,4)$};
+\end{tikzpicture}
+\end{center}
+$a\rho b$ sono tutte le coppie trovate\qquad (scambiando gli assi, in questo caso è $b\rho^{-1}a$)
+
+\begin{minipage}{0.58\textwidth}
+\textcircled{\small3}\ \ $A=B=\R$,\quad $\rho\subseteq\R\times\R$
+\[
+  \rho=\{(x,y)\in\R\times\R\mid x+y=1\}
+\]
+\[
+  \{(x,1-x)\mid x\in\R\}
+\]
+\end{minipage}
+\begin{minipage}{0.38\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+  \draw[->] (-0.8,0) -- (2.4,0) node[right] {$x$};
+  \draw[->] (0,-0.8) -- (0,2) node[left] {$y$};
+  \draw (-0.6,1.6) -- (1.8,-0.8);
+  \node[left] at (0,1) {\small1}; \node[above right] at (1,0) {\small1};
+\end{tikzpicture}
+\end{minipage}
+
+\voce{Relazione inversa}
+\textbf{Definizione:} dato $\rho$ per $A$ e $B$, vediamo la relazione inversa.
+
+Data $(\rho,A,B)$ una relazione, l'inversa è $\rho^{-1}\subseteq B\times A$ dove $b\rho^{-1}a\iff a\rho b$.
+
+Equivalentemente $(b,a)\in\rho^{-1}\iff(a,b)\in\rho$. È quindi $\rho^{-1}\subseteq B\times A$
+
+\pg{9}
+Una relazione $\rho$ di $A$ in $A$ la chiamiamo semplicemente una relazione su $A$.\quad Quindi: ($\rho\subseteq A\times A$)
+
+\voce{Riflessiva, simmetrica, antisimmetrica, transitiva, totale}
+\h{Proprietà:}
+\begin{itemize}
+  \item $\rho$ si dice \textbf{riflessiva} se $\forall a\in A$, $a\rho a$ (oppure $(a,a)\in\rho$)\quad
+        $\leftarrow$ \textbf{sostanzialmente contiene la diagonale}
+
+  \textcircled{\small1} se $\rho\subseteq\R\times\R$ dato da $\rho=\{(x,x)\mid x\in\R\}$ è riflessiva.
+  \item Si dice \textbf{simmetrica} la relazione in cui $a\rho b$, allora $b\rho a$.\quad Allora $\rho=\rho^{-1}$
+
+  \textcircled{\small2} $\rho=\{(a;a):\ a\in A\}\subseteq A\times A$ è anche simmetrica
+
+  \textcircled{\small3} $\rho=\{(x,y)\in\R\times\R:\ x+y=1\}$ è simmetrica
+
+  \textcircled{\small4} $\rho=\{a\le b\in\N\times\N\}$ NON è simmetrica poiché $1\le2$ ma $2\not\le1$
+  \item Si dice \textbf{antisimmetrica} $\rho$ se $\forall a,b\in A$: $a\rho b$ e $b\rho a$
+        ($(a,b)\in\rho$, $(b,a)\in\rho$) allora $a=b$\qquad $\big(\rho\cap\rho^{-1}\subseteq\{(a,a):\ a\in A\}\big)$
+\end{itemize}
+$\triangle$\ \ RIFLESSIVA $\to$ tutte le coppie $(a,a)$ della diagonale sono contenute in $\rho$,\quad ANTISIMMETRICA $\to$ non necessariamente tutte (le uniche coppie che possono comparire in entrambi i versi sono sulla diagonale).
+
+\begin{itemize}
+  \item Si dice \textbf{transitiva} la relazione per cui $a\rho b$ e $b\rho c\Rightarrow a\rho c$.
+
+  \textcircled{\small5} $\R$ con $\rho=\le$ è transitiva poiché $a\le b\wedge b\le c$, quindi $a\le c$
+
+  \textcircled{\small6} $A=\{\text{alunni}\}$\quad $a\rho b$ se $a$ ha la stessa età di $b$,\ \ $b\rho c$ e quindi $a\rho c$ (l'amicizia invece non è transitiva: gli amici dei miei amici non sono per forza miei amici)
+
+  \textcircled{\small7} $\cP(A)$:\quad $X\rho Y\iff X\subseteq Y$
+\end{itemize}
+
+
+\pg{10}
+\textcircled{\small8}\ \ Se $\R$ è un insieme e $\Q\subseteq\R$ e $\N\subseteq\Q$, allora $\N\subseteq\R$
+\begin{itemize}[nosep]
+  \item $\rho$ è \textbf{totale} se $\forall a\wedge b\in A$ si ha $a\rho b\vee b\rho a$
+\end{itemize}
+\textsc{Esempio:} $\R$ con $\le$:\quad dati $x,y$ sulla retta, o $x\le y$ o $y\le x$.
+
+\textsc{Esempio:} $\cP(A)$ con $\rho=\subseteq$ non è totale poiché non tutti gli $x,y$ sono uno incluso nell'altro.
+
+\begin{eserc}
+\textbf{Esercizio:}\quad Se $\rho$ è totale allora è anche riflessiva.
+\begin{itemize}[nosep]
+  \item se $\rho$ è totale, $\forall a,b\in A$, $a\rho b\vee b\rho a$
+  \item se $\rho$ è riflessiva, $\forall a\in A$, $a\rho a$
+\end{itemize}
+se però prendo $b=a$, la definizione di totale dà $\forall a\in A$, $a\rho a\vee a\rho a$, cioè $a\rho a$: quindi $\rho$ è riflessiva.
+\end{eserc}
+
+
+\begin{eserc}
+\textbf{Esercizio:}\quad $\rho$ su $A=\{1,2,3\}$, antisimmetrica ma non riflessiva.
+\begin{itemize}[nosep]
+  \item se $\forall a\in A$, $a\rho a$
+  \item se $\forall a,b\in A$, $a\rho b\wedge b\rho a\Rightarrow a=b$
+\end{itemize}
+\[
+  \text{Se }\rho=\,<\,:\ \rho=\{(1,2),(1,3),(2,3)\}\qquad\text{oppure}\qquad\rho=\{(1,2),(2,3),(3,1)\}
+\]
+In entrambi non c'è nessuna coppia $(a,a)$, quindi non sono riflessivi, e non ci sono mai $(a,b)$ e $(b,a)$ insieme, quindi sono antisimmetrici.
+\end{eserc}
+
+
+\pg{11}
+\begin{eserc}
+\textbf{Esercizio:}\quad $\rho$ simmetrica e antisimmetrica
+\begin{itemize}[nosep]
+  \item $\forall a,b\in A$, $a\rho b\wedge b\rho a\Rightarrow a=b$
+  \item $\forall a,b\in A$, $a\rho b\Rightarrow b\rho a$
+\end{itemize}
+\end{eserc}
+\begin{spieg}
+Soluzione (negli appunti manca): se $a\rho b$, per simmetria $b\rho a$, e per antisimmetria $a=b$. Quindi una relazione
+simmetrica e antisimmetrica contiene solo coppie $(a,a)$: $\rho\subseteq\{(a,a):\ a\in A\}$. Ad esempio la diagonale
+oppure $\rho=\emptyset$.
+\end{spieg}
+
+\voce{Relazioni di equivalenza e classi}
+\h{Relazioni di equivalenza:}
+Una relazione $\rho$ su $A$ si dice di equivalenza se:
+\begin{itemize}[nosep]
+  \item \textbf{riflessiva}, $\forall a\in A$, $a\rho a$
+  \item \textbf{simmetrica}, $\forall a,b\in A$, $a\rho b\Rightarrow b\rho a$
+  \item \textbf{transitiva}, $\forall a,b,c\in A$, $a\rho b\wedge b\rho c\Rightarrow a\rho c$
+\end{itemize}
+\textsc{Esempio:}\quad $a\rho b\iff b=a$.\quad Tutte e tre le relazioni valgono.
+
+Se c'è relazione di equivalenza, $\rho$ su $A$ e $a\in A$, la sua classe di equivalenza è
+\[
+  [a]=\{b\in A:\ b\rho a\}.
+\]
+Nell'esempio dell'uguaglianza l'unico elemento in relazione con $a$ è $a$ stesso, quindi $[a]=\{a\}$.
+
+OSS: $[a]\neq\emptyset$ poiché per la proprietà riflessiva $a\rho a\Rightarrow a\in[a]$
+
+$\rho$ definito da $a\rho b\iff b=a$. Le classi di equivalenza sono $[a]=\{a\}$
+
+\textcircled{\small2}\ \ $\rho$ definita da $a\rho b$ $\forall a,b\in A$ ($\rho=A\times A$). $[a]$ allora $=A$
+
+\begin{minipage}[t]{0.58\textwidth}
+\textcircled{\small3}\ \ $A=\{\text{rette nel piano}\}$. $\ell,\tilde\ell\in A$. Pongo $\ell\rho\tilde\ell$ solo se $\ell$ e
+$\tilde\ell$ sono parallele. ($\ell$ e $\tilde\ell$ sono equivalenti)
+\begin{itemize}[nosep]
+  \item Ogni retta è $\parallel$ a sé stessa $\Rightarrow\ell\rho\ell$ $\forall\ell\in A$ (riflessività)
+  \item (simmetria) $r\rho\tilde r\Rightarrow\tilde r\rho r$ $\forall r,\tilde r\in A$
+  \item transitiva: $r\rho\tilde r$ e $\tilde r\rho r'\Rightarrow r\rho r'$
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+  \draw[->] (-1,0) -- (3,0); \draw[->] (0,-0.5) -- (0,2.2);
+  \draw (-0.5,-0.5) -- (1.8,1.8) node[left] {$\ell$};
+  \draw (0.7,-0.5) -- (3,1.8) node[left] {$\tilde\ell$};
+\end{tikzpicture}
+\end{minipage}
+
+
+\pg{12}
+\begin{eserc}
+\textbf{Esercizio:}\quad $r:\ y=0$. La classe d'equivalenza di $r$ è $y=k$
+\[
+  [y=0]=\{r:\ y=k,\ k\in\R\}
+\]
+$r':\ y=1\in[y=0]$ quando $k=1$
+\[
+  [y=1]=\{r:\ y=k,\ k\in\R\}
+\]
+\end{eserc}
+Data una classe di equivalenza, se due elementi fanno parte della stessa classe di equivalenza, questa sarà uguale per entrambe.
+
+\voce{Teorema sulle classi di equivalenza}
+\h{Teorema sulle classi di equivalenza.}
+\textsc{Proposizione:} $A$ insieme, $\rho$ relazione di equivalenza su $A$, allora $[a]=[b]\iff a\rho b$
+
+Hyp: $\rho$ di equivalenza
+
+Th: $[a]=[b]\iff a\rho b$
+
+($\Rightarrow$) Osserviamo che $b\in[b]$ (riflessività). Poiché $[a]=[b]$, quindi $b\in[b]=[a]$
+
+quindi $b\rho a\Rightarrow a\rho b$ per la proprietà della simmetria.
+
+($\Leftarrow$) Se $a\rho b$, $[a]\subseteq[b]$ e poi $[b]\subseteq[a]$
+
+Se vale $a\rho b$, allora $a\in[b]$, ma $[a]=\{c\in A\mid a\rho c\}=\{c\in A\mid c\rho a\}$
+
+$\forall c\in[a]$, vale che $c\rho a$. Ma $a\rho b$, quindi $c\rho b$ (transitività). $c$ quindi $\in[b]$
+\[
+  \Rightarrow\ [a]\subseteq[b]
+\]
+\begin{spieg}
+Manca l'altra inclusione, che è identica: da $a\rho b$ per simmetria $b\rho a$; se $c\in[b]$ allora $c\rho b$ e
+$b\rho a$, quindi $c\rho a$, cioè $c\in[a]$. Quindi $[b]\subseteq[a]$ e le classi sono uguali.
+
+Conseguenza importante: due classi o sono uguali o sono disgiunte (se $c\in[a]\cap[b]$, allora $c\rho a$ e $c\rho b$,
+quindi $a\rho b$ e $[a]=[b]$). Per questo qui sotto arrivano le partizioni.
+\end{spieg}
+
+\voce{Partizioni}
+\h{Significato di partizione.}
+Una partizione è una famiglia di sottoinsiemi non vuoti di $A$, $F=\{A_\alpha\mid\alpha\in I\}$ con $I$ (insieme di indici) tali che:
+\begin{itemize}[nosep]
+  \item $A=\bigcup_{\alpha\in I}A_\alpha$\quad ($\forall a\in A$ esiste indice: $a\in A_\alpha$)
+  \item $A_\alpha\cap A_\beta=\emptyset$\quad $\forall\alpha\neq\beta$
+\end{itemize}

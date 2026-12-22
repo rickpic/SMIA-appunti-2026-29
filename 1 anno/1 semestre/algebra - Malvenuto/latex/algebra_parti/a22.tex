@@ -1,0 +1,220 @@
+\section{Il sottospazio generato da un insieme di vettori}
+\voce{Ripresa: vettori dipendenti}
+\lab{Ripresa:}
+Dati $v_1,\ldots,v_n$ dipendenti, $\exists\,c_1,\ldots,c_n$ non tutti nulli con
+\[
+  c_1v_1+\cdots+c_nv_n=0_V ;
+\]
+allora si può ricavare uno dei vettori come combinazione lineare degli altri. Se per esempio $c_1\neq0$:
+\[
+  v_1=-\frac{c_2}{c_1}v_2-\cdots-\frac{c_n}{c_1}v_n ,
+\]
+cioè $v_1$ dipende linearmente dai rimanenti $\{v_2,\ldots,v_n\}$.
+
+\lab{Oss:}
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item $\{0_V\}$ è dipendente.
+  \item $\{v_1,\ldots,v_t,0_V\}$ è dipendente: basta prendere $c_1=0,\ldots,c_t=0$, $c_{t+1}=1$:
+        \[
+          0v_1+0v_2+\cdots+0v_t+1\cdot0_V=0_V+0_V+\cdots+0_V=0_V .
+        \]
+\end{enumerate}
+
+\voce{L'indipendenza passa ai sottoinsiemi}
+\lab{Proprietà:}
+La proprietà per un insieme di vettori di essere indipendente si ``eredita'' ai sottoinsiemi: se $\{v_1,\ldots,v_t\}$ è un insieme di vettori
+indipendenti, allora ogni $S\subseteq\{v_1,\ldots,v_t\}$, $S\neq\emptyset$, è un insieme indipendente.
+\begin{spieg}
+Dimostrazione. Per assurdo $S$ sia dipendente: a meno di rinumerare, $S=\{v_1,\ldots,v_s\}$ e c'è una combinazione $c_1v_1+\cdots+c_sv_s=0_V$ con
+i $c_i$ non tutti nulli. Allora anche
+\[
+  c_1v_1+\cdots+c_sv_s+0\cdot v_{s+1}+\cdots+0\cdot v_t=0_V
+\]
+è una combinazione non banale di tutti i $v_1,\ldots,v_t$, contro l'ipotesi che siano indipendenti.
+\end{spieg}
+
+\voce{Intersezione e unione di sottospazi}
+\lab{Def: sottospazio generato da un insieme di vettori (lo span di un insieme di vettori)}
+\lab{Prop:}
+Se $U,W\le V$, allora $U\cap W\le V$ (l'intersezione di sottospazi è un sottospazio).
+\begin{spieg}
+Dimostrazione. $0_V\in U$ e $0_V\in W$, quindi $0_V\in U\cap W\neq\emptyset$. Se $u,v\in U\cap W$ e $c,d\in K$, allora $cu+dv\in U$ perché $U$ è un
+sottospazio, e $cu+dv\in W$ perché $W$ è un sottospazio, quindi $cu+dv\in U\cap W$. Per il criterio 2, $U\cap W\le V$. Lo stesso ragionamento vale
+per l'intersezione di una famiglia qualsiasi di sottospazi.
+\end{spieg}
+
+\lab{Oss:}
+Se $U,W\le V$, non sempre $U\cup W$ è un sottospazio.
+\begin{spieg}
+Dimostrazione (controesempio). In $\R^2$ siano $U$ l'asse $x$ e $W$ l'asse $y$. Allora $e_1=(1,0)\in U$ ed $e_2=(0,1)\in W$, ma
+$e_1+e_2=(1,1)$ non sta né su $U$ né su $W$: $U\cup W$ non è chiuso rispetto alla somma.
+\end{spieg}
+
+\voce{Span di un insieme di vettori}
+\lab{Def:}
+Se $S=\{v_1,\ldots,v_t\}\subseteq V$ è finito, lo ``span'' di $S$ è il più piccolo sottospazio di $V$ che contiene i vettori di $S$. In generale si può
+considerare anche un insieme infinito $S$, quindi $\operatorname{Span}(S)=\langle S\rangle$ = il più piccolo sottospazio di $V$ che contiene
+$S$, cioè
+\[
+  \langle S\rangle=\bigcap_{\substack{W\le V\\ S\subseteq W}}W .
+\]
+
+\voce{Lo span è l'insieme delle combinazioni lineari}
+\lab{Prop:}
+Il sottospazio generato da $S=\{v_1,\ldots,v_t\}$ è l'insieme delle combinazioni lineari degli elementi di $S$:
+\[
+  \operatorname{Span}(S)=\langle S\rangle=\{\alpha_1v_1+\cdots+\alpha_tv_t\mid \alpha_1,\ldots,\alpha_t\in K\}.
+\]
+
+\lab{Dim:}
+Chiamiamo $L=\{\alpha_1v_1+\cdots+\alpha_tv_t:\ \alpha_i\in K\}$. Si dimostra $\langle S\rangle=L$ per doppia inclusione.
+
+\textbf{($\subseteq$):} $\langle S\rangle\subseteq L$. È sufficiente mostrare che $L$ è un sottospazio e che contiene $v_1,v_2,\ldots,v_t$.
+\begin{spieg}
+Questa è la parte che negli appunti era da completare.
+\begin{itemize}[nosep]
+  \item $L$ contiene $v_1,\ldots,v_t$: per esempio $v_1=1\cdot v_1+0\cdot v_2+\cdots+0\cdot v_t\in L$, e lo stesso per ogni $v_i$ (coefficiente $1$
+        davanti a $v_i$, $0$ davanti agli altri).
+  \item $L\neq\emptyset$: contiene $0_V=0v_1+\cdots+0v_t$.
+  \item $L$ è chiuso rispetto alle combinazioni lineari: se $u=\alpha_1v_1+\cdots+\alpha_tv_t$ e $w=\beta_1v_1+\cdots+\beta_tv_t$ stanno in $L$ e
+        $c,d\in K$, allora
+        \[
+          cu+dw=(c\alpha_1+d\beta_1)v_1+\cdots+(c\alpha_t+d\beta_t)v_t\in L,
+        \]
+        perché è ancora una combinazione lineare di $v_1,\ldots,v_t$ (i coefficienti $c\alpha_i+d\beta_i$ stanno in $K$). Per il criterio 2,
+        $L\le V$.
+\end{itemize}
+Quindi $L$ è uno dei sottospazi $W$ che contengono $S$, e $\langle S\rangle$, che è il più piccolo (l'intersezione di tutti), è contenuto in $L$.
+\end{spieg}
+
+\textbf{($\supseteq$):} $L\subseteq\langle S\rangle$ (negli appunti: ``Dim 2) per esercizio'').
+\begin{spieg}
+Dimostrazione. Sia $W$ un qualunque sottospazio con $S\subseteq W$. Allora $v_1,\ldots,v_t\in W$; per la chiusura rispetto al prodotto per uno scalare
+$\alpha_iv_i\in W$, e per la chiusura rispetto alla somma $\alpha_1v_1+\cdots+\alpha_tv_t\in W$. Quindi ogni elemento di $L$ sta in \emph{ogni}
+sottospazio che contiene $S$, cioè sta nella loro intersezione: $L\subseteq\langle S\rangle$.
+
+Le due inclusioni insieme danno $\langle S\rangle=L$. In parole: un sottospazio che contiene certi vettori deve contenere tutte le loro combinazioni
+lineari, e le combinazioni lineari bastano già a formare un sottospazio.
+\end{spieg}
+
+\section{Applicazioni lineari: nucleo e immagine}
+\voce{Isomorfismo di spazi vettoriali}
+\lab{Def: isomorfismo e omomorfismo in $V$}
+Un \emph{isomorfismo} di $V$ in $V'$, con $V$ e $V'$ spazi vettoriali sullo stesso campo $K$, è una biiezione $f:V\to V'$ (applicazione biunivoca) che
+deve conservare le operazioni in modo naturale, cioè:
+\begin{itemize}[nosep]
+  \item $\forall v_1,v_2\in V$: $f(\underbrace{v_1+v_2}_{\text{somma in }V})=\underbrace{f(v_1)+f(v_2)}_{\text{somma in }V'}$
+        \hfill \textbf{additività};
+  \item $\forall c\in K$, $\forall v\in V$: $f(\underbrace{c\cdot v}_{\text{in }V})=\underbrace{c\cdot f(v)}_{\text{in }V'}$
+        \hfill \textbf{omogeneità}.
+\end{itemize}
+Riassunto equivalente: $f$ è un isomorfismo $\iff$ $f$ è biunivoca e, comunque presi $v_1,v_2\in V$ e $c,d\in K$, si ha
+\[
+  f(cv_1+dv_2)=c\,f(v_1)+d\,f(v_2).
+\]
+
+\voce{Omomorfismo = applicazione lineare}
+\lab{Def:}
+Un \emph{omomorfismo} di $V$ in $V'$, con $V$ e $V'$ spazi vettoriali sullo stesso campo $K$, è un'applicazione $f:V\to V'$ tale che
+$\forall v_1,v_2\in V$: $f(v_1+v_2)=f(v_1)+f(v_2)$ e $\forall c\in K$, $v\in V$: $f(c\cdot v)=c\cdot f(v)$. Equivalentemente:
+\[
+  f(cv_1+dv_2)=c\,f(v_1)+d\,f(v_2)\qquad\forall v_1,v_2\in V,\ \forall c,d\in K .
+\]
+Un omomorfismo di spazi vettoriali si chiama anche \textbf{applicazione lineare} o \textbf{trasformazione lineare}.
+
+\voce{Nucleo e immagine}
+\lab{Def:}
+Data $T:V\to V'$ una trasformazione lineare, si definiscono i sottoinsiemi:
+\begin{enumerate}[label=\arabic*),nosep]
+  \item $\operatorname{Ker}(T)\overset{\text{def}}{=}\{v\in V:\ T(v)=0_{V'}\}\subseteq V$ \quad (nucleo);
+  \item $\operatorname{Im}(T)=T(V)=\{T(v):\ v\in V\}\subseteq V'$ \quad (immagine).
+\end{enumerate}
+
+\lab{Prop:}
+\[
+  \underbrace{\operatorname{Ker}T\le V}_{A}\qquad\text{e}\qquad\underbrace{\operatorname{Im}T\le V'}_{B}.
+\]
+\lab{A: $\operatorname{Ker}T\le V$?}
+\begin{enumerate}[label=\arabic*),nosep]
+  \item Devo provare che se $v_1,v_2\in\operatorname{Ker}T$ lo è anche la somma $v_1+v_2$. Poiché
+        $v_1\in\operatorname{Ker}T\Rightarrow T(v_1)=0_{V'}$ e $v_2\in\operatorname{Ker}T\Rightarrow T(v_2)=0_{V'}$:
+        \[
+          T(v_1+v_2)\overset{\text{per linearità}}{=}T(v_1)+T(v_2)=0_{V'}+0_{V'}=0_{V'} .
+        \]
+  \item Se $c\in K$ e $v\in\operatorname{Ker}T$, allora $c\cdot v\in\operatorname{Ker}T$?
+        \[
+          T(c\cdot v)=c\cdot\underbrace{T(v)}_{0_{V'}}=c\cdot0_{V'}=0_{V'} .
+        \]
+\end{enumerate}
+
+
+\section{Ancora sul sottospazio generato}
+\voce{Aggiungere una combinazione lineare non cambia lo span}
+\lab{Oss:}
+Se $v$ è combinazione lineare di $v_1,v_2,\ldots,v_t$, allora lo spazio generato da $v,v_1,\ldots,v_t$ è uguale a
+$\langle S\rangle=\langle\{v_1,\ldots,v_t\}\rangle$:
+\[
+  \underbrace{\operatorname{Span}(v,v_1,\ldots,v_t)}_{\textcircled{\scriptsize 1}}=\underbrace{\operatorname{Span}(v_1,\ldots,v_t)}_{\textcircled{\scriptsize 2}} .
+\]
+
+\lab{Dim \textcircled{\scriptsize 2} $\subseteq$ \textcircled{\scriptsize 1}:}
+Ovvio, poiché $\{v,v_1,\ldots,v_t\}\supseteq\{v_1,\ldots,v_t\}$.
+
+\lab{Dim \textcircled{\scriptsize 1} $\subseteq$ \textcircled{\scriptsize 2}:}
+Sia $\alpha v+\alpha_1v_1+\cdots+\alpha_tv_t\in$ \textcircled{\scriptsize 1}. Devo dimostrare che sta in \textcircled{\scriptsize 2}. Per ipotesi
+$\exists\,\beta_1,\ldots,\beta_t\in K$ con $v=\beta_1v_1+\cdots+\beta_tv_t$. Allora
+\[
+  \begin{aligned}
+    \alpha v+\alpha_1v_1+\cdots+\alpha_tv_t
+    &=\alpha(\beta_1v_1+\cdots+\beta_tv_t)+\alpha_1v_1+\cdots+\alpha_tv_t\\
+    &=\alpha\beta_1v_1+\cdots+\alpha\beta_tv_t+\alpha_1v_1+\cdots+\alpha_tv_t\\
+    &=(\alpha\beta_1+\alpha_1)v_1+\cdots+(\alpha\beta_t+\alpha_t)v_t\in\operatorname{Span}(v_1,\ldots,v_t)=\text{\textcircled{\scriptsize 2}} .
+  \end{aligned}
+\]
+
+\voce{Il più piccolo insieme di generatori}
+\lab{?}
+Trovare il più piccolo sottoinsieme $S\subseteq\{v_1,\ldots,v_n\}$ tale che $\operatorname{Span}(S)=\operatorname{Span}(v_1,\ldots,v_n)$?
+\begin{spieg}
+L'osservazione appena dimostrata dice come fare. Se $\{v_1,\ldots,v_n\}$ è dipendente, uno dei vettori è combinazione lineare degli altri (Ripresa), e
+lo si può togliere senza cambiare lo span. Si ripete finché l'insieme rimasto è indipendente: a quel punto nessun vettore si può più togliere, perché
+nessuno è combinazione degli altri. L'insieme indipendente che si ottiene genera lo stesso sottospazio (sarà la nozione di \emph{base}).
+\end{spieg}
+
+\voce{Esercizio: uno span in $\R^3$}
+\lab{Esercizio:}
+Studiare $W=\operatorname{Span}(v_1,v_2,v_3)\le\R^3$ (vettori colonna) con
+\[
+  v_1=\begin{bmatrix}1\\-3\\0\end{bmatrix},\qquad v_2=\begin{bmatrix}2\\1\\2\end{bmatrix},\qquad v_3=\begin{bmatrix}1\\4\\1\end{bmatrix}.
+\]
+Mi chiedo: sono dipendenti? \textbf{No.}
+\begin{spieg}
+Soluzione.
+
+\textbf{\textcircled{\scriptsize 1} Sono indipendenti?} Si impone $c_1v_1+c_2v_2+c_3v_3=0_V$, cioè il sistema
+\[
+  \begin{cases}
+    c_1+2c_2+c_3=0\\
+    -3c_1+c_2+4c_3=0\\
+    2c_2+c_3=0 .
+  \end{cases}
+\]
+Dalla terza $c_3=-2c_2$. Sostituendo nella prima: $c_1+2c_2-2c_2=0$, quindi $c_1=0$. Nella seconda: $c_2+4(-2c_2)=-7c_2=0$, quindi $c_2=0$ e
+$c_3=0$. L'unica soluzione è quella banale: $\{v_1,v_2,v_3\}$ è indipendente, e nessuno dei tre si può togliere senza rimpicciolire lo span.
+
+\textbf{\textcircled{\scriptsize 2} Chi è $W$?} Un vettore $[a,b,c]$ sta in $W$ se esistono $c_1,c_2,c_3$ con
+\[
+  \begin{cases}
+    c_1+2c_2+c_3=a\\
+    -3c_1+c_2+4c_3=b\\
+    2c_2+c_3=c .
+  \end{cases}
+\]
+Sottraendo la terza dalla prima: $c_1=a-c$. Dalla terza $c_3=c-2c_2$, e nella seconda: $-3(a-c)+c_2+4(c-2c_2)=b$, cioè
+$-7c_2=b+3a-7c$, quindi
+\[
+  c_2=\frac{7c-3a-b}{7},\qquad c_1=a-c,\qquad c_3=c-2c_2 .
+\]
+Il sistema ha soluzione per \emph{ogni} $[a,b,c]$, quindi ogni vettore di $\R^3$ è combinazione lineare di $v_1,v_2,v_3$: $W=\R^3$.
+Controllo con $[a,b,c]=[1,4,1]=v_3$: $c_1=0$, $c_2=\frac{7-3-4}{7}=0$, $c_3=1$, cioè proprio $v_3=0v_1+0v_2+1v_3$.
+\end{spieg}

@@ -1,0 +1,199 @@
+%====================================================================
+\subsection{L'integrale per funzioni di segno qualsiasi}
+%====================================================================
+Finora si è supposto $0\le f(x)\le M$. La costruzione (suddivisione in $2^n$ parti, somme $\underline S_n$ crescenti e $\overline S_n$ decrescenti) si fa
+allo stesso modo se $f$ è soltanto limitata:
+\[
+  -M\le f(x)\le M .
+\]
+Se $f$ cambia segno, $f$ è integrabile se $\underline S_n\to L\leftarrow\overline S_n$, e allora
+\[
+  L=\int_a^bf(x)\,dx .
+\]
+Anche in questo caso le funzioni monotone, lipschitziane e continue sono integrabili.
+
+L'integrale è la \textbf{somma algebrica} delle aree ``sopra l'asse delle $x$'' e ``sotto l'asse delle $x$'':
+\[
+  \int_a^bf(x)\,dx=\sum\text{Area}(+)-\sum\text{Area}(-).
+\]
+Per esempio, per $f(x)=x-1$ su $[0,2]$ il triangolo sotto l'asse (tra $0$ e $1$) e quello sopra (tra $1$ e $2$) hanno la stessa area, quindi
+\[
+  \int_0^2(x-1)\,dx=0 .
+\]
+
+%====================================================================
+\subsection{Proprietà dell'integrale}
+%====================================================================
+\lab{Teorema (linearità)}
+\begin{itemize}[nosep]
+  \item Se $f$ è integrabile, allora $c\,f$ è integrabile per ogni $c\in\R$, e $\displaystyle\int_a^bc\,f(x)\,dx=c\int_a^bf(x)\,dx$.
+  \item Se $f,g$ sono integrabili, allora $\alpha f+\beta g$ è integrabile per ogni $\alpha,\beta\in\R$, e
+        \[
+          \int_a^b\big(\alpha f(x)+\beta g(x)\big)\,dx=\alpha\int_a^bf(x)\,dx+\beta\int_a^bg(x)\,dx .
+        \]
+  \item Se $f,g$ sono integrabili, allora $f\cdot g$ è integrabile. Infatti $f$ integrabile $\Rightarrow f^2$ integrabile, e
+        \[
+          f\cdot g=\frac{(f+g)^2-f^2-g^2}2 .
+        \]
+\end{itemize}
+L'integrale è quindi \textbf{lineare}.
+
+\lab{Teorema (monotonia)}
+L'integrale è \textbf{monotono}: se $f\ge g$ su $[a,b]$, allora
+\[
+  \int_a^bf(x)\,dx\ge\int_a^bg(x)\,dx .
+\]
+In particolare:
+\begin{itemize}[nosep]
+  \item $f\ge0\Rightarrow\displaystyle\int_a^bf(x)\,dx\ge0$;
+  \item $f$ integrabile $\Rightarrow|f|$ integrabile, e $\displaystyle\left|\int_a^bf(x)\,dx\right|\le\int_a^b|f(x)|\,dx$.
+\end{itemize}
+
+\lab{Dim (aggiunta: a lezione c'è solo l'enunciato)}
+Se $f\ge g$, su ogni intervallo $[a_k,a_{k+1}]$ si ha $\inf f\ge\inf g$, quindi $\underline S_n(f)\ge\underline S_n(g)$ per ogni $n$, e passando al limite
+$\int_a^bf\ge\int_a^bg$. Per il valore assoluto: $-|f(x)|\le f(x)\le|f(x)|$, e per la monotonia (e la linearità)
+\[
+  -\int_a^b|f(x)|\,dx\le\int_a^bf(x)\,dx\le\int_a^b|f(x)|\,dx .
+\]
+
+\lab{Oss: $|f|$ integrabile $\not\Rightarrow f$ integrabile}
+Sia
+\[
+  E(x)=\begin{cases}1&x\in\Q\\-1&x\notin\Q .\end{cases}
+\]
+Allora $|E(x)|\equiv1$ è integrabile, ma $\displaystyle\int_a^bE(x)\,dx$ non esiste: $\underline S_n=-(b-a)$ e $\overline S_n=+(b-a)$ per ogni $n$.
+
+\lab{Teorema (additività rispetto all'intervallo)}
+Se $f$ è integrabile su $[a,c]$ e su $[c,b]$, allora $f$ è integrabile su $[a,b]$ e
+\[
+  \int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx .
+\]
+Alla fine non importa che i sottointervalli abbiano lunghezza diversa (per esempio $[0,1]$ e $[1,2\sqrt2]$): i punti della suddivisione di $[a,b]$ non
+cadono esattamente su $c$, ma l'unico rettangolo ``a cavallo'' di $c$ ha base $\frac{b-a}{2^n}\to0$ e non conta al limite.
+
+\lab{Conseguenze}
+\begin{itemize}[nosep]
+  \item Se $f$ è limitata e ha un numero \textbf{finito} di cambi di monotonia, allora è integrabile (è monotona su ciascuno dei pezzi).
+  \item \textbf{Teorema.} Sia $f$ limitata. Se $f$ ha un numero finito di discontinuità su $[a,b]$, allora è integrabile.
+  \item Una funzione che non è limitata (per esempio che tende a $+\infty$ in un punto) non è integrabile in questo senso.
+  \item $\displaystyle\int_a^af(x)\,dx=0$ per ogni $a$: un segmento non dà area.
+\end{itemize}
+
+\lab{Integrare da $b$ ad $a$}
+Se si percorre l'intervallo all'indietro, da $b$ ad $a$, le lunghezze dei sottointervalli diventano $a_k-a_{k+1}$ invece di $a_{k+1}-a_k$, cioè cambiano
+segno. Quindi: se $f$ è integrabile su $[a,b]$ lo è su $[b,a]$, e
+\[
+  \int_a^bf(x)\,dx=-\int_b^af(x)\,dx .
+\]
+Con questa convenzione l'additività vale per $a,b,c$ \textbf{comunque ordinati}:
+\[
+  \int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx .
+\]
+Per esempio, se $a<b<c$: $\int_a^bf=\int_a^cf-\int_b^cf=\int_a^cf+\int_c^bf$.
+
+\lab{Esempio: tutte le funzioni (limitate) che scriviamo sono integrabili}
+\[
+  f(x)=\begin{cases}e^{3x}-5&x\ge0\\2x^2\cos x&x<0\end{cases}
+\]
+è integrabile su $[-3,3]$? Sì: è continua su $[0,3]$ e su $[-3,0)$ (ha solo una discontinuità in $0$), ed è limitata, quindi è integrabile su $[-3,3]$.
+
+%====================================================================
+\subsection{Il teorema della media integrale}
+%====================================================================
+\lab{Teorema (della media integrale, ``teorema dell'acquario'')}
+Sia $f:[a,b]\to\R$ continua su $[a,b]$. Allora esiste $c\in[a,b]$ tale che
+\[
+  f(c)\,(b-a)=\int_a^bf(x)\,dx,\qquad\text{cioè}\qquad f(c)=\frac1{b-a}\int_a^bf(x)\,dx .
+\]
+Il numero $\frac1{b-a}\int_a^bf(x)\,dx$ si chiama \textbf{media integrale} di $f$ su $[a,b]$. Graficamente: l'area sotto il grafico è uguale all'area del
+rettangolo di base $b-a$ e altezza $f(c)$ (come l'acqua di un acquario che, mossa, torna piana allo stesso livello).
+
+\lab{Dim}
+\begin{itemize}[nosep]
+  \item $f$ è continua su $[a,b]$, quindi per Weierstrass esistono $m,M$ con $m\le f(x)\le M$ per ogni $x\in[a,b]$.
+  \item L'integrale è monotono:
+        \[
+          m(b-a)=\int_a^bm\,dx\le\int_a^bf(x)\,dx\le\int_a^bM\,dx=M(b-a),
+        \]
+        dove gli integrali delle costanti li abbiamo già calcolati ($g(x)\equiv m\Rightarrow\underline S_n=m(b-a)=\overline S_n$), e $\int_a^bf$ esiste perché
+        $f$ è continua.
+  \item Dividendo per $b-a$:
+        \[
+          m\le\frac1{b-a}\int_a^bf(x)\,dx\le M :
+        \]
+        la media integrale è un numero reale compreso tra $m$ e $M$.
+  \item $f$ è continua su $[a,b]$: per il teorema dei valori intermedi (Bolzano) $f$ assume \textbf{tutti} i valori compresi tra $m$ e $M$.
+  \item Quindi esiste $c\in[a,b]$ con $f(c)=\dfrac1{b-a}\displaystyle\int_a^bf(x)\,dx$.
+\end{itemize}
+
+\lab{Oss: senza continuità il teorema è falso}
+Sia
+\[
+  f(x)=\begin{cases}1&x\ge0\\-1&x<0 .\end{cases}
+\]
+Su $[-a,a]$ la media integrale è
+\[
+  \frac1{a-(-a)}\int_{-a}^af(x)\,dx=\frac1{2a}\cdot0=0,
+\]
+però non esiste $c\in[-a,a]$ con $f(c)=0$. Allo stesso modo su $[-a,b]$ la media è $\frac1{b+a}\int_{-a}^bf(x)\,dx=\frac{b-a}{b+a}$, che è diversa da $1$
+(se $a\neq0$) e da $-1$ (se $b\neq0$).
+
+%====================================================================
+\section{Teorema fondamentale e primitive}
+\subsection{Il teorema fondamentale del calcolo integrale}
+%====================================================================
+\lab{Def}
+Sia $f:[a,b]\to\R$ continua e sia $t\in[a,b]$; $f$ è continua su $[a,t]$, quindi è integrabile su $[a,t]$. La funzione
+\[
+  F(t)=\int_a^tf(x)\,dx
+\]
+si chiama \textbf{funzione integrale} associata a $f(x)$: è l'area da $a$ fino al punto variabile $t$.
+
+\lab{Teorema (fondamentale del calcolo integrale)}
+Sia $f:[a,b]\to\R$ continua e sia $F(t)=\displaystyle\int_a^tf(x)\,dx$. Allora:
+\begin{itemize}[nosep]
+  \item $F$ è derivabile su $[a,b]$;
+  \item $F'(t)=f(t)$ per ogni $t\in[a,b]$.
+\end{itemize}
+
+\lab{Esempio}
+$f(x)=x$ su $[0,1]$: $F(t)=\int_0^tx\,dx=\frac{t^2}2$ (area del triangolo), quindi $F'(t)=\left(\frac{t^2}2\right)'=\frac{2t}2=t=f(t)$.
+
+\lab{Esempio: la continuità serve}
+$f(x)=\begin{cases}1&x\ge0\\-1&x<0\end{cases}$ su $[-1,1]$, con $F(t)=\int_{-1}^tf(x)\,dx$. Per $t<0$ si ha $F(t)=-(t+1)$; per $t\ge0$ si spezza
+l'integrale: $F(t)=\int_{-1}^0(-1)\,dx+\int_0^t1\,dx=-1+t$. Quindi
+\[
+  F(t)=\begin{cases}-t-1&t<0\\t-1&t\ge0,\end{cases}\qquad F'(t)=\begin{cases}-1&t<0\\1&t>0,\end{cases}
+\]
+e $F$ \textbf{non} è derivabile in $t=0$ (ha un punto angoloso, come $|t|-1$): $f$ non è continua in $0$.
+
+\lab{Dim}
+Si usa il teorema della media integrale ($f$ è continua) due volte. Per $h>0$:
+\[
+  \frac{F(t+h)-F(t)}h=\frac1h\left[\int_a^{t+h}f(x)\,dx-\int_a^tf(x)\,dx\right]
+\]
+\[
+  =\frac1h\left[\int_a^tf(x)\,dx+\int_t^{t+h}f(x)\,dx-\int_a^tf(x)\,dx\right]
+\]
+\[
+  =\frac1h\int_t^{t+h}f(x)\,dx=\frac1{(t+h)-t}\int_t^{t+h}f(x)\,dx=f(c_h),
+\]
+per il teorema della media integrale su $[t,t+h]$, con $t\le c_h\le t+h$. Quindi per ogni $h>0$
+\[
+  \frac{F(t+h)-F(t)}h=f(c_h),\qquad t\le c_h\le t+h .
+\]
+Che succede se $h\to0^+$? $c_h\to t$ (carabinieri!), e quindi $f(c_h)\to f(t)$ perché $f$ è continua (e tre!). Dunque
+\[
+  \lim_{h\to0^+}\frac{F(t+h)-F(t)}h=f(t)\in\R .
+\]
+Per $h<0$ è lo stesso, con $t+h\le c_h\le t$. Per definizione di derivata, $F$ è derivabile e $F'(t)=f(t)$.
+
+In breve, per il T.F.d.C.I.: $f$ continua $\Rightarrow F'(t)=f(t)$ per ogni $t\in[a,b]$.
+
+\lab{Def (primitiva)}
+Una funzione $G:[a,b]\to\R$ tale che
+\[
+  G'(x)=f(x)\qquad\forall x\in[a,b]
+\]
+si dice \textbf{una primitiva} di $f(x)$. Per esempio $x^2$ è una primitiva di $2x$ su $[0,3]$, ed $e^x$ è una primitiva di $e^x$ su $[-8,26]$. Il teorema
+fondamentale dice che, se $f$ è continua, la funzione integrale $F$ è una primitiva di $f$.

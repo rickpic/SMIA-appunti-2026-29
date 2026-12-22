@@ -1,0 +1,243 @@
+%====================================================================
+\section{Funzioni integrali}
+\subsection{Studio di una funzione integrale}
+%====================================================================
+\lab{Esempio}
+\[
+  F(x)=\int_0^x\big[\operatorname{sen}^5(t^6)+e^{2t^2}\big]\,dt .
+\]
+$F$ è definita per ogni $x\in\R$: la funzione $g(t)=\operatorname{sen}^5(t^6)+e^{2t^2}$ è continua su $\R$, quindi $g$ è integrabile su $[0,x]$
+(su $[x,0]$ se $x<0$).
+
+$F(0)=\int_0^0 g(t)\,dt=0$: è l'unica cosa che so dei valori di $F(x)$.
+
+Siccome $g(t)=\operatorname{sen}^5(t^6)+e^{2t^2}$ è \textbf{continua}, per il teorema fondamentale del calcolo integrale $F(x)$ è
+\textbf{derivabile} e per ogni $x$
+\[
+  F'(x)=g(x)=\operatorname{sen}^5(x^6)+e^{2x^2} .
+\]
+Quindi $F'(0)=1$, e si possono calcolare $F''(0)=\ldots=0$ e le derivate successive. Non ``conosco'' $F(x)$, ma conosco il polinomio di Taylor
+$T_n(F(x),0)$.
+
+Inoltre
+\[
+  F'(x)=\operatorname{sen}^5(x^6)+e^{2x^2}\ge e^{2x^2}-1\ge0 ,
+\]
+quindi $F$ è \textbf{crescente}.
+
+%====================================================================
+\subsection{Funzioni integrali di funzioni pari e dispari}
+%====================================================================
+Sia $F(x)=\int_0^x g(t)\,dt$. Allora: se $g$ è pari, $F$ è dispari; se $g$ è dispari, $F$ è pari.
+
+\lab{Teorema}
+Sia $F(x)=\int_0^x g(t)\,dt$ con $g$ pari. Allora $F$ è dispari.
+
+\lab{Dim}
+\[
+  F(-x)=\int_0^{-x}g(t)\,dt=\left[\begin{array}{l}s=-t\\ds=-dt\end{array}\right]=-\int_0^{-(-x)}g(-s)\,ds=-\int_0^xg(-s)\,ds
+\]
+\[
+  =\big[g(-s)=g(s)\big]=-\int_0^xg(s)\,ds=-F(x),
+\]
+quindi $F$ è dispari. (Il punto importante è che l'estremo $0$ resta $0$ dopo il cambio di variabile: $-0=0$.)
+
+Che succede se l'estremo inferiore è $a\ne0$, cioè $F(x)=\int_a^xg(t)\,dt$?
+
+\lab{Teorema}
+Se $g$ è dispari, allora
+\[
+  \int_{-a}^ag(x)\,dx=0 .
+\]
+Se $g$ è pari, allora
+\[
+  \int_{-a}^ag(x)\,dx=2\int_0^ag(x)\,dx .
+\]
+
+\lab{Dim}
+Caso $g$ dispari:
+\[
+  \int_{-a}^ag(x)\,dx=\int_0^ag(x)\,dx+\int_{-a}^0g(x)\,dx=\left[\begin{array}{l}y=-x\\dy=-dx\end{array}\right]
+  =\int_0^ag(x)\,dx+\int_a^0g(-y)\cdot(-dy)
+\]
+\[
+  =\int_0^ag(x)\,dx-\int_a^0g(-y)\,dy=\left[g(-y)=-g(y)\right]=\int_0^ag(x)\,dx+\int_a^0g(y)\,dy=\int_0^0g(y)\,dy=0 .
+\]
+Graficamente: le aree sopra e sotto l'asse si compensano tra $-a$ e $a$.
+(Il caso $g$ pari è uguale: con $g(-y)=g(y)$ si ottiene $\int_0^ag(x)\,dx-\int_a^0g(y)\,dy=2\int_0^ag(x)\,dx$.)
+
+\lab{Caso $a\ne0$, $g$ dispari}
+\[
+  F(-x)=\int_a^{-x}g(t)\,dt=\left[\begin{array}{l}s=-t\\ds=-dt\end{array}\right]=-\int_{-a}^xg(-s)\,ds=\big[g(-s)=-g(s)\big]
+\]
+\[
+  =\int_{-a}^xg(s)\,ds=\underbrace{\int_{-a}^ag(s)\,ds}_{=0}+\int_a^xg(s)\,ds=\int_a^xg(s)\,ds=F(x).
+\]
+
+\lab{Teorema}
+Per ogni $a\in\R$: sia $g$ dispari. Allora
+\[
+  F(x)=\int_a^xg(t)\,dt\quad\text{è pari.}
+\]
+Sia invece $g$ pari. Allora
+\[
+  F(x)=\int_a^xg(t)\,dt\ \text{è dispari}\quad\Longleftrightarrow\quad\int_{-a}^ag(t)\,dt=0 .
+\]
+(Infatti, con lo stesso calcolo, $F(-x)=-\int_{-a}^xg(s)\,ds=-\int_{-a}^ag(s)\,ds-F(x)$.)
+
+%====================================================================
+\subsection{Un esempio: massimi, minimi e limite all'infinito}
+%====================================================================
+\lab{Esempio}
+\[
+  F(x)=\int_{-2}^x\big[\operatorname{sen}^3(t^3)+\operatorname{arctg}(t^5)\big]\,dt .
+\]
+$F(-2)=0$. La funzione integranda è dispari, quindi (teorema precedente) $F$ è pari. Per il teorema fondamentale
+\[
+  F'(x)=\operatorname{sen}^3(x^3)+\operatorname{arctg}(x^5)\ \Rightarrow\ F'(0)=0 .
+\]
+In $0$ c'è un minimo? Un massimo? Nessuno dei due? Bisogna studiare il segno di $F'(x)$ ``vicino a zero''. Per $x\to0$
+\[
+  \operatorname{sen}(x^3)\simeq x^3,\qquad\operatorname{sen}^3(x^3)\simeq x^9,\qquad\operatorname{arctg}(x^5)\simeq x^5,
+\]
+quindi
+\[
+  F'(x)\simeq x^9+x^5\simeq x^5 .
+\]
+Allora vicino a zero $F'(x)\ge0$ per $x\ge0$ e $F'(x)\le0$ per $x<0$: $F$ decresce e poi cresce, e in $0$ c'è un \textbf{minimo}.
+
+\lab{Limite per $x\to+\infty$}
+Per $x\to+\infty$, $\operatorname{arctg}(x^5)\to\frac\pi2=1{,}57\ldots$, mentre $-1\le\operatorname{sen}^3(x^3)\le1$. Se $x$ è ``molto grande''
+\[
+  F'(x)=(\text{tra }-1\text{ e }1)+(\simeq1{,}5)>0 ,
+\]
+quindi $F(x)$ è crescente per $x\ge x_0$, e allora $\lim_{x\to+\infty}F(x)$ \textbf{esiste}: è $+\infty$ oppure $L\in\R$. Quale dei due?
+
+Sia $g(t)=\operatorname{sen}^3(t^3)+\operatorname{arctg}(t^5)$. Si ha $-1\le\operatorname{sen}^3(t^3)\le1$ e
+$\operatorname{arctg}(t^5)\ge\frac\pi2-\varepsilon\ge1{,}1$ per ogni $t\ge t_0$, quindi
+\[
+  g(t)\ge-1+1{,}1=0{,}1\qquad\forall\,t\ge t_0 .
+\]
+Allora, posto $Q=\int_{-2}^{t_0}g(t)\,dt$,
+\[
+  F(x)=\int_{-2}^xg(t)\,dt=\int_{-2}^{t_0}g(t)\,dt+\int_{t_0}^xg(t)\,dt\ge Q+\int_{t_0}^x\frac{dt}{10}=Q+\frac{x-t_0}{10}
+\]
+e quindi
+\[
+  \lim_{x\to+\infty}F(x)\ge\lim_{x\to+\infty}\left[Q+\frac{x-t_0}{10}\right]=+\infty .
+\]
+Cioè $\lim_{x\to+\infty}\int_{-2}^xg(t)\,dt=+\infty$: l'area sotto il grafico di $g$, che da un certo punto in poi sta sopra la retta $y=0{,}1$,
+cresce senza limite.
+
+%====================================================================
+\section{Integrali impropri}
+\subsection{Integrali impropri}
+%====================================================================
+\lab{Due casi in cui l'integrale di Riemann non basta}
+$f(x)=\frac1{\sqrt x}$, $x\in(0,1)$: quanto vale $\int_0^1f(x)\,dx$? Non è ben definito, perché $f(x)$ \textbf{non è limitata}.
+
+$f(x)=\frac1{x^2}$ su $(1,+\infty)$: qui è l'intervallo $[1,+\infty)$ a \textbf{non essere limitato}.
+
+\lab{Esempio}
+$f(x)=\frac1{\sqrt x}$ è integrabile su $[\varepsilon,1]$ per ogni $\varepsilon>0$, e
+\[
+  \int_\varepsilon^1f(x)\,dx=\int_\varepsilon^1x^{-1/2}\,dx=\left.\frac{x^{1/2}}{1/2}\right|_\varepsilon^1=2-2\sqrt\varepsilon
+  \xrightarrow[\varepsilon\to0^+]{}2 ,
+\]
+quindi
+\[
+  \int_0^1\frac{dx}{\sqrt x}=2 .
+\]
+
+\lab{Definizione (integrale improprio)}
+Sia $f:(a,b)\to\R$ tale che $\lim_{x\to a^+}f(x)=\pm\infty$ (quindi $\int_a^bf(x)\,dx$, come integrale di Riemann, non esiste).
+Suppongo $f$ integrabile (secondo Riemann) su $(a+\varepsilon,b)$ per ogni $\varepsilon>0$. Se
+\[
+  \exists\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^bf(x)\,dx=L\in\R ,
+\]
+$f$ si dice \textbf{integrabile in senso improprio} su $(a,b)$ e
+\[
+  \int_a^bf(x)\,dx=L\qquad\text{(integrale improprio).}
+\]
+Allo stesso modo, se il problema è in $b$, si considera $\lim_{\varepsilon\to0^+}\int_a^{b-\varepsilon}f(x)\,dx$.
+
+\lab{Attenzione: un limite per ogni punto ``cattivo''}
+Se $f$ non è limitata sia vicino ad $a$ sia vicino a $b$, \textbf{non} si deve calcolare $\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^{b-\varepsilon}f(x)\,dx$
+con un unico $\varepsilon$.
+
+Per esempio $f(x)=\frac1x$ su $(-1,1)$: per simmetria
+\[
+  \lim_{\varepsilon\to0^+}\left[\int_{-1}^{-\varepsilon}\frac{dx}x+\int_\varepsilon^1\frac{dx}x\right]=0 ,
+\]
+ma
+\[
+  \int_0^1\frac{dx}x=\lim_{\varepsilon\to0^+}\int_\varepsilon^1\frac{dx}x=\lim_{\varepsilon\to0^+}\log(x)\Big|_\varepsilon^1
+  =\lim_{\varepsilon\to0^+}\big(-\log(\varepsilon)\big)=+\infty ,
+\]
+e allo stesso modo $\int_{-1}^0\frac{dx}x=-\infty$. Il risultato ``$0=+\infty-\infty$'' \textbf{non va bene}.
+
+La definizione giusta: si spezza l'intervallo in un punto interno, per esempio $\frac{a+b}2$, e si chiede che
+\[
+  \lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^{\frac{a+b}2}f(x)\,dx=L\in\R
+  \qquad\text{e}\qquad
+  \lim_{\varepsilon\to0^+}\int_{\frac{a+b}2}^{b-\varepsilon}f(x)\,dx=M\in\R
+\]
+esistano \textbf{indipendentemente}. Allora
+\[
+  \int_a^bf(x)\,dx=L+M .
+\]
+
+\lab{Intervalli illimitati}
+\[
+  \int_1^{+\infty}\frac{dx}{x^2}=\lim_{M\to+\infty}\int_1^M\frac{dx}{x^2}\quad(\text{se }\in\R),
+\]
+\[
+  \int_{-\infty}^{+\infty}f(x)\,dx=\int_{-\infty}^0f(x)\,dx+\int_0^{+\infty}f(x)\,dx\qquad\text{se entrambi sono finiti.}
+\]
+
+\lab{Quanti limiti devo fare?}
+Se $f$ non è limitata vicino a $-1$ e vicino a $1$, per calcolare $\int_{-\infty}^{+\infty}f(x)\,dx$ si spezza in
+\[
+  \int_{-M}^{-2},\quad\int_{-2}^{-1-\varepsilon},\quad\int_{-1+\varepsilon}^0,\quad\int_0^{1-\varepsilon},\quad\int_{1+\varepsilon}^2,\quad\int_2^M
+\]
+e si fanno sei limiti, separatamente ($M\to+\infty$ nel primo e nell'ultimo, $\varepsilon\to0$ negli altri).
+
+\lab{Esempio}
+\[
+  \int_1^{+\infty}\frac{dx}{x^2}=\lim_{M\to+\infty}\int_1^M\frac{dx}{x^2}=\lim_{M\to+\infty}\left(-\frac1x\right)\Big|_1^M
+  =\lim_{M\to+\infty}\left(1-\frac1M\right)=1 ,
+\]
+quindi $\frac1{x^2}$ è integrabile in senso improprio su $[1,+\infty)$ e $\int_1^{+\infty}\frac{dx}{x^2}=1$.
+
+\lab{Domande}
+Quanto valgono (o esistono?)
+\[
+  \int_1^{+\infty}e^{-x^2}\,dx=\lim_{M\to+\infty}\int_1^Me^{-x^2}\,dx,\qquad
+  \int_1^{+\infty}\operatorname{sen}\Big(\frac1{\sqrt x}\Big)\,dx,
+\]
+\[
+  \int_0^1\frac{dx}{\operatorname{sen}(\sqrt x)}=\lim_{\varepsilon\to0^+}\int_\varepsilon^1\frac{dx}{\operatorname{sen}(\sqrt x)}\ ?
+\]
+Il secondo ricorda la serie $\sum_{k=1}^{+\infty}\operatorname{sen}\big(\frac1{\sqrt k}\big)$, che si comporta come
+$\sum_{k=1}^{+\infty}\frac1{\sqrt k}=+\infty$ (serie $\frac1{k^\alpha}$ con $\alpha=\frac12<1$).
+
+%====================================================================
+\subsection{L'integrale improprio di $\frac1{x^\alpha}$}
+%====================================================================
+Sia $\alpha>0$, $\alpha\ne1$ (come per la serie $\sum_{k=1}^{+\infty}\frac1{k^\alpha}$):
+\[
+  \int_1^{+\infty}\frac{dx}{x^\alpha}=\lim_{M\to+\infty}\int_1^Mx^{-\alpha}\,dx=\lim_{M\to+\infty}\left.\frac{x^{-\alpha+1}}{-\alpha+1}\right|_1^M
+\]
+\[
+  =\lim_{M\to+\infty}\left[\frac{M^{1-\alpha}}{1-\alpha}-\frac1{1-\alpha}\right]
+  =\begin{cases}+\infty&\alpha<1,\\[0.5ex]\dfrac1{\alpha-1}&\alpha>1.\end{cases}
+\]
+Per $\alpha=1$ la primitiva è $\log(x)$ e $\lim_{M\to+\infty}\log(M)=+\infty$.
+
+\lab{Teorema}
+$f(x)=\frac1{x^\alpha}$ è integrabile (in senso improprio) su $(1,+\infty)$ [su $(a,+\infty)$, $a>0$] se e solo se $\alpha>1$.
+
+Come per le serie:
+\[
+  \int_1^{+\infty}\frac{dx}{x^\alpha}<+\infty\iff\alpha>1,\qquad\qquad\sum_{k=1}^{+\infty}\frac1{k^\alpha}<+\infty\iff\alpha>1 .
+\]

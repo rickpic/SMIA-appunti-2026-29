@@ -1,0 +1,209 @@
+\pg{73}
+\h{Proposizione:}
+\[
+  \sum_{i=0}^n(-1)^i\binom ni=\binom n0-\binom n1\ldots=0\qquad(n\ge1)
+\]
+\textbf{Dim:} Se $x=-1$ e $y=+1$:\qquad $(-1+1)^n=\displaystyle\sum_{i=0}^n\binom ni(-1)^i\cdot(+1)^{n-i}$
+
+\h{Proposizione:}
+\[
+  \binom ni=\binom{n-1}i+\binom{n-1}{i-1}
+\]
+\voce{Regola del triangolo di Tartaglia}
+Usiamo la seconda interpretazione combinatoria:\quad $|\{A\subseteq[n]:\ |A|=i\}|=\binom ni$
+
+Voglio distinguere l'insieme.
+\[
+  \begin{cases}n\in A:\ A'\subseteq[n-1]\Rightarrow|A'|=i-1\\ n\notin A:\ A\subseteq[n-1],\ |A|=i\end{cases}
+\]
+\begin{spieg}
+Si conclude contando. I sottoinsiemi con $i$ elementi si dividono in due gruppi disgiunti. Quelli senza $n$ sono i sottoinsiemi di $[n-1]$ con $i$ elementi: $\binom{n-1}i$. Quelli con $n$ si ottengono da $A'=A\setminus\{n\}$, che ha $i-1$ elementi: $\binom{n-1}{i-1}$. Sommando si ha la formula: è la regola del triangolo di Tartaglia.
+\end{spieg}
+
+\section{Teoria della cardinalità}
+\h{Teoria della cardinalità:}
+Due insiemi si dicono equipotenti se $\exists\,f:A\to B$ biunivoca. In questo caso scriviamo $A\sim B$
+
+{\color{red!65!black}\textbf{Prop:}} L'equipotenza è una relazione d'equivalenza
+
+\textbf{Dim:}
+\begin{itemize}
+  \item (R): $A$ equip.\ ad $A$ $\forall A$ insieme?\ \ $\to$ Identità $x\mapsto x$ è biunivoca
+  \item (S): se $A$ eq $B\Rightarrow B$ eq $A$?\\
+        Per ipotesi, $\exists\,f:A\to B$ biunivoca. Allora $\exists\,f^{-1}:B\to A$ è iniettiva e suriettiva
+  \item (T): se $A$ eq $B$ e $B$ eq $C$, $A\sim C$?\\
+        C'è $A\leftrightarrow B$ per ipotesi e $B\leftrightarrow C\ \to\ g\circ f=g(f(x))$\qquad ($f$: $A\to B$,\quad $g$: $B\to C$)
+\end{itemize}
+\begin{spieg}
+Per (T) va detto che la composizione di biiezioni è una biiezione. Iniettiva: $g(f(x))=g(f(y))\Rightarrow f(x)=f(y)\Rightarrow x=y$. Suriettiva: dato $c\in C$ esiste $b$ con $g(b)=c$ ed esiste $a$ con $f(a)=b$.
+\end{spieg}
+
+\pg{74}
+\h{Cardinalità / equipotente:}
+$X$ è $\sim$ a $Y\iff\exists\,f:X\to Y$, $f$ biiettiva
+
+$\sim$ è una relazione di equipotenza.
+
+\h{Def:}
+$\mathrm{Card}\,X\overset{\text{def}}{=}[X]_\sim$, famiglia degli insiemi equipotenti a $X$. Si denota anche come $|X|$
+\begin{spieg}
+Ecco di nuovo una classe di equivalenza: la cardinalità è ``ciò che hanno in comune tutti gli insiemi in biiezione tra loro''. È il concetto di ``numero di elementi'' che funziona anche per gli insiemi infiniti.
+\end{spieg}
+\h{Def:}
+\voce{Insiemi numerabili e finiti}
+Diciamo che $X$ è numerabile se è equipotente a $\N$.\qquad $X\overset{\text{def}}{=}$ num se $|X|=|\N|$
+
+Si può quindi scrivere una corrispondenza biunivoca con $\N=\{0,1,2,3\ldots\}$
+
+\textbullet\ Se $X$ è num, i suoi elementi si possono scrivere come $X=\{x_0,x_1,x_2\ldots x_n\ldots\}=\{x_n:\ n\in\N\}$
+\[
+  f:\N\to X,\quad0\mapsto f(0)=x_0,\ \ldots,\ n\mapsto f(n)=x_n\qquad x_i\neq x_j\ \forall i\neq j
+\]
+\h{Def:}
+Un insieme finito $A$ è tale se $\exists\,n\in\N$: $A\sim I_n$ se $I_n=\{0,1,2,\ldots,n-1\}$.\quad $I_1=\{0\}$, $I_2=\{0,1\}$, $I_3=\{0,1,2\}$
+
+Se $A$ non è finito, si chiama \textbf{infinito}.
+
+Per tali insiemi (finiti), card = num di elementi $\in A$.
+
+\pg{75}
+\voce{Cardinali}
+\textbullet\ $\mathrm{Card}\,\emptyset=0$\qquad $\mathrm{Card}\,\{\emptyset\}=1=I_1$\qquad $\mathrm{Card}\,\{\emptyset,\{\emptyset\}\}=2=I_2$
+
+\medskip
+Consideriamo che i numeri appartenenti ad $A$ con $A$ insieme infinito vengono detti ``cardinali''. Ogni $x\in\Z$ è tale.\mk
+
+$\mathrm{card}\,\N=\aleph_0$ (aleph 0)
+
+$\mathrm{card}\,\N<\mathrm{card}\,\R$
+
+$\mathrm{card}\,\R=\aleph_1$ (aleph 1)\mk
+\begin{nota}
+Prima frase: i ``cardinali'' sono le cardinalità degli insiemi (finite o infinite): i naturali $0,1,2,\ldots$ sono i cardinali finiti, $\aleph_0$ il primo infinito. Non ``ogni $x\in\Z$'': i negativi non sono cardinali.
+
+Seconda: la cardinalità di $\R$ è $2^{\aleph_0}$, detta \emph{potenza del continuo}. Dire che è $\aleph_1$ (il cardinale subito dopo $\aleph_0$) è l'\emph{ipotesi del continuo}, che non si può né dimostrare né confutare con gli assiomi usuali. Controlla come l'ha detto il prof.
+\end{nota}
+\h{Prop:}
+\voce{Togliere elementi da un numerabile}
+Se $S$ è numerabile, sia $s\in S$. Allora $S\setminus\{s\}$ ha card numerabile
+
+\h{Dim:}
+$S=\{s_0,s_1\ldots\}$.\mk\ Noto che $S\setminus\{s_0\}\subseteq S$. Costruisco quindi una biiezione tra $S'$ ed $S$
+\[
+  g:S'\to S,\qquad s_1\mapsto s_0,\ s_2\mapsto s_1,\ s_3\mapsto s_2,\ \ldots,\ s_j\mapsto s_{j-1}
+  \qquad g(s(i))=s(i-1),\ \forall i\ge1,\ i-1\ge0
+\]
+$\to$ dimostriamo che è biiettiva
+\begin{nota}
+Si può prendere $s=s_0$ perché la numerazione si può scegliere: basta scambiare $s$ col primo elemento. $S'=S\setminus\{s_0\}$.
+\end{nota}
+
+\pg{76}
+$g$ \textbf{iniettiva} poiché se $g(h)=g(k)$ con $s$: $g(h)=g(s_h)$ e $g(k)=g(s_k)$ con $h,k\in\{1,2,3,\ldots\}$
+
+Allora $s_{h-1}=s_{k-1}$ ma se sono uguali allora $h-1=k-1\Rightarrow h=k\Rightarrow s_k=s_h$
+
+$g$ \textbf{suriettiva} dato che $s_j\in S$, allora per $j\ge0$ si ha $s_j=g(s_{j+1})$
+
+Devo verificare che $(j+1)\in\{1,2,3\ldots\}$. Poiché $j\ge0$ allora $j+1\ge1$ $\forall j\in\N$, quindi ho dimostrato che se tolgo un elemento da un insieme numerabile questo rimane tale.
+
+{\color{red!65!black}\textbf{Prop:}} Se $S$ è numerabile e $A$ è finito, allora $S\setminus A\Rightarrow$ numerabile
+\begin{eserc}
+$\hookrightarrow$ \underline{\textbf{Esercizio per induzione}}
+\end{eserc}
+
+\begin{spieg}
+Soluzione. Induzione su $|A|$ (si può supporre $A\subseteq S$). $|A|=0$: niente da togliere. Se vale per $k$ e $|A|=k+1$, scelgo $a\in A$: $S\setminus A=(S\setminus(A\setminus\{a\}))\setminus\{a\}$. Il primo insieme è numerabile per ipotesi induttiva, e togliendo un elemento resta numerabile per la Prop precedente.
+\end{spieg}
+\h{Prop:}
+\voce{Unioni di numerabili}
+Se $A,B,C$ sono numerabili: $A\cup B\cup C$ è numerabile
+
+\begin{minipage}{0.3\textwidth}
+\textbf{Dim:}\qquad
+$\begin{array}{cccc}a_0&a_1&a_2&\ldots\\ b_0&b_1&b_2&\ldots\\ c_0&c_1&c_2&\ldots\end{array}$
+\end{minipage}
+\begin{minipage}{0.65\textwidth}
+Se seguo la ``zig-zag'' capisco che $A\cup B\cup C$ è numerabile (se un elemento è già comparso, lo salto).
+\end{minipage}
+
+$\Rightarrow$ {\color{red!65!black}\textbf{Prop:}}\quad $\displaystyle\bigcup_{j=1}^kA_j$ è numerabile
+
+\h{Teorema:}
+L'unione numerabile di numerabili è numerabile. Sia $A_0,A_1,A_2\ldots A_j$ ($j\in\N$) una famiglia di numerabili. Allora $\displaystyle\bigcup_{j=0}^\infty A_j$ è numerabile
+
+\pg{77}
+\h{Dim:}
+Poiché $A_j$ è numerabile, $A_j=\{a_0^j,a_1^j,a_2^j\ldots\}$
+\[
+  \begin{array}{l|cccc}
+    A_0 & a_0^0&a_1^0&a_2^0&a_3^0\\
+    A_1 & a_0^1&a_1^1&a_2^1&a_3^1\\
+    A_2 & a_0^2&a_1^2&a_2^2&a_3^2\\
+    \ \vdots\\
+    A_j & a_0^j&a_1^j&a_2^j&a_3^j
+  \end{array}\qquad\textbf{usando Cantor (come avevamo fatto con $\Q$).}
+\]
+\[
+  \Rightarrow\qquad
+  \begin{array}{cccccc}
+    \multicolumn{6}{l}{\text{\color{red!65!black}diagonale: }\ 1\quad2\quad3\quad4\ \ldots\ ?}\\
+    0,0&0,1&0,2&0,3&\ldots&0,i\\
+    1,0&1,1&1,2&1,3&&1,i\\
+    2,0&2,1&2,2&2,3&&2,i\\[1ex]
+    j,0&j,1&j,2&j,3&\ldots&j,i
+  \end{array}
+\]
+{\color{red!65!black}Noto che le diagonali seguono il principio: per diagonale $n\Rightarrow$ la somma delle coppie della diagonale è $n-1$}
+\begin{eserc}
+\textbf{Esercizio:}\quad $F:\displaystyle\bigcup_{j=0}^\infty A_j\Rightarrow\N\times\N\to\N$ è una biezione?\\
+Considerare che la $(j,i)$-esima coppia è nella $(j+i+1)$-esima diagonale
+\end{eserc}
+\begin{spieg}
+Soluzione. La coppia $(j,i)$ sta nella diagonale $n=j+i+1$. Le diagonali prima hanno $1+2+\cdots+(n-1)=\frac{(n-1)n}2$ elementi (è la formula di pag.~33). Dentro la propria diagonale, $(j,i)$ è al posto $j$ (contando da 0). Quindi
+\[
+  F(j,i)=\frac{(j+i)(j+i+1)}2+j .
+\]
+$F$ è una biiezione $\N\times\N\to\N$: ogni naturale cade in una e una sola diagonale e in uno e un solo posto. Es.: $F(0,0)=0$, $F(0,1)=1$, $F(1,0)=2$, $F(0,2)=3$. Quindi $\N\times\N$ è numerabile. L'unione $\bigcup A_j$ è numerabile perché $(j,i)\mapsto a_i^j$ la percorre tutta; se gli $A_j$ hanno elementi in comune, basta saltare le ripetizioni.
+\end{spieg}
+
+\pg{78}
+\voce{$\Z$ e $\Q$ sono numerabili}
+\h{Corollario:}
+$\Z$ è numerabile.
+
+$\Z=\N^-\cup\N$ con $\N^-=\{-1,-2\ldots-n\ldots\}$
+
+Ora $\N^-$ è in biiezione con $\N\setminus\{0\}$. Devo trovare $-j\mapsto j$
+
+$\N^-\sim\N\setminus\{0\}$ e uso la prop precedente per dire che $\Z$ è unione dei due numerabili, quindi anche $\Z$ lo è.
+
+$\N\times\N\sim\Z\times\Z$,\quad $\Z^*\times\Z$ è numerabile ($\hookrightarrow\Z\setminus\{0\}$). Poiché $\Q$ è un quoziente di $\Z\times\Z^*$ anch'esso lo è
+
+\h{Teorema:}
+$\Q$ è numerabile
+
+\h{Dim:}
+$\Z$ è numerabile, $\Z^*$ ($\Z\setminus\{0\}$ è numerabile), quindi $\Z\times\Z^*$ è numerabile
+\[
+  I=\{(a,b):\ b>0 \text{e}\ \MCD(a,b)=1\}\subseteq\Z\times\Z^*.
+\]
+Allora $I$ è l'insieme dei rappresentanti di $\Z\times\Z^*/\sim$ che è infinito.
+\[
+  \{(a,1):\ a\in\N\}\longleftrightarrow\N
+\]
+
+\begin{spieg}
+Il ragionamento completo. Su $\Z\times\Z^*$ si pone $(a,b)\sim(c,d)\iff ad=bc$ (la stessa frazione): $\Q$ è il quoziente. Ogni frazione ha un solo rappresentante ridotto ai minimi termini con denominatore positivo, quindi $\Q$ è in biiezione con $I$. $I$ è contenuto in un numerabile, quindi è finito o numerabile; ed è infinito perché contiene tutti gli $(a,1)$. Quindi è numerabile.
+\end{spieg}
+\h{Oss:}
+La cardinalità di un numerabile è la più piccola possibile per un insieme infinito. Ogni insieme infinito contiene un insieme numerabile.
+
+\h{Oss 2:}
+Se $X$ è infinito allora $\exists\,Y\subsetneq X$ con $Y$ infinito
+\begin{eserc}
+\textbf{Esercizio:}\quad Dimostrare che $P=\{2k,\ k\in\N\}$ è numerabile
+\end{eserc}
+\begin{spieg}
+Soluzione. $f:\N\to P$, $k\mapsto2k$. Iniettiva: $2k=2h\Rightarrow k=h$. Suriettiva: ogni elemento di $P$ è $2k$ per definizione. Quindi $P\sim\N$. Nota: $P\subsetneq\N$ eppure ha ``tanti elementi quanti $\N$'': è ciò che distingue gli insiemi infiniti da quelli finiti, ed è un esempio dell'Oss 2.
+\end{spieg}

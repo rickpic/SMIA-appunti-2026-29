@@ -1,0 +1,505 @@
+%====================================================================
+\subsection{Weierstrass generalizzato}
+%====================================================================
+Il teorema di Weierstrass richiede un intervallo chiuso e limitato $[a,b]$. Su $\R$ o su un intervallo aperto $(a,b)$ può non valere (abbiamo visto
+$f(x)=x$), ma vale ancora una sua versione se si conosce il comportamento di $f$ agli estremi.
+
+\voce{Funzioni continue su $\R$}
+\subsubsection{Funzioni continue su $\R$}
+Sia $f:\R\to\R$ \textbf{continua} con
+\[
+  \lim_{x\to\pm\infty}f(x)=+\infty .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[-{Stealth}] (-3,0)--(3,0); \draw[-{Stealth}] (0,-1.4)--(0,3.2);
+  \draw[thick] (-2.6,3) .. controls (-2,0.6) and (-1.4,-0.3) .. (-0.7,0.1) .. controls (-0.1,0.5) and (0.4,-1) .. (1,-0.9) .. controls (1.6,-0.8) and (2.2,1) .. (2.6,3);
+  \draw[densely dashed] (-3,-0.95)--(3,-0.95) node[right]{$m$};
+\end{tikzpicture}
+\end{center}
+Allora $\nexists\max(f(\R))$, dato che $\sup(f(\R))=+\infty$. Ma $\exists\min(f(\R))$?
+
+\textbf{L'estremo inferiore è finito.} Se fosse $\inf(f(\R))=-\infty$, per il lemma della successione minimizzante (lo stesso della successione
+massimizzante, con l'estremo inferiore)
+\[
+  \exists\,x_n:\ f(x_n)\to-\infty .
+\]
+$x_n$ è \textbf{limitata}: se non lo fosse, avrebbe una sottosuccessione $x_{n_k}\to+\infty$ (oppure $-\infty$), e per ipotesi (col teorema ponte)
+si avrebbe $f(x_{n_k})\to+\infty$, mentre $f(x_{n_k})\to-\infty$ perché è una sottosuccessione di $f(x_n)$. Contraddizione.
+
+Allora, per Bolzano--Weierstrass,
+\[
+  \exists\,\{x_{n_k}\}\subseteq\{x_n\}:\ x_{n_k}\to x_0
+\]
+e
+\[
+  f(x_0)\xleftarrow[\text{continuità}]{}f(x_{n_k})\xrightarrow[\text{ipotesi}]{}-\infty
+  \quad\Rightarrow\quad f(x_0)=-\infty ,
+\]
+assurdo, perché $f(x_0)$ è un numero reale. Quindi
+\[
+  \inf(f(\R))=m\in\R\qquad(\text{non può essere }-\infty).
+\]
+
+\textbf{L'estremo inferiore è un minimo.} Si ripete lo stesso ragionamento con $m$: sia $x_n$ con $f(x_n)\to m$. $x_n$ è limitata (se una
+sottosuccessione andasse a $\pm\infty$, i valori di $f$ andrebbero a $+\infty$ e non a $m$). Allora $x_{n_k}\to x_0$ e
+\[
+  m\xleftarrow[\text{ipotesi}]{}f(x_{n_k})\xrightarrow[\text{continuità}]{}f(x_0)
+  \quad\Rightarrow\quad f(x_0)=m=\inf(f(\R))\ \Rightarrow\ \exists\ \underline{\text{minimo}} .
+\]
+
+\lab{Teorema (Weierstrass generalizzato)}
+Sia $f:\R\to\R$ continua.
+\[
+  \lim_{x\to\pm\infty}f(x)=+\infty\ \Rightarrow\ \exists\min(f(\R)),\qquad\qquad
+  \lim_{x\to\pm\infty}f(x)=-\infty\ \Rightarrow\ \exists\max(f(\R)).
+\]
+(Il secondo caso si ottiene dal primo applicato a $-f$.)
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \draw[-{Stealth}] (-3,0)--(3,0); \draw[-{Stealth}] (0,-1.6)--(0,3.2);
+  \draw[thick] (-2.6,3) .. controls (-1.6,0) and (-0.6,-1.2) .. (0.4,-1.2) .. controls (1.2,-1.2) and (2,0.4) .. (2.6,3);
+  \draw (-3,1.3)--(3,1.3) node[right]{$t$};
+  \fill (-1.52,1.3) circle (2pt); \fill (2.08,1.3) circle (2pt);
+  \draw[densely dashed] (-3,-1.2)--(3,-1.2) node[right]{$m$};
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[scale=0.65]
+  \draw[-{Stealth}] (-3,0)--(3,0); \draw[-{Stealth}] (0,-3.2)--(0,1.6);
+  \draw[thick] (-2.6,-3) .. controls (-1.6,0) and (-0.6,1.2) .. (0.4,1.2) .. controls (1.2,1.2) and (2,-0.4) .. (2.6,-3);
+  \draw (-3,-1.3)--(3,-1.3) node[right]{$t$};
+  \fill (-1.52,-1.3) circle (2pt); \fill (2.08,-1.3) circle (2pt);
+  \draw[densely dashed] (-3,1.2)--(3,1.2) node[right]{$M$};
+\end{tikzpicture}
+\end{center}
+Combinando con i valori intermedi (l'immagine di un intervallo è un intervallo):
+\[
+  \lim_{x\to\pm\infty}f(x)=+\infty\ \Rightarrow\ f(\R)=[m,+\infty),\qquad\qquad
+  \lim_{x\to\pm\infty}f(x)=-\infty\ \Rightarrow\ f(\R)=(-\infty,M].
+\]
+Inoltre in questi casi \textbf{$f$ non è iniettiva}:
+\begin{itemize}[nosep]
+  \item primo caso: $\forall t>m$ $\exists\,x_t^1,x_t^2$ (distinti) con $f(x_t^i)=t$;
+  \item secondo caso: $\forall t<M$ $\exists\,x_t^1,x_t^2$ con $f(x_t^i)=t$.
+\end{itemize}
+Infatti, se $x_m$ è il punto di minimo e $t>m$, la funzione passa da $m$ a valori grandi sia a destra sia a sinistra di $x_m$ (perché tende a
+$+\infty$ da entrambe le parti), quindi per i valori intermedi assume il valore $t$ almeno una volta a sinistra di $x_m$ e almeno una volta a destra.
+Ogni retta orizzontale sopra il minimo taglia il grafico in almeno due punti (e possono essere anche di più, se il grafico oscilla).
+
+\lab{E se i limiti sono opposti?}
+Se
+\[
+  \lim_{x\to+\infty}f(x)=+\infty,\quad\lim_{x\to-\infty}f(x)=-\infty
+  \qquad\text{oppure}\qquad
+  \lim_{x\to+\infty}f(x)=-\infty,\quad\lim_{x\to-\infty}f(x)=+\infty,
+\]
+allora $\nexists\max(f(\R))$ e $\nexists\min(f(\R))$, ma
+\[
+  \Rightarrow\ f(\R)=\R:\quad f\text{ è \underline{suriettiva}}\qquad(\text{iniettiva? boh!}).
+\]
+Ogni valore $t$ viene assunto: lontano a sinistra $f$ è sotto $t$, lontano a destra è sopra $t$ (o viceversa), e per i valori intermedi passa per $t$.
+Sull'iniettività invece non si può dire nulla: $f(x)=x$ è iniettiva, mentre una funzione che sale oscillando (come $x+2\sin x$) assume alcuni valori più
+volte.
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[-{Stealth}] (-3.5,0)--(3.5,0); \draw[-{Stealth}] (0,-3)--(0,3);
+  \draw[thick,domain=-3.2:3.2,samples=120] plot (\x,{0.75*\x+0.55*sin(2.6*\x r)});
+  \draw (-3.5,0.75)--(3.5,0.75) node[right]{$t$};
+\end{tikzpicture}
+\end{center}
+
+\voce{Funzioni continue su $(a,b)$}
+\subsubsection{Funzioni continue su un intervallo aperto}
+Sia $f:(a,b)\to\R$ \textbf{continua}, $S=\sup\big(f((a,b))\big)$ e $x_n\in(a,b)$ con $f(x_n)\to S$. Poiché $a<x_n<b$, $x_n$ è limitata, quindi
+\[
+  \exists\,x_{n_k}\to x_0\in[a,b] .
+\]
+Ma ora il limite può essere un estremo: se $x_0=a$, non si può dire $f(x_{n_k})\to f(a)$, perché \textbf{$f(a)$ non esiste}. È qui che la
+dimostrazione di Weierstrass si rompe su un intervallo aperto.
+
+\lab{Esempio}
+\[
+  f(x)=\frac{1}{(x-2)(x-1)},\qquad f:(1,2)\to\R .
+\]
+Su $(1,2)$ il denominatore è negativo ($x-1>0$, $x-2<0$), e tende a $0$ agli estremi: $f(x)\to-\infty$ per $x\to1^+$ e per $x\to2^-$. Quindi
+$f$ non ha minimo; ha però un massimo, nel punto medio $x=\frac32$, dove $f=\frac{1}{(-\frac12)(\frac12)}=-4$ (il prodotto $(x-1)(2-x)$ è massimo
+quando i due fattori sono uguali).
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-0.5,0)--(4,0); \draw[-{Stealth}] (0,-3.4)--(0,0.8);
+  \draw[densely dotted] (1,0.6)--(1,-3.4) (3,0.6)--(3,-3.4);
+  \node[above] at (1,0.6) {$1$}; \node[above] at (3,0.6) {$2$};
+  \draw[thick,domain=1.12:2.88,samples=80] plot (\x,{-0.4/((\x-1)*(3-\x))});
+  \draw[densely dashed] (0,-0.4)--(2,-0.4); \node[left] at (0,-0.4) {$-4$};
+\end{tikzpicture}
+\end{center}
+
+\lab{Teorema}
+Sia $f:(a,b)\to\R$ continua con
+\[
+  \lim_{x\to a^+}f(x)=+\infty=\lim_{x\to b^-}f(x)\ \Rightarrow\ \exists\min\big(f((a,b))\big).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw (-0.5,0)--(4.5,0);
+  \draw (0,-0.8)--(0,3.4); \draw (4,-0.8)--(4,3.4);
+  \node[below left] at (0,0) {$a$}; \node[below right] at (4,0) {$b$};
+  \draw[thick,domain=0.25:3.75,samples=80] plot (\x,{0.25/\x+0.25/(4-\x)+0.4});
+  \draw (-0.5,1.6)--(4.5,1.6) node[right]{$t$};
+  \draw[densely dashed] (-0.5,0.65)--(4.5,0.65) node[right]{$m$};
+\end{tikzpicture}
+\end{center}
+
+\lab{Dimostrazione}
+Sia $x_n\in(a,b)$ con $f(x_n)\to\inf\big(f((a,b))\big)$ (che a priori potrebbe essere $-\infty$). $x_n$ è limitata $\Rightarrow\exists\,x_{n_k}\to x_0\in[a,b]$.
+
+Se però $x_0=a$ (o $b$), allora da una parte $f(x_{n_k})\to\inf$, dall'altra, per ipotesi, $f(x_{n_k})\to+\infty$: assurdo, perché l'estremo inferiore
+non può essere $+\infty$ (l'insieme $f((a,b))$ non è vuoto e contiene numeri reali).
+\[
+  \Rightarrow\ x_0\in(a,b)\ \Rightarrow\ f(x_{n_k})\to f(x_0)=\inf
+\]
+per la continuità di $f$ in $x_0$. Quindi l'estremo inferiore è un valore assunto, $f(x_0)$: è finito ed è un minimo. \qed
+
+\lab{Teorema (Weierstrass generalizzato al quadrato, ovvero valori intermedi 3.0)}
+Sia $f:(a,b)\to\R$ \textbf{continua}, con $a\in\R$ oppure $a=-\infty$, $b\in\R$ oppure $b=+\infty$.
+\begin{itemize}
+  \item $\displaystyle\lim_{x\to a^+}f(x)=+\infty=\lim_{x\to b^-}f(x)\ \Rightarrow\ \exists$ minimo, $f((a,b))=[m,+\infty)$, $f$ non è iniettiva.
+  \item $\displaystyle\lim_{x\to a^+}f(x)=-\infty=\lim_{x\to b^-}f(x)\ \Rightarrow\ \exists$ massimo, $f((a,b))=(-\infty,M]$, $f$ non è iniettiva.
+  \item $\displaystyle\lim_{x\to a^+}f(x)=\pm\infty=-\lim_{x\to b^-}f(x)\ \Rightarrow\ f((a,b))=\R$, $f$ è suriettiva.
+\end{itemize}
+Contiene tutti i casi precedenti: con $a=-\infty$ e $b=+\infty$ è il teorema su $\R$.
+
+\lab{Esempio}
+\[
+  f(x)=\frac{x^2+3}{x-1},\qquad D(f)=\R\setminus\{1\}=(-\infty,1)\cup(1,+\infty).
+\]
+$f$ è continua su ciascuno dei due intervalli del dominio, e il teorema si applica separatamente su ciascuno.
+
+\textbf{Su $(1,+\infty)$:}
+\[
+  \lim_{x\to1^+}f(x)=\frac{4}{0^+}=+\infty,\qquad\lim_{x\to+\infty}f(x)=+\infty
+  \ \Rightarrow\ \exists\text{ minimo},\quad f\big((1,+\infty)\big)=[m,+\infty).
+\]
+\textbf{Su $(-\infty,1)$:}
+\[
+  \lim_{x\to1^-}f(x)=\frac{4}{0^-}=-\infty,\qquad\lim_{x\to-\infty}f(x)=-\infty
+  \ \Rightarrow\ \exists\text{ massimo},\quad f\big((-\infty,1)\big)=(-\infty,M].
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \draw[-{Stealth}] (-7,0)--(9,0); \draw[-{Stealth}] (0,-9)--(0,11);
+  \draw[densely dotted] (1,-9)--(1,11); \node[below right] at (1,0) {$1$};
+  \draw[thick,domain=1.45:8.5,samples=80] plot (\x,{(\x*\x+3)/(\x-1)});
+  \draw[thick,domain=-7:0.62,samples=80] plot (\x,{(\x*\x+3)/(\x-1)});
+  \draw[densely dashed] (-7,6)--(9,6) node[right]{$m=6$};
+  \draw[densely dashed] (-7,-2)--(9,-2) node[right]{$M=-2$};
+  \fill (3,6) circle (4pt); \fill (-1,-2) circle (4pt);
+\end{tikzpicture}
+\end{center}
+I valori di $m$ e $M$ si possono trovare anche senza derivate. Con $t=x-1$ si ha $x^2+3=(t+1)^2+3=t^2+2t+4$, quindi
+\[
+  f(x)=\frac{t^2+2t+4}{t}=t+\frac4t+2 .
+\]
+Per $t>0$: $t+\frac4t\ge4$ (perché $t+\frac4t-4=\frac{(t-2)^2}{t}\ge0$), con uguaglianza per $t=2$; quindi $m=6$, assunto in $x=3$. Per $t<0$, allo
+stesso modo $t+\frac4t\le-4$, con uguaglianza per $t=-2$; quindi $M=-2$, assunto in $x=-1$. In totale
+\[
+  f\big(\R\setminus\{1\}\big)=(-\infty,-2]\cup[6,+\infty):
+\]
+i valori tra $-2$ e $6$ non vengono mai assunti. Non c'è contraddizione con i valori intermedi, perché il dominio non è un intervallo.
+
+Anche senza calcolare $m$ e $M$ si può capire che c'è un buco. Si ha
+\[
+  f\big(\R\setminus\{1\}\big)=\underbrace{(-\infty,M]}_{f((-\infty,1))}\cup\underbrace{[m,+\infty)}_{f((1,+\infty))},
+\]
+e questo insieme è tutto $\R$ se e solo se $M\ge m$; se invece $M<m$, i valori in $(M,m)$ mancano e $f(\R\setminus\{1\})\neq\R$ (c'è un buco). Inoltre
+\[
+  f(x)\ge0\ \text{su }(1,+\infty)\ \Rightarrow\ m\ge0,\qquad f(x)\le0\ \text{su }(-\infty,1)\ \Rightarrow\ M\le0 ,
+\]
+cioè $M\le0\le m$. Quindi $f(\R\setminus\{1\})=\R$ se e solo se $m=M=0$. Ma $f(x)\neq0$ per ogni $x$ (il numeratore $x^2+3$ non si annulla mai),
+quindi $M<0<m$, e
+\[
+  f\big(\R\setminus\{1\}\big)=(-\infty,M]\cup[m,+\infty)\neq\R,\qquad m>M .
+\]
+Il calcolo fatto sopra dice esattamente quanto è grande il buco: $(M,m)=(-2,6)$.
+
+%====================================================================
+\section{La derivata}
+\subsection{La derivata}
+%====================================================================
+
+\voce{La migliore costante}
+\subsubsection{La migliore costante che approssima $f$}
+Sia $f:[a,b]\to\R$ \textbf{qualsiasi} e sia $x_0\in(a,b)$. Qual è la \textbf{migliore costante} che approssima $f(x)$ vicino a $x_0$?
+
+``Migliore'' vuol dire: $c$ (la costante) è tale che
+\[
+  \lim_{x\to x_0}\big[f(x)-c\big]=0\quad\iff\quad\lim_{x\to x_0}f(x)=c ,
+\]
+cioè la distanza tra il grafico di $f$ e la retta orizzontale $y=c$ tende a $0$ quando $x\to x_0$.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[-{Stealth}] (-0.5,0)--(5,0); \draw[-{Stealth}] (0,-0.3)--(0,3);
+  \draw (-0.5,1.8)--(5,1.8) node[right]{$c$};
+  \draw[thick] (0.2,0.8) .. controls (1.2,1) and (2,1.6) .. (2.5,1.8) .. controls (3,2) and (3.8,2.6) .. (4.6,2.4);
+  \draw[densely dotted] (2.5,1.8)--(2.5,0) node[below]{$x_0$};
+  \draw[{Stealth}-{Stealth}] (1.5,1.25)--(1.5,1.8); \draw[{Stealth}-{Stealth}] (3.6,1.8)--(3.6,2.45);
+\end{tikzpicture}
+\end{center}
+Quindi:
+\begin{itemize}[nosep]
+  \item la migliore costante esiste (ed è unica) $\iff$ $\exists\lim_{x\to x_0}f(x)\in\R$, e scelgo $c=\lim_{x\to x_0}f(x)$ (unica per l'unicità del limite);
+  \item in generale $f(x_0)$ e $\lim_{x\to x_0}f(x)$ possono essere diversi; ma se $f$ è \textbf{continua} in $x_0$ coincidono, e allora
+  \[
+    c=f(x_0):\qquad\lim_{x\to x_0}f(x)=f(x_0)\iff\lim_{x\to x_0}\big[f(x)-f(x_0)\big]=0 .
+  \]
+\end{itemize}
+D'ora in poi possiamo pensare $f$ continua in $x_0$: la migliore costante è il valore $f(x_0)$.
+
+\voce{La migliore retta}
+\subsubsection{La migliore retta che approssima $f$}
+Qual è la \textbf{migliore retta} che approssima $f(x)$ vicino a $x_0$? Una retta (non verticale) si scrive
+\[
+  y=q+m(x-x_0),
+\]
+dove $q$ è il valore della retta in $x_0$ e $m$ è il coefficiente angolare.
+
+\lab{Primo tentativo}
+Chiedo, come per le costanti, che la differenza tenda a $0$:
+\[
+  \lim_{x\to x_0}\Big[f(x)-\big[q+m(x-x_0)\big]\Big]=0 .
+\]
+Spezzando il limite,
+\[
+  \lim_{x\to x_0}\big[f(x)-q\big]-\underbrace{\lim_{x\to x_0}\big[m(x-x_0)\big]}_{=m\cdot0=0\ \ \forall m}=0
+  \iff\lim_{x\to x_0}\big[f(x)-q\big]=0 ,
+\]
+che è il problema di prima. Quindi la migliore $q$ è $f(x_0)$ (se $f$ è continua), e
+\[
+  \lim_{x\to x_0}\Big[f(x)-\big(f(x_0)+m(x-x_0)\big)\Big]=0\qquad\forall m\in\R .
+\]
+Vanno bene \textbf{tutte} le rette che passano per $(x_0,f(x_0))$, qualunque sia la pendenza: la richiesta è \textbf{troppo debole}, non sceglie una
+retta.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[-{Stealth}] (-0.5,0)--(5,0); \draw[-{Stealth}] (0,-0.3)--(0,3.2);
+  \draw[thick] (0,0.6) .. controls (1.2,0.8) and (2,1.4) .. (2.5,1.7) .. controls (3.2,2.1) and (4,2.4) .. (4.8,1.9);
+  \foreach \s in {-1.2,-0.4,0,0.5,1.4,3} \draw ($(2.5,1.7)+(-1.1,-1.1*\s)$)--($(2.5,1.7)+(1.1,1.1*\s)$);
+  \draw[densely dotted] (2.5,1.7)--(2.5,0) node[below]{$x_0$};
+\end{tikzpicture}
+\end{center}
+
+\lab{Definizione di migliore retta}
+Per me ``migliore'' vuol dire
+\[
+  \lim_{x\to x_0}\frac{f(x)-\big[q+m(x-x_0)\big]}{x-x_0}=0 . \tag{$*$}
+\]
+Cioè la distanza verticale tra il grafico e la retta ($\updownarrow$) tende a $0$ \textbf{più velocemente} della distanza orizzontale da $x_0$
+($\leftrightarrow$): non basta che vada a $0$, deve andarci più in fretta di $x-x_0$.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[-{Stealth}] (-0.5,0)--(5,0); \draw[-{Stealth}] (0,-0.3)--(0,3.2);
+  \draw[thick] (0,0.3) .. controls (1.2,0.6) and (2,1.4) .. (2.5,1.7) .. controls (3.2,2.1) and (4,2.7) .. (4.8,2.9);
+  \draw (0.5,1.05)--(4.8,2.35);
+  \draw[densely dotted] (2.5,1.7)--(2.5,0) node[below]{$x_0$};
+  \draw[{Stealth}-{Stealth}] (1.3,0.62)--(1.3,1.29); \draw[{Stealth}-{Stealth}] (4,2.13)--(4,2.62);
+  \draw[{Stealth}-{Stealth}] (1.3,-0.75)--(2.5,-0.75); \node[left] at (1.3,-0.75) {$x$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Se vale ($*$), allora vale anche $\lim_{x\to x_0}\big[f(x)-[q+m(x-x_0)]\big]=0$ (basta moltiplicare per $x-x_0\to0$), che come visto è vera se
+  e solo se (con $f$ continua) $q=f(x_0)$, con $m$ qualsiasi.
+  \item Quindi serve $f$ \textbf{continua} in $x_0$, e $q=f(x_0)$. Allora ($*$) diventa
+  \begin{gather*}
+    \lim_{x\to x_0}\frac{f(x)-f(x_0)-m(x-x_0)}{x-x_0}=0
+    \iff
+    \lim_{x\to x_0}\left[\frac{f(x)-f(x_0)}{x-x_0}-m\right]=0\\
+    \iff
+    \boxed{m=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}}
+  \end{gather*}
+  se questo limite esiste in $\R$.
+\end{itemize}
+
+\lab{Ricapitolando}
+\begin{itemize}
+  \item \textbf{Migliore costante}: $\lim_{x\to x_0}[f(x)-c]=0$. Esiste se e solo se esiste finito $\lim_{x\to x_0}f(x)$, e se $f$ è continua in
+  $x_0$ vale $c=\lim_{x\to x_0}f(x)=f(x_0)$. (La continuità è una proprietà che $f$ ha, o non ha.)
+  \item \textbf{Migliore retta}: $\lim_{x\to x_0}\dfrac{f(x)-[q+m(x-x_0)]}{x-x_0}=0$. Richiede $f$ continua in $x_0$ (e allora $q=f(x_0)$), e esiste se e
+  solo se esiste
+  \[
+    m=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}\in\R .
+  \]
+  (Anche questa è una proprietà che $f$ ha, o non ha: è la derivabilità.)
+\end{itemize}
+
+\voce{Funzioni derivabili}
+\subsubsection{Funzioni derivabili e derivata prima}
+\lab{Definizione (funzione derivabile)}
+Sia $f:[a,b]\to\R$, sia $x_0\in(a,b)$. $f$ si dice \textbf{derivabile} in $x_0$ se
+\[
+  \exists\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=L\in\R .
+\]
+Se è derivabile, definisco
+\[
+  \boxed{f'(x_0)=L}
+\]
+la \textbf{derivata prima} di $f$ nel punto $x_0$.
+
+\begin{itemize}
+  \item Ponendo $x=x_0+h$ (quindi $h=x-x_0\to0$):
+  \[
+    f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}\qquad(\text{se esiste}).
+  \]
+  \item Se $f$ è derivabile in $x_0$, la migliore retta è
+  \[
+    y=f(x_0)+f'(x_0)(x-x_0),
+  \]
+  e vale
+  \[
+    \lim_{x\to x_0}\frac{f(x)-f(x_0)-f'(x_0)(x-x_0)}{x-x_0}=0 .
+  \]
+\end{itemize}
+
+\lab{Teorema (derivabile implica continua)}
+Se $f$ è derivabile in $x_0$ $\Rightarrow$ $f$ è continua in $x_0$.
+
+\lab{Dimostrazione}
+Per $x\neq x_0$ si può moltiplicare e dividere per $x-x_0$:
+\[
+  \lim_{x\to x_0}\big[f(x)-f(x_0)\big]=\lim_{x\to x_0}\left[\frac{f(x)-f(x_0)}{x-x_0}\right](x-x_0)=f'(x_0)\cdot0=0
+\]
+(limite del prodotto: il primo fattore tende a $f'(x_0)\in\R$, il secondo a $0$). Quindi $f(x)\to f(x_0)$, cioè $f$ è continua in $x_0$. \qed
+
+\voce{Rapporto incrementale e retta tangente}
+\subsubsection{Rapporto incrementale e retta tangente}
+\lab{Definizione (rapporto incrementale)}
+Se $x_1\neq x_0$, la quantità
+\[
+  \frac{f(x_1)-f(x_0)}{x_1-x_0}
+\]
+si chiama \textbf{rapporto incrementale} di $f(x)$ tra $x_1$ e $x_0$.
+
+La retta \textbf{secante} per $(x_0,f(x_0))$ e $(x_1,f(x_1))$ ha equazione
+\[
+  y=f(x_0)+\underbrace{\frac{f(x_1)-f(x_0)}{x_1-x_0}}_{\text{coefficiente angolare}}(x-x_0):
+\]
+il rapporto incrementale è il coefficiente angolare della secante. Quando $x_1\to x_0$ la secante ruota attorno a $(x_0,f(x_0))$ e, se $f$ è derivabile,
+tende alla retta \textbf{tangente}.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[-{Stealth}] (-0.5,0)--(5.5,0); \draw[-{Stealth}] (0,-0.3)--(0,3.6);
+  \draw[thick] (0.4,0.5) .. controls (1.2,1) and (1.8,1.4) .. (2,1.5) .. controls (2.8,2) and (3.6,2.7) .. (4.8,2.6);
+  \coordinate (A) at (2,1.5); \coordinate (B) at (4,2.62);
+  \draw ($(A)!-0.9!(B)$)--($(A)!1.5!(B)$) node[right]{secante};
+  \draw (0.5,0.6)--(4.2,3.4) node[above]{tangente};
+  \fill (A) circle (2pt); \fill (B) circle (2pt);
+  \draw[densely dotted] (A)--(2,0) node[below]{$x_0$} (B)--(4,0) node[below]{$x_1$};
+  \draw[densely dotted] (A)--(0,1.5) node[left]{$f(x_0)$} (B)--(0,2.62) node[left]{$f(x_1)$};
+\end{tikzpicture}
+\end{center}
+Se $f$ è derivabile in $x_0$,
+\[
+  f'(x_0)=\text{coefficiente angolare della tangente in }(x_0,f(x_0)),
+\]
+che ha equazione
+\[
+  \boxed{y=f(x_0)+f'(x_0)(x-x_0)}\qquad[\text{la migliore retta}],
+\]
+e per la tangente $\lim\dfrac{\updownarrow}{\leftrightarrow}=0$: la distanza verticale dal grafico è trascurabile rispetto alla distanza da $x_0$.
+
+\voce{Continua non implica derivabile}
+\subsubsection{Continua non implica derivabile}
+Se $f$ è derivabile $\Rightarrow$ $f$ è continua. Il viceversa ($\Leftarrow$) è vero? \textbf{No}: se $f$ è continua (in $x_0$), non è detto che sia
+derivabile.
+
+\lab{Esempio: $f(x)=|x|$, $x_0=0$}
+$f$ è continua, ma non è derivabile:
+\[
+  \lim_{h\to0}\frac{f(0+h)-f(0)}{h}=\lim_{h\to0}\frac{|h|}{h}\quad\nexists .
+\]
+Infatti, con $|h|=\begin{cases}h & h\ge0\\ -h & h<0\end{cases}$,
+\[
+  \lim_{h\to0^+}\frac{|h|}{h}=\lim_{h\to0^+}\frac hh=\boxed{1}\ \neq\ \lim_{h\to0^-}\frac{|h|}{h}=\lim_{h\to0^-}\frac{-h}{h}=\boxed{-1}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[-{Stealth}] (-2.6,0)--(2.6,0); \draw[-{Stealth}] (0,-0.5)--(0,2.4);
+  \draw[thick] (-2.2,2.2)--(0,0)--(2.2,2.2);
+  \node[right] at (1.4,1) {$|x|$};
+\end{tikzpicture}
+\end{center}
+Il grafico ha uno \textbf{spigolo} in $0$: le secanti da destra hanno pendenza $1$, quelle da sinistra pendenza $-1$, e non c'è retta tangente
+\textbf{in $x_0=0$}. ($|x|$ è continua ovunque e derivabile in ogni $x_0\neq0$.)
+
+\lab{Esempio: $f(x)=\sqrt[3]{x}$, $x_0=0$}
+\[
+  \lim_{h\to0}\frac{f(0+h)-f(0)}{h}=\lim_{h\to0}\frac{\sqrt[3]{h}}{h}=\lim_{h\to0}\frac{1}{h^{2/3}}=\frac{1}{0^+}=+\infty
+\]
+($h^{2/3}=\sqrt[3]{h^2}>0$ sia per $h>0$ sia per $h<0$). Il limite del rapporto incrementale esiste, ma è $+\infty$ $\Rightarrow$ \textbf{non derivabile}:
+nella definizione il limite deve essere un numero reale. Qui la retta tangente esiste, ma è \textbf{verticale} (la retta $x=0$), e una retta verticale
+non si scrive nella forma $y=q+m(x-x_0)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[-{Stealth}] (-3,0)--(3,0); \draw[-{Stealth}] (0,-1.8)--(0,1.8);
+  \draw[thick,domain=0:2.8,samples=60] plot (\x,{1.1*(\x)^(1/3)});
+  \draw[thick,domain=0:2.8,samples=60] plot (-\x,{-1.1*(\x)^(1/3)});
+  \draw (0.04,-1.7)--(0.04,1.7);
+  \node[right] at (2,0.7) {$\sqrt[3]{x}$};
+  \node[right,font=\small] at (0.1,-1.4) {tangente verticale};
+\end{tikzpicture}
+\end{center}
+
+\lab{Funzioni, funzioni continue, funzioni derivabili}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (0,0) ellipse (3.6 and 2.1); \draw (0.2,-0.15) ellipse (2.5 and 1.45); \draw (0.4,-0.3) ellipse (1.3 and 0.8);
+  \node at (0,1.75) {funzioni};
+  \node at (0.2,0.85) {funzioni continue};
+  \node[align=center,font=\small] at (0.4,-0.3) {funzioni\\derivabili};
+\end{tikzpicture}
+\end{center}
+Le funzioni derivabili sono una parte delle funzioni continue, che sono una parte di tutte le funzioni. Fuori dalle continue ci sono, per esempio, le
+funzioni con un salto; tra le continue ma non derivabili c'è $|x|$ (con il suo spigolo). Ma le funzioni derivabili esistono? Sì, e sono moltissime:
+
+\lab{(Meta)teorema}
+Tutte le funzioni ``semplici'' sono (anche) derivabili dove sono definite (più o meno).
+
+Il ``più o meno'' si riferisce a punti particolari come quelli visti: $|x|$ in $0$, $\sqrt[3]{x}$ in $0$, e allo stesso modo $\sqrt{x}$ in $0$.
+
+\lab{Definizione (funzione derivabile in $E$)}
+$f$ si dice \textbf{derivabile in $E$} se è derivabile in $x_0$, $\forall x_0\in E$. La funzione
+\[
+  f':E\to\R,\qquad x\mapsto f'(x)
+\]
+si dice la \textbf{derivata prima} di $f(x)$.
+
+\voce{Derivata di $x^n$}
+\subsubsection{La derivata di $x^n$}
+Sia $f(x)=x^n$, $n\in\N$, $n\ge1$, e $x_0\in\R$.
+\[
+  \lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{h\to0}\frac{(x_0+h)^n-x_0^n}{h} .
+\]
+Per il binomio di Newton
+\[
+  (x_0+h)^n=\sum_{k=0}^n\binom nk x_0^k h^{n-k}
+  =\binom nn x_0^nh^{n-n}+\binom{n}{n-1}x_0^{n-1}h^{n-(n-1)}+\sum_{k=0}^{n-2}\binom nk x_0^kh^{n-k}.
+\]
+Nell'ultima somma l'esponente di $h$ è $n-k\ge2$, quindi si può raccogliere $h^2$:
+\[
+  (x_0+h)^n=x_0^n+nx_0^{n-1}h+h^2\underbrace{\left[\sum_{k=0}^{n-2}\binom nk x_0^kh^{n-k-2}\right]}_{G(h)}
+\]
+(per $n=1$ la somma è vuota e $G(h)=0$). Allora
+\[
+  \frac{(x_0+h)^n-x_0^n}{h}=\frac{x_0^n+nx_0^{n-1}h+h^2G(h)-x_0^n}{h}=\frac{nx_0^{n-1}h+h^2G(h)}{h}=\boxed{nx_0^{n-1}+h\,G(h)} .
+\]
+$G(h)$ è un polinomio in $h$, quindi $G(h)\to G(0)\in\R$ per $h\to0$, e $h\,G(h)\to0\cdot G(0)=0$. Quindi
+\[
+  \lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=nx_0^{n-1}\in\R
+  \ \Rightarrow\ f\text{ è derivabile in }x_0\text{ e }f'(x_0)=n\,x_0^{n-1}.
+\]
+Per esempio, con $n=2$: $(x_0+h)^2-x_0^2=2x_0h+h^2$, il rapporto incrementale è $2x_0+h\to2x_0$.
+
+\lab{Teorema}
+$f(x)=x^n$, $n\ge1$, è derivabile \textbf{ovunque} e
+\[
+  \boxed{f'(x)=n\,x^{n-1}}\qquad\forall x\in\R .
+\]

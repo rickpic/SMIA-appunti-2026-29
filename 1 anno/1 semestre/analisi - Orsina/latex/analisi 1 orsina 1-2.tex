@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{cancel}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.4cm,hmargin=2.25cm}
+\setlength{\emergencystretch}{8em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex}
+\setcounter{tocdepth}{2}
+
+% --- comandi della 1a parte ---
+\newcommand{\h}[1]{\par\medskip{\color{red!65!black}\bfseries #1}\par\smallskip}
+\newcommand{\blu}[1]{{\color{blue!60!black}#1}}
+\newtcolorbox{riq}{enhanced,breakable,colback=white,colframe=black,boxrule=0.6pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newcommand{\limn}{\lim_{n\to+\infty}}
+\newcommand{\limk}{\lim_{k\to+\infty}}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible}
+% titoli della prima parte: con voce nell'indice (\hv), senza (\hn), solo voce (\tocv)
+\newcommand{\hv}[2]{\par\medskip\phantomsection\addcontentsline{toc}{subsection}{#1}{\color{red!65!black}\bfseries #2}\par\smallskip}
+\newcommand{\hn}[1]{\par\medskip{\color{red!65!black}\bfseries #1}\par\smallskip}
+\newcommand{\tocv}[1]{\phantomsection\addcontentsline{toc}{subsection}{#1}}
+
+
+% --- comandi della 2a parte ---
+\definecolor{rosso}{rgb}{0.70,0.08,0.08}
+\newcommand{\lab}[1]{\par\medskip{\color{rosso}\bfseries #1}\par\nopagebreak\smallskip}
+\newcommand{\gr}[1]{{\normalfont\small #1}}
+\newcommand{\voce}[1]{}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\contentsname}{Indice}
+
+\newcommand{\corso}{Analisi I \textperiodcentered{} Orsina}
+\input{intestazione}
+\renewcommand{\subsectionmark}[1]{\InsertMark{argomento}{#1}}% a destra: il sottoargomento corrente
+
+\title{Analisi I (Orsina)\\[0.5ex]\large 1\textsuperscript{a} e 2\textsuperscript{a} parte}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}\small
+Trascrizione degli appunti e delle lezioni, con gli errori già corretti nel testo.
+\end{center}
+\tableofcontents
+
+%====================================================================
+\clearpage
+\part*{Prima parte}
+\addcontentsline{toc}{part}{Prima parte}
+\markboth{Prima parte}{}
+{\small Le parti che negli appunti erano evidenziate sono in \textbf{grassetto}.}
+
+\IfFileExists{parte1_indice/p01.tex}{\input{parte1_indice/p01}}{}
+\IfFileExists{parte1_indice/p02.tex}{\input{parte1_indice/p02}}{}
+\IfFileExists{parte1_indice/p03.tex}{\input{parte1_indice/p03}}{}
+\IfFileExists{parte1_indice/p04.tex}{\input{parte1_indice/p04}}{}
+\IfFileExists{parte1_indice/p05.tex}{\input{parte1_indice/p05}}{}
+\IfFileExists{parte1_indice/p06.tex}{\input{parte1_indice/p06}}{}
+\IfFileExists{parte1_indice/p07.tex}{\input{parte1_indice/p07}}{}
+\IfFileExists{parte1_indice/p08.tex}{\input{parte1_indice/p08}}{}
+\IfFileExists{parte1_indice/p09.tex}{\input{parte1_indice/p09}}{}
+\IfFileExists{parte1_indice/p10.tex}{\input{parte1_indice/p10}}{}
+\IfFileExists{parte1_indice/p11.tex}{\input{parte1_indice/p11}}{}
+\IfFileExists{parte1_indice/p12.tex}{\input{parte1_indice/p12}}{}
+\IfFileExists{parte1_indice/p13.tex}{\input{parte1_indice/p13}}{}
+\IfFileExists{parte1_indice/p14.tex}{\input{parte1_indice/p14}}{}
+\IfFileExists{parte1_indice/p15.tex}{\input{parte1_indice/p15}}{}
+\IfFileExists{parte1_indice/p16.tex}{\input{parte1_indice/p16}}{}
+
+%====================================================================
+\clearpage
+\part*{Seconda parte}
+\addcontentsline{toc}{part}{Seconda parte}
+\markboth{Seconda parte}{}
+{\small Limiti di funzioni, funzioni continue, derivate, formula di Taylor, integrale di Riemann, teorema fondamentale, primitive,
+sostituzione e per parti, integrali impropri.}
+
+\input{analisi_lezioni/l1}
+\input{analisi_lezioni/l2}
+\input{analisi_lezioni/l3}
+\input{analisi_lezioni/l4}
+\input{analisi_lezioni/l5}
+\input{analisi_lezioni/l6}
+\input{analisi_lezioni/l7}
+\input{analisi_lezioni/l8}
+\input{analisi_lezioni/l9}
+\input{analisi_lezioni/l10}
+\input{analisi_lezioni/l11}
+\input{analisi_lezioni/l12}
+\input{analisi_lezioni/l13}
+\input{analisi_lezioni/l14}
+\input{analisi_lezioni/l15}
+\end{document}

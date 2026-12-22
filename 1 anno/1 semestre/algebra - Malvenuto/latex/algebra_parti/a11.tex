@@ -1,0 +1,225 @@
+\pg{61}
+\begin{enumerate}[nosep]
+  \item L'insieme $\mathrm{Sol}\subseteq\Z_n$ contiene una o più classi resto\quad $\to$ progressione aritmetica
+  \item $\mathrm{Sol}=\Z$ (tutti gli interi sono soluzioni), cioè in $\Z_n$ è $\mathrm{Sol}=\Z_n$
+  \item Incompatibile, $\mathrm{Sol}=\emptyset$
+\end{enumerate}
+
+1)\quad $6x\equiv5$ mod 7
+
+$6\ge x\ge0$ proviamo
+\begin{itemize}[nosep,label={}]
+  \item $0$:\quad $0\not\equiv5$ mod 7
+  \item $1$:\quad $6\not\equiv5$ mod 7
+  \item $2$:\quad $12\equiv5$ mod 7
+\end{itemize}
+$x_1=9\Rightarrow54\equiv5$ mod 7
+
+poiché $\{x_0=2+7k:\ k\in\Z\}\subseteq\mathrm{Sol}$ ($\hookrightarrow$ classe 2)
+
+$\bar6$ è inv.\ in $\Z_7\iff6$ è coprimo ($\MCD(6,7)=1$)
+
+Quindi $\exists\,s\in\Z$: $6\cdot s\equiv1$ mod 7
+\[
+  1=7\cdot1+6\cdot(-1)\qquad\bar1=\bar7+\bar6\cdot(\overline{-1})\qquad\bar1=\bar6\cdot(\overline{-1})
+\]
+Quindi moltiplico $ax$ e $b$ per $6$ (l'inverso è $\overline{-1}=\bar6$)
+\begin{align*}
+  \text{quindi}\quad6\cdot6x&\equiv6\cdot5\text{ mod } 7\\
+  36x&\equiv30\text{ mod } 7\\
+  1x&\equiv2\text{ mod } 7
+\end{align*}
+\[
+  \mathrm{Sol}=\{x_0:\ x_0\equiv2\text{ mod } 7\}=\{2+7k:\ k\in\Z\}
+\]
+
+\pg{62}
+$\Z_7$:\quad $6x\equiv5$ mod 7
+
+$\bar6X=\bar5$ in $\Z_7$
+
+6 è coprimo col modulo $\Rightarrow\bar6\in U(\Z_7)$ e il suo inverso è $\bar6$
+
+moltiplico per $\bar6^{-1}=\bar6$ e ottengo
+\[
+  \bar6\cdot\bar6X=\bar6\cdot\bar5\qquad\bar1X=\overline{30}\qquad X=\bar2
+\]
+$\mathrm{Sol}=\{\bar2\}\subseteq\Z_7$
+
+L'equazione è compatibile poiché $\exists$ e la soluzione è unica.
+
+In $\Z$ le soluzioni sono tutti gli interi in $\bar2$:\ \ $\{2+7h\mid h\in\Z\}\subseteq\Z$
+
+\medskip
+Se $n\mid a$ ma $n\nmid b\Rightarrow ax\equiv b$ mod $n$, in $\Z_n$: $\bar0X=\bar b\neq\bar0$
+
+quindi l'equazione è incompatibile
+
+\medskip
+\textbf{Caso particolare:}\quad $\MCD(a,n)=1\Rightarrow\bar aX=\bar b$, $\bar a$ è invertibile
+
+se $\bar c=\bar a^{-1}$ allora $X=\bar c\cdot\bar b$
+
+\pg{63}
+\voce{Quante sono le soluzioni}
+\h{Ritorniamo indietro:}
+Nel caso $ax\equiv b$ mod $n$, ({\color{red!65!black}teo.\ non dimostrato}) ha soluzione in $\Z\iff\MCD(a,n)\mid b$. Se $d=\MCD(a,n)$ allora la congruenza ha soluzioni a due a due incongrue modulo $n$ (esattamente $d$; in $\Z$ sono infinite) del tipo:
+\[
+  x_0,\quad x_0+\frac nd,\quad x_0+\frac{2n}d,\quad\ldots,\quad x_0+(d-1)\frac nd
+\]
+dove $x_0$ è una data fissata soluzione \textcircled{\small1}
+
+Se la congruenza è compatibile, per calcolare una soluzione $x_0$ si passa dalla \textcircled{\small1} alla congruenza ridotta:
+\[
+  \frac adx\equiv\frac bd\text{ mod }\Big(\frac nd\Big)\quad\textcircled{\small2}
+\]
+che ammette soluzioni $x_0$ poiché $\frac ad$ e $\frac nd$ sono coprimi in quanto ho diviso per MCD tra i due.
+\begin{eserc}
+(\textbf{da dimostrare}, in quanto $d=\MCD(a,n)$).
+\end{eserc}
+Tale $x_0$ sol \textcircled{\small2} è sol \textcircled{\small1}.
+
+\begin{spieg}
+Dimostrazioni che mancano.
+
+\textbf{$a/d$ e $n/d$ coprimi.} Per Bézout $d=sa+tn$. Dividendo per $d$: $1=s\frac ad+t\frac nd$, quindi per la Prop~1 di pag.~48 sono coprimi.
+
+\textbf{Il teorema.} ($\Rightarrow$) Se $ax_0-b=nk$, allora $b=ax_0-nk$ è combinazione di $a$ e $n$, e $d$ divide ogni combinazione: $d\mid b$.
+
+($\Leftarrow$) Se $d\mid b$, in \textcircled{\small2} il coefficiente $\frac ad$ è coprimo col modulo, quindi invertibile: \textcircled{\small2} ha una soluzione $x_0$. Moltiplicando per $d$ torna \textcircled{\small1}.
+
+\textbf{Quante sono.} Se $x_1$ è soluzione, $a(x_1-x_0)\equiv0$ mod $n$, cioè $\frac nd\mid\frac ad(x_1-x_0)$; essendo coprimi, $\frac nd\mid x_1-x_0$: $x_1=x_0+k\frac nd$. Modulo $n$ i valori diversi sono quelli con $k=0,\ldots,d-1$.
+\end{spieg}
+\textbf{Es:}\quad Trovare sol di\quad $3x\equiv9$ mod $6\to3x\equiv3$ mod 6
+
+$\MCD(3,6)\mid b$. Poiché $\MCD(3,6)=3\mid9\equiv3$, allora la congruenza è compatibile: ci saranno 3 soluzioni a 2 a 2 incongrue. Devo avere una soluzione particolare. Per calcolarla, divido tutto per $d$.
+\[
+  x\equiv3\text{ (mod 2)}\quad\text{è equivalente a}\quad x\equiv1\text{ (mod 2)}
+\]
+Quindi l'insieme delle soluzioni sono tutti e soli gli interi della forma $\{\ldots,-3,-1,1,3,5,7,\ldots\}$. Ora devo trovare le coppie incongrue.
+
+Scelgo $x_0=1$. Le soluzioni a due a due incongrue della 1 sono della forma
+\[
+  x_0,\ x_0+1\cdot\frac nd,\ x_0+2\frac nd\ \Rightarrow\ 1,\ 1+2,\ 1+4\ \Rightarrow\ \{1,3,5\}
+\]
+
+
+\pg{64}
+\h{Risolvere e dire quante sono le soluzioni della cong:}
+\[
+  5x\equiv-25\text{ mod }(5)
+\]
+\textbullet\ Vale $\forall x\in\Z$.\quad $\mathrm{Sol}=\Z=\{-3,-2,-1,0,1\ldots\}$
+
+Le soluzioni a 2 a 2 incongrue sono\quad $\{0,1,2,3,4\}$
+
+Se scrivo $\Z_5\Rightarrow$ congruenza $5x\equiv-25$ mod $5\Rightarrow[0]_5,[1]_5,[2]_5,[3]_5,[4]_5$
+
+\section{Piccolo teorema di Fermat e Eulero--Fermat}
+\voce{L'uguaglianza sbagliata}
+\h{Proposizione (l'uguaglianza sbagliata):}
+Se $p$ è primo, allora $(x+y)^p\equiv(x^p+y^p)$ (mod $p$) $\Rightarrow$ solo se coincide
+\[
+  (\bar x+\bar y)^p=\bar x^p+\bar y^p
+\]
+\h{Dim:}
+\[
+  (x+y)^p=\sum_{i=0}^p\binom pix^{p-i}y^{i}\qquad\text{Dove}\quad\binom pi=\frac{p!}{i!(p-i)!}
+\]
+Gli unici coefficienti non divisibili per $p$ sono quelli con $i=0$ e $i=p$ (entrambi valgono 1).
+
+es.\quad $\underbrace{\binom p0}_1x^py^0+\binom p1x^{p-1}y\ldots+\underbrace{\binom pp}_1y^p$
+\[
+  x^p+\sum_{i=1}^{p-1}\binom pix^{p-i}y^i+y^p\qquad\hookrightarrow\text{ voglio che questo (la somma) sia }\equiv_p0
+\]
+Dimostro che nella sommatoria, ognuno dei coeff.\ $\equiv0$.
+
+Se $p$ è primo e $p>i>0$, allora $p\mid\binom pi$
+
+Infatti
+\[
+  \binom pi=\frac{p!}{i!(p-i)!}=\frac{p(p-1)!}{i!(p-i)!}=\frac{p(p-1)(p-\ldots)\cancel{(p-i)!}}{i!\cancel{(p-i)!}}
+\]
+\[
+  \Rightarrow\ \frac{\boldsymbol{p(p-1)\cdots(p-i+1)}}{\boldsymbol{i!}}\ \to\ \ell\in\N
+\]
+Se $p$ è primo e $i<p$, allora $i!=1\cdot2\cdots i$ ha tutti i fattori $<p$, quindi $p\nmid i!$: non posso cancellare $p$.
+
+\pg{65}
+$p\cdot\ell$ con $\ell\in\N$
+\[
+  \binom pi\equiv0\text{ mod } p\quad\text{per } 1\le i\le p-1
+\]
+Può essere vero solo se $p$ è primo ($\binom42=6\not\equiv0$ mod 4).
+
+\voce{Piccolo teorema di Fermat}
+\h{Teorema (Piccolo teorema di Fermat)}
+$\forall a\in\Z$ e $\forall p$ (primo), $a^p\equiv a$ mod $p$
+
+\h{Dim:}
+per $a\ge0$:\quad $\forall a\in\N$, $a^p\equiv a$ mod $p$
+
+Per induzione su $a$:
+
+$a=0$:\quad $0^p\equiv0$ mod $p$? sì
+
+$(a+1)^p\equiv(a+1)$ mod $p$?
+
+Per ipotesi induttiva $a^p\equiv a$ mod $p$. Poiché\quad $(a+1)^p\equiv a^p+1^p$ mod $p$
+\begin{align*}
+  (a+1)^p&\equiv a^p+1\text{ mod } p\\
+  &\equiv a+1\text{ mod } p
+\end{align*}
+
+$a<0$?
+
+Se $a<0$: $-a>0$, quindi vale il passo 1:\quad $(-a)^p\equiv-a$ mod $p$
+\[
+  \begin{cases}
+    p\text{ dispari: } (-a)^p=(-1)^pa^p=-a^p\equiv-a\ \Rightarrow\ a^p\equiv a\text{ mod } p\\
+    p=2\text{ (unico primo pari): } (-a)^p=(-1)^pa^p=a^p\equiv-a\equiv a\text{ mod } p
+  \end{cases}
+\]
+\[
+  (-a)^2\equiv-a\text{ mod } 2\iff a^2\equiv-a\text{ mod } 2\equiv a\text{ mod } 2\qquad(\text{poiché }-1\equiv1\text{ mod } 2)
+\]
+
+
+\pg{66}
+\h{Corollario:}
+Se $p\nmid a$, $\MCD(a,p)=1$, $a^{p-1}\equiv1$ mod $p$
+
+\textbf{Dim:}
+
+So che $a^p\equiv a$ mod $p$ per P.T.F. Inoltre $\bar a\in\Z_p$ è invertibile. Posso quindi cancellare dal P.T.F. la $a$, ottenendo $a^{p-1}\equiv1$ mod $p$: è un caso particolare di Eulero--Fermat: se $\MCD(a,n)=1\Rightarrow a^{\varphi(n)}\equiv1$ mod $n$. Dove $\varphi(n)$ è la funzione di Eulero.
+
+\h{Prop:}
+Se $p$ è primo, $p$ ed $a$ sono coprimi $\iff p\nmid a\Rightarrow a^{p-1}\equiv1$ mod $p$
+
+\voce{Teorema di Eulero--Fermat e RSA}
+\h{Teorema di Eulero--Fermat:}
+Sia $n\ge1$ e sia $a\in\Z$, coprimo ad $n$. Allora $a^{\varphi(n)}\equiv1$ mod $n$ con $\varphi(n)$ funzione di Eulero. Se taglio dei fattori molto grandi, allora i calcoli si abbassano a molto.
+
+RSA $\to$ Rivest Shamir Adleman $\Rightarrow$ sistema crittografico basato sulle classi resto e sul teorema Eulero--Fermat.
+\begin{spieg}
+La dimostrazione di Eulero--Fermat negli appunti non c'è. Siano $\bar u_1,\ldots,\bar u_k$ gli elementi di $U(\Z_n)$, con $k=\varphi(n)$. Se $\bar a\in U(\Z_n)$, moltiplicare per $\bar a$ li permuta (è iniettivo perché $\bar a$ si può cancellare, e il prodotto di invertibili è invertibile). Quindi
+$\prod_i(\bar a\bar u_i)=\prod_i\bar u_i$, cioè $\bar a^{k}\prod_i\bar u_i=\prod_i\bar u_i$; cancellando il prodotto (invertibile) resta $\bar a^{\varphi(n)}=\bar1$.
+
+``Tagliare i fattori'': per calcolare $a^N$ mod $n$ si può togliere dall'esponente ogni multiplo di $\varphi(n)$. Es.\ $\varphi(7)=6$, quindi $3^{100}=3^{96}\cdot3^4\equiv3^4=81\equiv4$ mod 7.
+\end{spieg}
+\voce{Calcolo di $\varphi$ sulle potenze di primi}
+\h{Funzione di Eulero.}
+$\varphi(n)=\mathrm{card}\{h\in\N:\ 1\le h\le n\ \text{e}\ \MCD(h,n)=1\}$. È il numero dei naturali tra 1 e $n-1$ (se $n>1$), coprimi con $n$.
+
+$\to$ Se $p$ è primo, allora $\varphi(p)=p-1$.
+
+Se $p$ è primo ed $s\ge1$, allora $\varphi(p^s)=p^s-p^{s-1}$. Quindi se devo calcolare
+\[
+  \varphi(8)=\varphi(2^3)=2^3-2^2\ \Rightarrow\ 2^2\text{ multipli di 2, sono tutti e soli i numeri con un fattore di 2.}
+\]
+\[
+  \varphi(32)=\varphi(2^5)=2^5-2^4=32-16=16
+\]
+\begin{spieg}
+Perché: fra $1$ e $p^s$ i numeri non coprimi con $p^s$ sono i multipli di $p$: $p,2p,\ldots,p^{s-1}\cdot p$, cioè $p^{s-1}$ numeri. Togliendoli dal totale $p^s$ si ha la formula.
+\end{spieg}

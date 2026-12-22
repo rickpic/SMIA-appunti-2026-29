@@ -1,0 +1,588 @@
+%=====================================================  pp. 79--92 (appunti aggiunti)
+\pg{79}
+\section{Equazioni diofantee}
+\voce{Equazioni diofantee e terne pitagoriche}
+\h{Equazioni diofantee:}
+Si ha un'equazione diofantea se i suoi coefficienti $\in\Z$ e le sue soluzioni sono cercate su $\Z$. Sono polinomiali
+\[
+  3x=4,\ x\in\Z\qquad\mathrm{Sol}=\emptyset
+\]
+Oppure $x^2+y^2=z^2$,\quad $(x,y,z)\in\Z^3$.\quad I risultati sono le terne pitagoriche.
+\[
+  p(x_1,x_2,\ldots,x_k)=0\qquad\text{con}\quad X_0=(y_1,y_2,\ldots,y_k)\in\underbrace{\Z\times\cdots\times\Z}_{k\text{ volte}}\quad\text{tale che}\quad p(y_1,\ldots,y_k)=0
+\]
+La terna $(0,0,0)$ è sempre soluzione; se $(x,y,z)$ è soluzione lo sono anche $(-x,y,z)$, $(x,-y,z)$, $(x,y,-z)$ e $(kx,ky,kz)$ per ogni $k\in\Z$.
+
+\lab{Teorema:}
+Ci sono infinite terne pitagoriche con $\MCD(x_0,y_0,z_0)=1$ nell'equazione $x_0^2+y_0^2=z_0^2$. Quelle con $\MCD(x,y,z)=1$ sono irriducibili (primitive): ad esempio $(3,4,5)$, $(5,12,13)$, $(8,15,17)$. Tutte le altre si ottengono moltiplicando una primitiva per un intero: $(6,8,10)=2\cdot(3,4,5)$.
+
+\begin{spieg}
+Dimostrazione (aggiunta, negli appunti non c'è). Per ogni $m\ge2$ pari si prenda
+\[
+  x=m^2-1,\qquad y=2m,\qquad z=m^2+1 .
+\]
+Allora $x^2+y^2=m^4-2m^2+1+4m^2=m^4+2m^2+1=(m^2+1)^2=z^2$, quindi è una terna pitagorica. È primitiva: se $d$ divide $x$ e $z$, divide
+$z-x=2$; ma $z=m^2+1$ è dispari ($m$ è pari), quindi $d=1$, e a maggior ragione $\MCD(x,y,z)=1$. Al variare di $m=2,4,6,\ldots$ i valori di $z$ sono tutti
+diversi, quindi le terne primitive sono infinite ($m=2$ dà $(3,4,5)$, $m=4$ dà $(15,8,17)$).
+\end{spieg}
+
+\lab{Corollario:}
+Esistono infinite soluzioni per $x^2+y^2=z^2$.
+
+Se cerco per $\boldsymbol{x^3+y^3=z^3}$ non ne trovo.\quad $\to$ {\color{red!65!black}Fermat}
+
+$\forall n\ge3$\quad $x^n+y^n=z^n$ non ammette soluzioni $x_0,y_0,z_0$ con tutte e tre $>0$ e $\in\Z$.
+
+\voce{Diofantee di primo grado: quando hanno soluzione}
+\h{Equazione diofantea:}
+$ax+by=c$\quad con $a,b,c\in\Z$.\quad Si cercano $x$ e $y$: $x_0$ e $y_0\in\Z$.
+
+\pg{80}
+\lab{Teorema:}
+Condizione necessaria e sufficiente affinché l'equazione diofantea $ax+by=c$ ammetta soluzioni è che $\MCD(a,b)=d$: $d\mid c$.
+
+\lab{Dim ($\Rightarrow$):}
+
+$ax+by=c$ ha una soluzione allora $\MCD(a,b)=d\mid c$: infatti se $a$ e $b$ hanno un divisore comune, sia esso $t$, e se $(x_0,y_0)$ è una soluzione allora
+$ax_0+by_0=c$. Inoltre se $t\mid a$ e $t\mid b$. Allora $a=th$, $b=tk$ e
+\[
+  c=ax_0+by_0\ \Rightarrow\ c=thx_0+tky_0\ \Rightarrow\ c=t(hx_0+ky_0)\ \Rightarrow
+\]
+$c$ è multiplo di $t$. Quindi $t\mid c$; in particolare, con $t=d=\MCD(a,b)$, $d\mid c$.
+
+\lab{Dim ($\Leftarrow$):}
+
+Esiste almeno una soluzione. Sia $d=\MCD(a,b)$. Inoltre sappiamo che per ipotesi $d\mid c$. Scrivo l'identità di Bézout per l'MCD: esistono
+$x',y'\in\Z$: $d=ax'+by'$. Usando $d\mid c$, $d\mid a$, $d\mid b$ posso scrivere $c=dq$ con $q\in\Z$.
+Moltiplico\quad $ax'+by'=d$ per $q\Rightarrow qax'+qby'=dq$
+\[
+  \Rightarrow q(ax'+by')=c
+\]
+\begin{spieg}
+Conclusione che manca: $a(qx')+b(qy')=c$, quindi $(x_0,y_0)=(qx',qy')$ è una soluzione intera.
+
+\textbf{Tutte le soluzioni.} Se $(x_0,y_0)$ è una soluzione, tutte le soluzioni sono
+\[
+  x=x_0+k\,\frac bd,\qquad y=y_0-k\,\frac ad,\qquad k\in\Z .
+\]
+Infatti queste lo sono ($a\frac bd k-b\frac ad k=0$); e se $(x,y)$ è un'altra soluzione, $a(x-x_0)=-b(y-y_0)$; dividendo per $d$, $\frac ad(x-x_0)=-\frac bd(y-y_0)$ con $\frac ad,\frac bd$
+coprimi, quindi $\frac bd\mid x-x_0$.
+
+\emph{Esempio}: $375x+123y=6$. $\MCD=3$, e $3=375\cdot(-20)+123\cdot61$; moltiplicando per 2: $(x_0,y_0)=(-40,122)$; tutte: $x=-40+41k$, $y=122-125k$.
+\end{spieg}
+
+\pg{81}
+\section{Strutture algebriche: semigruppi, monoidi, gruppi}
+\voce{Semigruppi}
+\h{Le strutture algebriche:}
+$\bullet$ semigruppi\qquad $\bullet$ monoidi\qquad $\bullet$ gruppi\qquad $\bullet$ anelli\qquad $\bullet$ campi\qquad $\bullet$ spazi vettoriali
+\h{Semigruppi:}
+\lab{Def:}
+Un semigruppo è una coppia $(S,*)$ dove $S$ è un insieme non vuoto e $*$ è un'operazione binaria su $S$, cioè un'applicazione
+$*:S\times S\to S$, $(s_1,s_2)\mapsto s_1*s_2$, tale che l'operazione sia \textbf{associativa}.\quad $\to$ unico assioma
+
+Ciò significa che $\forall s,t,u\in S$,\quad $s*(t*u)=(s*t)*u$
+
+\lab{Osservazione:}
+Se è associativa, posso levare le parentesi. Allora: $s*(t*u)=(s*t)*u=stu$.
+
+\lab{Oss:}
+Non tutte le operazioni sui reali sono associative. La sottrazione sui reali non lo è: $(a-b)-c\neq a-(b-c)$.
+
+\voce{Monoidi}
+\lab{Def:}
+Un monoide è una struttura $(M,*)$ dove $M$ è un insieme non vuoto, $*$ è un'operazione binaria su $M$:\ $*:M\times M\to M$,
+$(h,k)\mapsto h*k$. È associativa ed esiste un elemento speciale, neutro, ``$e_M$'' oppure ``$1_M$'' oppure ``$0_M$''. Ciò è tale che $h*e=e*h=h$ $\forall h\in M$.
+
+\pg{82}
+\textbf{Es 8:} $(n\Z,+)$ è un monoide?
+
+dove $n\Z=\{nh:\ h\in\Z\}$ è l'insieme dei multipli di $n$, $n$ fissato. Inoltre, lo $0$ è l'elemento neutro. $0\in n\Z$ è l'elemento neutro del monoide.
+
+Quindi $(n\Z,+)$ è un monoide (anzi un gruppo: l'opposto di $nh$ è $n(-h)\in n\Z$). Invece $(n\Z,\cdot)$, per $n\ge2$, è un semigruppo ma non un monoide: il neutro del prodotto sarebbe $1$, che non è multiplo di $n$.
+
+\voce{Il monoide delle parole}
+\lab{Def. Monoide delle parole:}
+
+Sia dato un insieme finito $A$: gli elementi di $A$ sono lettere.
+\[
+  A^2=A\times A\ \text{con}\ (x,y)\in A^2\ \Rightarrow\ \{xy:\ x,y\in A\}
+\]
+$A^n=\underbrace{A\times A\cdots A}_{n\text{ volte}}$ = parole lunghe $n$ su alfabeto $A$. La parola vuota è un simbolo privo di lettere ($\varepsilon$, lunga 0).
+
+Se considero l'insieme\quad $A^*:=\bigcup_{n\ge0}A^n=\{w=a_1\ldots a_n:\ n\in\N,\ a_i\in A\}$
+
+Definiamo un'operazione detta concatenazione ``tra parole'':
+\[
+  A^*\times A^*\to A^*,\qquad(w,u)\longmapsto wu\quad\text{la concatenazione di }w\text{ e di }u.
+\]
+Se entrambe le parole non sono la parola vuota, allora: se $u=\varepsilon$ allora $w\varepsilon=w$. Se $w$ è la parola vuota, $w\cdot u=\varepsilon\cdot u=u$. Se entrambe
+sono diverse dalla parola vuota ($w=a_1\ldots a_n$, $n\ge1$ e se $u=b_1\ldots b_m$ ed $m\ge1$), allora $wu=a_1\ldots a_nb_1\ldots b_m$. Questo prodotto non è commutativo.
+
+Verifichiamo che il prodotto di concatenazione è associativo. Se $(w\cdot u)\cdot v=(a_1\ldots a_n\,b_1\ldots b_m)\cdot v\Rightarrow$ se $v=c_1\ldots c_h$:
+\[
+  =a_1\ldots a_n\,b_1\ldots b_m\,c_1\ldots c_h .
+\]
+Per come è definito, dalla definizione segue che $(A^*,\cdot)$ è un monoide.
+\begin{spieg}
+La prima frase va letta: ``se una delle due parole è la parola vuota''. Riassunto: l'associatività vale perché in entrambi gli ordini si ottiene la stessa parola
+$a_1\ldots a_nb_1\ldots b_mc_1\ldots c_h$; il neutro è $\varepsilon$. Nessuna parola diversa da $\varepsilon$ è invertibile: concatenando la lunghezza non può diminuire.
+\end{spieg}
+
+\pg{83}
+\voce{Operazioni commutative e associatività}
+\lab{Def.}
+Un'operazione si dice commutativa $\forall a,b\in S$: $a*b=b*a$. Si dice che il semigruppo è commutativo o abeliano.
+
+$\to$ Il monoide delle parole non è abeliano (se l'alfabeto ha almeno due lettere: $ab\neq ba$).
+\h{Operazione associativa:}
+Se un'operazione è associativa $(A,\cdot)$ allora in un'espressione posso levare le parentesi.
+
+Se per esempio ho\quad $((a\cdot(b\cdot c)\cdot d)\cdot(f\cdot e))$
+\begin{center}
+\begin{tikzpicture}[scale=0.55,every node/.style={font=\small}]
+  \draw (0,0) -- (-1.5,-1.5) -- (-3,-3) node[left] {$a$};
+  \draw (-1.5,-1.5) -- (-0.5,-2.5);
+  \draw (-1,-1) -- (0,-2) node[right] {$d$};
+  \draw (-2.25,-2.25) -- (-1.25,-3.25);
+  \draw (-1.25,-3.25) -- (-2,-4) node[left] {$b$};
+  \draw (-1.25,-3.25) -- (-0.5,-4) node[right] {$c$};
+  \draw (0,0) -- (1.5,-1.5);
+  \draw (1.5,-1.5) -- (2.5,-0.5) node[right] {$e$};
+  \draw (1.5,-1.5) -- (2.5,-2.5) node[right] {$f$};
+\end{tikzpicture}
+\qquad\raisebox{1.5cm}{\parbox{6cm}{Poiché è associativa, posso ignorare l'albero e $((a(bc)d)(fe))=abcdfe$ (l'ordine delle lettere resta lo stesso: per riordinarle servirebbe la commutatività)}}
+\end{center}
+
+$\to$ Se un prodotto $\cdot$ su $S$ è associativo, allora posso definire la potenza ennesima di $a$ con $a\in S$, con $n\ge1$:
+\[
+  a^n=a\quad\text{se } n=1,\qquad a^{n+1}=a^n\cdot a
+\]
+
+\voce{Gruppi}
+\lab{Def.}
+$(G,*)$
+
+Un gruppo è un insieme non vuoto $G$ munito di un'operazione binaria che verifica le seguenti proprietà:
+\begin{itemize}[nosep]
+  \item operazione è associativa: $\forall a,b,c\in G$, $a\cdot(b\cdot c)=(a\cdot b)\cdot c=abc$
+  \item $\exists$ elemento neutro tale che $\forall a\in G$, $e*a=a*e=a$
+  \item $\forall a\in G\ \exists\,a'\in G$: $a\cdot a'=a'\cdot a=e$. Ogni elemento del gruppo ha un
+\end{itemize}
+
+\pg{84}
+inverso rispetto al prodotto ($*$). Se l'operazione è commutativa, il gruppo si dice \textbf{abeliano} (o commutativo).
+
+$\to$ Per indicare l'inverso mo\-ltiplicativo di $a\in G$ si usa $a^{-1}$.
+
+$\to$ Se l'operazione è denotata con ``$+$'' l'inverso rispetto a ``$+$'' si chiama l'opposto. Con $b\in G$ e ho $(G,+)$ $\exists\,b'\in G$ con $b+b'=$ el.\ neutro:
+$b'=-b$.
+
+\voce{Unicità del neutro e dell'inverso}
+In un gruppo $(G,\cdot)$ $\to$ esiste l'elemento neutro $e_G$ e è unico.
+
+\lab{Dim:}
+Supponiamo che esiste $u\neq e_G$ con $u\in G$ e $u$ = elemento neutro.
+
+Quindi $\forall g\in G$ si ha $u\cdot g=g\cdot u=g$. Inoltre $e_G$ è elemento neutro, cioè $\forall g\in G$, $e\cdot g=g\cdot e=g$. L'uguaglianza vale anche nel caso
+$g=e$. Faccio lo stesso in 2, usando il fatto che $e_G$ è l'elemento neutro $\to$ l'uguaglianza vale per $g=u$. Si ha che $e\cdot u=u\cdot e=u$. Ma allora
+$u\cdot e=e\cdot u=e=u$.
+\begin{spieg}
+In breve: $u=u\cdot e$ (perché $e$ è neutro) e $u\cdot e=e$ (perché $u$ è neutro), quindi $u=e$: contro l'ipotesi $u\neq e$. Nota che questa dimostrazione
+non usa gli inversi: il neutro è unico già in ogni monoide.
+\end{spieg}
+
+\lab{Teorema sull'inverso:}
+
+Un elemento non può avere due inversi diversi. L'inverso di $g$ è unico.
+
+\lab{Dim:}
+Per ipotesi $g'\cdot g=g\cdot g'=e$. Se $\exists\,g_1\neq g'$ con $g_1$ inverso, allora vale che $g_1g=gg_1=e$. Voglio mostrare che $g'=g_1$
+\[
+  g'=g'\cdot e=g'(g\cdot g_1)=(g'\cdot g)g_1=eg_1=g_1\qquad(\hookrightarrow g'\text{ inverso di }g)
+\]
+
+\pg{85}
+\voce{Inverso del prodotto}
+\h{Come fare l'inverso del prodotto:}
+Sempre in un gruppo: $\forall a,b\in G$, con $G$ gruppo si ha $(a\cdot b)^{-1}=b^{-1}\cdot a^{-1}$, con l'inverso dei prodotti, il prodotto degli inversi in ordine inverso.
+
+\lab{Dim:}
+\[
+  (a\cdot b)(b^{-1}\cdot a^{-1})\overset{\text{assoc.}}{=}a\cdot(b\cdot b^{-1})\cdot a^{-1}=a\cdot e\cdot a^{-1}=a\cdot a^{-1}=e .
+\]
+Poiché $a^{-1}$ è inverso di $a$, quello è l'elemento neutro $e$.
+Allo stesso modo $(b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=e$. Quindi
+\[
+  (b^{-1}\cdot a^{-1})=(ab)^{-1}
+\]
+L'opposto di $a=-a$ per le somme.
+
+\voce{Esempi di gruppi: $\Z_n$, $U(\Z_n)$}
+\begin{itemize}[label=$\ast$,nosep]
+  \item $(\Z_n,+)$ è un gruppo con il neutro.
+  \begin{itemize}[nosep,label=--]
+    \item $[0]_n=\overline0=n\Z=\{nh:\ h\in\Z\}$
+    \item opposto: $-[a]_n=[-a]_n\Rightarrow[-a]_n=[n-a]_n$
+  \end{itemize}
+  \item $(\Z,\Q,\R,(+))$ sono tutti gruppi abeliani
+  \item $(\Z,\cdot)$ non è un gruppo ma $(\{-1,1\},\cdot)$ lo è
+  \item $(\Q,\cdot)$ non è un gruppo ma $(\Q^*,\cdot)$
+  \item ($\Z^*$ non è un gruppo per $(\Z^*,\cdot)$)
+  \item $(\Z_n^*,\cdot)$ è un gruppo se e solo se $n$ è primo. Poiché $|U(\Z_n)|=\varphi(n)=n-1$ e $U(\Z_n)=\Z_n\setminus\{0\}$.
+\end{itemize}
+Se $n$ non è primo ci sono classi $[a]$ con $\MCD(a,n)\neq1$.
+\begin{spieg}
+In dettaglio: se $n=hk$ con $1<h,k<n$, allora $\overline h,\overline k\in\Z_n^*$ ma $\overline h\cdot\overline k=\overline0\notin\Z_n^*$: non è nemmeno chiuso. Se $n$ è primo, ogni
+$1\le a\le n-1$ è coprimo con $n$, quindi $\Z_n^*=U(\Z_n)$, che è un gruppo.
+\end{spieg}
+$U(\Z_n)$ è un gruppo? Lo è poiché:
+\begin{itemize}[nosep]
+  \item il prodotto delle classi resto è associativo
+  \item esiste l'elemento neutro: $[1]_n$ poiché $[1]_n\cdot[a]_n=[a\cdot1]_n=[a]$
+  \item se $[a]_n\in U(\Z_n)$, $\exists\,[a]_n^{-1}$ perché $\MCD(a,n)=1$
+\end{itemize}
+
+\pg{86}
+Se $\overline a$ e $\overline b\in U(\Z_n)$: $\overline{ab}\in U(\Z_n)$
+\[
+  \cdot\,:U(\Z_n)\times U(\Z_n)\to U(\Z_n)
+\]
+se $\MCD(a,n)=1$, $\MCD(b,n)=1\Rightarrow\MCD(ab,n)=1$
+
+\section{Il gruppo simmetrico $S_n$ e le permutazioni}
+\voce{Il gruppo simmetrico}
+\h{Gruppo simmetrico:}
+$(S_n,\circ)$ è un gruppo:
+\begin{itemize}[label=$\ast$,nosep]
+  \item c'è l'elemento neutro (funzione identità)
+  \item operazione associativa è una composizione funzionale. Questa è associativa, tale che $(\sigma\circ\tau)\circ\rho$ e $\sigma\circ(\tau\circ\rho)$ sono la stessa cosa
+  \item data la permutazione $\sigma=\begin{pmatrix}1&2&\ldots&n\\ \sigma(1)&\sigma(2)&\ldots&\sigma(n)\end{pmatrix}$ $\exists\,\sigma^{-1}$
+\end{itemize}
+\[
+  \sigma:[n]\to[n],\ \ 1\mapsto\sigma(1),\ \ldots,\ n\mapsto\sigma(n)
+\]
+\[
+  {\color{blue!60!black}\sigma^{-1}:[n]\to[n],\ \ \sigma(1)\mapsto\sigma^{-1}(\sigma(1))=1,\ \ldots,\ \sigma(n)\mapsto\sigma^{-1}(\sigma(n))=n}
+\]
+\[
+  {\color{blue!60!black}\sigma^{-1}=\begin{pmatrix}\sigma(1)&\sigma(2)&\ldots&\sigma(n)\\1&2&\ldots&n\end{pmatrix}}
+\]
+\begin{spieg}
+Cioè: per l'inversa si scambiano le due righe (e poi, se si vuole, si riordinano le colonne in modo che la prima riga sia $1,2,\ldots,n$).
+Es.: $\sigma=\begin{pmatrix}1&2&3\\2&3&1\end{pmatrix}\Rightarrow\sigma^{-1}=\begin{pmatrix}2&3&1\\1&2&3\end{pmatrix}=\begin{pmatrix}1&2&3\\3&1&2\end{pmatrix}$.
+\end{spieg}
+
+\voce{Composizione di permutazioni}
+\textbf{Esempi di permutazioni:}
+\[
+  \underbrace{\begin{pmatrix}1&2&3&4&5&6\\3&1&4&5&2&6\end{pmatrix}}_{\sigma}\circ\underbrace{\begin{pmatrix}1&2&3&4&5&6\\5&1&2&4&3&6\end{pmatrix}}_{\tau}
+\]
+Composizione di $\sigma\circ\tau\to[n]\to[n]$,\quad $x\longmapsto(\sigma\circ\tau)(x)=\sigma(\tau(x))$ $\forall x\in[n]$\quad
+({\color{gray}vado tra $\tau$ e $\sigma$}: prima $\tau$, poi $\sigma$)
+\[
+  \sigma\circ\tau=\begin{pmatrix}1&2&3&4&5&6\\2&3&1&5&4&6\end{pmatrix}\qquad\qquad\sigma\circ\sigma^{-1}\ \text{è la funzione identità}
+\]
+(Nell'altro ordine $\tau\circ\sigma=\begin{pmatrix}1&2&3&4&5&6\\2&5&4&3&1&6\end{pmatrix}$: diverso, la composizione non è commutativa.)
+
+\pg{87}
+\voce{$S_1$, $S_2$, $S_3$}
+Per $n=1$\quad $S_1=\{\mathrm{id}\}=\left\{\begin{pmatrix}1\\1\end{pmatrix}\right\}$ (abeliano).\qquad
+\begin{tabular}{c|c}$\circ$ & $\binom11$\\\hline$\binom11$&$\binom11$\end{tabular}
+
+Tutti i gruppi con un solo elemento sono isomorfi: hanno la stessa forma (la stessa tavola).
+
+$n=2$\quad $S_2=\left\{\begin{pmatrix}1&2\\1&2\end{pmatrix},\begin{pmatrix}1&2\\2&1\end{pmatrix}\right\}$ $\to$ $S_2$ è abeliano
+\[
+  \begin{array}{c|cc}
+    \circ & \binom{1\,2}{1\,2} & \binom{1\,2}{2\,1}\\\hline
+    \binom{1\,2}{1\,2} & \binom{1\,2}{1\,2} & \binom{1\,2}{2\,1}\\
+    \binom{1\,2}{2\,1} & \binom{1\,2}{2\,1} & \binom{1\,2}{1\,2}
+  \end{array}
+  \qquad\ast\ \ \begin{pmatrix}1&2\\2&1\end{pmatrix}\cdot\mathrm{id}=\sigma
+\]
+
+$n=3$:\quad $S_3=\{\mathrm{id},\sigma_2,\sigma_3,\sigma_4,\sigma_5,\sigma_6\}$\quad $\hookrightarrow$ non è abeliano $\to$ il più piccolo gruppo finito non abeliano
+
+\begin{eserc}
+\textbf{ESERCIZIO:} Scrivere la tavola moltiplicativa di $S_3$
+\end{eserc}
+\begin{spieg}
+Soluzione. Con le permutazioni di pag.~69 in notazione ciclica ($\sigma_2=(2\,3)$, $\sigma_3=(1\,2)$, $\sigma_4=(1\,2\,3)$, $\sigma_5=(1\,3\,2)$, $\sigma_6=(1\,3)$) e
+la convenzione ``riga $\circ$ colonna'' (prima si applica la colonna):
+\[
+  \begin{array}{c|cccccc}
+    \circ & \mathrm{id} & (12) & (13) & (23) & (123) & (132)\\\hline
+    \mathrm{id} & \mathrm{id} & (12) & (13) & (23) & (123) & (132)\\
+    (12) & (12) & \mathrm{id} & (132) & (123) & (23) & (13)\\
+    (13) & (13) & (123) & \mathrm{id} & (132) & (12) & (23)\\
+    (23) & (23) & (132) & (123) & \mathrm{id} & (13) & (12)\\
+    (123) & (123) & (13) & (23) & (12) & (132) & \mathrm{id}\\
+    (132) & (132) & (23) & (12) & (13) & \mathrm{id} & (123)
+  \end{array}
+\]
+La tavola non è simmetrica (es.\ $(12)\circ(13)=(132)$ ma $(13)\circ(12)=(123)$): $S_3$ non è abeliano.
+\end{spieg}
+
+\voce{Legge di cancellazione}
+\lab{Prop:}
+Dato $(G,\cdot)$ si ha che $\forall a,b,x\in G$, se $ax=bx\Rightarrow a=b$\qquad\textsc{legge cancellativa}
+
+\lab{Dim:}
+se $\exists\,x\in G$ allora $\exists\,x^{-1}$, inoltre è ovvio che $ax=bx$ se $a=b$.
+
+Poiché per ipotesi si ha che $ax=bx$, mentre $a=b\Rightarrow ax=bx$, moltiplico entrambi i membri per $x^{-1}$ e ottengo $(ax)\cdot x^{-1}=(bx)x^{-1}\Rightarrow
+a(xx^{-1})=b(xx^{-1})$
+\[
+  a\cdot e=b\cdot e\ \Rightarrow\ a=b
+\]
+Qual è la conseguenza?
+
+Nella tavola moltiplicativa di $G$, prendendo una riga, $\{a_1,a_2,a_3\ldots a_k\ldots\}$, prendendo una riga, chi c'è in corrispondenza?
+\[
+  \begin{array}{c|cccc}
+    \cdot & a_1 & a_2 & \ldots & a_k\\\hline
+    a_1 & & & &\\
+    \vdots & & & &\\
+    g & ga_1 & ga_2 & \ldots & ga_k\\
+    \vdots & & & &\\
+    a_k & & & &
+  \end{array}
+  \qquad
+  \begin{array}{l}
+    \text{Se le colonne sono diverse non ci possono}\\
+    \text{stare due elementi uguali nella stessa riga.}\\[1ex]
+    \text{Su ogni riga ci sono tutti gli elementi del gruppo.}
+  \end{array}
+\]
+\begin{spieg}
+Il motivo: se $ga_i=ga_j$, per la cancellazione (a sinistra, moltiplicando per $g^{-1}$) $a_i=a_j$. Quindi la riga di $g$ contiene $k$ elementi tutti diversi, cioè
+tutti gli elementi di $G$. Per le colonne si usa la cancellazione a destra appena dimostrata.
+\end{spieg}
+
+\pg{88}
+\voce{Notazione ciclica e cicli disgiunti}
+\h{Notazione ciclica (cicli disgiunti)}
+\[
+  \sigma=\begin{pmatrix}1&2&3&4&5&6\\2&3&4&6&5&1\end{pmatrix}
+\]
+Seguo le immagini di 1: $1\xrightarrow{\sigma}2\xrightarrow{\sigma}3\xrightarrow{\sigma}4\xrightarrow{\sigma}6\xrightarrow{\sigma}1$, cioè $\sigma(1)=2$, $\sigma^2(1)=3$,
+$\sigma^3(1)=4$, $\sigma^4(1)=\sigma(\sigma^3(1))=6$, $\sigma^5(1)=\sigma(\sigma^4(1))=1$; il 5 resta fermo.
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0) circle (1.1);
+  \foreach \a/\l in {90/2,18/3,-54/4,-126/6,162/1} \fill (\a:1.1) circle (1.5pt) node at (\a:1.45) {\l};
+  \draw (3.2,0) circle (0.45); \fill (3.2,-0.45) circle (1.5pt) node[below] {5};
+\end{tikzpicture}
+\end{center}
+\[
+  \sigma=(1,2,3,4,6)\cdot(5)
+\]
+
+$\to$ Cicli disgiunti commutano (il prodotto di due cicli disgiunti commuta).
+
+$\sigma\circ\tau=\tau\circ\sigma\Leftarrow\sigma$ e $\tau$ agiscono su insiemi disgiunti (il viceversa è falso: $(1\,2\,3)$ commuta con $(1\,3\,2)$)
+
+\voce{Orbite: la relazione $\equiv_\sigma$}
+\lab{Def:}
+Su $\{1,\ldots,n\}$, fissata $\sigma$ in $S_n$, definiamo una relazione data da: $x\equiv_\sigma y$ con $x,y\in[n]\iff\exists\,i\in\Z$ con
+$y=\sigma^i(x)$
+
+\lab{Prop:}
+La relazione su $[n]$ è di equivalenza:
+\begin{itemize}[nosep]
+  \item[\textcircled{\small R}] $x\equiv_\sigma x$? Sì perché $x=\sigma^0(x)$
+  \item[\textcircled{\small S}] $x\equiv_\sigma y\Rightarrow y\equiv_\sigma x$:\quad $\exists\,i$: $\sigma^i(x)=y\iff\sigma$ è invertibile si ha che $\sigma^{-i}(\sigma^{i}(x))=\sigma^{-i}(y)\Rightarrow
+        x=\sigma^{-i}(y)\Rightarrow y\equiv_\sigma x$
+  \item[\textcircled{\small T}] $x\equiv_\sigma y$ e $y\equiv_\sigma z$ allora $z=\sigma^j(y)=\sigma^j(\sigma^i(x))=\sigma^{j+i}(x)\Rightarrow x\equiv_\sigma z$
+\end{itemize}
+
+\pg{89}
+Definiamo $\mathcal O_\sigma$ di un certo $x$ = classe di $x$ per la relazione $\equiv_\sigma$, cioè
+\begin{align*}
+  \mathcal O_\sigma(x)&=\{y\in\{1,\ldots,n\}:\ \exists\,i\in\Z\ \text{con}\ y=\sigma^i(x)\}=\\
+  &=\{x,\sigma(x),\sigma^2(x),\sigma^3(x),\sigma^{-1}(x),\sigma^{-2}(x),\ldots\}=\\
+  &=\{\sigma^h(x),\ h\in\Z\}\subseteq\{1,2,\ldots,n\}
+\end{align*}
+Poiché però $\mathcal O_\sigma(x)$ è finito, $\exists\,h,k\in\Z$, $h\neq k$ con $\sigma^h(x)=\sigma^k(x)$: supponendo che $h<k$ posso applicare $-h$ per ottenere
+$x=\sigma^{k-h}(x)$ con $k-h>0$. Allora $\exists$ per $x$ il minimo valore positivo, detto $m=m_\sigma(x)$ (dipende da $x$: è il numero di elementi dell'orbita), con $\sigma^m(x)=x$
+\[
+  \Rightarrow\ \mathcal O_\sigma(x)=\{x,\sigma(x),\sigma^2(x),\ldots,\sigma^{m-1}(x)\}
+\]
+Dall'orbita di $\sigma$ rispetto a $x$ si ottiene: $(x,\sigma(x),\sigma^2(x),\ldots,\sigma^{m-1}(x))$ (un ciclo).
+\begin{spieg}
+Perché la lista $x,\sigma(x),\ldots,\sigma^{m-1}(x)$ è tutta l'orbita e senza ripetizioni: ogni $h\in\Z$ si scrive $h=qm+r$ con $0\le r<m$, e $\sigma^h(x)=\sigma^r(\sigma^{qm}(x))=\sigma^r(x)$;
+e due elementi della lista sono diversi, altrimenti si troverebbe un esponente positivo più piccolo di $m$. Le orbite sono le classi di $\equiv_\sigma$, quindi formano una
+partizione di $[n]$: per questo ogni permutazione si scrive come prodotto di cicli disgiunti (uno per orbita).
+\end{spieg}
+
+\voce{Permutazioni cicliche e punti fissi}
+\lab{Def:}
+Una permutazione si chiama ciclica, se ha al più un solo ciclo non banale, dove un ciclo è banale se è lungo 1.
+
+\lab{Oss:}
+se $\mathcal O_\sigma(x)=\{x\}$ ovvero se ho un unociclo $(x)$ allora $x$ è un punto fisso della permutazione $\Rightarrow\sigma(x)=x$
+
+$\to$ Se una permutazione si scrive come prodotto di cicli non disgiunti, non sempre commutano.
+\begin{spieg}
+Esempio: $(1\,2)(1\,3)=(1\,3\,2)$ ma $(1\,3)(1\,2)=(1\,2\,3)$.
+\end{spieg}
+
+\pg{90}
+\voce{Esercizi su $S_3$, $S_4$ e cicli}
+\begin{eserc}
+$\bullet$ Scrivere gli elementi di $S_3$ ed $S_4$: \textbf{Esercizio}.\\
+$\bullet$ Calcolare per ogni $\sigma$ di $S_3$ l'inverso.
+\end{eserc}
+\begin{spieg}
+Soluzione. $S_3$: $\mathrm{id}$, $(1\,2)$, $(1\,3)$, $(2\,3)$, $(1\,2\,3)$, $(1\,3\,2)$. Inversi: ogni trasposizione è inversa di sé, $(1\,2\,3)^{-1}=(1\,3\,2)$ e viceversa,
+$\mathrm{id}^{-1}=\mathrm{id}$.
+
+$S_4$ ha $4!=24$ elementi, divisi per forma dei cicli:
+\begin{itemize}[nosep]
+  \item l'identità (1);
+  \item le trasposizioni $(1\,2),(1\,3),(1\,4),(2\,3),(2\,4),(3\,4)$ (6);
+  \item i 3-cicli $(1\,2\,3),(1\,3\,2),(1\,2\,4),(1\,4\,2),(1\,3\,4),(1\,4\,3),(2\,3\,4),(2\,4\,3)$ (8);
+  \item i 4-cicli $(1\,2\,3\,4),(1\,2\,4\,3),(1\,3\,2\,4),(1\,3\,4\,2),(1\,4\,2\,3),(1\,4\,3\,2)$ (6);
+  \item le coppie di trasposizioni disgiunte $(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)$ (3).
+\end{itemize}
+$1+6+8+6+3=24$.
+\end{spieg}
+\begin{eserc}
+\textbf{ESERCIZIO 2:}\quad Calcolo l'inverso di una permutazione scritta con il prodotto dei cicli disgiunti.\quad
+$\sigma=(1\,2\,3\,4)(5\,6\,7\,8)(9,10)(11,12,13)\in S_{13}$
+\end{eserc}
+\begin{spieg}
+Soluzione. L'inverso di un ciclo si ottiene leggendolo al contrario, e i cicli disgiunti commutano, quindi:
+\[
+  \sigma^{-1}=(4\,3\,2\,1)(8\,7\,6\,5)(10,9)(13,12,11)=(1\,4\,3\,2)(5\,8\,7\,6)(9,10)(11,13,12).
+\]
+\end{spieg}
+\begin{eserc}
+\textbf{ESERCIZIO 3:}\qquad $\underbrace{(1\,2)\circ(4\,2)\circ(1\,3\,4)\circ(6\,8)}_{\sigma}\circ\underbrace{(1\,4\,6\,7)\circ(2\,4\,6\,8)\circ(1\,3\,5)}_{\tau}$
+
+\medskip
+
+$\bullet$\ \ $(1)\ (2\,8\,4\,7\,3\,5)\ (6)$
+\end{eserc}
+\begin{spieg}
+$\sigma\circ\tau=(1)\,(2\,8\,4\,7\,3\,5)\,(6)$, cioè $2\mapsto8\mapsto4\mapsto7\mapsto3\mapsto5\mapsto2$.
+Controllo (si applicano i cicli da destra a sinistra): per $x=4$, $(1\,3\,5)$ lo lascia, $(2\,4\,6\,8)$ lo manda in 6, $(1\,4\,6\,7)$ in 7, poi $(6\,8),(1\,3\,4),(4\,2),(1\,2)$ lasciano il 7:
+$4\mapsto7$. Utile anche: $\sigma=(1\,3)(2\,4)(6\,8)$ e $\tau=(1\,3\,5\,4\,7)(2\,6\,8)$.
+\end{spieg}
+
+\voce{Potenze di permutazioni}
+\h{Potenze di permutazioni:}
+1 ciclo: $\mathrm{id}$:\quad $\mathrm{id}^2=\mathrm{id}$,\ $\mathrm{id}^3=\mathrm{id}$,\ $\mathrm{id}^{-1}=\mathrm{id}$
+
+$\sigma=(a,b)\Rightarrow(ab)^2=\mathrm{id}$\ $\to$ 2-ciclo. 2 min $n$, $n>0$ ($n\in\Z$): $(a\,b)^n=\mathrm{id}$
+\[
+  (a,b)^{2k}=\mathrm{id},\qquad(ab)^{2k+1}=(ab)
+\]
+
+3-ciclo $\Rightarrow(123)^1=(123)\neq\mathrm{id}$,\quad $(123)^2\neq\mathrm{id}$,\quad $(123)^3=(1)(2)(3)=\mathrm{id}$
+\[
+  \min\{m>0:\ (123)^m=\mathrm{id}\}=3
+\]
+
+4-ciclo $\Rightarrow(1234)^1=(1234)$,\quad $(1234)^2=(1,3)(2,4)$ $\to$ non è una permutazione ciclica
+
+5-ciclo $\Rightarrow(12345)^1=(12345)$\qquad $(12345)^4=$ inv $\sigma$\qquad $\sigma^5=\mathrm{id}$
+
+$\to$ La potenza $k$-esima di un $k$-ciclo è l'identità, e $k$ è il più piccolo con cui la ottengo. Se $k$ è primo, non si spezza.
+\begin{spieg}
+``Non si spezza'': se $k$ è primo, le potenze $\sigma^j$ con $1\le j<k$ di un $k$-ciclo sono ancora $k$-cicli. Se $k$ non è primo invece possono spezzarsi, come
+$(1\,2\,3\,4)^2=(1\,3)(2\,4)$.
+\end{spieg}
+
+\pg{91}
+\voce{Ordine di una permutazione}
+\lab{Prop:}
+se $\sigma=c_1c_2$ con $c_1,c_2$ disgiunti (lunghi $h$ e $k$), allora $\sigma^{\mathrm{mcm}(h,k)}=\mathrm{id}$; $\mathrm{mcm}(h,k)$ è l'ordine di $\sigma$.
+
+\lab{Prop:}
+$\sigma=c_1\ldots c_r$ è la decomposizione di $\sigma$ nei suoi cicli disgiunti, con $c_i$ un $h_i$-ciclo per $i=1\ldots r$, allora
+$\mathrm{ord}\,\sigma=\mathrm{mcm}(h_1,h_2\ldots h_r)$
+\begin{spieg}
+Perché: i cicli disgiunti commutano, quindi $\sigma^m=c_1^m\cdots c_r^m$, ed è l'identità se e solo se ogni $c_i^m=\mathrm{id}$, cioè $h_i\mid m$ per ogni $i$. Il più
+piccolo $m$ così è $\mathrm{mcm}(h_1,\ldots,h_r)$. Es.: $(1\,2\,3)(4\,5)$ ha ordine 6.
+\end{spieg}
+
+\voce{Scambi (trasposizioni) e parità}
+\lab{Prop:}
+Data una perm ciclica $\sigma=(a_1,\ldots a_n)$, tale $\sigma$ si può scrivere come prodotto di 2-cicli (scambi):
+\[
+  (a_1\,a_2\,\ldots\,a_n)=(a_1\,a_n)(a_1\,a_{n-1})\cdots(a_1\,a_3)(a_1\,a_2)\qquad(n-1\text{ scambi}).
+\]
+Es.: $(1\,2\,3)=(1\,3)(1\,2)$.
+
+\lab{Def.}
+Una permutazione si dice \textbf{scambio} o \textbf{trasposizione} se è un 2-ciclo $(a\,b)$: scambia $a$ e $b$ e lascia fermi tutti gli altri.
+
+\lab{Dim (della formula):}
+si controlla dove va ogni elemento applicando gli scambi da destra. $a_1$: $(a_1\,a_2)$ lo manda in $a_2$, e gli scambi successivi
+non toccano $a_2$; quindi $a_1\mapsto a_2$. Per $2\le i<n$: $a_i$ resta fermo finché arriva $(a_1\,a_i)$, che lo manda in $a_1$; poi $(a_1\,a_{i+1})$ manda $a_1$ in $a_{i+1}$, e
+gli altri non lo toccano: $a_i\mapsto a_{i+1}$. Infine $a_n$ va in $a_1$ con l'ultimo scambio. È proprio il ciclo. Siccome ogni permutazione è prodotto di cicli
+disgiunti, \textbf{ogni permutazione è prodotto di scambi}.
+
+\lab{Def:}
+$\sigma$ si dice \textbf{pari} se si scrive come prodotto di un numero pari di scambi, \textbf{dispari} se si scrive come prodotto di un numero dispari.
+Il \emph{segno} è $\mathrm{sgn}(\sigma)=+1$ se pari, $-1$ se dispari. Un $k$-ciclo è prodotto di $k-1$ scambi, quindi è pari se $k$ è dispari e viceversa. Per una
+permutazione con cicli disgiunti di lunghezze $h_1,\ldots,h_r$ il numero di scambi è $\sum(h_i-1)$. Es.: $(1\,2\,3)(4\,5)$: $2+1=3$ scambi, dispari.
+
+\voce{Teorema sulla parità}
+\lab{Teorema:}
+Se $\sigma=s_1,s_2\ldots s_k$ con $s_i$ scambio per ogni $i$, allora ogni altra scrittura di $\sigma$ come prodotto di scambi ha un numero di scambi
+della stessa parità di $k$.
+\begin{spieg}
+Per questo la definizione di pari/dispari ha senso (non dipende da come scrivo $\sigma$). Idea della dimostrazione: si contano le \emph{inversioni} di $\sigma$, cioè le coppie
+$i<j$ con $\sigma(i)>\sigma(j)$; si verifica che comporre con uno scambio cambia il numero di inversioni di un numero dispari. Quindi dopo $k$ scambi la parità del
+numero di inversioni è quella di $k$, e non dipende dalla scrittura scelta.
+\end{spieg}
+
+\pg{92}
+\section{Sottogruppi}
+\voce{Definizione di sottogruppo}
+\h{Def: sottogruppo:}
+È un sottoinsieme per cui trasporto le operazioni ($H\le G$) al sottoinsieme.
+
+\lab{Def:}
+Un sottoinsieme $S\subseteq G$ è sottogruppo di un gruppo $(G,*)$ se:
+\begin{itemize}[nosep]
+  \item $S\subseteq G$, $S\neq\emptyset$
+  \item $(S,*)$ è un gruppo esso stesso rispetto alla stessa operazione
+\end{itemize}
+
+\voce{Criteri per riconoscere un sottogruppo}
+\h{Come stabilire quando un sottoinsieme è un sottogruppo:}
+\lab{Criterio 1:}
+Dato $G$ gruppo e dato $S\subseteq G$, $S$ è un sottogruppo di $G$, e si scrive $S\le G$, $\iff$ valgono contemporaneamente le 3 seguenti:
+\begin{enumerate}[label=\roman*),nosep]
+  \item comunque prendo $s_1,s_2\in S$, $s_1*s_2\in S$ (chiuso rispetto al prodotto);
+  \item $e_G\in S$ ($S$ contiene il neutro);
+  \item $\forall s\in S$, $s^{-1}\in S$ (chiuso rispetto agli inversi dei suoi elementi).
+\end{enumerate}
+Ricordano gli assiomi di gruppo.
+
+\lab{Criterio 2:}
+$S\subseteq G$, $S\neq\emptyset$, è $S\le G$ rispetto ad $*$ $\iff\forall s,t\in S$, $s*t^{-1}\in S$.
+
+\lab{Dim che Crit 1 $\iff$ Crit 2:}
+
+\lab{Dim ($\Rightarrow$):}
+Devo vedere che $\forall s,t\in S$ si ha $s*t^{-1}\in S$. So che se $t\in S$, allora $t^{-1}\in S$ per iii). Per i), poiché $s$ e $t^{-1}\in S$, allora $s*t^{-1}\in S$. Inoltre $S\neq\emptyset$ perché $e_G\in S$ per ii).
+
+\lab{Dim ($\Leftarrow$):}
+Vale il criterio 2, vediamo se vale l'1.
+\begin{enumerate}[label=\roman*),nosep]
+  \item[ii)] $S\neq\emptyset$, quindi $\exists\,s\in S$; applico il criterio con $t=s$: $s*s^{-1}=e_G\in S$.
+  \item[iii)] $s\in S$ ed $e_G\in S\Rightarrow e_G*s^{-1}\in S$, e $e_G*s^{-1}=s^{-1}$, quindi $s^{-1}\in S$.
+  \item[i)] $\forall s,t\in S$, $s*t\in S$? Se $t\in S$, $t^{-1}\in S$ per iii), quindi per il criterio $s*(t^{-1})^{-1}\in S$, cioè $s*t\in S$.
+\end{enumerate}
+\begin{spieg}
+L'associatività non si ricontrolla mai: vale già in $G$, quindi vale anche per gli elementi di $S$. Per questo bastano i tre punti del criterio 1, oppure
+il solo criterio 2 (che è il più veloce negli esercizi). L'ordine dei punti nella dimostrazione ($\Leftarrow$) conta: prima ii), poi iii), e solo dopo i), che usa iii).
+
+\emph{Esempi}: $n\Z\le(\Z,+)$; $\{\pm1\}\le(\Q^*,\cdot)$; $\{\mathrm{id},(1\,2\,3),(1\,3\,2)\}\le S_3$. Non sono sottogruppi: $\N$ in $(\Z,+)$ (mancano gli opposti), i numeri
+dispari in $(\Z,+)$ (non chiusi: $1+1=2$), $\{\mathrm{id},(1\,2),(1\,3)\}$ in $S_3$ ($(1\,2)(1\,3)=(1\,3\,2)$ non c'è).
+\end{spieg}

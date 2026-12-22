@@ -1,0 +1,334 @@
+%====================================================================
+\subsection{L'integrale improprio di $\frac1{x^\alpha}$ vicino a zero}
+%====================================================================
+Riassunto della lezione precedente ($\alpha>0$):
+\[
+  \int_1^{+\infty}\frac{dx}{x^\alpha}\overset{\text{def}}{=}\lim_{M\to+\infty}\int_1^M\frac{dx}{x^\alpha}
+  =\begin{cases}\displaystyle\lim_{M\to+\infty}\frac{M^{1-\alpha}}{1-\alpha}-\frac1{1-\alpha}&\alpha\ne1,\\[2ex]
+  \displaystyle\lim_{M\to+\infty}\log(M)=+\infty&\alpha=1,\end{cases}
+\]
+e $\frac{M^{1-\alpha}}{1-\alpha}\to+\infty$ se $\alpha<1$, $\to0$ se $\alpha>1$. Quindi
+\[
+  \int_1^{+\infty}\frac{dx}{x^\alpha}=\begin{cases}+\infty&\alpha\le1,\\L\in\R&\alpha>1.\end{cases}
+\]
+
+\lab{Vicino a zero}
+\[
+  \int_0^1\frac{dx}{x^\alpha}=\lim_{\varepsilon\to0^+}\int_\varepsilon^1\frac{dx}{x^\alpha} .
+\]
+Con la sostituzione $y=\frac1x$, cioè $x=\frac1y$, $dx=-\frac{dy}{y^2}$:
+\[
+  \int_\varepsilon^1\frac{dx}{x^\alpha}=-\int_{1/\varepsilon}^1y^\alpha\,\frac{dy}{y^2}=\int_1^{1/\varepsilon}\frac{dy}{y^{2-\alpha}} ,
+\]
+quindi, ponendo $\frac1\varepsilon=M$ ($\varepsilon\to0^+\Rightarrow M\to+\infty$),
+\[
+  \lim_{\varepsilon\to0^+}\int_1^{1/\varepsilon}\frac{dy}{y^{2-\alpha}}=\lim_{M\to+\infty}\int_1^M\frac{dy}{y^{2-\alpha}}<+\infty
+  \iff2-\alpha>1\iff0<\alpha<1 .
+\]
+
+\lab{Riassunto}
+$\frac1{x^\alpha}$ è integrabile in senso improprio:
+\begin{itemize}[nosep]
+  \item vicino a zero se $\alpha<1$;
+  \item a più infinito se $\alpha>1$.
+\end{itemize}
+
+%====================================================================
+\subsection{Criteri di confronto}
+%====================================================================
+\lab{Teorema (confronto)}
+Sia $0\le f(x)\le g(x)$. Allora
+\[
+  \int_a^bg(x)\,dx<+\infty\ \Rightarrow\ \int_a^bf(x)\,dx<+\infty,
+  \qquad\qquad
+  \int_a^bf(x)\,dx=+\infty\ \Rightarrow\ \int_a^bg(x)\,dx=+\infty .
+\]
+Lo stesso vale per gli integrali impropri su $[a,+\infty)$ e su $(-\infty,b]$. (L'ipotesi $f\ge0$ è importante.)
+
+\lab{Esempi}
+Siccome $|\operatorname{sen}(t)|\le t$ per $t\ge0$, si ha $\big|\operatorname{sen}\big(\frac1{\sqrt x}\big)\big|\le\frac1{\sqrt x}$ e quindi
+\[
+  0\le\int_0^1\Big|\operatorname{sen}\Big(\frac1{\sqrt x}\Big)\Big|\,dx\le\int_0^1\frac{dx}{\sqrt x}<+\infty\qquad\Big[\alpha=\frac12\Big].
+\]
+Allo stesso modo
+\[
+  0\le\int_1^{+\infty}\Big|\operatorname{sen}\Big(\frac1{x^2}\Big)\Big|\,dx\le\int_1^{+\infty}\frac{dx}{x^2}<+\infty\qquad[\alpha=2>1],
+\]
+come per le serie: $0\le\sum_{k=1}^{+\infty}\operatorname{sen}\big(\frac1{k^2}\big)\le\sum_{k=1}^{+\infty}\frac1{k^2}<+\infty$.
+
+\lab{Teorema (confronto asintotico)}
+Siano $f(x),g(x)\ge0$ con
+\[
+  \lim_{x\to a^+}\frac{f(x)}{g(x)}=L\in(0,+\infty) .
+\]
+Allora
+\[
+  \int_af(x)\,dx<+\infty\iff\int_ag(x)\,dx<+\infty .
+\]
+Allo stesso modo $\lim_{x\to b^-}\frac{f(x)}{g(x)}$ serve per $\int^b$, e $\lim_{x\to\pm\infty}\frac{f(x)}{g(x)}$ serve per $\int^{+\infty}$ e
+$\int_{-\infty}$.
+
+\lab{Esempio}
+\[
+  f(x)=\frac1{\sqrt x+x^2}\ \Rightarrow\ \int_0^{+\infty}f(x)\,dx<+\infty .
+\]
+Infatti
+\[
+  f(x)=\frac1{\sqrt x+x^2}=\frac1{\sqrt x}\cdot\frac1{1+x^{3/2}}\quad(\text{utile per }x\simeq0),
+\]
+\[
+  f(x)=\frac1{x^2}\cdot\frac1{1+x^{-3/2}}\quad(\text{utile per }x\simeq+\infty),
+\]
+e
+\[
+  \lim_{x\to0^+}\frac1{1+x^{3/2}}=1,\qquad\lim_{x\to+\infty}\frac1{1+x^{-3/2}}=1,
+\]
+cioè
+\[
+  \lim_{x\to0^+}\frac{f(x)}{1/\sqrt x}=1,\qquad\lim_{x\to+\infty}\frac{f(x)}{1/x^2}=1 .
+\]
+Quindi $f$ è integrabile vicino a $0$ (come $\frac1{\sqrt x}$) e a $+\infty$ (come $\frac1{x^2}$). In pratica $f(x)$ si comporta come
+$\min\big(\frac1{\sqrt x},\frac1{x^2}\big)$.
+
+%====================================================================
+\subsection{Legame con le serie}
+%====================================================================
+\lab{Teorema (legame con le serie)}
+Sia $f(x)\ge0$ e \textbf{decrescente} per $x\ge1$. Allora
+\[
+  \int_1^{+\infty}f(x)\,dx<+\infty\iff\sum_{k=1}^{+\infty}f(k)<+\infty ,
+\]
+dove $\int_1^{+\infty}f(x)\,dx=\lim_{n\to+\infty}\int_1^nf(x)\,dx$.
+
+\lab{Dim}
+Siccome $f$ è decrescente,
+\[
+  f(k+1)\le f(x)\le f(k)\qquad\text{su }[k,k+1]
+\]
+\[
+  \Downarrow
+\]
+\[
+  \int_k^{k+1}f(k+1)\,dx\le\int_k^{k+1}f(x)\,dx\le\int_k^{k+1}f(k)\,dx
+\]
+\[
+  \Downarrow
+\]
+\[
+  f(k+1)\le\int_k^{k+1}f(x)\,dx\le f(k)\qquad\forall\,k\ge1
+\]
+\[
+  \Downarrow
+\]
+\[
+  \sum_{k=1}^nf(k+1)\le\sum_{k=1}^n\int_k^{k+1}f(x)\,dx\le\sum_{k=1}^nf(k),
+\]
+cioè
+\[
+  \sum_{h=2}^{n+1}f(h)\le\int_1^{n+1}f(x)\,dx\le\sum_{k=1}^nf(k) .
+\]
+\begin{itemize}[nosep]
+  \item Se $\int_1^{+\infty}f(x)\,dx<+\infty$, allora $\lim_{n\to+\infty}\int_1^{n+1}f(x)\,dx<+\infty$, quindi
+    $\lim_{n\to+\infty}\sum_{h=2}^{n+1}f(h)<+\infty$, cioè $\sum_{h=2}^{+\infty}f(h)<+\infty$.
+  \item Se $\sum_{k=1}^{+\infty}f(k)<+\infty$, allora $\lim_{n\to+\infty}\sum_{k=1}^nf(k)<+\infty$, quindi
+    $\lim_{n\to+\infty}\int_1^{n+1}f(x)\,dx<+\infty$, cioè $\int_1^{+\infty}f(x)\,dx<+\infty$.
+\end{itemize}
+(Graficamente: i rettangoli di base $[k,k+1]$ e altezza $f(k)$ stanno sopra il grafico, quelli di altezza $f(k+1)$ stanno sotto.)
+
+\lab{Applicazione}
+$\displaystyle\sum_{k=1}^{+\infty}\frac1{k^\alpha}<+\infty\iff\alpha>1$.
+
+\lab{Integrali vicino a zero}
+Con la sostituzione $x=\frac1y$, $dx=-\frac{dy}{y^2}$:
+\[
+  \int_0^1f(x)\,dx=\int_1^{+\infty}\frac{f(1/y)}{y^2}\,dy .
+\]
+Se $y\mapsto\frac{f(1/y)}{y^2}$ è decrescente, allora
+\[
+  \int_0^1f(x)\,dx<+\infty\iff\sum_{k=1}^{+\infty}\frac{f(1/k)}{k^2}<+\infty .
+\]
+
+%====================================================================
+\subsection{Singolarità in un punto qualsiasi}
+%====================================================================
+\lab{Esempio}
+\[
+  \int_3^4\frac{dx}{\sqrt{x-3}}=\left[\begin{array}{l}y=x-3\\dy=dx\end{array}\right]=\int_0^1\frac{dy}{\sqrt y}<+\infty\qquad\Big[\alpha=\frac12<1\Big].
+\]
+In generale
+\[
+  \int_a\frac{dx}{(x-a)^\alpha}<+\infty\iff\alpha<1,\qquad\qquad\int^b\frac{dx}{(b-x)^\alpha}<+\infty\iff\alpha<1 .
+\]
+
+\lab{Esempio}
+\[
+  \int_2^4\frac{dx}{(x-2)(4-x)}=\lim_{\varepsilon\to0}\int_{2+\varepsilon}^3\ldots+\lim_{\varepsilon\to0}\int_3^{4-\varepsilon}\ldots
+\]
+(i punti ``cattivi'' sono $2$ e $4$). Per $x\to2$ si ha $4-x\to2$, quindi
+\[
+  \frac1{(x-2)(4-x)}\simeq\frac1{2(x-2)}\qquad x\to2 ,
+\]
+e questo ha $\alpha=1$: \textbf{non} è integrabile. (Allo stesso modo $\frac1{(x-2)(4-x)}\simeq\frac1{2(4-x)}$ per $x\to4$.)
+
+\lab{Esempio}
+\[
+  \int_3^6\frac{dx}{\sqrt{x-3}\,(6-x)^{3/2}}=+\infty .
+\]
+Vicino a $3$ va bene ($\alpha=\frac12$), ma per $x\to6$
+\[
+  \frac1{\sqrt{x-3}\,(6-x)^{3/2}}\simeq\frac1{\sqrt3\,(6-x)^{3/2}},
+\]
+che \textbf{non è integrabile} ($\alpha=\frac32\ge1$).
+
+%====================================================================
+\subsection{Funzioni di segno qualsiasi}
+%====================================================================
+E se $f(x)$ non ha segno costante? Per le serie $\sum_{k=1}^{+\infty}a_k$ con $a_k\ge0$ si usano confronto e confronto asintotico; altrimenti
+convergenza assoluta e Leibniz ($a_k=(-1)^kb_k$). Per $\int^{+\infty}f(x)\,dx$ (e $\int_{-\infty}$, $\int_a$, $\int^b$, \ldots) con $f(x)$ di segno
+qualsiasi, Leibniz non c'è: che cosa lo sostituisce?
+
+\lab{Criterio (integrabilità assoluta)}
+\[
+  \text{Se }\int^{+\infty}|f(x)|\,dx<+\infty\ \Rightarrow\ \int^{+\infty}f(x)\,dx<+\infty
+\]
+(e lo stesso per $\int_{-\infty}$, $\int_a$, $\int^b$). Il viceversa è \textbf{falso}.
+
+\lab{Esempio: $f$ integrabile su $[0,+\infty)$ ma $|f|$ no}
+\[
+  f(x)=\frac{(-1)^k}{k+1}\qquad x\in[k,k+1),\ k\ge0 .
+\]
+$f$ vale $1$ su $[0,1)$, $-\frac12$ su $[1,2)$, $\frac13$ su $[2,3)$, $-\frac14$ su $[3,4)$, \ldots, quindi
+\[
+  \int_0^{n+1}f(x)\,dx=\sum_{k=0}^n\frac{(-1)^k}{k+1}
+  \ \Rightarrow\ \lim_{n\to+\infty}\int_0^{n+1}f(x)\,dx=\lim_{n\to+\infty}\sum_{k=0}^n\frac{(-1)^k}{k+1}=\log(2)<+\infty .
+\]
+Per $\lim_{M\to+\infty}\int_0^Mf(x)\,dx$ con $M$ non intero si scrive ($[M]$ è la parte intera di $M$)
+\[
+  \int_0^Mf(x)\,dx=\underbrace{\int_0^{[M]}f(x)\,dx}_{\text{ok}}+\int_{[M]}^Mf(x)\,dx,
+  \qquad
+  \int_{[M]}^Mf(x)\,dx=\frac{(M-[M])\,(-1)^{[M]}}{[M]+1}\to0 ,
+\]
+perché $0\le M-[M]<1$ e $(-1)^{[M]}=\pm1$. Quindi $\int_0^{+\infty}f(x)\,dx=\log(2)<+\infty$. Invece
+\[
+  |f(x)|=\frac1{k+1}\quad x\in[k,k+1),\qquad\int_0^{n+1}|f(x)|\,dx=\sum_{k=0}^n\frac1{k+1}\xrightarrow[n\to+\infty]{}+\infty .
+\]
+
+\lab{Ogni serie è un integrale}
+Data una successione $a_k$, sia $f(x)=a_k$ per $x\in[k,k+1)$, $k\ge0$. Allora
+\[
+  \sum_{k=0}^na_k=\int_0^{n+1}f(x)\,dx,\qquad\sum_{k=0}^{+\infty}a_k=\int_0^{+\infty}f(x)\,dx .
+\]
+
+\lab{Condizione necessaria}
+Se $\int^{+\infty}f(x)\,dx<+\infty$ e \textbf{se} $\lim_{x\to+\infty}f(x)$ \textbf{esiste}, allora
+\[
+  \lim_{x\to+\infty}f(x)=0 .
+\]
+(Per le serie: se $\sum_{k=0}^{+\infty}a_k<+\infty$, allora $\lim_{k\to+\infty}a_k=0$; per gli integrali serve in più che il limite esista.)
+
+\lab{Esempio: il limite può non esistere}
+\[
+  f(x)=\begin{cases}k&\text{su }\big[k,k+\frac1{k^3}\big],\ k\ge1,\\0&\text{altrove.}\end{cases}
+\]
+$\lim_{x\to+\infty}f(x)$ non esiste: $f(k)=k\to+\infty$, mentre $f\big(k+\frac12\big)=0\to0$. Però
+\[
+  \int_1^{n+1}f(x)\,dx=\sum_{k=1}^nk\cdot\frac1{k^3}=\sum_{k=1}^n\frac1{k^2}\to\sum_{k=1}^{+\infty}\frac1{k^2}<+\infty .
+\]
+
+%====================================================================
+\subsection{L'integrale di $\frac{\operatorname{sen}(x)}x$}
+%====================================================================
+\lab{Esempio}
+$f(x)=\frac{\operatorname{sen}(x)}x$, $x\in[\pi,+\infty)$. Il grafico oscilla tra $-\frac1x$ e $\frac1x$, ed è negativo su
+$[\pi,2\pi]$, positivo su $[2\pi,3\pi]$, e così via. Si spezza
+\[
+  \int_\pi^{(n+1)\pi}\frac{\operatorname{sen}(x)}x\,dx=\sum_{k=1}^n\int_{k\pi}^{(k+1)\pi}\frac{\operatorname{sen}(x)}x\,dx .
+\]
+Si ha
+\[
+  \int_{k\pi}^{(k+1)\pi}\frac{\operatorname{sen}(x)}x\,dx\ \begin{cases}>0&k\text{ pari},\\<0&k\text{ dispari},\end{cases}
+  \qquad\text{cioè}
+\]
+\[
+  \int_{k\pi}^{(k+1)\pi}\frac{\operatorname{sen}(x)}x\,dx=(-1)^k\int_{k\pi}^{(k+1)\pi}\frac{|\operatorname{sen}(x)|}x\,dx .
+\]
+Quindi
+\[
+  \int_\pi^{(n+1)\pi}\frac{\operatorname{sen}(x)}x\,dx=\sum_{k=1}^n(-1)^k\int_{k\pi}^{(k+1)\pi}\frac{|\operatorname{sen}(x)|}x\,dx
+  =\sum_{k=1}^n(-1)^kb_k,
+\]
+con
+\[
+  b_k=\int_{k\pi}^{(k+1)\pi}\frac{|\operatorname{sen}(x)|}x\,dx\ge0 .
+\]
+Per applicare Leibniz serve che $b_k$ sia decrescente e tenda a $0$.
+
+\lab{$b_k$ è decrescente}
+\[
+  b_{k+1}=\int_{(k+1)\pi}^{(k+2)\pi}\frac{|\operatorname{sen}(x)|}x\,dx=\left[\begin{array}{l}y=x-\pi\\dy=dx\end{array}\right]
+  =\int_{k\pi}^{(k+1)\pi}\frac{|\operatorname{sen}(y+\pi)|}{y+\pi}\,dy .
+\]
+$\operatorname{sen}(x)$ è periodica di periodo $2\pi$, $|\operatorname{sen}(x)|$ di periodo $\pi$: $|\operatorname{sen}(y+\pi)|=|\operatorname{sen}(y)|$.
+Siccome $y+\pi>y$,
+\[
+  b_{k+1}=\int_{k\pi}^{(k+1)\pi}\frac{|\operatorname{sen}(y)|}{y+\pi}\,dy\le\int_{k\pi}^{(k+1)\pi}\frac{|\operatorname{sen}(y)|}y\,dy=b_k .
+\]
+
+\lab{$b_k\to0$}
+Usando $|\operatorname{sen}(x)|\le1$,
+\[
+  0\le b_k=\int_{k\pi}^{(k+1)\pi}\frac{|\operatorname{sen}(x)|}x\,dx\le\int_{k\pi}^{(k+1)\pi}\frac{dx}x=\log(x)\Big|_{k\pi}^{(k+1)\pi}
+  =\log((k+1)\pi)-\log(k\pi)
+\]
+\[
+  =\log\Big(\frac{k+1}k\Big)=\log\Big(1+\frac1k\Big)\xrightarrow[k\to+\infty]{}0 .
+\]
+Per Leibniz
+\[
+  \int_\pi^{+\infty}\frac{\operatorname{sen}(x)}x\,dx=\sum_{k=1}^{+\infty}(-1)^kb_k<+\infty .
+\]
+(Come per $M$ non intero nell'esempio precedente, il pezzo $\int_{[M/\pi]\pi}^M$ è in valore assoluto $\le b_{[M/\pi]}\to0$.)
+
+\lab{Ma non assolutamente}
+\[
+  \int_\pi^{+\infty}|f(x)|\,dx=\sum_{k=1}^{+\infty}b_k,\qquad b_k=\int_{k\pi}^{(k+1)\pi}\frac{|\operatorname{sen}(x)|}x\,dx .
+\]
+Si ha $b_k\simeq\log\big(1+\frac1k\big)\simeq\frac1k$ (infatti $b_k\ge\frac1{(k+1)\pi}\int_{k\pi}^{(k+1)\pi}|\operatorname{sen}(x)|\,dx=\frac2{(k+1)\pi}$),
+quindi
+\[
+  \sum_{k=1}^{+\infty}b_k\simeq\sum_{k=1}^{+\infty}\frac1k=+\infty .
+\]
+Allora
+\[
+  \int_\pi^{+\infty}|f(x)|\,dx=+\infty\qquad\text{ma}\qquad\int_\pi^{+\infty}f(x)\,dx<+\infty .
+\]
+
+%====================================================================
+\subsection{Riepilogo dei metodi}
+%====================================================================
+\begin{itemize}[nosep]
+  \item In generale: $\frac1{(x-a)^\alpha}$, $\frac1{(b-x)^\alpha}$, $\frac1{x^\alpha}$ sono integrabili vicino ad $a$, $b$ se $\alpha<1$, e a
+    $+\infty$ se $\alpha>1$.
+  \item $f\ge0$: confronto e confronto asintotico.
+  \item $f$ di segno qualsiasi: criterio di integrabilità assoluta.
+\end{itemize}
+
+\lab{Esempio}
+\[
+  \int_0^1\frac{\operatorname{sen}^2(\sqrt[3]x)}{\sqrt[4]{x^5}}\,dx\qquad\text{è finito o no?}
+\]
+È improprio in $0$: per $x\to0$
+\[
+  \frac{\operatorname{sen}^2(\sqrt[3]x)}{\sqrt[4]{x^5}}\simeq\frac{x^{2/3}}{x^{5/4}}=\frac1{x^{5/4-2/3}}\to+\infty,
+  \qquad\frac54-\frac23=\frac7{12}>0 .
+\]
+Per il confronto asintotico
+\[
+  \int_0^1\frac{\operatorname{sen}^2(\sqrt[3]x)}{\sqrt[4]{x^5}}\,dx\ \simeq\ \int_0^1\frac{x^{2/3}}{x^{5/4}}\,dx=\int_0^1\frac{dx}{x^{7/12}}<+\infty
+  \qquad\Big[\alpha=\frac7{12}<1\Big].
+\]
+Invece con $\operatorname{sen}^3(\sqrt x)$ al numeratore
+\[
+  \frac{\operatorname{sen}^3(\sqrt x)}{\sqrt[4]{x^5}}\simeq\frac{x^{3/2}}{x^{5/4}}=x^{3/2-5/4}=x^{1/4}\to0 ,
+\]
+e l'integrale \textbf{non è improprio}.

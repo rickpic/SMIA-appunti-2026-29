@@ -1,0 +1,470 @@
+\section{Il teorema di Lagrange e le sue conseguenze}
+\voce{Teorema di Lagrange}
+\lab{Teorema di Lagrange:}
+Se $G$ è un gruppo finito e $H\le G$, allora $o(H)=|H|$ divide $|G|$: se $n=|G|$ ed $m=|H|$, allora $m\mid n$.
+
+Quindi $|H|\,\big|\,|G|$ è solo una condizione \textbf{necessaria ma non sufficiente}: possono esistere gruppi finiti $G$ di ordine $n$ in cui esiste
+$d\mid n$ per il quale non esistono sottogruppi di ordine $d$.
+\begin{spieg}
+In altre parole: Lagrange dice quali ordini \emph{possono} avere i sottogruppi (solo i divisori di $|G|$), ma non garantisce che ci siano tutti.
+L'esempio classico è il gruppo alterno $A_4$ (le 12 permutazioni pari di $S_4$): $6\mid12$, ma $A_4$ non ha sottogruppi di ordine 6. Per i gruppi
+\emph{ciclici} invece c'è esattamente un sottogruppo per ogni divisore (sez.~23): lì la condizione è anche sufficiente.
+\end{spieg}
+
+\voce{Gruppi di ordine primo}
+\lab{Corollario 1:}
+Se $G$ finito ha ordine $p$, con $p$ primo, allora $G$ è ciclico.
+
+\lab{Dim:}
+Se $G=\{e\}$ allora $G=\langle e\rangle$.
+
+Se $G\neq\{e\}$, $\exists\,g\in G$, $g\neq e$. Consideriamo $\langle g\rangle$, il sottogruppo generato da $g$, con $\langle g\rangle\neq\{e\}$: quindi
+$|\langle g\rangle|>1$. Per Lagrange l'ordine di $\langle g\rangle$ deve dividere $p=o(G)$ $\Rightarrow$ $|\langle g\rangle|=p$ $\Rightarrow$
+$\langle g\rangle=G$, cioè $G$ è ciclico.
+\begin{spieg}
+Il caso $G=\{e\}$ in realtà non capita, perché $|G|=p\ge2$; lo si scrive solo per completezza. Il punto chiave: i divisori di $p$ sono solo $1$ e $p$;
+$\langle g\rangle$ ha almeno i due elementi $e$ e $g$, quindi non può avere ordine 1 e deve avere ordine $p$. Essendo un sottoinsieme di $G$ con lo stesso
+numero di elementi, coincide con $G$. Anzi, si è visto di più: \textbf{ogni} elemento $g\neq e$ genera $G$.
+\end{spieg}
+
+\lab{Oss.}
+$(\Z_n,+)$ è ciclico: $\Z_n=\langle\bar1\rangle=\langle\bar h\rangle$ $\forall h$ coprimo con $n$.
+\begin{eserc}
+Per esercizio: dimostrare che $\Z_n=\langle\bar h\rangle$ per ogni $h$ coprimo con $n$.
+\end{eserc}
+\begin{spieg}
+Traccia: se $\MCD(h,n)=1$, per Bézout esistono $x,y\in\Z$ con $hx+ny=1$, cioè $x\bar h=\bar1$ in $\Z_n$. Allora $\bar1\in\langle\bar h\rangle$, e quindi
+anche ogni $\bar k=k\cdot\bar1$ sta in $\langle\bar h\rangle$: $\langle\bar h\rangle=\Z_n$ (è quanto visto nella sez.~20).
+\end{spieg}
+
+Se prendo $(U(\Z_n),\cdot)$, non sempre è ciclico. Nel caso di $n=p$, $U(\Z_p)$ ha ordine $p-1$, che per $p\neq3$ non è primo: il Corollario 1 non si
+può usare.
+
+\voce{L'ordine di un elemento divide l'ordine del gruppo}
+\lab{Corollario 2:}
+In un gruppo finito, l'ordine di un elemento divide $|G|$.
+
+\lab{Dim:}
+Sia $(G,\cdot)$, $|G|=n$. Sia $a\in G$, $o(a)=m=\min\{t>0:\ a^t=e\}$. Allora detto $H=\langle a\rangle=\{e,a,a^2,\ldots,a^{m-1}\}$, $H$ ha ordine $m$,
+quindi per Lagrange $m\mid n$.
+\begin{spieg}
+Si usa che il periodo di $a$ coincide con il numero di elementi di $\langle a\rangle$ (sez.~22): così Lagrange, che parla di sottogruppi, diventa un
+risultato sugli elementi.
+\end{spieg}
+
+\voce{$a^{|G|}=e$}
+\lab{Corollario 3:}
+In un gruppo $G$ finito di ordine $o(G)=n$, $\forall a\in G$:
+\[
+  a^n=e_G .
+\]
+
+\lab{Dim:}
+Sia $m=o(a)$; allora per il Corollario 2 $m\mid n$, quindi $\exists\,q\in\N$: $n=mq$. Allora
+\[
+  a^n=a^{m\cdot q}=(a^m)^q=(e_G)^q=e_G .
+\]
+
+\voce{Teorema di Eulero}
+\lab{Corollario 4 (Teorema di Eulero):}
+Se $\MCD(a,n)=1$:
+\[
+  a^{\varphi(n)}\equiv1 \pmod n .
+\]
+Questa è la generalizzazione di $a^{p-1}\equiv1\pmod p$ quando $p\nmid a$ ($\iff\MCD(a,p)=1$), che era ottenuta dal piccolo teorema di Fermat:
+$\forall a\in\Z$, $a^p\equiv a\pmod p$ se $p$ è primo.
+
+\lab{\textbf{Dim:}}
+Se $a$ è coprimo con $n$, allora $\bar a\in U(\Z_n)$, che è il gruppo moltiplicativo di ordine $\varphi(n)$: per il corollario precedente
+\[
+  \bar a^{\,|U(\Z_n)|}=\bar a^{\,\varphi(n)}=\bar1
+  \iff a^{\varphi(n)}\equiv1\pmod n .
+\]
+\begin{spieg}
+Per $n=p$ primo, $\varphi(p)=p-1$ e si ritrova esattamente $a^{p-1}\equiv1\pmod p$: Fermat è il caso particolare di Eulero. Esempio: $\varphi(10)=4$
+(gli invertibili sono $\bar1,\bar3,\bar7,\bar9$), quindi $3^4=81\equiv1\pmod{10}$. Serve l'ipotesi $\MCD(a,n)=1$: senza, $\bar a$ non è in $U(\Z_n)$ e
+la tesi è falsa ($2^4=16\equiv6\pmod{10}$).
+\end{spieg}
+
+\section{Isomorfismi e omomorfismi}
+\voce{Isomorfismo}
+\lab{\textbf{Def:}}
+Siano $(G,*)$ e $(G',\circ)$ due gruppi; un \emph{isomorfismo} di $G$ in $G'$ è un'applicazione $\varphi:G\to G'$ tale che:
+\begin{itemize}[nosep]
+  \item $\varphi$ è biiettiva;
+  \item $\forall g_1,g_2\in G$ vale $\varphi(g_1*g_2)=\varphi(g_1)\circ\varphi(g_2)$.
+\end{itemize}
+\begin{spieg}
+È la formalizzazione delle ``tavole uguali a meno dei nomi'' della sez.~21: $\varphi$ rinomina gli elementi (biiettiva) e la seconda condizione dice che
+rinominare e poi moltiplicare dà lo stesso risultato che moltiplicare e poi rinominare.
+\end{spieg}
+
+\voce{Esercizio: un gruppo di sei matrici su $\Z_2$}
+\begin{eserc}
+\textbf{Esercizio:} sia
+\[
+  G=\left\{
+  \begin{bmatrix}1&0\\0&1\end{bmatrix},\
+  \begin{bmatrix}0&1\\1&0\end{bmatrix},\
+  \begin{bmatrix}0&1\\1&1\end{bmatrix},\
+  \begin{bmatrix}1&0\\1&1\end{bmatrix},\
+  \begin{bmatrix}1&1\\0&1\end{bmatrix},\
+  \begin{bmatrix}1&1\\1&0\end{bmatrix}
+  \right\}
+\]
+\begin{itemize}[nosep]
+  \item Dimostrare che $G$ è un gruppo rispetto al prodotto tra matrici.
+  \item Trovare un gruppo isomorfo.
+\end{itemize}
+\end{eserc}
+$\triangle$ Le matrici sono $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ con $a,b,c,d\in\Z_2$: ci sono 16 matrici $2\times2$.
+
+\textbf{Suggerimento:} $\left\{\begin{bmatrix}a&b\\c&d\end{bmatrix}:\ a,b,c,d\in\R,\ ad-bc\neq0\right\}$ è un gruppo rispetto al prodotto tra matrici.
+\begin{spieg}
+\textbf{Gruppo.} Delle 16 matrici, le sei di $G$ sono esattamente quelle con $ad-bc\neq0$ in $\Z_2$, cioè $ad-bc=1$ (controllale una per una: per esempio
+$\begin{bmatrix}0&1\\1&1\end{bmatrix}$ ha $0\cdot1-1\cdot1=-1=1$). Come per le matrici reali (sez.~25): il prodotto di due matrici con determinante 1 ha
+determinante $1\cdot1=1$ (chiusura), il prodotto è associativo, $I$ è il neutro, e l'inversa di $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ è
+$\begin{bmatrix}d&-b\\-c&a\end{bmatrix}=\begin{bmatrix}d&b\\c&a\end{bmatrix}$ (in $\Z_2$, $-1=1$), che ha ancora determinante 1. Quindi $G$ è un gruppo,
+detto $GL_2(\Z_2)$.
+
+\textbf{Isomorfo.} $G$ ha 6 elementi e non è abeliano: con $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ e $B=\begin{bmatrix}1&0\\1&1\end{bmatrix}$
+\[
+  AB=\begin{bmatrix}0&1\\1&1\end{bmatrix}\neq\begin{bmatrix}1&1\\1&0\end{bmatrix}=BA .
+\]
+Il candidato naturale è $S_3$, anch'esso di ordine 6 e non abeliano. Infatti $G$ permuta i tre vettori non nulli $(1,0),(0,1),(1,1)$ di $\Z_2^2$, e
+mandare ogni matrice nella permutazione che induce su questi tre vettori è un isomorfismo $G\to S_3$: le tre matrici di ordine 2
+($\begin{bmatrix}0&1\\1&0\end{bmatrix}$, $A$, $B$) corrispondono ai tre scambi, le due di ordine 3 ($AB$ e $BA$) ai due 3-cicli.
+\end{spieg}
+
+\voce{Teorema di Cayley}
+\lab{Teorema di Cayley:}
+Ogni gruppo finito è isomorfo a un sottogruppo di un qualche gruppo simmetrico: se $G$ è finito, $\exists\,n,H$: $H\le S_n$ con $G\cong H$.
+\begin{spieg}
+L'idea: se $|G|=n$, ogni $g\in G$ definisce la funzione $x\mapsto gx$ da $G$ in $G$, che è biiettiva (per la cancellazione), cioè una permutazione degli
+$n$ elementi di $G$. L'insieme di queste permutazioni è un sottogruppo $H$ di $S_n$ isomorfo a $G$. Per esempio l'esercizio precedente realizza $G$
+dentro $S_3$.
+\end{spieg}
+
+\voce{Omomorfismo, monomorfismo, epimorfismo, automorfismo}
+\lab{Def: omomorfismo}
+Dati $(G,*)$ e $(G',\cdot)$ due gruppi, un \emph{omomorfismo} di $G$ in $G'$ è un'applicazione $\varphi:G\to G'$ tale che
+\[
+  \forall g_1,g_2\in G:\quad \varphi(g_1*g_2)=\varphi(g_1)\cdot\varphi(g_2).
+\]
+\begin{itemize}[nosep]
+  \item Se $\varphi$ è iniettiva si parla di \emph{monomorfismo}; se $\varphi$ è suriettiva si parla di \emph{epimorfismo}; se $\varphi$ è biunivoca, si
+        chiama \emph{isomorfismo}.
+  \item Se $(G',\cdot)=(G,*)$, cioè se $\varphi:G\to G$, e $\varphi$ è biunivoca, si parla di \emph{automorfismo}.
+\end{itemize}
+
+\voce{Nucleo di un omomorfismo}
+\lab{Def:}
+Se $\varphi:G\to G'$ è un omomorfismo, il \emph{nucleo} di $\varphi$ è il sottoinsieme del dominio definito da $\operatorname{Ker}(\varphi)$ (kernel), con
+\[
+  \operatorname{Ker}(\varphi)\overset{\text{def}}{=}\{g\in G:\ \varphi(g)=e'\},
+\]
+dove $e'$ è l'elemento neutro di $G'$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \node at (-0.3,1.4) {$\varphi:G\to G'$};
+  \node (g) at (0,0.6) {$g$};
+  \node (g1) at (0,0) {$g'$};
+  \node (g2) at (0,-0.6) {$g''$};
+  \node (e) at (2.2,0) {$e'$};
+  \draw[|->] (g) -- (e);
+  \draw[|->] (g1) -- (e);
+  \draw[|->] (g2) -- (e);
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-0.35,0.85) -- (-0.35,-0.85) node[midway,left=5pt] {$\operatorname{Ker}\varphi$};
+\end{tikzpicture}
+\end{center}
+\begin{spieg}
+Il nucleo è l'insieme di \emph{tutti} gli elementi di $G$ che vanno a finire nel neutro di $G'$ (nel disegno $g$, $g'$, $g''$). Non è mai vuoto:
+contiene sempre $e$, come si dimostra subito qui sotto.
+\end{spieg}
+
+\voce{Un omomorfismo manda il neutro nel neutro e gli inversi negli inversi}
+\lab{Proposizione:}
+Dati $(G,*)$ con elemento neutro $e$, $(G',\cdot)$ con elemento neutro $e'$ e $\varphi:G\to G'$ omomorfismo, allora:
+\begin{enumerate}[label=\arabic*),nosep]
+  \item $\varphi(e)=e'$;
+  \item $\varphi(g^{-1})=\big(\varphi(g)\big)^{-1}$.
+\end{enumerate}
+
+\lab{Dim 1):}
+\[
+  \underbrace{e'\cdot\varphi(e)=\varphi(e)}_{e'\text{ neutro di }G'}
+  =\underbrace{\varphi(e*e)}_{e\text{ neutro di }G}
+  =\underbrace{\varphi(e)\cdot\varphi(e)}_{\text{perché omomorfismo}}
+  \ \Rightarrow\
+  e'\cdot\cancel{\varphi(e)}=\varphi(e)\cdot\cancel{\varphi(e)} .
+\]
+In $G'$ vale la cancellazione, quindi $e'=\varphi(e)$.
+
+\lab{Dim 2):}
+\[
+  \varphi(g)\cdot\varphi(g^{-1})\overset{\text{omom.}}{=}\varphi(g*g^{-1})=\varphi(e)\overset{1)}{=}e'
+  \ \Rightarrow\ \big(\varphi(g)\big)^{-1}=\varphi(g^{-1}),
+\]
+dove $\varphi(e)=e'$ per il punto precedente.
+\begin{spieg}
+L'ultimo passaggio usa l'unicità dell'inverso: $\varphi(g^{-1})$ moltiplicato per $\varphi(g)$ dà $e'$, quindi è proprio l'inverso di $\varphi(g)$
+(in un gruppo basta verificarlo da un lato).
+\end{spieg}
+
+\voce{Il nucleo è un sottogruppo}
+\lab{Prop:}
+$\operatorname{Ker}\varphi\le G$.
+
+\lab{Dim (criterio 1):}
+\begin{itemize}[nosep]
+  \item $e\in\operatorname{Ker}(\varphi)$? Sì, perché si è dimostrato che $\varphi(e)=e'$.
+  \item $\operatorname{Ker}\varphi$ è chiuso rispetto al prodotto? Siano $g_1,g_2\in\operatorname{Ker}\varphi$ $\Rightarrow$ $\varphi(g_1)=e'$,
+        $\varphi(g_2)=e'$. Poiché $\varphi$ è un omomorfismo,
+        \[
+          \varphi(g_1*g_2)=\varphi(g_1)\cdot\varphi(g_2)=e'\cdot e'=e'\ \Rightarrow\ g_1*g_2\in\operatorname{Ker}\varphi .
+        \]
+  \item Se $g\in\operatorname{Ker}\varphi$ $\Rightarrow$ $g^{-1}\in\operatorname{Ker}\varphi$? Ipotesi: $\varphi(g)=e'$.
+        \[
+          \varphi(g^{-1})=\big(\varphi(g)\big)^{-1}=(e')^{-1}=e'\ \Rightarrow\ g^{-1}\in\operatorname{Ker}\varphi .
+        \]
+\end{itemize}
+
+\voce{Esercizi sull'immagine e sul nucleo}
+\begin{eserc}
+\textbf{Esercizio 1:} dimostrare che
+$\operatorname{Im}(\varphi)=\{\varphi(g)\mid g\in G\}=\{g'\in G'\mid \exists\,g\in G \text{ con } \varphi(g)=g'\}$ è un sottogruppo di $G'$.
+
+\medskip
+\textbf{Esercizio 2:} l'applicazione
+\[
+  \varphi:(\R^*,\cdot)\to(\R^*,\cdot),\qquad x\mapsto\varphi(x)=\frac1{|x|}
+\]
+è un omomorfismo? Trovare il nucleo di $\varphi$.
+\end{eserc}
+\begin{spieg}
+\textbf{Esercizio 1.} $e'=\varphi(e)\in\operatorname{Im}\varphi$. Se $g_1'=\varphi(g_1)$ e $g_2'=\varphi(g_2)$, allora
+$g_1'\cdot g_2'=\varphi(g_1*g_2)\in\operatorname{Im}\varphi$ e $(g_1')^{-1}=\varphi(g_1^{-1})\in\operatorname{Im}\varphi$. È lo stesso schema usato per il
+nucleo. (Negli appunti c'è ``sottogruppo dell'immagine'': si intende sottogruppo di $G'$, il codominio.)
+
+\textbf{Esercizio 2.} Sì: $\varphi(xy)=\dfrac1{|xy|}=\dfrac1{|x|}\cdot\dfrac1{|y|}=\varphi(x)\varphi(y)$. Il neutro di $(\R^*,\cdot)$ è 1, quindi
+$\operatorname{Ker}\varphi=\{x\in\R^*:\ 1/|x|=1\}=\{x:\ |x|=1\}=\{1,-1\}$. Siccome il nucleo non è $\{1\}$, per la proposizione seguente $\varphi$ non è
+iniettiva (infatti $\varphi(2)=\varphi(-2)$). L'immagine è $(0,+\infty)$, quindi non è nemmeno suriettiva.
+\end{spieg}
+
+\voce{Omomorfismo iniettivo $\iff$ nucleo banale}
+\lab{Prop:}
+Sia $\varphi:G\to G'$ un omomorfismo di gruppi. Allora $\varphi$ è iniettivo (monomorfismo) $\iff$ $\operatorname{Ker}\varphi=\{e\}$.
+
+\lab{Dim:}
+($\Rightarrow$) Sia $\varphi$ iniettiva. Se $g\in\operatorname{Ker}\varphi$, allora $\varphi(g)=e'=\varphi(e)$, e per l'iniettività $g=e$. Quindi
+$\operatorname{Ker}\varphi=\{e\}$.
+
+($\Leftarrow$) Sia $\operatorname{Ker}\varphi=\{e\}$ e siano $a,b\in G$ con $\varphi(a)=\varphi(b)$. Voglio $a=b$. Moltiplicando a destra per
+$(\varphi(b))^{-1}$:
+\begin{gather*}
+  \varphi(a)\cdot(\varphi(b))^{-1}=e'\ \Rightarrow\ \varphi(a)\cdot\varphi(b^{-1})=\varphi(a*b^{-1})=e'\\
+  \Rightarrow\ a*b^{-1}\in\operatorname{Ker}\varphi=\{e\}
+  \ \Rightarrow\ a*b^{-1}=e\ \Rightarrow\ a=b .
+\end{gather*}
+\begin{spieg}
+Negli appunti la dimostrazione è solo abbozzata (c'è il calcolo centrale del verso $\Leftarrow$): sopra è completata in entrambi i versi.
+L'idea: due elementi hanno la stessa immagine esattamente quando il loro ``quoziente'' $a*b^{-1}$ sta nel nucleo. Quindi il nucleo misura quanto
+$\varphi$ non è iniettiva: se contiene solo $e$, elementi diversi hanno immagini diverse. Per verificare l'iniettività di un omomorfismo basta perciò
+controllare chi va nel neutro.
+\end{spieg}
+
+\voce{Gruppi ciclici: $\langle g\rangle\cong\Z$ oppure finito}
+\lab{Riconosco che:}
+\begin{itemize}[nosep]
+  \item Se $g$ è aperiodico, allora $\langle g\rangle=\{g^h\mid h\in\Z\}$ è numerabile ed è isomorfo a $(\Z,+)$, tramite
+        \[
+          \varphi:\langle g\rangle\to\Z,\qquad g^h\mapsto h=\varphi(g^h).
+        \]
+        Infatti $\varphi(g^h\cdot g^k)=\varphi(g^{h+k})=h+k=\varphi(g^h)+\varphi(g^k)$.
+  \item Se $g$ è periodico di periodo $n$, allora $\langle g\rangle=\{g^h\mid h\in\Z\}=\{e,g,g^2,\ldots,g^{n-1}\}$ è finito.
+\end{itemize}
+\begin{spieg}
+$\varphi$ è ben definita e biiettiva perché, se $g$ è aperiodico, le potenze $g^h$ sono tutte distinte (sez.~22): a ogni elemento di $\langle g\rangle$
+corrisponde un solo esponente. Nel caso periodico, allo stesso modo $g^h\mapsto\bar h$ è un isomorfismo $\langle g\rangle\to(\Z_n,+)$, ben definito
+perché $g^h=g^k\iff h\equiv k\pmod n$. Quindi, a meno di isomorfismi, i gruppi ciclici sono solo $\Z$ e i $\Z_n$.
+\end{spieg}
+
+\section{Gli anelli}
+\voce{Anello}
+\lab{Def:}
+Si chiama \emph{anello} una terna $(A,+,\cdot)$ dove $A$ è un insieme non vuoto e $+,\cdot$ sono operazioni binarie su $A$:
+\[
+  +:A\times A\to A,\ (a,b)\mapsto a+b;\qquad \cdot:A\times A\to A,\ (a,b)\mapsto a\cdot b,
+\]
+e siano soddisfatte:
+\begin{itemize}[nosep]
+  \item $(A,+)$ è un gruppo abeliano (con elemento neutro $0_A$);
+  \item il prodotto è associativo: $\forall a,b,c\in A$: $(ab)c=a(bc)$;
+  \item valgono la legge distributiva a sinistra: $\forall a,b,c\in A$: $a(b+c)=ab+ac$, e la legge distributiva a destra: $\forall a,b,c\in A$:
+        $(a+b)c=ac+bc$.
+\end{itemize}
+\begin{spieg}
+L'associatività del prodotto negli appunti non c'è, ma fa parte della definizione di anello: si richiede cioè che $(A,\cdot)$ sia un semigruppo
+(sez.~17). Le due leggi distributive sono l'unico legame tra le due operazioni; servono entrambe perché il prodotto non è detto che sia commutativo.
+\end{spieg}
+
+\voce{Anello unitario, commutativo, campo}
+\lab{Def:}
+Un anello $(A,+,\cdot)$ si dice \emph{unitario} se $\exists\,1_A\in A$: $\forall a\in A$: $1_A\cdot a=a\cdot1_A=a$. Un anello è \emph{commutativo} se il
+prodotto è commutativo, cioè se $\forall a,b\in A$: $ab=ba$.
+
+\lab{Def:}
+Un anello (commutativo unitario) si chiama \emph{campo} se $(A^*,\cdot)$, con $A^*=A\setminus\{0_A\}$, è un gruppo. Questo vuol dire che
+$\forall a\neq0_A$ in $A$, $\exists\,a^{-1}\in A$ con $a\cdot a^{-1}=1_A$.
+
+\lab{Esempi:}
+\begin{itemize}[nosep]
+  \item $(\Z,+,\cdot)$: $0_\Z=0$, ed è un anello commutativo unitario, con $1_\Z=1$.
+  \item $(\Q,+,\cdot)$ è un anello commutativo unitario che è \underline{anche un campo}: $(\Q^*,\cdot)$ è un gruppo; se $a\in\Q^*$, $a=p/q$, allora
+        $a^{-1}=q/p$.
+  \item $(\R,+,\cdot)$ e $(\C,+,\cdot)$ sono campi.
+\end{itemize}
+\begin{spieg}
+$\Z$ invece \emph{non} è un campo: $2\neq0$ ma non esiste un intero $x$ con $2x=1$; gli unici invertibili di $\Z$ sono $\pm1$. (Negli appunti le terne
+sono scritte $(\Q,\cdot,+)$ e $(\C,\cdot,+)$: l'ordine giusto è prima la somma e poi il prodotto.)
+\end{spieg}
+
+\section{Anelli finiti e domini di integrità}
+\voce{$\Z_n$ è un campo $\iff$ $n$ è primo}
+\lab{Anelli finiti:}
+\begin{itemize}[nosep]
+  \item $(\Z_n,+,\cdot)$ è un anello commutativo unitario.
+  \item $(\Z_n,+,\cdot)$ è un campo $\iff$ $(\Z_n^*,\cdot)$ è un gruppo $\iff$ $n$ è primo.
+  \item $U(\Z_n)$ ha $\varphi(n)$ elementi, e $\varphi(n)=n-1\iff n$ è primo.
+\end{itemize}
+\begin{eserc}
+Esercizio: verificare che $(\Z_n,+,\cdot)$ è un anello commutativo unitario.
+\end{eserc}
+\begin{spieg}
+Per l'esercizio: $(\Z_n,+)$ è un gruppo abeliano (già visto), e associatività, commutatività e distributività del prodotto si ereditano da $\Z$, perché
+le operazioni si fanno sui rappresentanti: per esempio $\bar a(\bar b+\bar c)=\overline{a(b+c)}=\overline{ab+ac}=\bar a\bar b+\bar a\bar c$. L'unità è $\bar1$.
+
+Sulla seconda riga: $\Z_n$ è un campo quando tutti gli elementi non nulli sono invertibili, cioè $U(\Z_n)=\Z_n^*$. Siccome $\bar a$ è invertibile
+$\iff\MCD(a,n)=1$, questo succede esattamente quando tutti i numeri $1,\ldots,n-1$ sono coprimi con $n$, cioè quando $n$ è primo: è la terza riga,
+$\varphi(n)=n-1$.
+\end{spieg}
+
+\lab{Esempio:}
+$(\Z_p,+,\cdot)$ con $p$ primo è un campo.
+
+$\to$ Il più piccolo campo è $(\Z_2,+,\cdot)$.
+\begin{spieg}
+Un campo deve avere almeno i due elementi distinti $0$ e $1$ (altrimenti $A^*$ sarebbe vuoto e non potrebbe essere un gruppo), e $\Z_2=\{\bar0,\bar1\}$
+ne ha esattamente due.
+\end{spieg}
+
+\voce{Dominio di integrità}
+\lab{Def:}
+Un anello (commutativo unitario) si dice \emph{dominio di integrità} se vale:
+\[
+  \forall a,b\in A,\quad ab=0_A\ \Rightarrow\ a=0_A\ \vee\ b=0_A
+\]
+$\to$ \emph{legge di annullamento del prodotto}.
+
+$\to$ In ogni campo vale la legge di annullamento del prodotto.
+
+\lab{Dim:}
+Siano $a,b\in A$ con $ab=0_A$. Allora almeno uno dei due deve essere nullo: $a=0_A\vee b=0_A$.
+\begin{itemize}[nosep]
+  \item Se $a\neq0_A$, allora $\exists\,a^{-1}$, tale che
+        \[
+          a^{-1}(ab)=a^{-1}\cdot0_A\ \Rightarrow\ (a^{-1}a)b=0_A\ \Rightarrow\ b=0_A .
+        \]
+\end{itemize}
+\begin{spieg}
+Si usa che $a^{-1}\cdot0_A=0_A$, cioè la prima delle regole di calcolo dimostrate subito sotto. Se invece $a=0_A$ non c'è niente da dimostrare.
+
+Negli anelli che non sono campi la legge può essere falsa: in $\Z_6$ si ha $\bar2\cdot\bar3=\bar6=\bar0$ con $\bar2,\bar3\neq\bar0$ (si dicono
+\emph{divisori dello zero}). Quindi $\Z_n$ con $n$ composto non è un dominio di integrità, mentre $\Z$ lo è pur non essendo un campo.
+\end{spieg}
+
+\voce{Regole di calcolo negli anelli}
+\lab{Proposizione (Regole di calcolo degli anelli):}
+Per $a,b,c\in A$:
+\begin{itemize}[nosep]
+  \item $a\cdot0_A=0_A\cdot a=0_A$, $\forall a\in A$;
+  \item $a(-b)=-(ab)=(-a)b$;
+  \item $a(b-c)=ab-ac$.
+\end{itemize}
+
+\lab{Dimostriamo la prima:}
+\[
+  a\cdot0_A=a\cdot(0_A+0_A)=a\cdot0_A+a\cdot0_A .
+\]
+Poiché $(A,+)$ è un gruppo, sommo a entrambi i membri l'opposto $-(a\cdot0_A)$:
+\[
+  a\cdot0_A+a\cdot0_A-a\cdot0_A=a\cdot0_A-a\cdot0_A\ \Rightarrow\ a\cdot0_A=0_A .
+\]
+\begin{spieg}
+Allo stesso modo $0_A\cdot a=(0_A+0_A)a=0_A\cdot a+0_A\cdot a$ dà $0_A\cdot a=0_A$ (serve l'altra legge distributiva).
+
+\textbf{Seconda regola.} $ab+a(-b)=a\big(b+(-b)\big)=a\cdot0_A=0_A$: quindi $a(-b)$ è l'opposto di $ab$, cioè $a(-b)=-(ab)$. Analogamente
+$ab+(-a)b=(a+(-a))b=0_A$ dà $(-a)b=-(ab)$.
+
+\textbf{Terza regola.} $a(b-c)=a\big(b+(-c)\big)=ab+a(-c)=ab-ac$, usando la distributività e la seconda regola.
+
+Caso particolare: $(-1_A)\cdot a=-a$, cioè ``meno per più fa meno'' non è una convenzione, ma una conseguenza degli assiomi.
+\end{spieg}
+
+\section{L'anello dei polinomi}
+\voce{Polinomi in una indeterminata}
+\lab{L'anello dei polinomi in una indeterminata:}
+Sia $K$ un campo e sia $x$ un'indeterminata (variabile che può prendere i suoi valori da $K$). $K[x]$ sono i polinomi:
+\[
+  K[x]:=\{p(x)=a_0+a_1x+a_2x^2+\ldots+a_tx^t:\ a_i\in K,\ i=0,\ldots,t;\ t\in\N\}.
+\]
+Se $p(x)=a_0+a_1x+\ldots+a_tx^t$ con $a_t\neq0$, si dice che $t$ è il \emph{grado} di $p$: $\deg(p)=t$.
+\begin{itemize}[nosep]
+  \item Un polinomio è \emph{monico} se $p(x)=a_0+\ldots+a_tx^t$ e $a_t=1$. Si scrive anche, in ordine decrescente,
+        $p(x)=a_tx^t+a_{t-1}x^{t-1}+\ldots+a_1x+a_0$.
+  \item $K\subseteq K[x]$: i polinomi di grado 0 sono elementi del campo.
+\end{itemize}
+\begin{spieg}
+Il grado è l'esponente più alto con coefficiente \emph{diverso da zero} (per questo serve $a_t\neq0$); il coefficiente $a_t$ si chiama coefficiente
+direttore. I polinomi costanti $p(x)=a_0$ sono gli elementi di $K$: hanno grado 0 se $a_0\neq0$, mentre al polinomio nullo di solito non si assegna un
+grado (oppure si pone $\deg0=-\infty$).
+\end{spieg}
+
+\voce{Somma di polinomi}
+\lab{Somma di polinomi:}
+Dati $p(x)=a_0+a_1x+\ldots+a_tx^t$ di grado $t$ e $q(x)=b_0+b_1x+\ldots+b_sx^s$ di grado $s$, se $\deg p\le\deg q$ ($t\le s$):
+\[
+  \boxed{\ p(x)+q(x)\overset{\text{def}}{=}(a_0+b_0)+(a_1+b_1)x+\ldots+(a_s+b_s)x^s\ }
+\]
+$\to$ A un polinomio si può associare in modo biunivoco una successione quasi ovunque nulla (cioè i cui elementi sono 0 tranne in un numero finito di
+posizioni):
+\[
+  p(x)=a_0+a_1x+\ldots+a_tx^t\ \longleftrightarrow\ (a_0,a_1,a_2,\ldots,a_t,0,0,0,\ldots).
+\]
+$\to$ $\deg\big(p(x)+q(x)\big)\le\max\big(\deg p(x),\deg q(x)\big)$.
+\begin{spieg}
+Nella formula della somma si pone $a_i=0$ per $i>t$: si sommano i coefficienti dello stesso grado, completando con zeri il polinomio più corto. Con le
+successioni la somma è semplicemente ``posto per posto''. Esempio in $\R[x]$: $(1+2x)+(3-x+x^2)=4+x+x^2$.
+\end{spieg}
+
+\voce{Prodotto di polinomi}
+\lab{Prodotto di polinomi:}
+\[
+  (a_0+\ldots+a_tx^t)(b_0+\ldots+b_sx^s).
+\]
+Se $c_k$ è il coefficiente di $x^k$ in $p(x)\cdot q(x)$, vale che
+\[
+  c_k=a_0b_k+a_1b_{k-1}+\ldots+a_kb_0=\sum_{i=0}^{k}a_ib_{k-i}.
+\]
+\begin{spieg}
+Si moltiplica ogni termine per ogni termine e si raccolgono le potenze uguali: $x^k$ si ottiene da $a_ix^i\cdot b_jx^j$ esattamente quando $i+j=k$,
+cioè $j=k-i$. Esempio: $(1+x)(2+3x)=2+(1\cdot3+1\cdot2)x+3x^2=2+5x+3x^2$, e infatti $c_1=a_0b_1+a_1b_0=3+2$.
+\end{spieg}
+
+\lab{Prop:}
+$(K[x],+,\cdot)$ è un anello commutativo unitario. Lo $0$ di $K[x]$ è lo $0$ usuale (il polinomio nullo), l'unità è $1_{K[x]}=1$ (il polinomio
+costante $1$).
+\begin{spieg}
+$K[x]$ però \emph{non} è un campo: $x$ non ha inverso, perché $x\cdot q(x)$ ha sempre grado $\ge1$ e non può essere $1$. Gli invertibili di $K[x]$ sono
+solo le costanti non nulle. In questo $K[x]$ assomiglia a $\Z$: è un dominio di integrità che non è un campo.
+\end{spieg}

@@ -1,0 +1,359 @@
+%====================================================================
+\subsection{La serie di Taylor e gli sviluppi notevoli}
+%====================================================================
+\subsubsection{Il caso $n=0$}
+Per $n=0$ la formula di Taylor con il resto di Peano dice solo $f(x)=f(x_0)+o\big((x-x_0)^0\big)=f(x_0)+o(1)$, cioè che $f$ è continua in $x_0$.
+Con il resto di Lagrange invece
+\[
+  R_0(f(x);x_0)=\frac{f'(\xi)}{(0+1)!}(x-x_0)^1,\qquad \xi\in(x_0,x),
+\]
+e siccome $T_0(f;x_0)=f(x_0)$,
+\[
+  f(x)=f(x_0)+f'(\xi)(x-x_0)\qquad\Longleftrightarrow\qquad \frac{f(x)-f(x_0)}{x-x_0}=f'(\xi):
+\]
+è esattamente il teorema di Lagrange. La formula di Taylor con il resto di Lagrange è quindi una generalizzazione del teorema di Lagrange.
+
+\subsubsection{Dalla formula alla serie}
+Cosa succede se nella formula di Taylor si fa tendere $n\to+\infty$? Per $e^x$, con il resto di Lagrange:
+\[
+  e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+\underbrace{\frac{e^{\xi_n}}{(n+1)!}\,x^{n+1}}_{\xrightarrow[n\to+\infty]{}\ 0}\qquad\forall x\in\R .
+\]
+Il resto tende a $0$ per ogni $x$ fissato. Infatti $\xi_n$ è compreso tra $0$ e $x$, quindi $e^{\xi_n}\le e^{|x|}$, e
+\[
+  \left|\frac{e^{\xi_n}}{(n+1)!}\,x^{n+1}\right|\le e^{|x|}\,\frac{|x|^{n+1}}{(n+1)!}\xrightarrow[n\to+\infty]{}0,
+\]
+perché il fattoriale cresce più in fretta di qualunque potenza $|x|^{n+1}$. Allora le somme parziali convergono a $e^x$, cioè
+\[
+  e^x=\sum_{k=0}^{+\infty}\frac{x^k}{k!}\qquad\forall x\in\R .
+\]
+Allo stesso modo (le derivate di $\sin$ e $\cos$ sono sempre comprese tra $-1$ e $1$, quindi il resto è al più $\frac{|x|^{n+1}}{(n+1)!}$):
+\[
+  \sin x=\sum_{k=0}^{+\infty}\frac{(-1)^k}{(2k+1)!}\,x^{2k+1},\qquad
+  \cos x=\sum_{k=0}^{+\infty}\frac{(-1)^k}{(2k)!}\,x^{2k}\qquad\forall x\in\R .
+\]
+Per la serie geometrica, invece, l'uguaglianza vale solo per $|x|<1$:
+\[
+  \frac1{1-x}=\sum_{k=0}^{+\infty}x^k\qquad |x|<1 .
+\]
+Queste si chiamano \emph{serie di Taylor} delle funzioni.
+
+\subsubsection{Sostituzione e prodotto per una potenza}
+\lab{Sostituzione}
+Come visto nella sezione sul calcolo dei polinomi di Taylor, se $f(x)=T_n(f(x);0)(x)+o(x^n)$, allora
+\[
+  f(Ax^k)=T_{n}(f(x);0)(Ax^k)+o\big(x^{nk}\big),
+\]
+e il polinomio ottenuto è $T_{nk}\big(f(Ax^k);0\big)$. Per esempio da $e^t=1+t+\frac{t^2}2+o(t^2)$ con $t=2x^2$:
+\[
+  e^{2x^2}=1+2x^2+\frac{(2x^2)^2}{2}+o(x^4)=1+2x^2+2x^4+o(x^4).
+\]
+
+\lab{Prodotto per $x^k$}
+Moltiplicando per $x^k$:
+\[
+  x^kf(x)=x^k\,T_n(f(x);0)+x^k\,o(x^n)=x^k\,T_n(f(x);0)+o(x^{n+k}),
+\]
+quindi
+\[
+  T_{n+k}\big(x^kf(x);0\big)=x^k\,T_n(f(x);0).
+\]
+Per esempio, da $\cos t=1-\frac{t^2}2+o(t^2)$ con $t=2x$:
+\[
+  x^2\cos(2x)=x^2\left[1-\frac{(2x)^2}{2}+o(x^2)\right]=x^2-2x^4+o(x^4),
+  \qquad T_4\big(x^2\cos(2x);0\big)=x^2-2x^4 .
+\]
+
+\subsubsection{$\dfrac1{1+x}$ e $\dfrac1{1+x^2}$}
+Scrivendo $\frac1{1+x}=\frac1{1-(-x)}$ e sostituendo $-x$ al posto di $x$ nella serie geometrica:
+\[
+  T_n\Big(\frac1{1+x};0\Big)=\sum_{k=0}^n(-x)^k=\sum_{k=0}^n(-1)^kx^k=1-x+x^2-\cdots+(-1)^nx^n .
+\]
+Con $\frac1{1+x^2}=\frac1{1-(-x^2)}$ e la sostituzione $-x^2$:
+\[
+  T_{2n}\Big(\frac1{1+x^2};0\Big)=\sum_{k=0}^n(-x^2)^k=\sum_{k=0}^n(-1)^kx^{2k}=1-x^2+x^4-\cdots+(-1)^nx^{2n}.
+\]
+Il coefficiente di $x^{2n+1}$ è $0$, quindi questo è anche $T_{2n+1}$. Le serie corrispondenti valgono per $|x|<1$:
+\[
+  \frac1{1+x}=\sum_{k=0}^{+\infty}(-1)^kx^k,\qquad \frac1{1+x^2}=\sum_{k=0}^{+\infty}(-1)^kx^{2k}\qquad |x|<1 .
+\]
+
+\subsubsection{$\operatorname{arctg}x$}
+Sia $f(x)=\operatorname{arctg}x$, con $f(0)=0$. Calcolare direttamente le derivate di $f$ è lungo, ma si conosce $f'$:
+\[
+  f'(x)=\frac1{1+x^2}=g(x),\qquad f''(x)=g'(x),\qquad\ldots,\qquad f^{(k)}(x)=g^{(k-1)}(x).
+\]
+Quindi, siccome $f(0)=0$,
+\[
+  T_n(f;0)=\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k=\sum_{k=1}^n\frac{f^{(k)}(0)}{k!}x^k=\sum_{k=1}^n\frac{g^{(k-1)}(0)}{k!}x^k .
+\]
+Le derivate di $g$ in $0$ si leggono dallo sviluppo di $g$, perché il coefficiente di $x^k$ in $T_n(g;0)$ è $\frac{g^{(k)}(0)}{k!}$:
+\[
+  g(x)=\frac1{1+x^2}=\sum_{h=0}^{+\infty}(-1)^hx^{2h}=\sum_{k=0}^{+\infty}\frac{g^{(k)}(0)}{k!}x^k .
+\]
+Confrontando: compaiono solo le potenze pari, e per $k=2h$ il coefficiente è $(-1)^h$, quindi
+\[
+  g^{(k)}(0)=\begin{cases}0 & k\ \text{dispari}\\ (-1)^{k/2}\,k! & k\ \text{pari}\end{cases}
+  \qquad\text{cioè}\qquad g^{(k)}(0)=1,\ 0,\ -2!,\ 0,\ 4!,\ 0,\ -6!,\ \ldots
+\]
+Sostituendo:
+\[
+  \begin{aligned}
+    T_5(f;0)&=\frac{g(0)}{1!}x+\frac{g'(0)}{2!}x^2+\frac{g''(0)}{3!}x^3+\frac{g'''(0)}{4!}x^4+\frac{g^{(4)}(0)}{5!}x^5\\
+    &=\frac{1\cdot0!}{1!}x+0+\frac{(-1)\,2!}{3!}x^3+0+\frac{1\cdot4!}{5!}x^5=x-\frac{x^3}3+\frac{x^5}5 .
+  \end{aligned}
+\]
+In generale solo i termini con $k-1=2h$ pari, cioè $k=2h+1$, sono diversi da zero, con coefficiente $\frac{(-1)^h(2h)!}{(2h+1)!}=\frac{(-1)^h}{2h+1}$:
+\[
+  \operatorname{arctg}x=x-\frac{x^3}3+\frac{x^5}5-\frac{x^7}7+\frac{x^9}9-\cdots
+  =\sum_{k=0}^n\frac{(-1)^k\,x^{2k+1}}{2k+1}+o\big(x^{2n+2}\big).
+\]
+Il resto si può scrivere $o(x^{2n+1})$, ma anche $o(x^{2n+2})$, perché il coefficiente di $x^{2n+2}$ è $0$. In breve: lo sviluppo di
+$\operatorname{arctg}x$ si ottiene da quello di $\frac1{1+x^2}$ ``integrando termine a termine'' ($x^{2k}$ diventa $\frac{x^{2k+1}}{2k+1}$).
+
+\subsubsection{$\log(1+x)$}
+Con lo stesso metodo, partendo da $\big(\log(1+x)\big)'=\frac1{1+x}=\sum_{k=0}^n(-1)^kx^k+o(x^n)$ e da $\log1=0$:
+\[
+  \log(1+x)=\sum_{k=0}^n\frac{(-1)^k\,x^{k+1}}{k+1}+o\big(x^{n+1}\big)=x-\frac{x^2}2+\frac{x^3}3-\cdots
+\]
+
+\subsubsection{Riassunto}
+\[
+  \begin{aligned}
+    \frac1{1+x}&=\sum_{k=0}^{n}(-1)^kx^k+o(x^n), &
+    \log(1+x)&=\sum_{k=0}^{n}\frac{(-1)^kx^{k+1}}{k+1}+o(x^{n+1}),\\
+    \frac1{1+x^2}&=\sum_{k=0}^{n}(-1)^kx^{2k}+o(x^{2n+1}), &
+    \operatorname{arctg}x&=\sum_{k=0}^{n}\frac{(-1)^kx^{2k+1}}{2k+1}+o(x^{2n+2}).
+  \end{aligned}
+\]
+Le quattro serie corrispondenti valgono per ogni $x$ con $|x|<1$:
+\[
+  \begin{aligned}
+    \frac1{1+x}&=\sum_{k=0}^{+\infty}(-1)^kx^k, &
+    \log(1+x)&=\sum_{k=0}^{+\infty}\frac{(-1)^kx^{k+1}}{k+1},\\
+    \frac1{1+x^2}&=\sum_{k=0}^{+\infty}(-1)^kx^{2k}, &
+    \operatorname{arctg}x&=\sum_{k=0}^{+\infty}\frac{(-1)^kx^{2k+1}}{2k+1}.
+  \end{aligned}
+\]
+Le serie di $\log(1+x)$ e di $\operatorname{arctg}x$ convergono anche per $x=1$ (si può dimostrare), e danno due somme famose:
+\[
+  \log2=\sum_{k=0}^{+\infty}\frac{(-1)^k}{k+1}=1-\frac12+\frac13-\frac14+\cdots,\qquad
+  \frac\pi4=\operatorname{arctg}1=\sum_{k=0}^{+\infty}\frac{(-1)^k}{2k+1}=1-\frac13+\frac15-\frac17+\cdots
+\]
+
+%====================================================================
+\subsection{Taylor e le funzioni definite a tratti}
+%====================================================================
+\lab{Esempio}
+Sia
+\[
+  f(x)=\begin{cases}\dfrac{e^x-1-x}{x^2} & x>0\\[2ex] \dfrac12+\dfrac x3 & x\le0 .\end{cases}
+\]
+$f$ è continua in $x_0=0$? È derivabile? Derivabile $2$ volte, $3$ volte, $4$ volte?
+
+Si confrontano i polinomi di Taylor dei due pezzi in $0$. Da $e^x=1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}+o(x^4)$:
+\[
+  e^x-1-x=\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}+o(x^4)\quad\Longrightarrow\quad
+  \frac{e^x-1-x}{x^2}=\frac12+\frac x6+\frac{x^2}{24}+o(x^2).
+\]
+Quindi:
+\begin{itemize}[nosep]
+  \item per il primo pezzo: $T_0=\frac12$, $T_1=\frac12+\frac x6$, $T_2=\frac12+\frac x6+\frac{x^2}{24}$;
+  \item per il secondo pezzo: $T_0=\frac12$, $T_1=\frac12+\frac x3=T_2=T_3=T_4=\cdots$.
+\end{itemize}
+I polinomi di grado $0$ coincidono, quelli di grado $1$ no ($\frac x6\neq\frac x3$): $f$ è continua in $0$ ma non derivabile. Infatti la derivata
+destra è $\frac16$ e quella sinistra $\frac13$.
+
+\lab{Il principio}
+Se $f(x)=\begin{cases}g(x)&x\ge0\\h(x)&x<0\end{cases}$:
+\begin{itemize}[nosep]
+  \item se $T_0(g;0)=T_0(h;0)$, allora $f$ è continua;
+  \item se $T_1(g;0)=T_1(h;0)$, allora $f$ è continua e derivabile.
+\end{itemize}
+
+\lab{Teorema}
+Sia
+\[
+  f(x)=\begin{cases}g(x) & x>x_0\ (\text{oppure } \ge)\\ h(x) & x<x_0\ (\text{oppure } \le),\end{cases}
+\]
+con $g$ e $h$ derivabili $n+1$ volte vicino a $x_0$. Se
+\[
+  T_j(g;x_0)=T_j(h;x_0)\quad\forall j=0,\ldots,n\qquad\text{e}\qquad T_{n+1}(g;x_0)\neq T_{n+1}(h;x_0),
+\]
+allora $f$ è continua, derivabile, \ldots, derivabile $n$ volte in $x_0$, ma \textbf{non} è derivabile $n+1$ volte in $x_0$.
+
+Il motivo: $T_j(g;x_0)=T_j(h;x_0)$ per ogni $j\le n$ vuol dire che $g^{(j)}(x_0)=h^{(j)}(x_0)$ per $j=0,\ldots,n$ (i coefficienti sono
+$\frac{g^{(j)}(x_0)}{j!}$). Per il teorema sul limite della derivata, derivata destra e sinistra coincidono fino all'ordine $n$. Invece
+$g^{(n+1)}(x_0)\neq h^{(n+1)}(x_0)$, quindi le derivate $(n+1)$-esime destra e sinistra sono diverse.
+
+%====================================================================
+\subsection{Limiti con gli sviluppi di Taylor}
+%====================================================================
+\lab{Esempio 1}
+\[
+  \lim_{x\to0}\frac{e^{x^2}-1-x\sin x}{x^4}.
+\]
+Si sviluppa il numeratore fino all'ordine $4$, quello del denominatore. Da $e^t=1+t+\frac{t^2}2+o(t^2)$ con $t=x^2$:
+\[
+  e^{x^2}=1+x^2+\frac{x^4}2+o(x^4).
+\]
+Da $\sin t=t-\frac{t^3}6+o(t^4)$ (il coefficiente di $t^4$ è $0$), moltiplicando per $x$:
+\[
+  x\sin x=x^2-\frac{x^4}6+o(x^5).
+\]
+Allora
+\[
+  e^{x^2}-1-x\sin x=1+x^2+\frac{x^4}2+o(x^4)-1-\Big(x^2-\frac{x^4}6+o(x^5)\Big)=\frac{x^4}2+\frac{x^4}6+o(x^4)+o(x^5)=\frac{2x^4}3+o(x^4),
+\]
+e
+\[
+  \lim_{x\to0}\frac{e^{x^2}-1-x\sin x}{x^4}=\lim_{x\to0}\frac{\frac23x^4+o(x^4)}{x^4}=\frac23 .
+\]
+Il termine $o(x^4)$ non conta nel limite, perché $\frac{o(x^4)}{x^4}\to0$. Allo stesso modo $\frac{\sin x}{x}=\frac{x+o(x)}{x}\to1$.
+
+\lab{Esempio 2}
+\[
+  \lim_{x\to0}\frac{(1-\cos x)^2-\frac{x^4}4}{x^5}.
+\]
+Da $\cos x=1-\frac{x^2}2+o(x^3)$ (il coefficiente di $x^3$ è $0$) si ha $1-\cos x=\frac{x^2}2+o(x^3)$, e
+\[
+  (1-\cos x)^2=\Big(\frac{x^2}2+o(x^3)\Big)^2=\frac{x^4}4+x^2\,o(x^3)+o(x^6)=\frac{x^4}4+o(x^5)+o(x^6)=\frac{x^4}4+o(x^5).
+\]
+Quindi
+\[
+  \lim_{x\to0}\frac{(1-\cos x)^2-\frac{x^4}4}{x^5}=\lim_{x\to0}\frac{o(x^5)}{x^5}=0 .
+\]
+
+%====================================================================
+\section{Studio di funzione: convessità, massimi e minimi}
+\subsection{Convessità e concavità}
+%====================================================================
+Il segno di $f'$ dice se $f$ è crescente o decrescente (monotonia). Che cosa dice il segno di $f''$? Dice se $f$ è convessa o concava.
+
+\lab{Definizione}
+$f$ è \textbf{convessa} su $[a,b]$ se
+\[
+  f\big(\lambda x+(1-\lambda)y\big)\le\lambda f(x)+(1-\lambda)f(y)\qquad\forall x,y\in[a,b],\ \forall\lambda\in[0,1].
+\]
+$f$ è \textbf{concava} su $[a,b]$ se vale la disuguaglianza opposta ($\ge$).
+
+Significato geometrico: al variare di $\lambda\in[0,1]$, il punto $x_\lambda=\lambda x+(1-\lambda)y$ percorre il segmento tra $y$ e $x$, e
+$\lambda f(x)+(1-\lambda)f(y)$ è l'altezza della corda che unisce $(x,f(x))$ e $(y,f(y))$. Quindi $f$ è convessa se il grafico sta \emph{sotto} ogni
+sua corda, concava se sta \emph{sopra}.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (-0.3,0)--(5,0); \draw[->] (0,-0.3)--(0,3.4);
+  \draw[thick,domain=0.3:4.6,smooth] plot (\x,{0.25*(\x-2.3)^2+0.4});
+  \draw[rosso,thick] (0.8,{0.25*(0.8-2.3)^2+0.4})--(4,{0.25*(4-2.3)^2+0.4});
+  \draw[dashed] (0.8,0)--(0.8,{0.25*(0.8-2.3)^2+0.4}); \draw[dashed] (4,0)--(4,{0.25*(4-2.3)^2+0.4});
+  \draw[dashed] (2.6,0)--(2.6,1.05);
+  \fill (2.6,0.4225) circle (1.5pt); \fill[rosso] (2.6,1.05) circle (1.5pt);
+  \node[below] at (0.8,0) {$y$}; \node[below] at (4,0) {$x$}; \node[below] at (2.6,0) {$x_\lambda$};
+  \node at (2.4,3) {convessa: grafico sotto la corda};
+\end{tikzpicture}
+\end{center}
+
+\lab{Teorema (convessità e derivate)}
+Se $f$ è derivabile su $[a,b]$:
+\[
+  f\ \text{convessa}\iff f'\ \text{crescente},\qquad f\ \text{concava}\iff f'\ \text{decrescente}.
+\]
+Inoltre $f$ è convessa se e solo se il grafico sta sopra ogni retta tangente:
+\[
+  \begin{aligned}
+    \text{convessa:}&\quad f(x)\ge f(x_0)+f'(x_0)(x-x_0)\\
+    \text{concava:}&\quad f(x)\le f(x_0)+f'(x_0)(x-x_0)
+  \end{aligned}
+  \qquad\forall x,x_0\in[a,b].
+\]
+Se $f$ è derivabile due volte:
+\[
+  f\ \text{convessa}\iff f''(x)\ge0\ \ \forall x\in[a,b],\qquad f\ \text{concava}\iff f''(x)\le0\ \ \forall x\in[a,b].
+\]
+L'ultima segue dalla prima: $f''\ge0$ vuol dire che $f'$ è crescente (monotonia e segno della derivata, applicato a $f'$).
+
+\lab{Osservazione}
+Una funzione può essere convessa senza essere derivabile: $|x|$ è convessa, ma si vede dal grafico che $\nexists f'(0)$. E una funzione può avere
+$f'(0)$ ma non $f''(0)$: per esempio $x|x|$, che è concava per $x<0$ e convessa per $x>0$, ha $f'(0)=0$, ma la sua derivata $2|x|$ non è derivabile
+in $0$.
+
+%====================================================================
+\subsection{Massimi e minimi con le derivate successive}
+%====================================================================
+\subsubsection{Il segno della derivata prima}
+Sia ora $x_0$ un punto stazionario, $f'(x_0)=0$. Può essere un massimo relativo, un minimo relativo, oppure né massimo né minimo. Se si conosce il segno
+di $f'$ vicino a $x_0$:
+\begin{itemize}[nosep]
+  \item $f'>0$ a sinistra e $f'<0$ a destra ($f$ prima cresce, poi decresce): $x_0$ è un \textbf{massimo} relativo;
+  \item $f'<0$ a sinistra e $f'>0$ a destra: $x_0$ è un \textbf{minimo} relativo;
+  \item se $f'$ non cambia segno, $x_0$ non è né massimo né minimo.
+\end{itemize}
+
+\subsubsection{Il segno della derivata seconda}
+\lab{Teorema}
+Sia $x_0\in(a,b)$ con $f'(x_0)=0$, e supponiamo che esista $f''(x_0)$.
+\begin{itemize}[nosep]
+  \item Se $f''(x_0)>0$, allora $x_0$ è un punto di \textbf{minimo} relativo.
+  \item Se $f''(x_0)<0$, allora $x_0$ è un punto di \textbf{massimo} relativo.
+\end{itemize}
+L'idea: vicino a $x_0$ la funzione si comporta come la parabola $f(x_0)+\frac{f''(x_0)}2(x-x_0)^2$, rivolta verso l'alto se $f''(x_0)>0$ e verso il
+basso se $f''(x_0)<0$.
+
+\lab{Dimostrazione}
+Per la formula di Taylor di ordine $2$ con il resto di Peano, e siccome $f'(x_0)=0$:
+\[
+  f(x)=f(x_0)+\underbrace{f'(x_0)}_{=0}(x-x_0)+\frac{f''(x_0)}2(x-x_0)^2+o\big((x-x_0)^2\big),
+\]
+cioè
+\[
+  f(x)-f(x_0)=\frac{f''(x_0)}2(x-x_0)^2+o\big((x-x_0)^2\big).
+\]
+Per $x\neq x_0$ si divide per $(x-x_0)^2$:
+\[
+  \frac{f(x)-f(x_0)}{(x-x_0)^2}=\frac{f''(x_0)}2+\frac{o\big((x-x_0)^2\big)}{(x-x_0)^2}
+  \qquad\Longrightarrow\qquad
+  \lim_{x\to x_0}\frac{f(x)-f(x_0)}{(x-x_0)^2}=\frac{f''(x_0)}2 ,
+\]
+perché l'ultimo termine tende a $0$ per definizione di $o$ piccolo.
+
+Sia $f''(x_0)>0$, quindi $\frac{f''(x_0)}2>0$. Per la permanenza del segno (applicata con il valore $\frac{f''(x_0)}4$, che è più piccolo del limite)
+\[
+  \exists\,\delta>0:\quad \frac{f(x)-f(x_0)}{(x-x_0)^2}\ge\frac{f''(x_0)}4>0\qquad\forall x\in(x_0-\delta,x_0+\delta)\setminus\{x_0\}.
+\]
+Siccome $(x-x_0)^2>0$, si ha $f(x)-f(x_0)\ge0$, cioè $f(x_0)\le f(x)$ per ogni $x\in(x_0-\delta,x_0+\delta)$: $x_0$ è un punto di minimo relativo.
+
+Il caso $f''(x_0)<0$ è uguale, con le disuguaglianze rovesciate (oppure si applica il caso precedente a $-f$).
+
+\subsubsection{Se anche $f''(x_0)=0$}
+Se $f'(x_0)=f''(x_0)=0$ e $f'''(x_0)\neq0$, con la formula di Taylor di ordine $3$ si ottiene allo stesso modo
+\[
+  \lim_{x\to x_0}\frac{f(x)-f(x_0)}{(x-x_0)^3}=\frac{f'''(x_0)}6 .
+\]
+Se $f'''(x_0)>0$, per la permanenza del segno $\frac{f(x)-f(x_0)}{(x-x_0)^3}>0$ vicino a $x_0$. Ma $(x-x_0)^3$ è positivo a destra di $x_0$ e
+negativo a sinistra, quindi
+\[
+  f(x)-f(x_0)>0\ \text{a destra},\qquad f(x)-f(x_0)<0\ \text{a sinistra}:
+\]
+$x_0$ non è né massimo né minimo. Se $f'''(x_0)<0$ i segni si scambiano, e la conclusione è la stessa.
+
+\subsubsection{Il caso generale}
+\lab{Teorema}
+Sia $f$ tale che in $x_0$
+\[
+  f'(x_0)=f''(x_0)=\cdots=f^{(n-1)}(x_0)=0\qquad\text{ma}\qquad f^{(n)}(x_0)\neq0 .
+\]
+\begin{itemize}[nosep]
+  \item Se $n$ è \textbf{dispari}, $x_0$ non è né massimo né minimo.
+  \item Se $n$ è \textbf{pari}, $x_0$ è un massimo relativo se $f^{(n)}(x_0)<0$, un minimo relativo se $f^{(n)}(x_0)>0$.
+\end{itemize}
+La dimostrazione è la stessa: $\displaystyle\lim_{x\to x_0}\frac{f(x)-f(x_0)}{(x-x_0)^n}=\frac{f^{(n)}(x_0)}{n!}$, e $(x-x_0)^n$ cambia segno
+attraversando $x_0$ se $n$ è dispari, mentre è sempre positivo se $n$ è pari.
+
+Il modello è $f(x)=x^n$: $f(0)=f'(0)=\cdots=f^{(n-1)}(0)=0$ e $f^{(n)}(0)=n!>0$. Per $n$ pari ($x^2$, $x^4$, \ldots) $0$ è un minimo, per $n$
+dispari ($x^3$, $x^5$, \ldots) no.
+
+\lab{Esempio}
+La funzione
+\[
+  f(x)=e^x-1-x-\frac{x^2}2-\frac{x^3}6-\frac{x^4}{24}-\frac{x^5}{120}
+\]
+ha un minimo in $x_0=0$. Infatti $f(x)=\frac{x^6}{720}+o(x^6)$: le prime cinque derivate in $0$ sono nulle e $f^{(6)}(0)=1>0$, con $n=6$ pari.

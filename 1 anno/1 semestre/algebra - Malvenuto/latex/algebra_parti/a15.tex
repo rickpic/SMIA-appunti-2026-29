@@ -1,0 +1,166 @@
+\pg{93}
+\voce{Il centro $Z(G)$}
+\begin{eserc}
+\textbf{Esercizio:} dato $Z(G)\subseteq G$:
+\[
+  Z(G)\overset{\text{def}}{=}\{g\in G:\ gx=xg\quad\forall x\in G\}
+\]
+è l'insieme degli elementi che commutano con tutti gli altri (si chiama \emph{centro} di $G$). Dimostrare che $Z(G)\le G$.
+\end{eserc}
+
+\lab{Dim:}
+Uso il criterio 1.
+\begin{enumerate}[label=\roman*),nosep]
+  \item Verifico che se $g_1,g_2\in Z(G)$, allora $g_1g_2\in Z(G)$.\\
+  Per ipotesi $g_1x=xg_1\ \forall x$ e $g_2x=xg_2\ \forall x$. Devo verificare che $g_1g_2x=xg_1g_2\ \forall x\in G$. $g_1g_2x$, per associatività, è uguale a
+  \[
+    g_1(g_2x)=g_1(xg_2)=(g_1x)g_2=(xg_1)g_2=x(g_1g_2).
+  \]
+  \item $e_G\in Z(G)$? Sì: $e_Gx=x=xe_G\ \forall x\in G$.
+  \item Se $g\in Z(G)$, anche $g^{-1}\in Z(G)$? Cioè: $g^{-1}x=xg^{-1}\ \forall x\in G$?\\
+  So che $g\in Z(G)$, quindi $g$ commuta con ogni elemento di $G$, in particolare con $x^{-1}$: $gx^{-1}=x^{-1}g$. Passando agli inversi di entrambi i membri,
+  con $(ab)^{-1}=b^{-1}a^{-1}$:
+  \[
+    (gx^{-1})^{-1}=(x^{-1})^{-1}g^{-1}=xg^{-1},\qquad(x^{-1}g)^{-1}=g^{-1}(x^{-1})^{-1}=g^{-1}x,
+  \]
+  quindi $xg^{-1}=g^{-1}x$. Valendo per ogni $x\in G$, $g^{-1}\in Z(G)$.
+\end{enumerate}
+Valgono i tre punti, quindi $Z(G)\le G$.
+\begin{spieg}
+Negli appunti il punto iii) era rimasto da finire (``finire dopo''): l'idea annotata, che $g$ commuta anche con $x^{-1}$, è quella giusta, e si conclude
+passando agli inversi come sopra. In alternativa: da $gx=xg$ moltiplico a sinistra e a destra per $g^{-1}$, e ottengo $xg^{-1}=g^{-1}x$.
+Se $G$ è abeliano, $Z(G)=G$. In $S_3$ invece $Z(S_3)=\{\mathrm{id}\}$: ogni altra permutazione non commuta con qualcuno (per esempio $(1\,2)$ non commuta con $(1\,3)$, e $(1\,2\,3)$ non commuta con $(1\,2)$).
+\end{spieg}
+
+\section{Sottogruppo generato e gruppi ciclici}
+\voce{Sottogruppo generato da un insieme}
+\lab{Def:}
+Dato $X\subseteq G$, si dice \emph{sottogruppo generato da $X$}, e si indica con $\langle X\rangle$, il più piccolo sottogruppo di $G$ che contiene l'insieme $X$.
+
+\voce{Intersezione di sottogruppi}
+\lab{Proposizione:}
+Se $H,K$ sono sottogruppi di $G$, allora $H\cap K\le G$.
+
+\lab{Dim:}
+Uso il criterio 2. $H\cap K\neq\emptyset$, perché $e_G\in H$ ed $e_G\in K$. $\forall s,t\in H\cap K$ si ha $s*t^{-1}\in H\cap K$?\\
+$s\in K$ ed $s\in H$; $t\in K$ e $t\in H$. Allora:
+\[
+  \left.\begin{array}{l}
+    s*t^{-1}\in H\ \text{poiché } H \text{ è sottogruppo}\\
+    s*t^{-1}\in K\ \text{poiché } K \text{ è sottogruppo}
+  \end{array}\right\}\ s*t^{-1}\in H\cap K .
+\]
+Lo stesso vale per una famiglia di sottogruppi $\{H_\alpha:\ \alpha\in I\}$: anche l'intersezione $\bigcap_{\alpha\in I}H_\alpha$ è un sottogruppo.
+
+Dim dell'mcm.
+\begin{spieg}
+La nota ``Dim dell'mcm'' si riferisce all'esempio più importante di intersezione: in $(\Z,+)$
+\[
+  m\Z\cap n\Z=\mathrm{mcm}(m,n)\,\Z .
+\]
+Infatti un intero sta in $m\Z\cap n\Z$ se e solo se è multiplo sia di $m$ sia di $n$, cioè multiplo comune; e i multipli comuni di $m$ e $n$ sono esattamente
+i multipli di $\mathrm{mcm}(m,n)$. Per esempio $4\Z\cap6\Z=12\Z$.
+\end{spieg}
+
+\pg{94}
+Quindi $\bigcap_{\alpha\in I}H_\alpha\le G$. Infatti è non vuota ($e_G\in H_\alpha\ \forall\alpha$) e, se $s\in H_\alpha\ \forall\alpha$ e $t\in H_\alpha\ \forall\alpha$, allora
+\[
+  s*t^{-1}\in H_\alpha\quad\forall\alpha\ \Rightarrow\ s*t^{-1}\in\bigcap_{\alpha\in I}H_\alpha .
+\]
+
+\lab{Def:}
+$\langle X\rangle$ $=$ sottogruppo generato da un insieme $X$: il più piccolo sottogruppo di $G$ che contiene $X$.
+\begin{spieg}
+Perché un ``più piccolo'' sottogruppo esiste? Proprio grazie alla proposizione appena dimostrata: si prende l'intersezione di \emph{tutti} i sottogruppi di $G$
+che contengono $X$ (ce n'è almeno uno, $G$ stesso):
+\[
+  \langle X\rangle=\bigcap\{H\le G:\ X\subseteq H\}.
+\]
+È un sottogruppo, contiene $X$, ed è contenuto in ogni sottogruppo che contiene $X$.
+\end{spieg}
+
+\lab{Prop:}
+$\langle X\rangle=\{t_1t_2\cdots t_k:\ t_i\in X\ \text{oppure}\ t_i^{-1}\in X,\ k\in\N\}$ (per $k=0$ il prodotto vuoto è $e_G$).
+
+Per esempio: $x_1,x_2\in X\Rightarrow x_1x_2\in\langle X\rangle$;\quad $x_i^{-1}\in\langle X\rangle$;\quad $x_1x_2^{-1}\in\langle X\rangle$.
+\begin{spieg}
+Perché vale: l'insieme di destra è un sottogruppo (il prodotto di due prodotti di questo tipo è ancora di questo tipo, e l'inverso di $t_1\cdots t_k$ è
+$t_k^{-1}\cdots t_1^{-1}$, ancora di questo tipo) e contiene $X$. D'altra parte ogni sottogruppo che contiene $X$ deve contenere, per chiusura, tutti questi
+prodotti. Quindi è proprio il più piccolo.
+\end{spieg}
+
+\voce{Il sottogruppo $\langle g\rangle$}
+$\bullet$ Se $X=\{g\}$, con $g\in G$, allora $\langle X\rangle=\langle\{g\}\rangle=\langle g\rangle$ è l'insieme delle potenze di $g$:
+\[
+  \langle g\rangle=\{g^n\mid n\in\Z\}=\{\ldots,g^{-2},g^{-1},e,g,g^2,\ldots\}.
+\]
+Questo è un \textbf{gruppo ciclico}.
+
+\voce{Gruppi ciclici}
+\lab{Def:}
+$G$ si dice \emph{ciclico} se $\exists\,g\in G:\ G=\langle g\rangle$, cioè se ogni elemento di $G$ si scrive come potenza di $g$ ($g$ si chiama \emph{generatore}).
+
+In $\langle g\rangle$ il prodotto è commutativo? Siano $x=g^n$, $y=g^m$, con $n,m\in\Z$, due elementi di $\langle g\rangle$:
+\[
+  g^n\cdot g^m=g^{n+m}=g^{m+n}=g^m\cdot g^n .
+\]
+Quindi \textbf{ogni gruppo ciclico è abeliano}.
+
+\lab{Esempio:}
+$G=(S_3,\circ)$, $g=(1\,2)(3)$:
+\[
+  \langle g\rangle=\langle(1\,2)\rangle=\{(1\,2)^n,\ n\in\Z\}=\{\mathrm{id},(1\,2)\}.
+\]
+$S_3$ non è ciclico.
+\begin{spieg}
+Il motivo: un gruppo ciclico è abeliano, mentre $S_3$ non lo è ($(1\,2)(1\,3)=(1\,3\,2)\neq(1\,2\,3)=(1\,3)(1\,2)$). Si vede anche direttamente: le trasposizioni
+generano sottogruppi di 2 elementi, $(1\,2\,3)$ e $(1\,3\,2)$ generano $\{\mathrm{id},(1\,2\,3),(1\,3\,2)\}$, e nessun elemento genera tutti i 6 elementi.
+\end{spieg}
+
+\pg{95}
+\begin{eserc}
+$S_n\le S_{n+1}$: per esercizio!
+\end{eserc}
+\begin{spieg}
+A rigore $S_n$ non è un sottoinsieme di $S_{n+1}$ (sono funzioni su insiemi diversi): si identifica $\sigma\in S_n$ con la permutazione di $[n+1]$ che fa
+come $\sigma$ su $1,\ldots,n$ e fissa $n+1$. Con questa identificazione $S_n=\{\tau\in S_{n+1}:\ \tau(n+1)=n+1\}$, ed è un sottogruppo per il criterio 2:
+contiene $\mathrm{id}$, e se $\sigma(n+1)=n+1$ e $\tau(n+1)=n+1$, allora $\tau^{-1}(n+1)=n+1$ e $\sigma\circ\tau^{-1}(n+1)=\sigma(n+1)=n+1$.
+\end{spieg}
+
+\voce{Esempi: $(\Z_n,+)$ e $(\Z,+)$}
+\lab{Esempi di gruppi ciclici:}
+$(\Z_4,+)$: con la somma, al posto delle \emph{potenze} si usano i \emph{multipli}:
+\[
+  na=\underbrace{a+a+\cdots+a}_{n\ \text{volte}},\qquad\langle a\rangle=\{na:\ n\in\Z\}.
+\]
+$\Z_4$ è ciclico?
+\[
+  \langle\bar0\rangle=\{\bar0\},\qquad\langle\bar2\rangle=\{\bar0,\bar2\},\qquad\langle\bar1\rangle=\{\bar1,\bar2,\bar3,\bar0\}=\Z_4=\langle\bar3\rangle .
+\]
+Sì: $\bar1$ e $\bar3$ sono generatori.
+
+\lab{Prop:}
+$(\Z_n,+)$ è ciclico, generato da $\bar1$. $\bar a$ è un generatore di $\Z_n$ se e solo se $a$ ed $n$ sono coprimi.
+
+Questo perché $\{k\cdot\bar1\mid k\in\Z\}=\{\bar k\mid k\in\Z\}=\Z_n$.
+
+\lab{Dim (seconda parte):}
+Se $\langle\bar a\rangle=\Z_n$, allora $\bar1\in\langle\bar a\rangle$, cioè $\bar1=k\bar a$ per qualche $k$: $ka\equiv1$ (mod $n$), quindi $\bar a$ è invertibile
+in $\Z_n$ e $\MCD(a,n)=1$. Viceversa, se $\MCD(a,n)=1$, per Bézout esiste $k$ con $ka\equiv1$ (mod $n$): allora $\bar1=k\bar a\in\langle\bar a\rangle$, e quindi
+anche ogni $\bar m=m\cdot\bar1=(mk)\bar a\in\langle\bar a\rangle$, cioè $\langle\bar a\rangle=\Z_n$.
+\begin{spieg}
+Quindi $\Z_n$ ha esattamente $\varphi(n)$ generatori. In $\Z_4$: $\varphi(4)=2$, i generatori sono $\bar1,\bar3$ (come sopra). In $\Z_{12}$ sono $\bar1,\bar5,\bar7,\bar{11}$.
+\end{spieg}
+
+\lab{È $(\Z,+)$ ciclico?}
+Vedo che $\Z$ è ciclico.
+
+\lab{Dim:}
+$\langle1\rangle=\Z=\langle-1\rangle$: ogni intero $n$ è $n\cdot1$ (e $(-n)\cdot(-1)$). I soli generatori di $\Z$ sono $1$ e $-1$: se $\langle a\rangle=\Z$, allora
+$1=ka$ per qualche $k\in\Z$, e questo succede solo per $a=\pm1$.
+
+\lab{Es:}
+\begin{itemize}[nosep]
+  \item $3\Z=\langle3\rangle\le\Z$
+  \item $m\Z=\langle m\rangle\le\Z$
+\end{itemize}

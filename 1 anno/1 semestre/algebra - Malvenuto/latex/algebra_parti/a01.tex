@@ -1,0 +1,209 @@
+\pg{1}
+\section{Notazioni e insiemi}
+
+\h{Notazioni di Algebra}
+Il concetto di insieme: è una collezione di oggetti, un concetto primitivo. Un esempio è: le persone
+nell'aula. È determinato in modo univoco cosa c'è all'interno. Ciò che caratterizza l'insieme è ciò che
+c'è al suo interno. Un altro esempio è l'insieme dei numeri pari ecc.
+Un ulteriore esempio sono i numeri primi da 1 a 12.
+
+Gli oggetti di un insieme sono i suoi \textbf{elementi}.
+
+\textbf{Convenzione:} gli insiemi si scrivono con una maiuscola: $A,X,I,S\ldots$
+
+Gli elementi invece si indicano con una lettera minuscola: $a,h,x,y$
+
+Uso i simboli logici convenzionali:\quad $a\in A$,\ \ $a\notin A$,\ \ $\emptyset$\ (un insieme che non contiene elementi),\ \ $\forall$,\ \ $\nexists$
+
+\medskip
+\voce{Sottoinsiemi e uguaglianza}
+\textbf{Sottoinsieme:} dati due insiemi $T$ ed $S$, si dice che $T\subseteq S$ se ogni elemento di $T$ sta anche in $S$.
+\[
+  \text{Quindi}\quad\boldsymbol{\forall a:\ a\in T\Rightarrow a\in S}
+\]
+diciamo pure che $T$ è \underline{contenuto} in $S$.
+
+Per dire che $T$ non è contenuto in $S$, allora devo dire che esiste almeno un elemento che appartiene a $T$ ma non ad $S$
+\[
+  \exists\,a:\ a\in T\ \text{e}\ a\notin S\qquad\text{quindi:}\quad T\not\subseteq S
+\]
+
+Due insiemi sono uguali se, dati $A$ e $B$, $A=B\iff$ valgono le condizioni di uguaglianza:
+\[
+  A\subseteq B\ \wedge\ B\subseteq A
+\]
+
+\pg{2}
+\voce{Come si scrive un insieme}
+\h{Sintassi degli insiemi:}
+\[
+  A\ \begin{cases}\text{tabulare}\to\text{con un elenco}\\ \text{caratteristica}\to\text{tramite un predicato.}\end{cases}
+\]
+$A=\{\ldots\ldots\}\to$ elenco (tabulare)
+\[
+  A=\{t:\ t\text{ è una persona alle 13:00 in aula 1 oggi}\}
+\]
+$\hookrightarrow$ non uso più la lettera dell'insieme all'interno.
+
+Chiamo predicato una proposizione per cui posso dire se è vera o falsa.
+\begin{spieg}
+Precisazione: una \emph{proposizione} è una frase che è vera o falsa (``$3$ è primo''). Un \emph{predicato} è una
+frase con una variabile (``$t$ è primo''), che diventa vera o falsa solo quando si sceglie $t$. Nella scrittura
+$\{t:\ P(t)\}$ l'insieme contiene esattamente i $t$ per cui $P(t)$ è vera.
+\end{spieg}
+Voglio indicare l'insieme degli interi compresi tra 1 e 10:
+\[
+  \begin{cases}
+    A=\{1,2,3,4\ldots10\}\\
+    A=\{t:\ t\in\Z\ \wedge\ 10\ge t\ge1\}
+  \end{cases}
+\]
+{\color{red!65!black}\textbf{L'insieme dei primi fino a 12:}}\quad $A=\{n:\ n\in\N,\ 12>n>1,\ n\text{ è primo}\}=\{2,3,5,7,11\}$
+
+Vediamo gli insiemi:\quad $\N\subsetneq\Z\subsetneq\Q\subsetneq\R\subsetneq\C$
+
+Se io metto un asterisco sopra un insieme, significa che è privo dello 0.
+\[
+  \N^*=\N\setminus\{0\}\qquad\qquad\N^*=\{t:\ t\in\N,\ t\neq0\}
+\]
+
+\pg{3}
+\h{Altra notazione importante:\quad \normalfont\color{black}$\{\Z\}\neq\Z$}
+$\hookrightarrow$ indico che c'è \textbf{un singoletto}, insieme con un solo elemento.
+\begin{spieg}
+$\{\Z\}$ ha un solo elemento, che è l'insieme $\Z$; $\Z$ invece ha infiniti elementi. Per questo sono diversi. Lo
+stesso vale per $a$ e $\{a\}$: $a$ è un elemento, $\{a\}$ è l'insieme che lo contiene ($a\in\{a\}$).
+\end{spieg}
+\voce{Connettivi logici}
+\textbf{Altri connettivi logici:}
+
+Simboli di operazioni che connettono i predicati della logica. Possono essere unari o binari. Vuol dire che prende
+due proposizioni e le lega.
+\[
+  \boldsymbol{\underset{p_1}{\text{Ho fame}}\ \text{e}\ \underset{p_2}{\text{ho caldo.}}}\qquad\qquad
+  \boldsymbol{p_1\wedge p_2,\ \text{con } p_1\ \text{e}\ p_2\ \text{proposizioni}}
+\]
+\begin{itemize}[nosep]
+  \item and e or:\quad $\wedge$,\ $\vee$
+  \item Implicazione:\quad $p\Rightarrow q$\ \ /\ \ $p\to q$
+  \item Essere implicato:\quad $p\Leftarrow q$\ \ /\ \ $p\leftarrow q$
+  \item Bi implicazione:\quad $\iff$\ \ ``se e solo se''
+\end{itemize}
+Connettivo unario $\Rightarrow$ la negazione:\quad $\neg p$
+\begin{spieg}
+$p\vee q$ è \emph{inclusivo}: è vero anche se sono vere entrambe. $p\Rightarrow q$ è falsa solo quando $p$ è vera e $q$ è
+falsa. $p\iff q$ vuol dire $p\Rightarrow q$ e $q\Rightarrow p$ insieme. Negare scambia i quantificatori:
+$\neg(\forall x\ P(x))$ è $\exists x\ \neg P(x)$: è quello che si è usato sopra per $T\not\subseteq S$.
+\end{spieg}
+\begin{eserc}
+\textbf{Esercizio:}\quad Scrivere con un predicato la definizione di $A\subsetneq B$
+\[
+  A\subsetneq B\iff\forall x\in A\to x\in B\ \wedge\ \exists\,h:[h\in B\wedge h\notin A]
+\]
+(l'$\exists$ è {\color{red!65!black}necessariamente} richiesto: è ciò che distingue $\subsetneq$ da $\subseteq$.)
+\end{eserc}
+
+\pg{4}
+\voce{Operazioni tra insiemi}
+\h{Operazioni tra insiemi:}
+\newcommand{\venn}[1]{\begin{tikzpicture}[scale=0.55]
+  \draw (-2.4,-1.5) rectangle (2.4,1.6);
+  \begin{scope}#1\end{scope}
+  \draw (-0.65,0) circle (1.05); \draw (0.65,0) circle (1.05);
+  \node at (-1.2,1.25) {\scriptsize$A$}; \node at (1.2,1.25) {\scriptsize$B$};
+\end{tikzpicture}}
+\begin{itemize}[nosep]
+  \item \textbf{Intersezione:} dati $A$ e $B$:\quad $A\cap B\overset{\text{def}}{=}\{x:\ x\in A\wedge x\in B\}$
+  \item \textbf{Unione:}\quad $A\cup B\overset{\text{def}}{=}\{x:\ x\in A\vee x\in B\}$
+  \item \textbf{Differenza insiemistica:}\quad $A\setminus B\overset{\text{def}}{=}\{t:\ t\in A\wedge t\notin B\}$
+  \item \textbf{Complementare:} dato $A$ con $A\subseteq X$ (rispetto a $X$):\quad $\complement A=\{t:\ t\in X,\ t\notin A\}=X\setminus A$
+\end{itemize}
+\begin{center}
+\venn{\clip (-0.65,0) circle (1.05); \fill[gray!35] (0.65,0) circle (1.05);}\ \
+\venn{\fill[gray!35] (-0.65,0) circle (1.05); \fill[gray!35] (0.65,0) circle (1.05);}\ \
+\venn{\fill[gray!35] (-0.65,0) circle (1.05); \fill[white] (0.65,0) circle (1.05);}\ \
+\begin{tikzpicture}[scale=0.55]
+  \draw (-2.4,-1.5) rectangle (2.4,1.6);
+  \fill[gray!35] (0,0) ellipse (2 and 1.3);
+  \fill[white] (0,0) circle (0.6);
+  \draw (0,0) ellipse (2 and 1.3); \draw (0,0) circle (0.6);
+  \node at (0,0) {\scriptsize$A$}; \node at (1.55,0.95) {\scriptsize$X$};
+\end{tikzpicture}\\[0.5ex]
+{\small $A\cap B$\hspace{2.3cm}$A\cup B$\hspace{2.3cm}$A\setminus B$\hspace{2.3cm}$\complement A$}
+\end{center}
+
+
+\pg{5}
+Insieme dei pari:\quad $\{t\in\Z:\ t\text{ è pari}\}$
+\[
+  \complement\text{Pari}=\{t\in\Z:\ t\text{ è dispari}\}
+\]
+\underline{Non} esiste un insieme che contiene tutto. Esiste però un insieme vuoto.
+\begin{spieg}
+Perché non esiste l'insieme di tutti gli insiemi (paradosso di Russell): se esistesse, avrebbe senso
+$R=\{x:\ x\notin x\}$; ma allora $R\in R\iff R\notin R$, che è una contraddizione. Per questo il complementare va
+sempre preso rispetto a un insieme $X$ fissato.
+\end{spieg}
+\h{Dati 3 insiemi:\quad $A,B,C$}
+\begin{align*}
+  A\cap B\cap C&\overset{\text{def}}{=}(A\cap B)\cap C\\
+  A\cap B\cap C&=A\cap(B\cap C)\\
+  A\cap B\cap C&=\{t:\ t\in A,\ t\in B,\ t\in C\}\\
+  A\cup B\cup C&=\{t:\ t\in A\vee t\in B\vee t\in C\}
+\end{align*}
+\h{Unione o intersezione estesa a più insiemi.}
+4 insiemi: $A_1\ldots A_4$
+\[
+  A_1\cup A_2\cup A_3\cup A_4=\bigcup_{i=1}^4 A_i=
+\]
+\[
+  =\{t:\ \exists\,i\quad t\in A_i,\ i=1,\ i=2,\ i=3,\ i=4\}\quad\text{oppure}\quad
+  =\{t:\ \exists\,i\in\{1,2,3,4\}:\ t\in A_i\}
+\]
+
+\[
+  A_1\cap A_2\cap A_3\cap A_4=\{t\mid t\in A_1,\ t\in A_2,\ t\in A_3,\ t\in A_4\}
+  =\{t\mid\forall i\in\{1,2,3,4\}:\ t\in A_i\}
+\]
+\[
+  \bigcap_{i\in\{1,2,3,4\}}A_i\ \Big/\ \bigcap_{i=1}^n A_i=\{t\mid t\in A_i\ \ \forall i=1,\ldots,n\}
+\]
+
+\pg{6}
+\voce{Famiglie di insiemi}
+\h{Unione e intersezione estese a famiglie di insiemi}
+$A_{\text{Maria}},\ A_{\text{Paolo}},\ A_{\text{Chiara}}\ldots$
+
+data una famiglia $F=\{A_\alpha:\ \alpha\in I\}$
+\[
+  \text{Si definisce}\quad\bigcap_{\alpha\in I}A_\alpha=\{t:\ t\in A_\alpha\ \ \forall\alpha\in I\}
+\]
+\[
+  \text{Si definisce}\quad\bigcup_{\alpha\in I}A_\alpha=\{t:\ \exists\,\alpha\in I\ \ t\in A_\alpha\}
+\]
+\begin{spieg}
+$I$ si chiama insieme degli \emph{indici}: può essere qualsiasi insieme, anche infinito. Con
+$I=\{1,\ldots,n\}$ si ritrovano le formule di prima. La logica è sempre: unione $=$ ``almeno uno'' ($\exists$),
+intersezione $=$ ``tutti'' ($\forall$).
+\end{spieg}
+\voce{Insieme delle parti}
+\h{Insieme delle parti di un insieme}
+Dato un insieme $A$, l'insieme delle parti di $A$ è a sua volta un insieme, l'insieme
+\[
+  \cP(A)=\{B\subseteq A\mid B\text{ sottoinsieme di }A\}
+\]
+\textsc{Esempio:}\quad $A$, $\emptyset$ sono $\subseteq A$, per cui $\emptyset,A\in\cP(A)$
+
+se $a\in A$, allora $\{a\}\in\cP(A)\to$ singoletto.
+
+$A=\emptyset\Rightarrow\cP(A)=\{\emptyset\}$
+
+se $A=\{1,2\}$:\quad $\cP(A)=\{\emptyset,\{1,2\},\{1\},\{2\}\}\to$ 4 elementi
+
+$A=\{1,2,3\}$:\quad $\cP(A)=\{\{1,2,3\},\emptyset,\{1\},\{2\},\{3\},\{1,2\},\{2,3\},\{1,3\}\}$\quad 8 elementi
+
+\textbf{Se $A$ ha $k$ elementi, $\cP(A)$ ha $2^k$ elementi.}
+\begin{spieg}
+Per costruire un sottoinsieme, per ognuno dei $k$ elementi decido se prenderlo o no: 2 scelte, ripetute $k$ volte, quindi
+$2^k$ sottoinsiemi. Nota: $\cP(\emptyset)=\{\emptyset\}$ ha un elemento ($2^0=1$): non è vuoto.
+\end{spieg}

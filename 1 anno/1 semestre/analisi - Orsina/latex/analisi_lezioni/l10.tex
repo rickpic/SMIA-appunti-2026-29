@@ -1,0 +1,381 @@
+%====================================================================
+\subsection{L'integrale di Riemann}
+%====================================================================
+Sia $f:[a,b]\to\R$ \textbf{limitata} (è l'unica ipotesi). Per il momento supponiamo, come in figura, che sia
+\[
+  0\le f(x)\le M .
+\]
+Dell'area ci servono solo tre proprietà: l'area di un rettangolo è base per altezza, l'area di un'unione di figure che non si sovrappongono è la somma
+delle aree, e se $A\subseteq B$ allora $\text{Area}(A)\le\text{Area}(B)$.
+
+\lab{La suddivisione in $2^n$ parti}
+Sia $n\in\N$. Si divide $[a,b]$ in $2^n$ intervalli uguali, di lunghezza $\frac{b-a}{2^n}$, con i punti
+\[
+  a_k=a+\frac{b-a}{2^n}\,k,\qquad k=0,1,2,\ldots,2^n
+\]
+(quindi $a_0=a$ e $a_{2^n}=b$; per $n=3$ ci sono $8$ intervalli). Su ciascun intervallo $[a_k,a_{k+1}]$ si prendono
+\[
+  \alpha_k=\inf_{[a_k,a_{k+1}]}f(x),\qquad \beta_k=\sup_{[a_k,a_{k+1}]}f(x),
+\]
+così che $\alpha_k\le f(x)\le\beta_k$ su $[a_k,a_{k+1}]$.
+
+\lab{Somme inferiori e superiori}
+\[
+  \underline S_n=\sum_{k=0}^{2^n-1}\alpha_k\,(a_{k+1}-a_k)=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\alpha_k,\qquad
+  \overline S_n=\sum_{k=0}^{2^n-1}\beta_k\,(a_{k+1}-a_k)=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\beta_k .
+\]
+$\underline S_n$ è l'area dell'unione dei rettangoli inscritti, $\overline S_n$ quella dei rettangoli circoscritti, e
+\[
+  \underline S_n\ \le\ \text{Area}\ \le\ \overline S_n .
+\]
+Inoltre
+\[
+  \inf f\cdot(b-a)\ \le\ \underline S_n\ \le\ \underline S_{n+1}\ \le\ \overline S_{n+1}\ \le\ \overline S_n\ \le\ \sup f\cdot(b-a).
+\]
+
+\lab{Teorema}
+$\underline S_n$ è crescente (e limitata dall'alto), $\overline S_n$ è decrescente (e limitata dal basso).
+
+\lab{Dim}
+Siano $n$ e $k$ fissati. Passando da $n$ a $n+1$ l'intervallo $[a_{k,n},a_{k+1,n}]$ si divide in due:
+\[
+  a_{k,n}=a_{2k,n+1},\qquad a_{2k+1,n+1}\ \text{(il punto medio)},\qquad a_{k+1,n}=a_{2k+2,n+1}.
+\]
+L'$\inf$ su un intervallo più piccolo è maggiore o uguale:
+\[
+  \alpha_{k,n}\le\alpha_{2k,n+1},\qquad \alpha_{k,n}\le\alpha_{2k+1,n+1},
+\]
+quindi il rettangolo inscritto vecchio sta sotto i due nuovi e $\underline S_n\le\underline S_{n+1}$. Allo stesso modo il $\sup$ su un intervallo più piccolo è
+minore o uguale, e $\overline S_{n+1}\le\overline S_n$.
+
+Siccome $\underline S_n$ è crescente e limitata dall'alto, $\underline S_n\to\underline S\in\R$; siccome $\overline S_n$ è decrescente e limitata dal basso,
+$\overline S_n\to\overline S\in\R$. Da $\underline S_n\le\overline S_n$ segue
+\[
+  \underline S\le\overline S .
+\]
+I casi possibili sono due: $\underline S<\overline S$ oppure $\underline S=\overline S$.
+
+\lab{Def}
+Sia $f:[a,b]\to\R$ con $0\le f(x)\le M$. Se
+\[
+  \lim_{n\to+\infty}\underline S_n=\underline S=\overline S=\lim_{n\to+\infty}\overline S_n ,
+\]
+la funzione $f(x)$ si dice \textbf{integrabile secondo Riemann} su $[a,b]$ e si definisce l'\textbf{integrale definito} di $f(x)$ su $[a,b]$
+\[
+  \int_a^bf(x)\,dx=\underline S=\overline S\qquad(=\text{Area della regione sotto il grafico}).
+\]
+
+\lab{Esempio: le costanti}
+Sia $f(x)\equiv c$, con $c\in\R$, $c>0$. Per ogni $n$ e per ogni $k$
+\[
+  \alpha_k=\inf_{[a_k,a_{k+1}]}f(x)=c\ \Big(=\min_{[a_k,a_{k+1}]}f(x)\Big),\qquad \beta_k=\sup_{[a_k,a_{k+1}]}f(x)=c\ \Big(=\max_{[a_k,a_{k+1}]}f(x)\Big),
+\]
+\[
+  \underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\alpha_k=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}c=\frac{b-a}{2^n}\,2^n\,c=c(b-a),\qquad
+  \overline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\beta_k=c(b-a).
+\]
+Quindi $f$ è integrabile e $\displaystyle\int_a^bf(x)\,dx=c\,(b-a)$.
+
+\lab{Esempio: $f(x)=x$ su $[0,1]$}
+Qui $a_k=0+\frac{1-0}{2^n}k=\frac k{2^n}$. Siccome $f$ è crescente,
+\[
+  \alpha_k=\inf_{[a_k,a_{k+1}]}f(x)=f(a_k)=\frac k{2^n},\qquad \beta_k=\sup_{[a_k,a_{k+1}]}f(x)=f(a_{k+1})=\frac{k+1}{2^n}.
+\]
+\[
+  \underline S_n=\frac1{2^n}\sum_{k=0}^{2^n-1}\frac k{2^n}=\frac1{2^n\cdot2^n}\Big[\sum_{k=0}^{2^n-1}k\Big]=\frac1{2^n\cdot2^n}\cdot\frac{2^n(2^n-1)}2,
+\]
+\[
+  \overline S_n=\frac1{2^n}\sum_{k=0}^{2^n-1}\frac{k+1}{2^n}=\frac1{2^n\cdot2^n}\Big[\sum_{h=0}^{2^n}h\Big]=\frac1{2^n\cdot2^n}\cdot\frac{(2^n+1)\,2^n}2 .
+\]
+Quindi
+\[
+  \frac12\cdot\frac{4^n-2^n}{4^n}\ \le\ \text{Area}\ \le\ \frac12\cdot\frac{4^n+2^n}{4^n},
+\]
+e siccome $4^n\gg2^n$ entrambi i lati tendono a $\frac12$:
+\[
+  \frac12\le\int_0^1x\,dx\le\frac12\quad\Longrightarrow\quad\int_0^1x\,dx=\frac12 .
+\]
+
+\lab{Esempio: $f(x)=x$ su $[a,b]$}
+$f(x)=x$ è integrabile su $[a,b]$ (con $0\le a<b$), e l'area è quella di un trapezio:
+\[
+  \int_a^bx\,dx=\frac{(b+a)(b-a)}2=\frac{b^2-a^2}2=\Big[\frac{b^2}2-\frac{a^2}2\Big].
+\]
+Quest'ultima forma sarà importante.
+
+%====================================================================
+\subsection{Integrabilità delle funzioni monotone}
+%====================================================================
+Sia $f:[a,b]\to\R$ crescente, positiva e limitata (il caso decrescente è uguale). Siano $n\in\N$, $k=0,\ldots,2^n$. Siccome $f$ è crescente,
+\[
+  \alpha_k=\inf_{[a_k,a_{k+1}]}f(x)=f(a_k),\qquad \beta_k=\sup_{[a_k,a_{k+1}]}f(x)=f(a_{k+1}),
+\]
+\[
+  \underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}f(a_k),\qquad \overline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}f(a_{k+1}).
+\]
+Allora
+\[
+  0\le\overline S_n-\underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\big[f(a_{k+1})-f(a_k)\big].
+\]
+La somma è telescopica:
+\[
+  \begin{aligned}
+  \sum_{k=0}^{2^n-1}\big[f(a_{k+1})-f(a_k)\big]&=\big[f(a_1)-f(a_0)\big]+\big[f(a_2)-f(a_1)\big]+\cdots+\big[f(a_{2^n})-f(a_{2^n-1})\big]\\
+  &=f(a_{2^n})-f(a_0)=f(b)-f(a),
+  \end{aligned}
+\]
+perché $a_0=a$ e $a_{2^n}=b$ (e $f(b)$ è il massimo, $f(a)$ il minimo). Quindi
+\[
+  0\le\overline S_n-\underline S_n=\frac{(b-a)\big(f(b)-f(a)\big)}{2^n}\ \xrightarrow[n\to+\infty]{}\ 0
+\]
+(se $f$ è decrescente si ha $f(a)-f(b)$ al posto di $f(b)-f(a)$). Graficamente, i rettangoli tra le due somme, spostati tutti sulla prima colonna, formano
+un rettangolo di base $\frac{b-a}{2^n}$ (un $2^n$-esimo dell'intervallo) e altezza $f(b)-f(a)$. Allora
+\[
+  \lim_{n\to+\infty}\big[\overline S_n-\underline S_n\big]=0\quad\Longrightarrow\quad\overline S=\underline S\quad\Longrightarrow\quad f\text{ è integrabile su }[a,b].
+\]
+
+\lab{Teorema (integrabilità delle funzioni monotone)}
+Se $f:[a,b]\to\R$ è monotona, allora $f$ è integrabile.
+
+In particolare: se $f:[a,b]\to\R$ è derivabile con $f'(x)\ge0$ (oppure $f'(x)\le0$), allora $f$ è integrabile su $[a,b]$.
+
+%====================================================================
+\subsection{Funzioni lipschitziane e loro integrabilità}
+%====================================================================
+\lab{Def}
+Sia $f:[a,b]\to\R$. $f(x)$ si dice una funzione \textbf{lipschitziana} su $[a,b]$ se esiste $L\ge0$ ($L\in\R$) tale che
+\[
+  |f(x)-f(y)|\le L\,|x-y|\qquad\forall x,y\in[a,b]
+  \qquad\Longleftrightarrow\qquad
+  \left|\frac{f(x)-f(y)}{x-y}\right|\le L\qquad\forall x,y\in[a,b],\ x\neq y
+\]
+(rapporto incrementale limitato $\iff$ Lipschitz). $L$ si dice la \textbf{costante di Lipschitz} di $f(x)$.
+
+\lab{Oss 1: $f$ lipschitziana $\Rightarrow$ $f$ continua}
+Sia $x_n\to x_0$ qualsiasi. Allora
+\[
+  |f(x_n)-f(x_0)|\le L\,|x_n-x_0|\to0\quad\Longrightarrow\quad|f(x_n)-f(x_0)|\to0\quad\Longrightarrow\quad f(x_n)\to f(x_0),
+\]
+e per il teorema ponte $\lim_{x\to x_0}f(x)=f(x_0)$, cioè $f$ è continua.
+
+\lab{Oss 2: $f(x)=\sqrt[3]x$ non è lipschitziana (ma è continua)}
+In $0$ dovrebbe essere
+\[
+  |\sqrt[3]x-0|\le L\,|x-0|\iff|\sqrt[3]x|\le L\,|x|\iff L\ge\frac1{\sqrt[3]{x^2}}\ \xrightarrow[x\to0]{}\ +\infty,
+\]
+quindi nessuna $L$ va bene.
+
+\lab{Oss 3: se $f$ è derivabile e $|f'(x)|\le L$, allora $f$ è lipschitziana (di costante $L$)}
+Per Lagrange, per ogni $x,y\in[a,b]$ esiste $x_0$ tra $x$ e $y$ tale che
+\[
+  \frac{f(y)-f(x)}{y-x}=f'(x_0)\quad\Longrightarrow\quad\left|\frac{f(y)-f(x)}{y-x}\right|=|f'(x_0)|\le L,
+\]
+quindi $f$ ha il rapporto incrementale limitato, cioè è lipschitziana.
+
+\lab{Oss 4: $f$ lipschitziana \emph{e} derivabile $\Rightarrow|f'(x)|\le L$}
+(Passando al limite nel rapporto incrementale.) Senza la derivabilità non vale: $|x|$ è lipschitziana ma non derivabile in $0$.
+
+\lab{Oss 5: se $f:[a,b]\to\R$ è derivabile e $f'(x)$ è continua, allora $f$ è lipschitziana}
+$f'(x)$ è continua su $[a,b]$, quindi per Weierstrass è limitata, e per l'Oss.~3 $f$ è lipschitziana.
+
+Meta-teorema: ``ogni funzione è continua, derivabile''. Quindi praticamente tutte le funzioni ``ragionevoli'' sono lipschitziane.
+
+\lab{Oss: il grafico di una funzione lipschitziana}
+Prendendo $y=0$ in $|f(x)-f(y)|\le L|x-y|$ si ha $|f(x)-f(0)|\le L|x|$, cioè
+\[
+  f(0)-L|x|\le f(x)\le f(0)+L|x| :
+\]
+il grafico sta tra le due rette $f(0)\pm L|x|$, e lo stesso vale con un qualsiasi altro punto al posto di $0$. Su $[a,b]$, in particolare,
+$|f(b)-f(a)|\le L(b-a)$.
+
+\lab{Teorema (integrabilità delle funzioni lipschitziane)}
+Se $f:[a,b]\to\R$ è lipschitziana, allora $f$ è integrabile.
+
+\lab{Dim}
+Siano $n\in\N$, $k=0,\ldots,2^n$. $f$ è lipschitziana, quindi continua, e per Weierstrass su ogni $[a_k,a_{k+1}]$ ha minimo e massimo:
+\[
+  \alpha_k=\inf_{[a_k,a_{k+1}]}f(x)=\min_{[a_k,a_{k+1}]}f(x)=f(x_k),\qquad
+  \beta_k=\sup_{[a_k,a_{k+1}]}f(x)=\max_{[a_k,a_{k+1}]}f(x)=f(y_k),
+\]
+con $a_k\le x_k,y_k\le a_{k+1}$. Allora
+\[
+  \underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}f(x_k),\qquad \overline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}f(y_k),
+\]
+\[
+  0\le\overline S_n-\underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\big[f(y_k)-f(x_k)\big]
+  =\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\big|f(y_k)-f(x_k)\big|\le\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}L\,|y_k-x_k| .
+\]
+Siccome $x_k$ e $y_k$ stanno entrambi in $[a_k,a_{k+1}]$,
+\[
+  |y_k-x_k|\le|a_{k+1}-a_k|=\frac{b-a}{2^n},
+\]
+quindi
+\[
+  0\le\overline S_n-\underline S_n\le\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}L\,\frac{b-a}{2^n}=\frac{L(b-a)^2}{2^n\cdot2^n}\cdot2^n
+  =\frac{L(b-a)^2}{2^n}\ \xrightarrow[n\to+\infty]{}\ 0 .
+\]
+Quindi $\overline S=\underline S$ e $f$ è integrabile.
+
+(Graficamente: $L(b-a)^2=L(b-a)\cdot(b-a)$ è l'area di un rettangolo di base $b-a$ e altezza $L(b-a)$, che maggiora $|f(b)-f(a)|$.)
+
+Fin qui: $f$ lipschitziana $\Rightarrow f$ integrabile, e $f$ monotona $\Rightarrow f$ integrabile. Prossimo teorema: $f$ continua su $[a,b]$
+$\Rightarrow f$ integrabile.
+
+%====================================================================
+\subsection{Integrabilità delle funzioni continue}
+%====================================================================
+\lab{Teorema}
+Se $f:[a,b]\to\R$ è continua (quindi limitata, per Weierstrass), allora $f$ è integrabile.
+
+\lab{Dim}
+Come prima, per Weierstrass
+\[
+  \underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}f(x_k),\quad f(x_k)=\min_{[a_k,a_{k+1}]}f(x),
+\]
+\[
+  \overline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}f(y_k),\quad f(y_k)=\max_{[a_k,a_{k+1}]}f(x),
+\]
+con $a_k\le x_k,y_k\le a_{k+1}$, quindi
+\[
+  0\le|y_k-x_k|\le a_{k+1}-a_k=\frac{b-a}{2^n}.
+\]
+Si ha
+\[
+  0\le\overline S_n-\underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\big[f(y_k)-f(x_k)\big].
+\]
+Per assurdo, $f(x)$ \textbf{non} è integrabile su $[a,b]$, cioè $\overline S>\underline S$ (ricordando che $\underline S_n\nearrow\underline S$ e
+$\overline S_n\searrow\overline S$). Allora, posto $\varepsilon=\overline S-\underline S$,
+\[
+  0<\varepsilon=\overline S-\underline S\le\overline S_n-\underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\big[f(y_k)-f(x_k)\big].
+\]
+Quindi, se $f$ non è integrabile, per ogni $n\in\N$
+\[
+  \sum_{k=0}^{2^n-1}\frac{\big[f(y_k)-f(x_k)\big](b-a)}{2^n}\ \ge\ \varepsilon>0 .
+\]
+
+\lab{Lemma}
+Se una somma di $M$ termini positivi è maggiore o uguale di una quantità $\varepsilon>0$, allora almeno uno dei termini è $\ge\frac\varepsilon M$.
+
+\lab{Dim}
+Sia $\sum_{h=1}^Ma_h\ge\varepsilon$. Se fosse $a_h<\frac\varepsilon M$ per ogni $h$, si avrebbe
+\[
+  \sum_{h=1}^Ma_h<\sum_{h=1}^M\frac\varepsilon M=\varepsilon,
+\]
+assurdo. Quindi esiste $\bar h$ tale che $a_{\bar h}\ge\frac\varepsilon M$.
+
+\lab{Dim (continua)}
+Con $M=2^n$ termini, per il lemma esiste $k=k(n)$ tale che
+\[
+  \frac{f(y_{k(n)})-f(x_{k(n)})}{2^n}\,(b-a)\ge\frac\varepsilon{2^n}
+  \quad\Longrightarrow\quad f(y_{k(n)})-f(x_{k(n)})\ge\frac\varepsilon{b-a}>0 .
+\]
+Ricapitolando: se $f$ non è integrabile esiste $\varepsilon\ (=\overline S-\underline S)>0$ tale che per ogni $n\in\N$ esiste $k=k(n)$ con
+\[
+  f(y_{k(n)})-f(x_{k(n)})\ge\frac\varepsilon{b-a}>0,\qquad
+  f(y_{k(n)})=\max_{[a_{k(n)},a_{k(n)+1}]}f(x),\quad f(x_{k(n)})=\min_{[a_{k(n)},a_{k(n)+1}]}f(x),
+\]
+\[
+  |y_{k(n)}-x_{k(n)}|\le\frac{b-a}{2^n}.
+\]
+La successione $\{y_{k(n)}\}_{n\in\N}$ sta in $[a,b]$ ($a\le y_{k(n)}\le b$), quindi è limitata, e per Bolzano-Weierstrass esiste una sottosuccessione
+convergente $\{y_{k(n_h)}\}\subseteq\{y_{k(n)}\}$:
+\[
+  y_{k(n_h)}\xrightarrow[h\to+\infty]{}\bar y\in[a,b].
+\]
+Siccome
+\[
+  |y_{k(n_h)}-x_{k(n_h)}|\le\frac{b-a}{2^{n_h}}\to0,
+\]
+si ha $|y_{k(n_h)}-x_{k(n_h)}|\to0$ e quindi anche $x_{k(n_h)}\to\bar y\in[a,b]$. Siccome $f$ è continua,
+\[
+  f(y_{k(n_h)})\xrightarrow[h\to+\infty]{}f(\bar y)\xleftarrow[h\to+\infty]{}f(x_{k(n_h)}).
+\]
+Usando questo e $|f(y_{k(n_h)})-f(x_{k(n_h)})|\ge\frac\varepsilon{b-a}>0$, passando al limite
+\[
+  0=|f(\bar y)-f(\bar y)|\ge\frac\varepsilon{b-a}>0,
+\]
+assurdo. Quindi $f$ è integrabile.
+
+\lab{Riassumendo}
+Se $f$ è continua, oppure lipschitziana, oppure monotona su $[a,b]$, allora $f$ è integrabile su $[a,b]$.
+
+%====================================================================
+\subsection{Funzioni non integrabili ed esempi di calcolo}
+%====================================================================
+\lab{La funzione di Dirichlet}
+Su un intervallo $[a,b]$ qualsiasi sia
+\[
+  D(x)=\begin{cases}0&x\in\R\setminus\Q\\1&x\in\Q .\end{cases}
+\]
+In ogni intervallo $[a_k,a_{k+1}]$ ci sono sia razionali sia irrazionali, quindi per ogni $n$
+\[
+  \underline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\inf_{[a_k,a_{k+1}]}D(x)=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}0=0,
+\]
+\[
+  \overline S_n=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}\sup_{[a_k,a_{k+1}]}D(x)=\frac{b-a}{2^n}\sum_{k=0}^{2^n-1}1=b-a .
+\]
+Quindi $\underline S_n=0\to0$, $\overline S_n=b-a\to b-a$, $\overline S\neq\underline S$: la funzione di Dirichlet \textbf{non} è integrabile su $[a,b]$.
+
+\lab{Un altro esempio}
+Su $[0,1]$ sia
+\[
+  g(x)=\begin{cases}x&x\in\Q\\x^2&x\notin\Q .\end{cases}
+\]
+Su $[0,1]$ si ha $x^2\le x$, quindi
+\[
+  \underline S_n(g)=\underline S_n(x^2)\to\int_0^1x^2\,dx,\qquad \overline S_n(g)=\overline S_n(x)\to\int_0^1x\,dx=\frac12 .
+\]
+$x^2$ su $[0,1]$ è monotona crescente, lipschitziana ($|2x|\le2$) e continua, quindi è integrabile; quanto vale $\int_0^1x^2\,dx$?
+
+\lab{Esempio: $\int_0^1x^2\,dx$}
+Con $a_k=\frac k{2^n}$, $a_{k+1}=\frac{k+1}{2^n}$ e $f(x)=x^2$ crescente:
+\[
+  \alpha_k=\min_{[a_k,a_{k+1}]}f(x)=f\Big(\frac k{2^n}\Big)=\frac{k^2}{4^n},\qquad
+  \underline S_n=\frac1{2^n}\sum_{k=0}^{2^n-1}\frac{k^2}{4^n}=\frac1{8^n}\Big(\sum_{k=0}^{2^n-1}k^2\Big)
+\]
+(qui $b-a=1$). La somma dei quadrati è
+\[
+  0+1+4+9+16+\cdots+(2^n-1)^2,
+\]
+\[
+  \sum_{h=0}^Mh^2=\frac{M(M+1)(2M+1)}6=P_3(M)=\frac{M^3}3+\text{termini di ordine inferiore},
+\]
+quindi
+\[
+  \underline S_n(x^2)=\frac1{8^n}\sum_{k=0}^{2^n-1}k^2=\frac1{8^n}\Big[\frac{(2^n-1)^3}3+\cdots\Big]\simeq\frac{(2^n)^3}{8^n}\cdot\frac13
+  =\frac{(2^3)^n}{8^n}\cdot\frac13=\frac13 .
+\]
+Quindi $\underline S_n(x^2)\to\frac13$ e
+\[
+  \int_0^1x^2\,dx=\frac13 .
+\]
+Per $g$ allora $\underline S_n(g)\to\frac13\neq\frac12\leftarrow\overline S_n(g)$: $g$ \textbf{non} è integrabile.
+
+Siccome per $q\in\N$
+\[
+  \sum_{k=0}^Mk^q=\frac{M^{q+1}}{q+1}+\cdots\quad\text{(termini di ordine inferiore)},
+\]
+allo stesso modo si trova
+\[
+  \int_0^1x^q\,dx=\frac1{q+1},\qquad q\in\N .
+\]
+
+\lab{Esempio: $\int_0^1e^x\,dx$}
+$e^x$ su $[0,1]$ è crescente, quindi
+\[
+  \alpha_k=\min_{[a_k,a_{k+1}]}e^x=e^{a_k}=e^{k/2^n},\qquad
+  \underline S_n=\frac1{2^n}\sum_{k=0}^{2^n-1}e^{k/2^n}=\frac1{2^n}\sum_{k=0}^{2^n-1}\big[e^{1/2^n}\big]^k .
+\]
+È una somma geometrica di ragione $q=e^{1/2^n}$, con $q^{2^n}=\big(e^{1/2^n}\big)^{2^n}=e$:
+\[
+  \sum_{k=0}^{2^n-1}q^k=\frac{1-q^{2^n}}{1-q}=\frac{1-e}{1-e^{1/2^n}}=\frac{e-1}{e^{1/2^n}-1}.
+\]
+Quindi
+\[
+  \underline S_n=\frac1{2^n}\cdot\frac{e-1}{e^{1/2^n}-1}=\frac{e-1}{\dfrac{e^{1/2^n}-1}{1/2^n}}\ \longrightarrow\ e-1,
+\]
+perché $\frac1{2^n}\to0$ e, per il limite notevole, $\frac{e^{1/2^n}-1}{1/2^n}\to1$. Quindi
+\[
+  \int_0^1e^x\,dx=e-1 .
+\]
+Allo stesso modo si può calcolare $\int_0^ae^x\,dx$ con $a>0$, usando i punti $a_k=\frac a{2^n}\,k$, $k=0,\ldots,2^n$.

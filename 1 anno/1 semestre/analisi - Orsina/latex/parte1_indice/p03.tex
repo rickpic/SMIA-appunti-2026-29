@@ -1,0 +1,273 @@
+%=====================================================  pp. 13--20
+Ogni $\emptyset\neq E\subseteq\R$ ha definiti:
+\[
+  \sup(E)=\begin{cases}\min\big(M(E)\big) & M(E)\neq\emptyset\\ +\infty & M(E)=\emptyset\end{cases}
+  \qquad
+  \inf(E)=\begin{cases}\max\big(m(E)\big) & m(E)\neq\emptyset\\ -\infty & m(E)=\emptyset\end{cases}
+\]
+\begin{align*}
+  \sup(E)=+\infty&\iff\forall M>0\ \exists\,x_M\in E:\ x_M>M\\
+  \inf(E)=-\infty&\iff\forall M>0\ \exists\,x_M\in E:\ x_M<-M
+\end{align*}
+Se $E\subseteq F$,\qquad $\inf(F)\le\inf(E)\le\sup(E)\le\sup(F)$.
+
+Se $E$ è illimitato, lo sarà anche $F$.
+
+Com'è fatto $E$ se $\sup(E)=\inf(E)\in\R$?\quad $E=\{x_0\}$, perché
+se $x\in E\Rightarrow\inf(E)\le x\le\sup(E)$.
+
+\hv{Def.: intervallo}{Proprietà importante:}
+Sia $\emptyset\neq E\subseteq\R$.
+
+$E$ si dice \textbf{intervallo} se (non ha buchi, ovvero se):
+\[
+  \left.\begin{array}{l}\forall x<y,\ x,y\in E\\ \forall z:\ x<z<y\end{array}\right\}\ \Rightarrow\ z\in E
+\]
+
+%-----------------------------------------------------  p. 14
+\hv{Tipi di intervalli}{Tipologie di intervalli:}
+\begin{align*}
+  \{x\in\R,\ a\le x\le b\}&=[a;b] && \text{chiuso}\\
+  \{x\in\R,\ a<x\le b\}&=\,]a;b] && \text{semiaperto}\\
+  \{x\in\R,\ a\le x<b\}&=[a;b[ && \text{semiaperto}\\
+  \{x\in\R,\ a<x<b\}&=\,]a;b[ && \text{aperto}
+\end{align*}
+$\to$ Se $E=[a;b]\Rightarrow\inf(E)=a$ e $\sup(E)=b$, e sono min/max $\iff$ l'intervallo è chiuso $[\,;\,]$.
+\begin{align*}
+  \{x\in\R,\ a\le x<+\infty\}&=[a;+\infty[\\
+  \{x\in\R,\ a<x<+\infty\}&=\,]a;+\infty[\\
+  \{x\in\R,\ -\infty<x\le a\}&=\,]-\infty;a]\\
+  \{x\in\R,\ -\infty<x<a\}&=\,]-\infty;a[\\
+  \{x\in\R,\ -\infty<x<+\infty\}&=\,]-\infty;+\infty[\ \Rightarrow\ \{x\in\R\}=\R
+\end{align*}
+
+\section{Funzioni}
+\hv{Def.: funzione}{Funzione:}
+Una funzione è la terna $f:A\to B$ con $A$ e $B$ insiemi non vuoti e $f$ una legge che ad ogni
+elemento di $A$ associa un elemento di $B$ \textbf{univocamente} determinato.
+\[
+  f:\ \underset{\text{dominio}}{A}\to\underset{\text{codominio}}{B},\qquad x\mapsto f(x)
+\]
+$A$ e $B$ sono insiemi qualsiasi. Il dominio è l'insieme $A$; se la legge è data da una formula,
+l'insieme di definizione è l'insieme $A'\subseteq A$ dei punti su cui si può calcolare $f(x)$.
+
+%-----------------------------------------------------  p. 15
+\hv{Def.: funzione inversa}{Funzione inversa}
+$g:\{\text{posti}\}\to\{\text{persone}\}$ non è definita ad esempio se ci sono dei posti vuoti.
+
+$g:\{\text{posti occupati}\}\to\{\text{persone}\}$ nemmeno è ben definita (se un posto è occupato
+da una borsa\dots).
+
+$g:\{\text{posti occupati da persone}\}\to\{\text{persone}\}$
+
+L'immagine di $f$ è un sottoinsieme di $B$:
+\[
+  \mathrm{Im}(f)=f(A)=\{f(x),\ x\in A\}
+\]
+\[
+  g\big(\{\text{posti occupati da persone}\}\big)=\{\text{persone sedute}\}
+\]
+O tutto l'insieme di arrivo viene raggiunto, o lasciamo dei ``buchi''. In tal caso l'immagine non
+è tutto l'insieme.
+
+Si dice \textbf{SURIETTIVA} se $f(A)=B$.
+
+$f$ si dice \textbf{INIETTIVA} se partendo da valori diversi si arriva a due valori diversi:\quad
+$x\neq y\Rightarrow f(x)\neq f(y)$.
+
+$f$ si dice \textbf{BIUNIVOCA} se è contemporaneamente \textbf{iniettiva} e \textbf{suriettiva}.
+\[
+  f:A\to B\qquad\forall y\in B\ \exists!\,x\in A:\ f(x)=y
+\]
+\[
+  f^{-1}:B\to A,\qquad y\mapsto x:\ f(x)=y
+\]
+
+%-----------------------------------------------------  p. 16
+\hv{Def.: composizione di funzioni}{Composizione di funzioni:}
+Se ho $f:A\to B$ e $g:B\to C$, costruisco una funzione tale che:
+\[
+  A\xrightarrow{f}B\xrightarrow{g}C,\qquad x\mapsto f(x)\mapsto g\big(f(x)\big)
+\]
+Se ho\quad $f:\R\to\R,\ x\mapsto x^2$\quad e\quad $g:\R\to\R,\ y\mapsto y+1$:
+\[
+  \R\xrightarrow{f}\R\xrightarrow{g}\R,\qquad x\mapsto x^2\mapsto x^2+1
+\]
+Se\quad $\R\xrightarrow{g}\R\xrightarrow{f}\R,\qquad x\mapsto x+1\mapsto(x+1)^2$
+
+(l'ordine conta: $g\circ f\neq f\circ g$).
+
+Se ho una funzione inversa:\quad $A\xrightarrow{f}B\xrightarrow{f^{-1}}A$,\ \ $x\mapsto f(x)\mapsto x$\ \
+identità su $A$, e
+\[
+  B\xrightarrow{f^{-1}}A\xrightarrow{f}B,\qquad y\mapsto f^{-1}(y)\mapsto y\quad\text{identità su } B.
+\]
+
+\hn{Prendiamo un esempio:}
+$f:\R\to\R$, $x\mapsto x^2$: se $y<0$, $y\notin f(\R)$. $\forall A\ge0$, $E=\{x\in\R:\ x^2\le A\}$
+con $E\neq\emptyset$, $M(E)\neq\emptyset$ $\Rightarrow S=\sup(E)\in\R$, \ $S^2=A$ con $S\ge0$.
+\[
+  \forall A\ge0\ \exists\,S\ge0:\ S^2=A\iff f(S)=A
+\]
+Quindi $f(\R)=[0;+\infty[$.
+
+$f(x)$ non è iniettiva ($f(-1)=f(1)$) e, come funzione da $\R$ in $\R$, non è suriettiva. Se
+restringo il dominio e il codominio ottengo una funzione biunivoca:
+\[
+  g:[0;+\infty[\ \to[0;+\infty[\,,\ x\mapsto x^2\qquad
+  g^{-1}:[0;+\infty[\ \to[0;+\infty[\,,\quad g^{-1}(y)=\sqrt y
+\]
+
+%-----------------------------------------------------  p. 17
+\[
+  h:\,]-\infty;0]\to[0;+\infty[\,,\ x\mapsto x^2\qquad
+  h^{-1}:[0;+\infty[\ \to\ ]-\infty;0],\quad h^{-1}(y)=-\sqrt y
+\]
+Se prendo\quad $E=\{x\in\R\setminus\Q,\ x>0\}\cup\{x\in\Q:\ x\le0\}$
+\[
+  k:E\to[0;+\infty[\,,\ x\mapsto x^2\qquad k^{-1}:[0;+\infty[\ \to E,\quad
+  y\mapsto\begin{cases}\sqrt y & \text{se }\sqrt y\notin\Q\\ -\sqrt y & \text{se }\sqrt y\in\Q\end{cases}
+\]
+\hn{Ma allora, $y=\sqrt{x^2}$}
+È definito su $\R$:\quad $x\mapsto x^2\mapsto\sqrt{x^2}$.
+\[
+  \sqrt{x^2}=|x|=\begin{cases}x & \text{se } x\ge0\\ -x & \text{se } x<0\end{cases}
+\]
+Dati $x$ e $y$ in $\R$, $|x-y|$ è la lunghezza del segmento $\overline{xy}$.
+
+\phantomsection\addcontentsline{toc}{subsection}{Def.: funzione pari, dispari, periodica}
+\lab{Definizione (funzione pari, dispari, periodica)}
+$f$ si dice \textbf{PARI} se $f(-x)=f(x)$ $\to$ mai iniettiva (se il dominio contiene
+un $x\neq0$) $\to$ grafico simmetrico rispetto all'asse $y$ ($x=0$).
+
+\phantom{\textbf{DEF:}} $f$ si dice \textbf{DISPARI} se $f(-x)=-f(x)$ $\to$ grafico simmetrico
+rispetto all'origine $(0;0)$.
+
+Se $\exists\,T>0:\ f(x+T)=f(x)\ \forall x\Rightarrow$ \textbf{periodica}.
+
+\hv{Def.: grafico di una funzione}{Grafico di una funzione:}\quad $f:A\to B$
+\[
+  \text{grafico di } f\subseteq A\times B=\{(x,f(x)),\ x\in A\}
+\]
+\begin{itemize}[nosep]
+  \item Se ogni retta orizzontale $y=b$ ($b\in B$) incontra il grafico in almeno un punto, $f(x)$
+        è suriettiva. Se ogni retta orizzontale incontra il grafico in 0 o 1 punto, allora $f$ è
+        iniettiva.
+  \item Il grafico di $f^{-1}(x)$ è il ribaltato rispetto a $y=x$ di quello di $f$.
+\end{itemize}
+
+%-----------------------------------------------------  p. 18
+\section{Potenze, esponenziali, logaritmi e funzioni trigonometriche}
+\hv{Potenze naturali}{Le potenze naturali:}
+\[
+  n\in\N,\qquad x\mapsto x^n=\underbrace{x\cdots x}_{n\text{ volte}}\qquad x^0=1
+\]
+se $n$ è pari, $x^n$ è biunivoca per $[0;+\infty[\ \to[0;+\infty[$;
+
+se $n$ è dispari, $x^n$ è biunivoca per $\R\to\R$.
+
+$\sqrt[n]x$ è l'inversa di $x^n$:\quad $\sqrt[n]x=x^{1/n}$
+\[
+  \sqrt[n]{\ }:[0;+\infty[\ \to[0;+\infty[\quad\Big/\quad\R\to\R\ \ (n\text{ dispari}).
+\]
+\hn{Sommatorie:}
+\[
+  \sum_{i=0}^3 i^2=0+1+4+9=14\qquad\prod:\ \text{produttoria}.
+\]
+
+\hv{Potenze con esponente reale}{Cos'è $2^\pi$?}
+Non è $2^{3{,}14\ldots}$ ``a mano'', ma bisogna utilizzare un altro metodo.
+
+\tocv{Teorema: densità di $\Q$ in $\R$}\textbf{Presi due reali c'è sempre tra i due un razionale.}
+\[
+  \forall x,y\in\R,\ x<y\ \Longrightarrow\ \exists\,q\in\Q\ \text{così che}\ x<q<y
+\]
+\textsc{Dimostrazione:} (caso $x\ge0$; gli altri casi sono analoghi)
+\[
+  \R\ni y-x>0\qquad 0<\frac1{y-x}\in\R
+\]
+Per Archimede esiste $n\in\N$:\quad $n>\dfrac1{y-x}\iff0<\dfrac1n<y-x$.
+\[
+  E=\Big\{\frac kn,\ k\in\N\Big\}\subseteq\Q\ \ (\text{in quanto } n \text{ e } k \text{ sono naturali})
+  =\Big\{0,\frac1n,\frac2n,\frac3n,\ldots,\frac kn,\frac{k+1}n,\ldots\Big\}
+\]
+
+%-----------------------------------------------------  p. 19
+\[
+  G=\Big\{k\in\N:\ \frac kn\ge y\Big\}:\quad \frac kn\ge y\iff k\ge ny
+\]
+per Archimede esistono $k\in\N:\ k>ny$, cioè $G\neq\emptyset$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (0,0) -- (8,0);
+  \foreach \x/\l in {0/0,0.8/\tfrac1n,1.6/\tfrac2n,2.4/\tfrac3n,3.2/\tfrac4n,4.4/x,5.8/y,7.2/\tfrac{\bar k}n}
+    {\draw (\x,0.1) -- (\x,-0.1); \node[below] at (\x,-0.1) {$\l$};}
+\end{tikzpicture}
+\end{center}
+$G\subseteq\N$, $G\neq\emptyset$. Tutti gli insiemi non vuoti di $\N$ ammettono minimo:
+\[
+  \bar k=\min(G):\quad\begin{cases}\bar k/n\ge y\\[0.5ex] \dfrac{\bar k-1}n<y\end{cases}
+  \quad\to\ \text{se è anche } >x \text{ allora è quello che cerco:}
+\]
+\[
+  y>\frac{\bar k-1}n>x
+\]
+È impossibile che $\dfrac{\bar k}n\ge y\ \wedge\ \dfrac{\bar k-1}n\le x$, poiché
+$y\le\dfrac{\bar k}n$ e $-x\le\dfrac{1-\bar k}n$: se le sommo, ne segue che $y-x\le\dfrac1n$, ma
+$n\in\N$ è stato scelto in modo che $\dfrac1n<y-x$. Dunque arriviamo alla contraddizione, e
+$q=\dfrac{\bar k-1}n\in\Q$ verifica $x<q<y$.
+\[
+  2^\pi=\sup\{2^r,\ r\in\Q,\ r\le\pi\}
+\]
+Se $A\in\R$, $A>1$ ($A\neq1$), se $x\in\R$:
+\[
+  A^x\overset{\text{def}}{=}\sup\{A^r,\ r\in\Q,\ r\le x\}\qquad\qquad
+  A<1:\quad A^x=\frac1{(1/A)^x}
+\]
+
+%-----------------------------------------------------  p. 20
+$A^x$ è iniettiva:\quad $x\neq y\Rightarrow A^x\neq A^y$.
+
+$A^x$ è strettamente crescente ($A>1$): $x>y\Rightarrow A^x>A^y\Rightarrow$ iniettiva.
+
+Se $r$ è un razionale e $r>0$, $A^r>1$ ($A>1$) perché $r=p/q$ e
+\[
+  (A^p)^{1/q}>1\iff A^p>1^q=1\iff A^p=\underbrace{A\cdot A\cdot A\cdots A}_{p\text{ volte}}>1 .
+\]
+$\Rightarrow$ se $r,s\in\Q$, $r>s\Rightarrow A^r>A^s$, perché
+\[
+  \frac{A^r}{A^s}=A^{r-s}>1\iff A^r>A^s .
+\]
+$x<y$,\ $x,y\in\R$. \ $\exists\,s\in\Q:\ x<s<y$
+\[
+  A^x=\sup\big(\{A^r,\ r\le x\}\big)\qquad A^y=\sup\big(\{A^t,\ t\le y\}\big)
+\]
+Siccome $r\le x\Rightarrow r<s$
+\[
+  \Rightarrow A^r<A^s\quad\forall r\in\Q:\ r\le x
+\]
+Allora: $x<y$, sia $s\in\Q:\ x<s<y\Rightarrow A^x\le A^s$. Prendo $t\in\Q:\ s<t<y$
+\[
+  \Rightarrow\ A^x\le A^s<A^t\le\sup\big(\{A^t,\ t\le y\}\big)=A^y
+\]
+$\Rightarrow$ se $x<y$, $A^x<A^y$ $\Rightarrow$ $A^x$ è iniettiva.
+
+\hv{Esponenziali e logaritmi}{Gli esponenziali $\to$ logaritmi}
+Sia $t\in\R^+$. \ $E=\{x\in\R:\ A^x\le t\}$
+\begin{itemize}[nosep]
+  \item $E\neq\emptyset$, $M(E)\neq\emptyset$\quad $\Rightarrow\ \exists\,S\in\R:\ S=\sup(E)$
+\end{itemize}
+\textbf{\color{red!65!black}Teorema:} $A^S=t$.
+
+\textbf{Dim} ($A>1$): serve che $A^{1/n}\to1$; per Bernoulli $A=\big(A^{1/n}\big)^n\ge1+n(A^{1/n}-1)$, quindi
+$0\le A^{1/n}-1\le\frac{A-1}n\to0$.
+\begin{itemize}[nosep]
+  \item Se fosse $A^S<t$: $A^{S+1/n}=A^S\cdot A^{1/n}\to A^S<t$, quindi per $n$ grande $A^{S+1/n}<t$, cioè
+        $S+\frac1n\in E$ con $S+\frac1n>S=\sup(E)$: assurdo.
+  \item Se fosse $A^S>t$: $A^{S-1/n}=A^S/A^{1/n}\to A^S>t$, quindi per $n$ grande $A^{S-1/n}>t$; siccome $A^x$ è
+        crescente, ogni $x\in E$ ha $x<S-\frac1n$: un maggiorante più piccolo di $S$, assurdo.
+\end{itemize}
+Quindi $A^S=t$: ogni $t>0$ è immagine di qualche $x$, cioè $A^x$ è suriettiva su $]0,+\infty[$.
+\[
+  A^x:\R\to\,]0,+\infty[\,,\qquad x\mapsto A^x\ \text{è biunivoca e ammette inversa.}
+\]

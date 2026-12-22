@@ -1,0 +1,429 @@
+%====================================================================
+\subsection{Calcolo delle derivate}
+%====================================================================
+Finora abbiamo calcolato le derivate solo con la definizione. In questa sezione si calcolano le derivate delle funzioni elementari e si
+dimostrano le regole che permettono di derivare qualsiasi funzione costruita a partire da esse.
+
+\subsubsection{Derivata di $\sin x$ e $\cos x$}
+Si usa la formula di addizione $\sin(x_0+h)=\sin(x_0)\cos(h)+\sin(h)\cos(x_0)$:
+\begin{align*}
+  \lim_{h\to0}\frac{\sin(x_0+h)-\sin(x_0)}{h}
+  &=\lim_{h\to0}\frac{\sin(x_0)\,[\cos(h)-1]+\cos(x_0)\sin(h)}{h}\\
+  &=\lim_{h\to0}\Big[\sin(x_0)\underbrace{\frac{\cos(h)-1}{h}}_{\to0}+\cos(x_0)\underbrace{\frac{\sin(h)}{h}}_{\to1}\Big]
+  =\cos(x_0).
+\end{align*}
+I due limiti notevoli usati sono $\dfrac{\sin h}{h}\to1$ e $\dfrac{\cos h-1}{h}=-h\cdot\dfrac{1-\cos h}{h^2}\to-0\cdot\dfrac12=0$.
+
+\lab{Risultato}
+\[
+  [\sin(x)]'=\cos(x)\quad\forall x\in\R,\qquad\qquad [\cos(x)]'=-\sin(x)\quad\forall x\in\R .
+\]
+Per il coseno il calcolo è lo stesso, con la formula $\cos(x_0+h)=\cos(x_0)\cos(h)-\sin(x_0)\sin(h)$:
+\[
+  \frac{\cos(x_0+h)-\cos(x_0)}{h}=\cos(x_0)\,\frac{\cos(h)-1}{h}-\sin(x_0)\,\frac{\sin(h)}{h}\to\cos(x_0)\cdot0-\sin(x_0)\cdot1=-\sin(x_0).
+\]
+
+\subsubsection{Derivata di $e^x$}
+\[
+  \lim_{h\to0}\frac{e^{x_0+h}-e^{x_0}}{h}=\lim_{h\to0}\frac{e^{x_0}\,e^h-e^{x_0}}{h}=\lim_{h\to0}e^{x_0}\underbrace{\frac{e^h-1}{h}}_{\to1}=e^{x_0}.
+\]
+\lab{Risultato}
+\[
+  [e^x]'=e^x\quad\forall x\in\R .
+\]
+Più in generale, per $A>0$: $A^x=e^{x\log A}$, e (con la regola della funzione composta che vedremo tra poco) $[A^x]'=e^{x\log A}\cdot\log A=A^x\log A$.
+
+Restano da derivare $\tan(x)=\dfrac{\sin(x)}{\cos(x)}$, $\arctan(x)$, $\arcsin(x)$, $\arccos(x)$ e $\log(x)$: per queste servono le regole di derivazione.
+
+\subsubsection{Regole di derivazione}
+\lab{Teorema}
+Siano $f$ e $g$ derivabili. Allora:
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item $[A\,f(x)]'=A\,f'(x)$, \quad $A\in\R$;
+  \item $[f(x)\pm g(x)]'=f'(x)\pm g'(x)$;
+  \item $[f(x)\cdot g(x)]'=f'(x)\,g(x)+f(x)\,g'(x)$;
+  \item $\left[\dfrac{f(x)}{g(x)}\right]'=\dfrac{f'(x)\,g(x)-f(x)\,g'(x)}{[g(x)]^2}$ \quad (dove $g(x)\neq0$);
+  \item $[f(g(x))]'=f'(g(x))\cdot g'(x)$ \quad (derivata della funzione composta).
+\end{enumerate}
+
+\lab{Dimostrazione (1 e 2)}
+Seguono subito dalle proprietà dei limiti, perché il rapporto incrementale di $Af$ è $A$ volte quello di $f$, e quello di $f\pm g$ è la somma
+(differenza) dei due rapporti incrementali:
+\begin{align*}
+  \frac{[f(x_0+h)\pm g(x_0+h)]-[f(x_0)\pm g(x_0)]}{h}&=\frac{f(x_0+h)-f(x_0)}{h}\pm\frac{g(x_0+h)-g(x_0)}{h}\\
+  &\longrightarrow\ f'(x_0)\pm g'(x_0).
+\end{align*}
+
+\lab{Dimostrazione (3, prodotto)}
+Il trucco è aggiungere e togliere $f(x_0)\,g(x_0+h)$ al numeratore:
+\begin{align*}
+  &\frac{f(x_0+h)g(x_0+h)-f(x_0)g(x_0)}{h}\\
+  &=\frac{f(x_0+h)g(x_0+h)-f(x_0)g(x_0+h)+f(x_0)g(x_0+h)-f(x_0)g(x_0)}{h}\\
+  &=\frac{[f(x_0+h)-f(x_0)]\,g(x_0+h)}{h}+f(x_0)\,\frac{g(x_0+h)-g(x_0)}{h}\\
+  &=\underbrace{\frac{f(x_0+h)-f(x_0)}{h}}_{\to f'(x_0)}\cdot\underbrace{g(x_0+h)}_{\to g(x_0)}
+   +\underbrace{f(x_0)}_{\text{costante}}\cdot\underbrace{\frac{g(x_0+h)-g(x_0)}{h}}_{\to g'(x_0)}\\
+  &\longrightarrow\ f'(x_0)\,g(x_0)+f(x_0)\,g'(x_0).
+\end{align*}
+Il passaggio $g(x_0+h)\to g(x_0)$ vale perché $g$ è derivabile, quindi è \textbf{continua}.
+
+\lab{Idea per 4 e 5}
+Le ultime due regole sulla lavagna non sono dimostrate. Per la composta: se $g(x_0+h)\neq g(x_0)$ si può scrivere
+\[
+  \frac{f(g(x_0+h))-f(g(x_0))}{h}=\underbrace{\frac{f(g(x_0+h))-f(g(x_0))}{g(x_0+h)-g(x_0)}}_{\to f'(g(x_0))}\cdot\underbrace{\frac{g(x_0+h)-g(x_0)}{h}}_{\to g'(x_0)},
+\]
+dove nel primo fattore $k=g(x_0+h)-g(x_0)\to0$ (per la continuità di $g$) ed è il rapporto incrementale di $f$ nel punto $g(x_0)$ con incremento
+$k$. (La dimostrazione completa sistema anche il caso in cui $g(x_0+h)=g(x_0)$.) Il quoziente segue da prodotto e composta: con $\varphi(t)=1/t$,
+$\varphi'(t)=-1/t^2$, si ha $[1/g]'=-g'/g^2$, e quindi
+\[
+  \left[\frac fg\right]'=\left[f\cdot\frac1g\right]'=\frac{f'}{g}-\frac{f\,g'}{g^2}=\frac{f'g-fg'}{g^2}.
+\]
+
+\subsubsection{Derivata di $x^n$ per induzione}
+Con la regola del prodotto si ritrova $[x^n]'=n\,x^{n-1}$ senza il binomio di Newton.
+
+\lab{Dimostrazione (per induzione su $n\ge1$)}
+\textbf{Caso $n=1$:} $f(x)=x\ \Rightarrow\ f'(x)=1=1\cdot x^0$.
+
+\textbf{Passo induttivo:} suppongo $[x^n]'=n\,x^{n-1}$. Allora, per la derivata del prodotto,
+\[
+  [x^{n+1}]'=[x^n\cdot x]'=[x^n]'\cdot x+x^n\cdot[x]'=n\,x^{n-1}\cdot x+x^n\cdot1=n\,x^n+x^n=(n+1)\,x^n .
+\]
+È la formula per $n+1$.
+
+\subsubsection{Derivata di $\tan x$}
+Con la regola del quoziente:
+\begin{align*}
+  [\tan(x)]'=\left[\frac{\sin(x)}{\cos(x)}\right]'
+  &=\frac{[\sin(x)]'\cos(x)-\sin(x)\,[\cos(x)]'}{[\cos(x)]^2}
+  =\frac{\cos(x)\cos(x)-\sin(x)\,(-\sin(x))}{\cos^2(x)}\\
+  &=\frac{\cos^2(x)+\sin^2(x)}{\cos^2(x)}=\frac1{\cos^2(x)},
+\end{align*}
+perché $\cos^2(x)+\sin^2(x)=1$ per ogni $x$.
+
+\lab{Risultato}
+\[
+  [\tan(x)]'=\frac1{\cos^2(x)}\qquad\forall x\neq\frac\pi2+k\pi .
+\]
+Equivalentemente, dividendo $\cos^2+\sin^2$ per $\cos^2$ termine a termine, $[\tan(x)]'=1+\tan^2(x)$.
+
+\subsubsection{Derivata della funzione inversa}
+Sia $f$ invertibile e derivabile, con inversa $f^{-1}$ derivabile. Per definizione di inversa
+\[
+  f\big(f^{-1}(x)\big)=x\qquad\forall x .
+\]
+Derivo entrambi i membri; a sinistra uso la derivata della funzione composta:
+\[
+  \big[f(f^{-1}(x))\big]'=f'\big(f^{-1}(x)\big)\cdot\big[f^{-1}(x)\big]',\qquad [x]'=1 .
+\]
+Uguagliando e dividendo:
+\[
+  \boxed{\ \big[f^{-1}(x)\big]'=\frac1{f'\big(f^{-1}(x)\big)}\ }
+\]
+che ha senso dove $f'\big(f^{-1}(x)\big)\neq0$.
+
+\textbf{Interpretazione geometrica.} Il grafico di $f^{-1}$ è quello di $f$ con gli assi scambiati (simmetrico rispetto alla retta $y=x$).
+Scambiando $x$ e $y$ anche la retta tangente si ribalta, e il suo coefficiente angolare passa da $m=\dfrac{\Delta y}{\Delta x}$ a
+\[
+  m'=\frac{\Delta x}{\Delta y}=\frac1{\Delta y/\Delta x}=\frac1m .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[-{Stealth}] (-1.6,0)--(3.4,0) node[below]{$x$}; \draw[-{Stealth}] (0,-0.9)--(0,3.2) node[left]{$y$};
+  \draw[thick] (-1.4,0.35) .. controls (0,0.55) and (1.6,1.2) .. (3,3);
+  \draw (-1.5,-0.25)--(3,1.95);
+  \fill (0.5,0.7) circle (1.5pt);
+  \node at (1,-1.4) {grafico di $f$, pendenza $m$};
+  \begin{scope}[xshift=6.5cm]
+  \draw[-{Stealth}] (-1.6,0)--(3.4,0) node[below]{$y$}; \draw[-{Stealth}] (0,-0.9)--(0,3.2) node[left]{$x$};
+  \draw[thick] (0.35,-0.9) .. controls (0.55,0) and (1.2,1.6) .. (3,3);
+  \draw (-0.25,-0.85)--(1.95,3.1);
+  \fill (0.7,0.5) circle (1.5pt);
+  \node at (1,-1.4) {grafico di $f^{-1}$, pendenza $1/m$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Se la tangente al grafico di $f$ è orizzontale ($m=0$), quella al grafico di $f^{-1}$ è verticale: per questo serve $f'\neq0$ (è quello che
+succede a $\sqrt[3]x$, inversa di $x^3$, nell'origine).
+
+\subsubsection{Derivate di $\log x$, $\arctan x$, $\arcsin x$, $\arccos x$}
+\lab{Logaritmo}
+$f^{-1}(x)=\log(x)$ è l'inversa di $f(x)=e^x$, con $f'(x)=e^x$:
+\[
+  [\log(x)]'=\frac1{e^{\log(x)}}=\frac1x\qquad\forall x>0 .
+\]
+\lab{Risultato}
+\[
+  [\log|x|]'=\frac1x\qquad\forall x\neq0 .
+\]
+Per $x>0$ è il calcolo appena fatto. Per $x<0$, $\log|x|=\log(-x)$ e con la composta $[\log(-x)]'=\dfrac1{-x}\cdot(-1)=\dfrac1x$: la formula è la stessa.
+
+\lab{Arcotangente}
+$f^{-1}(x)=\arctan(x)$ è l'inversa di $f(x)=\tan(x)$ (su $(-\frac\pi2,\frac\pi2)$), con $f'(x)=\dfrac1{\cos^2(x)}$:
+\begin{align*}
+  [\arctan(x)]'&=\frac1{1/\cos^2(\arctan(x))}=\cos^2(\arctan(x))
+  =\frac{\cos^2(\arctan(x))}{\cos^2(\arctan(x))+\sin^2(\arctan(x))}\\
+  &=\frac1{1+\dfrac{\sin^2(\arctan(x))}{\cos^2(\arctan(x))}}
+  =\frac1{1+\tan^2(\arctan(x))}=\frac1{1+x^2}.
+\end{align*}
+Il trucco è dividere per $\cos^2(\cdot)+\sin^2(\cdot)=1$, così da far comparire la tangente, e poi usare $\tan(\arctan(x))=x$.
+\lab{Risultato}
+\[
+  [\arctan(x)]'=\frac1{1+x^2}\qquad\forall x\in\R .
+\]
+
+\lab{Arcoseno e arcocoseno}
+\[
+  [\arcsin(x)]'=\frac1{\sqrt{1-x^2}},\qquad [\arccos(x)]'=\frac{-1}{\sqrt{1-x^2}}\qquad\forall x\in(-1,1).
+\]
+Sulla lavagna sono solo enunciate; il calcolo è come per l'arcotangente. $\arcsin$ è l'inversa di $\sin$ su $[-\frac\pi2,\frac\pi2]$, dove
+$\cos\ge0$:
+\[
+  [\arcsin(x)]'=\frac1{\cos(\arcsin(x))}=\frac1{\sqrt{1-\sin^2(\arcsin(x))}}=\frac1{\sqrt{1-x^2}} .
+\]
+Per l'arcocoseno (inversa di $\cos$ su $[0,\pi]$, dove $\sin\ge0$): $[\arccos(x)]'=\dfrac1{-\sin(\arccos(x))}=\dfrac{-1}{\sqrt{1-x^2}}$.
+In $x=\pm1$ le due funzioni non sono derivabili: lì la derivata di $\sin$ (o di $\cos$) si annulla e la tangente è verticale.
+
+\subsubsection{Derivata di $x^\alpha$, $\alpha\in\R$}
+Per $x>0$:
+\[
+  x^\alpha=e^{\log(x^\alpha)}=e^{\alpha\log(x)} .
+\]
+Quindi, con la derivata della funzione composta,
+\[
+  [x^\alpha]'=\big[e^{\alpha\log(x)}\big]'=e^{\alpha\log(x)}\cdot\frac\alpha x=\frac{\alpha\,x^\alpha}{x}=\alpha\,x^{\alpha-1}.
+\]
+\lab{Risultato}
+\[
+  [x^\alpha]'=\alpha\,x^{\alpha-1}\qquad\forall\alpha\in\R,\ x>0 .
+\]
+Generalizza $[x^n]'=nx^{n-1}$; per esempio $[\sqrt x]'=[x^{1/2}]'=\dfrac1{2\sqrt x}$ e $\left[\dfrac1x\right]'=[x^{-1}]'=-\dfrac1{x^2}$.
+
+\subsubsection{Tabella riassuntiva}
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{l@{\quad$\longrightarrow$\quad}l}
+  $x^\alpha$ & $\alpha\,x^{\alpha-1}$, \quad $\alpha\in\R$\\
+  $e^x$ & $e^x$\\
+  $A^x$ & $A^x\log(A)$\\
+  $\log|x|$ & $\dfrac1x$\\
+  $\sin(x)$ & $\cos(x)$\\
+  $\cos(x)$ & $-\sin(x)$\\
+  $\tan(x)$ & $\dfrac1{\cos^2(x)}$\\
+  $\arctan(x)$ & $\dfrac1{1+x^2}$\\
+  $\arcsin(x)$ & $\dfrac1{\sqrt{1-x^2}}$\\
+  $\arccos(x)$ & $-\dfrac1{\sqrt{1-x^2}}$
+\end{tabular}
+\hspace{1.5cm}
+\begin{tabular}{l}
+  $(f\pm g)'=f'\pm g'$\\
+  $(f\cdot g)'=f'g+fg'$\\
+  $\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$\\
+  $\big(f(g)\big)'=f'(g)\,g'$\\
+  $(f^{-1})'=\dfrac1{f'(f^{-1})}$
+\end{tabular}
+\end{center}
+
+\subsubsection{Un esempio}
+Chiamo $u(x)=e^{3x^2}+\arctan(x)$ l'argomento del coseno.
+\begin{align*}
+  \big[\cos\big(e^{3x^2}+\arctan(x)\big)\big]'
+  &=-\sin(u(x))\cdot\big[e^{3x^2}+\arctan(x)\big]' &&\text{(1)}\\
+  &=-\sin(u(x))\cdot\big[(e^{3x^2})'+(\arctan(x))'\big] &&\text{(2)}\\
+  &=-\sin(u(x))\cdot\Big[e^{3x^2}\cdot(3x^2)'+\frac1{1+x^2}\Big] &&\text{(3)}\\
+  &=-\sin\big(e^{3x^2}+\arctan(x)\big)\cdot\Big[6x\,e^{3x^2}+\frac1{1+x^2}\Big].
+\end{align*}
+(1) derivata della composta, $(f(g))'=f'(g)\,g'$, con $f=\cos$ e $g=u$; \ (2) derivata della somma; \ (3) composta per $e^{3x^2}$, e
+derivata dell'arcotangente.
+
+L'argomento del seno resta quello di partenza, $e^{3x^2}+\arctan(x)$, in ogni riga: si deriva ``dall'esterno verso l'interno''.
+
+\lab{Attenzione}
+Non si deriva come se fosse un prodotto: $[\sin(x+1)]'\neq\cos(x+1)+\sin\cdot1$ (che non ha nemmeno senso). È una composta, quindi
+\[
+  [\sin(x+1)]'=\cos(x+1)\cdot(x+1)'=\cos(x+1).
+\]
+
+%====================================================================
+\subsection{Quiz in aula: vero o falso}
+%====================================================================
+\begin{enumerate}[label=\arabic*.]
+  \item $\displaystyle\lim_{x\to-\infty}\frac{x^2+3}{x+1}=-\infty$. \quad \textbf{Vero.}\\
+        Per $x\to-\infty$ la frazione si comporta come $\dfrac{x^2}{x}=x\to-\infty$ (dividendo numeratore e denominatore per $x$:
+        $\dfrac{x+3/x}{1+1/x}$).
+  \item $\displaystyle\lim_{x\to1}\frac{\sin(2(x-1))}{x-1}=1$. \quad \textbf{Falso.}\\
+        Con $t=2(x-1)\to0$: $\dfrac{\sin(2(x-1))}{x-1}=2\cdot\dfrac{\sin t}{t}\to2$. Il fattore 2 dentro il seno non si può ignorare.
+  \item Si può calcolare $\displaystyle\lim_{x\to0}\sqrt{\cos^2(x)-1}$. \quad \textbf{Falso.}\\
+        La radice esiste solo dove $\cos^2(x)-1\ge0$, cioè $\cos^2(x)=1\iff x=k\pi$: il dominio è fatto di punti isolati, quindi $0$ non è
+        un punto di accumulazione del dominio e il limite non ha senso.
+  \item $f(x)=e^{\cos(x^2)+2}$ è continua su $\R$. \quad \textbf{Vero.}\\
+        È composta di funzioni continue ($x^2$, $\cos$, somma con 2, esponenziale).
+  \item $f(x)=\begin{cases}x+1 & x\neq0\\ 2 & x=0\end{cases}$ è continua su $\R$. \quad \textbf{Falso.}\\
+        $\displaystyle\lim_{x\to0}f(x)=1\neq2=f(0)$: c'è una discontinuità eliminabile in $0$.
+\end{enumerate}
+
+%====================================================================
+\section{Teoremi sulle funzioni derivabili}
+\subsection{Derivata e monotonia}
+%====================================================================
+Ora che sappiamo calcolare (quasi) tutte le derivate, a cosa ci servono? Il primo uso: capire dove una funzione cresce o decresce. Per le rette
+$y=mx+q$ è il segno di $m$ a deciderlo:
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw (-1.5,0)--(1.5,0); \draw (0,-1.2)--(0,1.4); \draw[thick] (-1.3,-1)--(1.3,1.2);
+  \node at (0,-1.9) {$m>0$: crescente};
+  \begin{scope}[xshift=7cm]
+  \draw (-1.5,0)--(1.5,0); \draw (0,-1.2)--(0,1.4); \draw[thick] (-1.3,1.1)--(1.3,-1);
+  \node at (0,-1.9) {$m<0$: decrescente};
+  \end{scope}
+  \begin{scope}[xshift=14cm]
+  \draw (-1.5,0)--(1.5,0); \draw (0,-1.2)--(0,1.4); \draw[thick] (-1.3,0.7)--(1.3,0.7);
+  \node at (0,-1.9) {$m=0$: costante};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Siccome la derivata è il coefficiente angolare della retta tangente, ci si aspetta che il segno di $f'$ dica se $f$ cresce o decresce.
+
+\lab{Definizione}
+Sia $f:(a,b)\to\R$ (qualsiasi). $f$ si dice \textbf{crescente} (\textbf{decrescente}) su $(a,b)$ se
+\[
+  \forall x>y\ \text{in }(a,b)\ \text{si ha}\ f(x)\ge f(y)\qquad(f(x)\le f(y)).
+\]
+$f$ si dice \textbf{strettamente crescente} (\textbf{strettamente decrescente}) se
+\[
+  \forall x>y\ \text{si ha}\ f(x)>f(y)\qquad(f(x)<f(y)).
+\]
+
+\lab{Equivalentemente}
+Per ogni $x,y\in(a,b)$, $x\neq y$:
+\begin{align*}
+  f\text{ crescente}&\iff\frac{f(x)-f(y)}{x-y}\ge0, &
+  f\text{ strettamente crescente}&\iff\frac{f(x)-f(y)}{x-y}>0,\\
+  f\text{ decrescente}&\iff\frac{f(x)-f(y)}{x-y}\le0, &
+  f\text{ strettamente decrescente}&\iff\frac{f(x)-f(y)}{x-y}<0.
+\end{align*}
+Infatti il quoziente ha segno $\ge0$ esattamente quando numeratore e denominatore hanno lo stesso segno, cioè quando $x>y$ implica
+$f(x)\ge f(y)$ (e $x<y$ implica $f(x)\le f(y)$). Lo stesso vale, con $y=x_0$ e $x=x_0+h$ ($h\neq0$), per il rapporto incrementale
+$\dfrac{f(x_0+h)-f(x_0)}{h}$: è $\ge0$, $>0$, $\le0$, $<0$ rispettivamente nei quattro casi.
+
+\subsubsection{Monotonia $\Rightarrow$ segno della derivata}
+Se $f$ è crescente e derivabile in $(a,b)$, il rapporto incrementale è sempre $\ge0$, e per la permanenza del segno anche il suo limite lo è:
+\[
+  f'(x_0)=\lim_{h\to0}\underbrace{\frac{f(x_0+h)-f(x_0)}{h}}_{\ge0}\ \ge0 .
+\]
+Se $f$ è \emph{strettamente} crescente e derivabile in $(a,b)$, il rapporto incrementale è $>0$, ma passando al limite si conserva solo la
+disuguaglianza larga:
+\[
+  f'(x_0)=\lim_{h\to0}\underbrace{\frac{f(x_0+h)-f(x_0)}{h}}_{>0}\ \ge0 .
+\]
+Non si può concludere $f'(x_0)>0$: per esempio $f(x)=x^3$ è strettamente crescente su $\R$, ma $f'(0)=0$.
+
+\lab{Teorema}
+Sia $f:(a,b)\to\R$ derivabile in $(a,b)$.
+\begin{itemize}[nosep]
+  \item Se $f$ è crescente / strettamente crescente $\Rightarrow f'(x)\ge0$ $\forall x\in(a,b)$.
+  \item Se $f$ è decrescente / strettamente decrescente $\Rightarrow f'(x)\le0$ $\forall x\in(a,b)$.
+\end{itemize}
+
+\lab{Vale il viceversa?}
+\[
+  f'(x)\ge0\ \overset{?}{\Rightarrow}\ f\text{ crescente},\qquad f'(x)\le0\ \overset{?}{\Rightarrow}\ f\text{ decrescente}.
+\]
+La domanda resta aperta per la prossima lezione. La risposta è sì, ma solo perché il dominio è un \emph{intervallo} $(a,b)$; servirà il teorema di
+Lagrange (del valor medio). Su insiemi che non sono intervalli è falso: $f(x)=-\dfrac1x$ ha $f'(x)=\dfrac1{x^2}>0$ su $\R\setminus\{0\}$, ma
+$f(-1)=1>-1=f(1)$.
+
+\subsubsection{Derivata positiva in un punto}
+Se $f'(x_0)>0$, allora
+\[
+  \lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=f'(x_0)>0 .
+\]
+Si usa il teorema della permanenza del segno nella forma seguente.
+
+\lab{Teorema (permanenza del segno)}
+Se $f$ è tale che $\displaystyle\lim_{x\to x_0}f(x)=L>0$, allora $\exists\,\delta>0$: $f(x)\ge\dfrac L2>0$ $\forall x\in(x_0-\delta,x_0+\delta)$,
+$x\neq x_0$.
+
+Applicato al rapporto incrementale, con $L=f'(x_0)$:
+\[
+  \frac{f(x_0+h)-f(x_0)}{h}\ge\frac{f'(x_0)}2>0\qquad\forall h\in(-\delta,\delta),\ h\neq0 .
+\]
+Quindi $f(x_0+h)>f(x_0)$ per $0<h<\delta$ e $f(x_0+h)<f(x_0)$ per $-\delta<h<0$: $f$ è crescente ``vicino'' a $x_0$, nel senso che a
+destra di $x_0$ sta sopra $f(x_0)$ e a sinistra sta sotto.
+
+Le virgolette sono importanti: questo non dice che $f$ è crescente su tutto un intorno di $x_0$, ma solo che confrontando ogni punto con $x_0$
+stesso i valori sono nell'ordine giusto. Esistono funzioni con $f'(0)>0$ che oscillano in ogni intorno di $0$, per esempio
+$f(x)=x+2x^2\sin(1/x)$ con $f(0)=0$.
+
+%====================================================================
+\subsection{Massimi e minimi relativi: il teorema di Fermat}
+%====================================================================
+\lab{Definizione}
+Sia $f:[a,b]\to\R$ e sia $x_0\in(a,b)$. $x_0$ si dice punto di \textbf{massimo relativo} (\textbf{minimo relativo}) per $f$ se
+\[
+  \exists\,\delta>0:\quad f(x_0)\ge f(x)\quad(f(x_0)\le f(x))\qquad\forall x\in(x_0-\delta,x_0+\delta).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-0.3,0)--(6.3,0); \draw[-{Stealth}] (0,-0.3)--(0,3.4);
+  \draw[thick] (0.3,0.6) .. controls (0.8,2.6) and (1.6,2.6) .. (2.2,1.2) .. controls (2.6,0.2) and (3,0.2) .. (3.4,1.2) .. controls (3.9,2.8) and (4.5,3.4) .. (5.1,2.4) .. controls (5.4,1.9) and (5.6,1.6) .. (5.9,1.5);
+  \draw (0.85,2.1)--(1.75,2.1); \draw (2.35,0.45)--(3.25,0.45); \draw (4.15,3.02)--(5.05,3.02);
+  \draw[densely dashed] (1.3,2.1)--(1.3,0) node[below]{$x_0$};
+  \draw[densely dashed] (2.8,0.45)--(2.8,0) node[below]{$x_0$};
+  \draw[densely dashed] (4.6,3.02)--(4.6,0) node[below]{$x_0$};
+  \node[above] at (1.3,2.15) {\small max rel.};
+  \draw (2.9,0.42)--(4.75,0.6) node[right]{\small min rel.};
+  \node[above] at (4.6,3.05) {\small max rel.};
+\end{tikzpicture}
+\end{center}
+``Relativo'' perché il confronto è solo con i punti vicini: un massimo relativo può essere più basso di altri valori della funzione (nel disegno,
+il primo massimo è più basso del secondo).
+
+\lab{Teorema (Fermat)}
+Sia $f:[a,b]\to\R$ e sia $x_0\in(a,b)$ tale che $f$ è \textbf{derivabile} in $x_0$. Se $x_0$ è di massimo (minimo) relativo per $f$, allora
+\[
+  \boxed{f'(x_0)=0} .
+\]
+Cioè nei punti di massimo e minimo relativo interni la retta tangente è orizzontale.
+
+\lab{Dimostrazione}
+Sia $x_0$ di massimo relativo: $\exists\,\delta>0$ tale che
+\[
+  f(x_0)\ge f(x_0+h)\qquad\forall h\in(-\delta,\delta),
+\]
+cioè il numeratore $f(x_0+h)-f(x_0)$ del rapporto incrementale è sempre $\le0$. Quindi
+\[
+  \frac{f(x_0+h)-f(x_0)}{h}\quad\text{è}\quad
+  \begin{cases}
+    \dfrac{\le0}{>0}\le0 & \text{se } h>0,\\[2ex]
+    \dfrac{\le0}{<0}\ge0 & \text{se } h<0.
+  \end{cases}
+\]
+Siccome $f$ è derivabile in $x_0$, il limite del rapporto incrementale esiste e coincide con i due limiti laterali. Per la permanenza del segno:
+\[
+  f'(x_0)=\lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h}\le0,\qquad f'(x_0)=\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h}\ge0 .
+\]
+Quindi $0\le f'(x_0)\le0$, cioè $f'(x_0)=0$. Per il minimo relativo il ragionamento è lo stesso con le disuguaglianze rovesciate.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] (-1.6,-1.6) .. controls (-1,0.6) and (-0.4,1) .. (0,1);
+  \draw[thick] (0,1) .. controls (0.4,1) and (1,0.6) .. (1.6,-1.6);
+  \draw (-1,1)--(1,1); \draw[densely dashed] (0,1)--(0,-1.8) node[below]{$x_0$};
+  \node at (0,-2.6) {\small sale, poi scende};
+  \begin{scope}[xshift=5cm]
+  \draw[thick] (-1.6,1.4) .. controls (-1,-0.6) and (-0.4,-1) .. (0,-1);
+  \draw[thick] (0,-1) .. controls (0.4,-1) and (1,-0.6) .. (1.6,1.4);
+  \draw (-1,-1)--(1,-1); \draw[densely dashed] (0,-1)--(0,-1.8) node[below]{$x_0$};
+  \node at (0,-2.6) {\small scende, poi sale};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\lab{Osservazioni}
+\begin{itemize}[nosep]
+  \item Il viceversa è falso: $f(x)=x^3$ ha $f'(0)=0$, ma $0$ non è né di massimo né di minimo relativo ($x^3$ è strettamente crescente).
+        I punti con $f'(x_0)=0$ (punti \emph{stazionari}) sono solo i \emph{candidati}.
+  \item Serve che $x_0$ sia \textbf{interno}, cioè in $(a,b)$: negli estremi il ragionamento usa solo un lato. Per esempio $f(x)=x$ su $[0,1]$ ha
+        massimo in $1$ ma $f'(1)=1\neq0$.
+  \item Serve che $f$ sia \textbf{derivabile} in $x_0$: $f(x)=|x|$ ha minimo in $0$, ma lì non è derivabile.
+\end{itemize}

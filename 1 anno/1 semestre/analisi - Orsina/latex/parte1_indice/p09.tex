@@ -1,0 +1,395 @@
+%=====================================================  pp. 52--60
+Abbiamo visto che
+\[
+  S_n=\sum_{k=0}^n\frac1{k+1}=1+\frac12+\frac13+\ldots+\frac1{n+1}
+\]
+\[
+  S_{n+1}=S_n+\frac1{n+2}>S_n\ \Longrightarrow\ S_n\nearrow\sup\big(\{S_n,\ n\in\N\}\big)
+\]
+Abbiamo raggruppato i termini in blocchi che raddoppiano di lunghezza ($1,2,4,8,\dots$ termini),
+e ciascun blocco vale almeno $\frac12$:
+\[
+  S_{2^n-1}=1+\frac12+\underbrace{\Big(\frac13+\frac14\Big)}_{\ge 2\cdot\frac14=\frac12}
+  +\underbrace{\Big(\frac15+\cdots+\frac18\Big)}_{\ge 4\cdot\frac18=\frac12}+\cdots
+  +\underbrace{\Big(\frac1{2^{n-1}+1}+\cdots+\frac1{2^n}\Big)}_{\ge\frac12}
+  \ \ge\ 1+\frac n2
+\]
+Quindi $S_{2^n-1}\to+\infty$ e, siccome $S_n$ è crescente, anche $S_n\to+\infty$:
+\[
+  \sum_{k=0}^{+\infty}\frac1{k+1}=+\infty\qquad\textbf{Serie armonica}
+\]
+Studiamo anche\quad $\displaystyle\sum_{k=0}^n\frac1{(k+1)^2}=T_n$\quad e\quad
+$\displaystyle\sum_{k=0}^n\frac1{\sqrt{k+1}}=J_n$
+
+Per entrambe, vale
+\begin{align*}
+  T_{n+1}&=T_n+\frac1{(n+2)^2}>T_n && T_n\nearrow\begin{cases}+\infty\\ L\in\R\end{cases}\\
+  J_{n+1}&=J_n+\frac1{\sqrt{n+2}}>J_n && J_n\nearrow\begin{cases}+\infty\\ L\in\R\end{cases}
+\end{align*}
+Se $a_k\ge0\ \Longrightarrow\ S_{n+1}=S_n+a_{n+1}\ge S_n$
+\[
+  \Longrightarrow\ S_n\nearrow\quad\begin{pmatrix}\text{diverge a }+\infty\\ \text{converge}\end{pmatrix}
+\]
+Siccome\quad $\dfrac1{\sqrt{k+1}}\ge\dfrac1{k+1}\ \Longrightarrow\ J_n\ge\displaystyle\sum_{k=0}^n\frac1{k+1}\ \xrightarrow[n\to+\infty]{}\ +\infty$,\quad $J_n\to+\infty$
+
+\section{Criteri di convergenza per le serie}
+\hv{Criterio del confronto}{Teorema (\textbf{Criterio del confronto})}
+Se abbiamo due successioni tali che $0\le b_k\le a_k$ $\forall k\in\N$, allora
+\begin{align*}
+  &\Longrightarrow\ \text{se}\ \sum_{k=0}^{+\infty}a_k<+\infty\ \Longrightarrow\ \sum_{k=0}^{+\infty}b_k<+\infty\\
+  &\Longrightarrow\ \text{se}\ \sum_{k=0}^{+\infty}b_k=+\infty\ \Longrightarrow\ \sum_{k=0}^{+\infty}a_k=+\infty
+\end{align*}
+\hn{Dim:}
+\[
+  a_k\ge b_k\ \Longrightarrow\ S_n(a_k)=\sum_{k=0}^n a_k\ \ge\ \sum_{k=0}^n b_k=S_n(b_k)
+\]
+Siccome $a_k,b_k\ge0$, entrambe le somme parziali sono crescenti, quindi hanno limite. Se
+$\sum a_k=L<+\infty$, allora $S_n(b_k)\le S_n(a_k)\le L$: $S_n(b_k)$ è crescente e limitata, quindi
+converge. Se invece $S_n(b_k)\to+\infty$, da $S_n(a_k)\ge S_n(b_k)$ segue $S_n(a_k)\to+\infty$.
+
+{\color{green!45!black}$\ast$ la teoria delle serie va solo a criteri}
+
+%-----------------------------------------------------  p. 53
+Se $0<\alpha\le1$
+\[
+  \sum_{k=0}^{+\infty}\frac1{(k+1)^\alpha}=+\infty\qquad
+  \Bigg[\frac1{(k+1)^\alpha}\ \ge\ \frac1{k+1}\Bigg]\ \leftarrow\text{poiché}
+\]
+\[
+  \sum_{k=0}^{+\infty}\frac1{(k+1)^2}\ \ ?\quad\text{converge}
+\]
+Poiché
+\[
+  S_{2^n-1}=1+\overbrace{\Big(\frac14+\frac19\Big)}^{\le\,1/2}_{2\ \text{termini}}
+  +\overbrace{\Big(\frac1{16}+\frac1{25}\cdots\frac1{49}\Big)}^{\le\,1/4}_{4\ \text{termini}}
+  +\overbrace{\Big(\frac1{64}\cdots+\frac1{225}\Big)}^{\le\,1/8}_{8\ \text{termini}}
+  +\underbrace{\Big(\frac1{256}+\cdots\Big)}_{16}+\cdots
+\]
+All'interno delle parentesi (il blocco con $2^m$ termini, ognuno $\le\frac1{(2^m)^2}$, vale al più $\frac1{2^m}$; l'ultimo termine $\frac1{4^n}\le\frac1{2^n}$):
+\[
+  S_{2^n-1}\le1+\Big(\frac14+\frac14\Big)+\Big(\frac1{16}+\ldots+\frac1{16}\Big)+\ldots
+  \le1+\frac12+\frac14+\ldots+\frac1{2^{n-1}}+\frac1{2^n}=\sum_{k=0}^n\Big(\frac12\Big)^k
+\]
+$\to$ se so che questa è convergente allora anche l'altra lo è.
+
+\hv{Teorema: somma geometrica}{Teorema}
+Se $q\in\R$,\quad
+$\displaystyle\sum_{k=0}^n q^k=\begin{cases}\dfrac{q^{n+1}-1}{q-1} & q\ne1\\[1ex] n+1 & q=1\end{cases}$
+
+\hn{Dim:}
+Dimostro per induzione. Per $n=0$: $\sum_{k=0}^0q^k=1=\frac{q-1}{q-1}$. Poi:
+\[
+  \sum_{k=0}^{n+1}q^k=\sum_{k=0}^n q^k+q^{n+1}=\frac{q^{n+1}-1}{q-1}+q^{n+1}
+  =\frac{q^{n+1}-1+q^{n+2}-q^{n+1}}{q-1}=\frac{q^{n+2}-1}{q-1}=\frac{q^{(n+1)+1}-1}{q-1}
+\]
+$\to$ uno dei pochi casi in cui so scrivere la successione delle somme parziali.
+
+$\Longrightarrow$ Siccome ho
+\[
+  \sum_{k=0}^n q^k=\frac{q^{n+1}-1}{q-1}\ \xrightarrow[n\to+\infty]{}\
+  \begin{cases}
+    +\infty & \text{se } q>1\\
+    \dfrac{0-1}{q-1}=\dfrac1{1-q} & \text{se } -1<q<1\ \ (q^{n+1}\to0)\\
+    \text{n.e. se } q=-1 & (\text{limitata})\\
+    \text{n.e. se } q<-1 & (\text{illimitata sup e inf})
+  \end{cases}
+\]
+\[
+  \begin{cases}
+    \text{diverge se } q\ge1\\
+    \text{converge a } \dfrac1{1-q},\quad q\in(-1,1)\\
+    \text{non conv. se } q\le-1
+  \end{cases}
+\]
+
+%-----------------------------------------------------  p. 54
+\hv{Teorema: serie geometrica}{\textbf{Teorema (serie geometrica) (convergenza)}\qquad\normalfont\color{black}FONDAMENTALE}
+\[
+  \sum_{k=0}^{+\infty}q^k=\begin{cases}+\infty & q\ge1\\ 1/(1-q) & -1<q<1\\ \nexists & q\le-1\end{cases}
+\]
+Quindi
+\[
+  S_{2^n-1}=\sum_{k=0}^{2^n-1}\frac1{(k+1)^2}\ \le\ \underbrace{\sum_{k=0}^n\Big(\frac12\Big)^k}_{\text{serie convergente}}\ \le2
+\]
+$S_n$ è crescente (termini positivi) e $S_n\le S_{2^n-1}\le2$ (perché $n\le 2^n-1$): è crescente e
+limitata, quindi converge.
+\[
+  \Longrightarrow\ \limn S_n=\sum_{k=0}^{+\infty}\frac1{(k+1)^2}=L\in\R
+\]
+$\to$ la serie dei reciproci dei quadrati è convergente
+\[
+  \boldsymbol{\sum_{k=0}^{+\infty}\frac1{(k+1)^2}=\frac{\pi^2}6}\qquad
+  \left\{\begin{array}{l}\text{su yt: 3Blue1Brown}\\ \text{si capisce perché}\end{array}\right\}
+\]
+Quindi anche\quad $\dfrac1{(k+1)^3},\ \dfrac1{(k+1)^4},\ \dfrac1{(k+1)^5}\ \ldots$\quad sono tutte convergenti
+(per confronto).
+
+\hv{Teorema: serie armonica generalizzata}{Teorema delle potenze delle serie ARMONICHE! (armonica generalizzata)}
+\[
+  \sum_{k=0}^{+\infty}\frac1{(k+1)^\alpha}<+\infty\quad\iff\quad\alpha>1
+\]
+(per $1<\alpha<2$ si usa lo stesso raggruppamento: il blocco con $2^m$ termini vale al più
+$2^m\cdot\frac1{(2^m)^\alpha}=\big(2^{1-\alpha}\big)^m$, serie geometrica con ragione $2^{1-\alpha}<1$).
+
+Questi teoremi permettono di risolvere altre serie ``complesse''.
+
+Perché però uso il limite e non la somma di inf termini?
+
+Devo stare attento anche a come metto le parentesi:
+\[
+  S_n=\sum_{k=0}^n(-1)^k=1-1+1-1+1\ \ldots
+\]
+\[
+  S_n=\begin{cases}n\text{ pari}, & 1\\ n\text{ dispari}, & 0\end{cases}
+  \qquad S_{2n}=1\to1\qquad S_{2n+1}=0\to0
+\]
+
+%-----------------------------------------------------  p. 55
+Quindi esistono due sottosuccessioni conv.\ a limiti diversi, quindi
+\[
+  \Longrightarrow\ \nexists\ \limn S_n:\qquad\sum_{k=0}^{+\infty}(-1)^k\ \text{non è convergente}
+\]
+Però se scrivo la ``somma infinita'' $S=1-1+1-1+\cdots$ come
+\[
+  S=\underset{0}{(1-1)}+\underset{0}{(1-1)}+\underset{0}{(1-1)}+\ldots=0
+\]
+Ma se lo scrivo così:
+\[
+  S=1+(-1+1)+(-1+1)\ \ldots=1
+\]
+Ma anche
+\[
+  S=1-(1-1+1-1+1-1\ldots)=1-S\quad\text{ma allora}\quad S=1/2
+\]
+Ma anche:
+\[
+  S=1+1+1+1+1+1-S\ \Longrightarrow\ S=2\ ??
+\]
+Sono tutti ragionamenti sbagliati: la serie non converge, quindi $S$ non esiste come numero, e
+spostando le parentesi si ottengono risultati diversi. Le parentesi si possono spostare solo in una
+serie convergente.
+
+Torna quindi che devo usare il concetto di limite:
+\[
+  \text{succ } a_k\ \to\ S_n=\sum_{k=0}^{n}a_k\ \to\ \sum_{k=0}^{+\infty}a_k=\limn S_n
+\]
+
+\hv{Teorema: serie a termini positivi}{Teorema (a serie a termini positivi)}
+\[
+  \text{Se } a_k\ge0\ (\forall k\ge k_0)\ \Longrightarrow\ S_n\nearrow\ \Longrightarrow\
+  S_n\to\begin{cases}+\infty\\ L\in\R\end{cases}
+\]
+\hv{Teorema del confronto (serie)}{Teorema del confronto}
+\[
+  0\le b_k\le a_k\qquad\forall k\ge k_0
+\]
+\[
+  \sum b_k=+\infty\ \Longrightarrow\ \sum a_k=+\infty\qquad\qquad
+  \sum a_k<+\infty\ \Longrightarrow\ \sum b_k<+\infty
+\]
+
+%-----------------------------------------------------  p. 56
+\hv{Teorema: serie modello}{Teorema delle serie modello:}
+\[
+  \underbrace{\sum\frac1{(k+1)^\alpha}<+\infty\iff\alpha>1}_{\text{SERIE ARMONICHE}}
+  \qquad\Bigg|\qquad
+  \underbrace{\sum_{k=0}^{+\infty}q^k<+\infty\iff|q|<1}_{\text{SERIE GEOMETRICHE}}
+\]
+
+\hv{Teorema: condizione necessaria per la convergenza}{Condizione necessaria per la convergenza (teorema)}
+Sia $a_k$:\quad $\displaystyle\sum_{k=0}^{+\infty}a_k<+\infty\ \Longrightarrow\ a_k\to0$
+
+\hn{Dim:}
+\[
+  S_{n+1}=S_n+a_{n+1}
+  \ \Longrightarrow\ a_{n+1}=\underset{\displaystyle\underset{L}{\downarrow}}{S_{n+1}}-\underset{\displaystyle\underset{L}{\downarrow}}{S_n}\ \to L-L=0
+\]
+Se $a_n\not\to0$, la serie non può convergere.
+\[
+  \sum\frac1{k+1}=+\infty\qquad\sum\frac1{(k+1)^2}<+\infty
+\]
+la condizione $a_k\to0$ è solo \textbf{necessaria} ma non sufficiente.
+
+se $a_k\ge0$ e $a_k\not\to0\ \Longrightarrow\ \sum a_k=+\infty$:
+
+$a_k\ge0\ \Longrightarrow\ \exists\ \displaystyle\limn S_n$ (per monotonia)
+
+$a_k\not\to0\ \Longrightarrow\ \displaystyle\limn S_n\notin\R$, quindi è $+\infty$.
+
+\hv{Teorema del confronto asintotico}{Teorema del confronto asintotico:}
+Siano $a_k$ e $b_k$ due succ.:\quad
+$\exists\ \displaystyle\limk\frac{a_k}{b_k}=L\in(0,+\infty)$
+\[
+  \left.\begin{array}{l}a_k\ge0\\ b_k>0\end{array}\right\}\ \forall k\ge k_0
+  \qquad\qquad
+  \hookrightarrow\ \text{di solito il}\ \limk\frac{a_k}{b_k}\ \text{si presenta come}\ \frac00
+\]
+\[
+  \Longrightarrow\ \sum a_k<+\infty\iff\sum b_k<+\infty
+\]
+le due serie hanno lo stesso carattere\quad
+$\begin{cases}\text{convergono entrambe}\\ \text{divergono entrambe}\end{cases}$
+
+%-----------------------------------------------------  p. 57
+\hn{Dim:}
+\[
+  \frac{a_k}{b_k}\to L
+\]
+\[
+  \forall\varepsilon>0\ \exists\,k_\varepsilon\in\N:\ \Big|\frac{a_k}{b_k}-L\Big|<\varepsilon\quad
+  \forall k\ge k_\varepsilon\ \to\ \text{definizione}
+\]
+\[
+  L-\varepsilon<\frac{a_k}{b_k}<\varepsilon+L\qquad b_k>0
+\]
+\[
+  b_k(L-\varepsilon)<a_k<b_k(\varepsilon+L)\qquad\forall k\ge k_\varepsilon
+\]
+$\hookrightarrow$ scelgo $\varepsilon=L/2$
+
+Quindi:\quad $b_k\,(L/2)<a_k<b_k\Big(\dfrac32L\Big)\quad\forall k\ge k_L$
+
+Se\quad $\sum a_k<+\infty$\ \ \blu{$\xrightarrow{\text{conf.}}$}\ \ $\Longrightarrow\ \dfrac L2\sum b_k<+\infty$
+
+Se\quad $\sum a_k=+\infty$\ \ \blu{$\xrightarrow{\text{confronto}}$}\ \ $\Longrightarrow\ \blu{\dfrac{3L}2\sum b_k=+\infty}$
+
+Quindi\quad $\sum a_k<+\infty\iff\sum b_k<+\infty$
+
+\bigskip
+Possiamo quindi trattare serie con cui non sappiamo che fare
+\[
+  \sum_{k=0}^{+\infty}\sin\Big(\frac1{k+1}\Big)\qquad\text{NON la calcoliamo}
+\]
+Ma so che per lim notevole:\quad $\dfrac{\sin(1/(k+1))}{1/(k+1)}\to1$
+
+Quindi converge $\displaystyle\sum\sin\Big(\frac1{k+1}\Big)\iff\sum\frac1{k+1}$ converge;
+
+ma siccome $\sum\dfrac1{k+1}$ diverge $\Longrightarrow\ \displaystyle\sum\sin\Big(\frac1{k+1}\Big)$ diverge.
+
+%-----------------------------------------------------  p. 58
+2)\quad $\displaystyle\sum\sqrt{1-\cos\Big(\frac1{k+1}\Big)}\,\Big(e^{1/(k+1)}-1\Big)$
+\begin{align*}
+  &\to\ 1-\cos\Big(\frac1{k+1}\Big)\simeq\frac12\,\frac1{(k+1)^2}
+   \ \Longrightarrow\ \sqrt{1-\cos\Big(\frac1{k+1}\Big)}\simeq\frac1{\sqrt2}\cdot\frac1{k+1}\\
+  &\to\ e^{1/(k+1)}-1\simeq\frac1{k+1}\\
+  &\Longrightarrow\ \sqrt{1-\cos(1/(k+1))}\cdot\big(e^{1/(k+1)}-1\big)\simeq
+   \frac1{\sqrt2}\cdot\frac1{k+1}\cdot\frac1{k+1}=\frac1{\sqrt2\,(k+1)^2}
+\end{align*}
+Siccome\quad $\displaystyle\sum\frac1{(k+1)^2}<+\infty$,\quad
+$\displaystyle\sum\sqrt{1-\cos(1/(k+1))}\,\big(e^{1/(k+1)}-1\big)<+\infty$
+
+\hv{Criterio del rapporto e della radice}{Criterio del rapporto / della radice}
+($a_k>0$ per il rapporto, $a_k\ge0$ per la radice)
+
+Sia\quad $L=\displaystyle\limk\frac{a_{k+1}}{a_k}$\quad rapporto
+
+Sia\quad $L=\displaystyle\limk\sqrt[k]{a_k}$\quad radice
+
+Se $0\le L<1$,\quad $\Longrightarrow\ \sum a_k<+\infty$
+
+se $L>1\ \Longrightarrow\ \sum a_k=+\infty$
+\[
+  \left\{
+  \begin{array}{l}
+    \text{Se } a_k=\dfrac1{k+1}\ \Longrightarrow\ \displaystyle\lim_{k\to+\infty}\frac{a_{k+1}}{a_k}
+      =\lim_{k\to+\infty}\frac{1/(k+2)}{1/(k+1)}=1\qquad\sum a_k=+\infty\\[3ex]
+    \text{Ma se } a_k=1/(k+1)^2\ \Longrightarrow\ \displaystyle\lim_{k\to+\infty}\frac{(k+1)^2}{(k+2)^2}=1
+      \qquad\sum a_k<+\infty
+  \end{array}\right.
+\]
+$\hookrightarrow$ se $L=1$ è un problema
+
+\hn{Dim:} (radice)
+Sia $\sqrt[k]{a_k}\to L<1$
+\[
+  \forall\varepsilon>0\ \exists\,k_\varepsilon\in\N:\ L-\varepsilon<\sqrt[k]{a_k}<L+\varepsilon
+\]
+\[
+  L<1\quad\exists\,\varepsilon>0:\ L+\varepsilon=q<1\qquad\Big(\varepsilon=\frac{1-L}2\Big)
+\]
+\[
+  \Longrightarrow\ \exists\,k_L\in\N:\ \sqrt[k]{a_k}<L+\varepsilon=q\quad\forall k\ge k_L
+\]
+\[
+  \Longrightarrow\ 0\le a_k<q^k\quad\forall k\ge k_L
+\]
+$\sum q^k$ converge ($q<1$) $\Longrightarrow$ per il teorema del confronto anche $\sum a_k$ converge.
+
+(Per il rapporto è simile: se $\frac{a_{k+1}}{a_k}<q<1$ per $k\ge k_L$, allora $a_k\le a_{k_L}q^{k-k_L}$.)
+
+%-----------------------------------------------------  p. 59
+Ma se $L>1$:\qquad $\varepsilon:\ L-\varepsilon=q>1\qquad\Big(\varepsilon=\dfrac{L-1}2\Big)$
+\[
+  \Longrightarrow\ a_k>q^k\quad\forall k\ge k_L\ \Longrightarrow\ \sum a_k=+\infty
+  \qquad\Big(\sum q^k=+\infty,\quad q>1\Big)
+\]
+(se c'è $k!$ usa il rapporto)
+\[
+  a_k=\frac{k^2}{k!}\qquad\frac{a_{k+1}}{a_k}=\frac{(k+1)^2}{(k+1)!}\cdot\frac{k!}{k^2}
+  =\frac{(k+1)^{2}}{k^2}\cdot\frac{k!}{(k+1)\cdot k!}=\frac{k+1}{k^2}\to0
+\]
+Siccome $0\le L<1$,\quad $\displaystyle\sum_{k=0}^{+\infty}\frac{k^2}{k!}<+\infty$
+\[
+  \sum_{k=0}^{\infty}\frac1{k!}=e
+\]
+\[
+  \sum\frac{A^k}{k!}\qquad A\in\R,\ A>0\ ?\ \to\ \text{da vedere!}
+\]
+(col rapporto: $\frac{A^{k+1}}{(k+1)!}\cdot\frac{k!}{A^k}=\frac A{k+1}\to0<1$, quindi converge.)
+
+SERIE NOTEVOLI:
+\[
+  \sum_{k=0}^{+\infty}q^k=\frac1{1-q}\qquad\text{se } q\in(-1;1)
+\]
+\[
+  \sum_{k=k_0}^{+\infty}q^k=q^{k_0}\sum_{k=k_0}^{+\infty}q^{k-k_0}=\frac{q^{k_0}}{1-q}
+\]
+\[
+  \sum_{k=0}^{+\infty}\frac{A^k}{k!}=e^A\qquad\forall A\in\R
+\]
+\[
+  \sum_{k=k_0}^{+\infty}\frac{A^k}{k!}=e^A-\sum_{k=0}^{k_0-1}\frac{A^k}{k!}
+  =e^A-\Big[1+A+\ldots+\frac{A^{k_0-1}}{(k_0-1)!}\Big]
+\]
+
+%-----------------------------------------------------  p. 60
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, node distance=8mm]
+  \node (ak) {$a_k$\quad con $a_k\ge0$};
+  \node (zero) [below=10mm of ak] {$a_k\to0$\,?};
+  \node (div) [right=18mm of zero] {$\sum a_k=+\infty$};
+  \node (arm) [draw, ellipse, below left=10mm and 22mm of zero] {$1/k^\alpha$};
+  \node (armr) [right=6mm of arm, align=left] {$\alpha>1\to$ conv\\ $\alpha>0\wedge\alpha\le1\to$ div};
+  \node (geo) [below=18mm of arm] {$q^k$};
+  \node (geor) [left=10mm of geo] {$|q|<1$};
+  \node (conf) [right=12mm of geo] {confronto};
+  \node (confs) [below=8mm of conf, align=center] {so cosa\\ accade};
+  \node (asin) [right=12mm of conf, align=center] {confronto\\ asintotico};
+  \node (ok1) [right=10mm of asin] {OK};
+  \node (rr) [below=12mm of asin, align=center] {rapporto\\ radice};
+  \node (ok2) [right=10mm of rr, align=center] {(se $L\ne1$)\\ OK};
+  \node (sad) [below=10mm of rr] {\Large$\ddot\frown$};
+  \draw[->] (ak) -- (zero);
+  \draw[->] (zero) -- node[above]{NO} (div);
+  \draw[->] (zero) -| node[above, pos=0.3]{SÌ} node[left, pos=0.8]{?} (arm);
+  \draw[->] (arm) -- (armr);
+  \draw[->] (arm) -- node[left]{NO} (geo);
+  \draw[->] (geo) -- node[above]{SÌ} (geor);
+  \draw[->] (geo) -- node[above]{NO} (conf);
+  \draw[->] (conf) -- node[right]{SÌ} (confs);
+  \draw[->] (conf) -- node[above]{NO} (asin);
+  \draw[->] (asin) -- node[above]{SÌ} (ok1);
+  \draw[->] (asin) -- node[right]{NO} (rr);
+  \draw[->] (rr) -- node[above]{SÌ} (ok2);
+  \draw[->] (rr) -- node[right]{$L=1$} (sad);
+\end{tikzpicture}
+\end{center}
+
+Se $a_k\lessgtr0$\,?\quad Serie a segni alterni:
+\[
+  \sum(-1)^k b_k\ \to\ \text{es. } 1-\frac12+\frac13-\frac14+\ldots=
+  \frac1{1\cdot2}+\frac1{3\cdot4}+\frac1{5\cdot6}+\frac1{7\cdot8}+\frac1{9\cdot10}+\ldots
+\]
+(prendendo i termini a coppie: $\frac1k-\frac1{k+1}=\frac1{k(k+1)}$, $k$ dispari).
+
+\textbf{CRITERIO DI LEIBNIZ}

@@ -1,0 +1,229 @@
+\section{Operazioni elementari di riga e matrici equivalenti}
+\voce{Le tre operazioni elementari di riga}
+\lab{Def:}
+Si chiama \textbf{operazione elementare di riga} $L$ una qualsiasi di queste tre operazioni:
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item moltiplicare una riga per uno scalare (un numero reale, per esempio) $b\neq0$: si scrive $L=L_i(b)$ se si moltiplica la riga $i$ per lo
+        scalare non nullo $b$;
+  \item scambiare due righe della matrice: $L=L_{ij}$ se si scambia la riga $i$ con la riga $j$;
+  \item aggiungere a una riga della matrice un multiplo scalare di un'altra riga: $L=L_{ij}(b)$ se si sostituisce alla riga $i$ la riga
+        $i+b\cdot(\text{riga }j)$, con $b$ \textbf{non nullo}.
+\end{enumerate}
+
+\begin{eserc}
+\textbf{Esempio (da risolvere).} Risolvere con le operazioni elementari il sistema con matrice completa
+\[
+  [A\,|\,K]=\left[\begin{array}{ccc|c}0&1&1&1\\1&0&-1&0\\0&-11&-5&-5\end{array}\right].
+\]
+\end{eserc}
+\begin{spieg}
+Soluzione.
+\[
+  \xrightarrow{L_{12}}
+  \left[\begin{array}{ccc|c}1&0&-1&0\\0&1&1&1\\0&-11&-5&-5\end{array}\right]
+  \xrightarrow{L_{32}(11)}
+  \left[\begin{array}{ccc|c}1&0&-1&0\\0&1&1&1\\0&0&6&6\end{array}\right]
+  \xrightarrow{L_3(1/6)}
+  \left[\begin{array}{ccc|c}1&0&-1&0\\0&1&1&1\\0&0&1&1\end{array}\right]
+\]
+\[
+  \xrightarrow{L_{23}(-1)}
+  \left[\begin{array}{ccc|c}1&0&-1&0\\0&1&0&0\\0&0&1&1\end{array}\right]
+  \xrightarrow{L_{13}(1)}
+  \left[\begin{array}{ccc|c}1&0&0&1\\0&1&0&0\\0&0&1&1\end{array}\right].
+\]
+A sinistra è rimasta l'identità, quindi il sistema è $x_1=1$, $x_2=0$, $x_3=1$: l'unica soluzione è $\begin{bmatrix}1\\0\\1\end{bmatrix}$ (la stessa
+dell'esempio della sez.~45, di cui questo è un passaggio intermedio).
+\end{spieg}
+
+\voce{Matrici equivalenti per righe}
+\lab{Def:}
+Si scrive $A\sim B$ ($A$ è \textbf{equivalente per righe} a $B$) se $B$ si ottiene da $A$ con un numero finito di operazioni elementari di riga.
+
+\lab{Prop: $\sim$ è una relazione di equivalenza.}
+\lab{Dim:}
+(S) $A\sim B\Rightarrow B\sim A$, perché ogni operazione elementare si può annullare con un'altra operazione elementare:
+\begin{itemize}[nosep]
+  \item $B=L_i(b)(A)\Rightarrow A=L_i(1/b)(B)$;
+  \item $B=L_{ij}(A)\Rightarrow A=L_{ij}(B)$, perché $(L_{ij})^{-1}=L_{ij}$;
+  \item $B=L_{ij}(b)(A)\Rightarrow A=L_{ij}(-b)(B)$.
+\end{itemize}
+(T) Se $A\sim B$ e $B\sim C$, allora
+\[
+  B=L_1\cdots L_k(A),\quad C=L_1'\cdots L_h'(B)\ \Longrightarrow\ C=L_1'\cdots L_h'\big(L_1\cdots L_k(A)\big)\ \Longrightarrow\ A\sim C .
+\]
+\begin{spieg}
+Manca (R): $A\sim A$, perché $A=L_1(1)(A)$ (o con zero operazioni). Se $A\sim B$ con la matrice completa di un sistema, i due sistemi sono
+equivalenti (sez.~45): per questo si possono usare le operazioni elementari per risolverli.
+\end{spieg}
+
+\section{Matrici elementari e calcolo dell'inversa}
+\voce{Forme canoniche delle matrici}
+\lab{Forme canoniche delle matrici:}
+\begin{itemize}[nosep]
+  \item decomposizione $LU$ (\emph{lower--upper});
+  \item \emph{Singular Value Decomposition};
+  \item forma diagonale $\begin{bmatrix}d_1&&0\\&\ddots&\\0&&d_n\end{bmatrix}$;
+  \item \textbf{matrice ridotta a scala} (equivalente ad $A$);
+  \item forma canonica di Jordan.
+\end{itemize}
+
+\voce{Matrici elementari}
+\lab{Def:}
+Una \textbf{matrice elementare} $E$ è una matrice quadrata con $n$ righe e $n$ colonne che si ottiene applicando una delle operazioni elementari di
+riga alla matrice identità:
+\[
+  E=L_{ij}(I),\qquad E=L_i(b)(I),\qquad E=L_{ij}(b)(I).
+\]
+Per esempio, con $L_{23}(-1)$:
+\[
+  E=L_{23}(-1)(I)=\begin{bmatrix}1&0&0\\0&1&-1\\0&0&1\end{bmatrix}\quad\text{dalla}\quad I=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}.
+\]
+
+\voce{Un'operazione di riga è il prodotto per una matrice elementare}
+\lab{Prop:}
+Se $L\in\{L_i(b),\,L_{ij},\,L_{ij}(b)\}$ e $E=L(I_m)$, allora per ogni matrice $A$ con $m$ righe
+\[
+  B=L(A)\ \Longrightarrow\ B=E\cdot A .
+\]
+\begin{spieg}
+Perché: la riga $i$ di $E\cdot A$ è la riga $i$ di $E$ moltiplicata per $A$, cioè la combinazione delle righe di $A$ con i coefficienti della riga $i$
+di $E$. Nell'esempio sopra la riga 2 di $E$ è $[0\ 1\ -1]$, quindi la riga 2 di $EA$ è (riga 2 di $A$)$-$(riga 3 di $A$), proprio $L_{23}(-1)(A)$;
+le altre righe di $E$ sono quelle dell'identità e lasciano le righe di $A$ come sono.
+\end{spieg}
+
+\voce{$A\sim B\iff B=P\cdot A$}
+\lab{Teorema:}
+Due matrici $A,B$ di tipo $m\times n$ sono equivalenti $\iff$ esiste $P\in M_m(\R)$, prodotto di matrici elementari, tale che $B=P\cdot A$.
+
+\lab{Dim:}
+$A\sim B\iff B=L_1L_2\cdots L_k(A)$, con $L_1,\ldots,L_k$ operazioni elementari di riga. Per la proposizione,
+\[
+  B=L_1\cdots L_{k-1}(E_k\cdot A)=L_1\cdots L_{k-2}(E_{k-1}\cdot E_k\cdot A)=\cdots=E_1\cdot E_2\cdots E_k\cdot A,\qquad E_j=L_j(I_m),
+\]
+quindi $B=P\cdot A$ con $P=E_1\cdots E_k$. Viceversa, se $P=E_1\cdots E_k$ con $E_j=L_j(I_m)$, si rifanno gli stessi passaggi al contrario.
+
+\begin{eserc}
+\textbf{Esempio.} Se $B=L_{23}(-1)\big(L_{13}(1)\big(L_{12}(A)\big)\big)$, con $A$ di tipo $3\times n$, calcolare $P$.
+\end{eserc}
+\begin{spieg}
+Soluzione. $P=E_1E_2E_3$ con $E_1=L_{23}(-1)(I)$, $E_2=L_{13}(1)(I)$, $E_3=L_{12}(I)$. Più comodo: $P=P\cdot I$, quindi $P$ si ottiene applicando
+\emph{a $I$} le stesse operazioni nello stesso ordine:
+\[
+  I\xrightarrow{L_{12}}\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}
+  \xrightarrow{L_{13}(1)}\begin{bmatrix}0&1&1\\1&0&0\\0&0&1\end{bmatrix}
+  \xrightarrow{L_{23}(-1)}\begin{bmatrix}0&1&1\\1&0&-1\\0&0&1\end{bmatrix}=P .
+\]
+\end{spieg}
+
+\voce{Calcolo dell'inversa con $[A\,|\,I_n]$}
+\lab{Oss:}
+Se $A\sim B$ e se $P$ è la matrice $P=E_1E_2\cdots E_k$, dove $E_i=L_i(I_m)$, si ha $B=P\cdot A$. In altri termini (con $A$ di tipo $m\times n$)
+\[
+  [A\,|\,I_m]\sim[B\,|\,P],
+\]
+perché $P\cdot[A\,|\,I_m]=[P A\,|\,P]$. Da questa proposizione si deduce che, se prendo $A$ di tipo $n\times n$ e riesco con opportune operazioni
+elementari di riga a passare da $[A\,|\,I_n]\sim[I_n\,|\,P]$, allora $P=A^{-1}$, perché sarà $I_n=P\cdot A$.
+
+\begin{eserc}
+\textbf{Esempio.} Calcolare l'inversa di $A=\begin{bmatrix}3&1\\1&2\end{bmatrix}$.
+\end{eserc}
+\[
+  [A\,|\,I_2]=\left[\begin{array}{cc|cc}3&1&1&0\\1&2&0&1\end{array}\right]
+  \xrightarrow{L_{12}}\left[\begin{array}{cc|cc}1&2&0&1\\3&1&1&0\end{array}\right]
+  \xrightarrow{L_{21}(-3)}\left[\begin{array}{cc|cc}1&2&0&1\\0&-5&1&-3\end{array}\right]
+\]
+\[
+  \xrightarrow{L_2(-1/5)}\left[\begin{array}{cc|cc}1&2&0&1\\0&1&-1/5&3/5\end{array}\right]
+  \xrightarrow{L_{12}(-2)}\left[\begin{array}{cc|cc}1&0&2/5&-1/5\\0&1&-1/5&3/5\end{array}\right]
+  =\left[I_2\ \middle|\ \begin{matrix}2/5&-1/5\\-1/5&3/5\end{matrix}\right].
+\]
+Controllo:
+\[
+  \begin{bmatrix}3&1\\1&2\end{bmatrix}\cdot\begin{bmatrix}2/5&-1/5\\-1/5&3/5\end{bmatrix}
+  =\begin{bmatrix}6/5-1/5&-3/5+3/5\\2/5-2/5&-1/5+6/5\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix},
+  \qquad A^{-1}=\frac15\begin{bmatrix}2&-1\\-1&3\end{bmatrix}.
+\]
+
+\voce{L'inversa con Gauss-Jordan}
+\lab{Corollario:}
+Data $A\in M_n(\R)$: se $A$ è invertibile, allora $A^{-1}$ si trova applicando Gauss-Jordan alla matrice $n\times2n$ $[A\,|\,I_n]$.
+\begin{spieg}
+Dimostrazione. Se $A$ è invertibile, il sistema $AX=0$ ha solo la soluzione $X=A^{-1}0=0$, quindi nella ridotta a scala di $A$ non ci sono incognite
+libere: tutte le $n$ colonne sono pivot e la ridotta a scala è $I_n$. Le stesse operazioni che portano $A$ in $I_n$, applicate a $[A\,|\,I_n]$, danno
+$[I_n\,|\,P]$ con $P=E_1\cdots E_k$, e per l'osservazione precedente $I_n=PA$. Moltiplicando a destra per $A^{-1}$ si ottiene $P=A^{-1}$.
+\end{spieg}
+
+\section{Matrici ridotte a scala, algoritmo di Gauss-Jordan e rango}
+\voce{Matrice ridotta a scala}
+\lab{Gauss-Jordan:}
+L'algoritmo di Gauss-Jordan porta una matrice a una forma come questa (esempio!):
+\[
+  A=\begin{bmatrix}1&0&-1&0\\0&1&2&0\\0&0&0&1\end{bmatrix},\qquad K=\begin{bmatrix}2\\-1\\3\end{bmatrix}.
+\]
+\begin{spieg}
+Da una matrice così il sistema $AX=K$ si legge subito: $x_1-x_3=2$, $x_2+2x_3=-1$, $x_4=3$. L'incognita $x_3$, che non sta in una colonna pivot, è
+libera ($x_3=t$), e le altre si scrivono tramite lei:
+\[
+  \mathrm{Sol}=\left\{\begin{bmatrix}2+t\\-1-2t\\t\\3\end{bmatrix}:\ t\in\R\right\}.
+\]
+\end{spieg}
+
+\lab{Def:}
+Sia $R=[r_{ij}]$ una matrice $m\times n$. $R$ si dice \textbf{ridotta a scala} se:
+\begin{itemize}[nosep]
+  \item tutte le righe nulle della matrice si trovano in fondo;
+  \item in ogni riga non nulla, il primo elemento non nullo di quella riga è un $1$;
+  \item le colonne in cui si trova il primo elemento non nullo di una riga si chiamano \textbf{colonne pivot}: $j_i$ è l'indice del pivot $1$ per la
+        riga $i$, cioè $r_{i\,j_i}=1$;
+  \item nella colonna $j_i$ dove si trova il pivot della riga $i$, tutti gli elementi sopra e sotto sono $0$.
+\end{itemize}
+\begin{nota}
+Sottinteso nella parola ``scala'': i pivot scendono verso destra, cioè $j_1<j_2<\cdots$. Nell'esempio sopra le colonne pivot sono la 1, la 2 e la 4.
+\end{nota}
+
+\voce{Rango}
+\lab{Def:}
+Si chiama \textbf{rango} di $A$ ($m\times n$), e si denota con $\operatorname{rg}(A)$, il numero di pivot della matrice ridotta a scala $R$ equivalente
+ad $A$.
+
+\lab{Teorema:}
+Data $A$ di tipo $m\times n$ a coefficienti in $K$, esiste ed è unica la matrice ridotta a scala $R$ con $A\sim R$.
+\begin{spieg}
+Dimostrazione. \emph{Esistenza}: è l'algoritmo di Gauss-Jordan qui sotto, che colonna per colonna produce i pivot uguali a $1$ e azzera il resto della
+loro colonna.
+
+\emph{Unicità.} Siano $R$ e $R'$ due ridotte a scala con $A\sim R$ e $A\sim R'$; allora $R\sim R'$ e $R'=PR$ con $P$ invertibile, quindi
+$RX=0\iff R'X=0$: le colonne di $R$ e quelle di $R'$ soddisfano le \emph{stesse} relazioni lineari $x_1C_1+\cdots+x_nC_n=0$. In una ridotta a scala
+la colonna $j$ è pivot se e solo se non è combinazione delle colonne precedenti (le colonne pivot sono $e_1,e_2,\ldots$ in ordine, una non pivot è
+combinazione dei pivot che la precedono). Questa proprietà dipende solo dalle relazioni lineari tra le colonne, quindi $R$ e $R'$ hanno le stesse
+colonne pivot, che in entrambe sono $e_1,\ldots,e_r$. Una colonna non pivot di $R$ è $C_j=\sum_i r_{ij}e_i$, cioè una relazione lineare tra $C_j$ e
+le colonne pivot; la stessa relazione vale in $R'$, dove le colonne pivot sono le stesse $e_i$, quindi $C_j'=C_j$. Dunque $R=R'$.
+
+È l'unicità che rende ben definito il rango: comunque si scelgano le operazioni, si arriva sempre alla stessa $R$, quindi allo stesso numero di pivot.
+\end{spieg}
+
+\voce{Esecuzione dell'algoritmo di Gauss-Jordan}
+\lab{Esecuzione dell'algoritmo di Gauss-Jordan:}
+\[
+  \begin{bmatrix}1&2&-1&2\\3&6&3&6\\2&5&-2&3\end{bmatrix}
+  \xrightarrow{L_{21}(-3)}\begin{bmatrix}1&2&-1&2\\0&0&6&0\\2&5&-2&3\end{bmatrix}
+  \xrightarrow{L_2(1/6)}\begin{bmatrix}1&2&-1&2\\0&0&1&0\\2&5&-2&3\end{bmatrix}
+  \xrightarrow{L_{23}}\begin{bmatrix}1&2&-1&2\\2&5&-2&3\\0&0&1&0\end{bmatrix}
+\]
+\[
+  \xrightarrow{L_{21}(-2)}\begin{bmatrix}1&2&-1&2\\0&1&0&-1\\0&0&1&0\end{bmatrix}
+  \xrightarrow{L_{12}(-2),\ L_{13}(1)}\begin{bmatrix}1&0&0&4\\0&1&0&-1\\0&0&1&0\end{bmatrix}.
+\]
+\begin{spieg}
+Lo schema è sempre lo stesso, colonna per colonna da sinistra: si porta in alto una riga con un elemento non nullo nella colonna (scambio), lo si rende
+$1$ (moltiplicazione), e si azzerano tutti gli altri elementi di quella colonna, sopra e sotto (somma di multipli). Qui i pivot sono $3$, quindi
+$\operatorname{rg}(A)=3$; la colonna 4 non è pivot.
+\end{spieg}
+
+\voce{Sistemi omogenei}
+\lab{Oss:}
+Per i sistemi omogenei non è necessario ampliare $A$ con la colonna $\begin{bmatrix}0\\\vdots\\0\end{bmatrix}$.
+\begin{spieg}
+Le operazioni elementari lasciano nulla una colonna di zeri, quindi alla fine sarebbe ancora tutta di zeri: basta ridurre $A$.
+\end{spieg}

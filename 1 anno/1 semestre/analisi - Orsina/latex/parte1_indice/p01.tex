@@ -1,0 +1,227 @@
+\section{Numeri naturali e razionali}
+%=====================================================  pp. 1--6
+\begin{flushright}\colorbox{blue!12}{1/10/26}\qquad Prof.\ Orsina\end{flushright}
+
+\textbf{moodle del corso:} \texttt{bit.ly/AISIMA2627}\quad
+($\leftarrow$ stesse credenziali Infostud;\ \ $\rightarrow$ lezioni del giorno)
+
+mail prof.\ Orsina:\quad \texttt{orsina@mat.uniroma1.it}\ \ /\ \ \texttt{luigi.orsina@uniroma1.it}
+
+lezione di oggi:\quad \texttt{https://tinyurl.com/2b6bfnxq}
+
+\textbullet\ ESAME SCRITTO ED ESAME ORALE
+\begin{itemize}[nosep,label=$\hookrightarrow$]
+  \item 2 esoneri dello scritto:\quad NOVEMBRE (12/11);\quad GENNAIO $\to$ altre parti del programma
+  \item 5 appelli dell'esame
+\end{itemize}
+
+Struttura dello scritto: è la stessa degli esercizi: 2 parti
+\begin{itemize}[nosep]
+  \item[16 pt] \textbf{a:} 4 domande V/F con 4 sottodomande $\to$ $+1$ / $-0$ / $\times 0$
+        \ (domande che non hanno bisogno della motivazione, con le penalità)
+  \item[] \textbf{b:} 2 domande aperte con 4 sottodomande
+\end{itemize}
+
+Agli scritti bisogna prendere 16/34, con 15 no.
+
+Negli esoneri non c'è minimo, ma se la somma degli esoneri è $\ge31$ non bisogna fare lo
+scritto ($\leftarrow$ vale per tutti gli appelli).
+
+Si può portare appresso materiale di carta come appunti ecc. Se il cellulare viene portato alla
+commissione si può essere sospesi dalla sessione o dall'anno di esame.
+
+Bastano le note delle lezioni sul moodle. Libri: va bene qualunque libro.
+
+Se non si fa l'esonero bisogna passare lo scritto. Se si vuole fare lo scritto si perde il voto
+dell'esonero. Sul moodle ci si prenota per gli esoneri e per l'orale. L'esonero è preceduto da un
+\textbf{pre-esonero} con le stesse categorie dell'esonero. È una guida per l'esonero.
+
+%-----------------------------------------------------  p. 2
+\hn{Funzioni reali a variabili reali:\qquad $f:\R\to\R$}
+
+\textbf{assioma} = è una proprietà data per buona.
+
+Definiamo l'insieme dei numeri naturali ($\N$) come l'insieme dei numeri che possiamo contare.
+\[
+  \N=\{0,1,2,3,4,\ldots,n,n+1,\ldots\}
+\]
+\hfill$\hookrightarrow$ assioma: assumiamo che vadano avanti in modo ordinato all'infinito.
+
+Ciò parte dal fatto che se conosciamo un numero ne conosciamo il successivo. Segue il concetto di
+\textbf{successore}. Il successore di un naturale è sempre un numero naturale.
+
+\textsc{Assioma 2:} $0$ non è un successore.
+
+Possiamo rappresentare i naturali graficamente fissando un'unità di misura.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (0,0) -- (9.5,0);
+  \foreach \x/\l in {0/0,1/1,2/2,3/3,4/4,5/5,6.5/n,7.5/n+1}
+    {\draw (\x,0.12) -- (\x,-0.12); \node[below] at (\x,-0.12) {$\l$};}
+  \node at (5.75,0.25) {$\cdots$};
+  \node at (8.6,-0.4) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+
+I naturali hanno un ordinamento automatico: $(\N,\le)$, \ $2\le3$.
+
+Coi naturali posso sommare, moltiplicare, ecc. L'operazione di somma prende 2 naturali e
+rimane dentro i naturali. Se ne deriva che:\quad
+$\begin{cases}n+m=m+n\\ n+0=n\end{cases}$
+\[
+  \begin{array}{l}
+    \N\times\N\to\N\\
+    (m,n)\mapsto m\cdot n\\
+    m\cdot1=m
+  \end{array}
+  \qquad\Bigg\}\ \text{altre proprietà che se ne derivano}
+\]
+Vale anche che: $0^0=1$ (convenzione).
+
+%-----------------------------------------------------  p. 3
+Coi naturali posso sommare, moltiplicare ed elevare. Non posso però usare la sottrazione,
+così come la divisione. Nel mondo dei naturali non esistono le regole algebriche dei numeri
+negativi. Per poter sottrarre, devo farlo con un numero maggiore con uno minore, non il contrario.
+
+Per fare operazioni di tutti i tipi devo spostarmi in $\Z$, insieme che contiene $\N$
+($\N$ è un sottoinsieme di $\Z$).
+\[
+  \Z=\{\ldots,-n-1,-n,\ldots,-2,-1,0,\ldots,n,\ldots\}\qquad \N\subseteq\Z
+\]
+\[
+  (\N,\le,+,\cdot)\ \longrightarrow\ (\Z,\le,+/-,\cdot)\qquad\text{(estendo i naturali agli interi)}
+\]
+\[
+  \boldsymbol{\Z\ni n\ \to\ -n\in\Z\qquad n+(-n)=0}
+\]
+Non posso fare le divisioni.
+
+Aggiungiamo quindi i numeri RAZIONALI
+\[
+  \Q=\Big\{\,p/q,\ \ p\in\Z,\ q\in\N\setminus\{0\}\Big\}
+\]
+Sono le FRAZIONI. Il denominatore deve essere diverso da 0. Il denominatore lo voglio positivo.
+Per estendere a $\Q$ posso dire che se $q=1$, allora $p/1=p$, numero intero. Se ho un
+$q\neq1$ non posso già più rappresentarlo con un intero.
+
+Voglio cercare $5/3$: segue il principio di Talete (si divide il segmento $[0,5]$ in 3 parti
+uguali usando una retta ausiliaria).
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (-0.8,0) -- (8,0);
+  \foreach \x in {0,...,5} {\draw (\x,0.1) -- (\x,-0.1); \node[below] at (\x,-0.1) {\x};}
+  \draw (0,0) -- (4.2,2.4);
+  \foreach \k in {1,...,6} {\draw ($(0,0)!\k/7!(4.2,2.4)$) ++(-0.07,0.12) -- ++(0.14,-0.24);
+     \node[above left] at ($(0,0)!\k/7!(4.2,2.4)$) {\scriptsize\k};}
+  \coordinate (T) at ($(0,0)!3/7!(4.2,2.4)$);
+  \coordinate (U) at ($(0,0)!1/7!(4.2,2.4)$);
+  \draw[blue!70!black,thick] (T) -- (5,0);
+  \draw[blue!70!black,thick] (U) -- (5/3,0);
+  \fill[red!70!black] (T) circle (1.5pt) (5,0) circle (1.5pt) (5/3,0) circle (1.5pt);
+  \node[below] at (5/3,-0.35) {\small$\tfrac53$};
+\end{tikzpicture}
+\end{center}
+$n/0$: mi dice la retta stessa (non ha senso: non si può dividere per 0).
+
+%-----------------------------------------------------  p. 4
+Con questo abbiamo appena creato $\Q$.
+
+\textbullet\ Date 2 frazioni, definiamo la somma tra frazioni come:
+\[
+  \frac pq\pm\frac rs=\frac{ps\pm rq}{q\cdot s}
+\]
+\textsc{Prodotto:}\quad $\dfrac pq\cdot\dfrac rs=\dfrac{pr}{qs}$
+
+\textsc{Rapporto:}\quad $\dfrac{p/s}{r/q}$\ \ con $r,s,q\neq0$\quad $\Longrightarrow\ \dfrac{pq}{sr}$
+
+\textsc{Regola:}\quad $\dfrac pr\ge\dfrac qs$\quad se e solo se\quad $ps\ge qr$\qquad ($r,s>0$)
+
+\hv{I numeri razionali}{I razionali:}
+Possiamo fare coi razionali tutte le operazioni senza problemi. Posso rappresentare in un computer
+un numero come un razionale. Posso quindi fare tutta la teoria dell'analisi sui razionali, tanti e
+molto fitti. Prendendo due razionali posso trovare infiniti numeri razionali in mezzo: trovo tra
+due razionali il punto medio, poi in base a questo dimezzo ancora, andando avanti all'infinito
+(dopo $n$ passi ho già $2^n-1$ numeri in mezzo). Fra due razionali ci sono sempre infiniti razionali: non è
+``lineare'' come coi numeri naturali. Per questo, per quanto zoomi sulla retta, tra due razionali ne trovo sempre infiniti altri.
+
+\textsc{Programmino Python per i reali:}\quad ($\to$ nel computer il passo minimo c'è)
+\begin{center}
+\begin{minipage}{0.3\textwidth}
+codice:\\
+\begin{lstlisting}[frame=single]
+p = 1
+while True:
+    print(p)
+    p = p/10
+\end{lstlisting}
+\end{minipage}
+\qquad
+\begin{minipage}{0.4\textwidth}
+\textbf{OUTPUT:}\\
+\texttt{1}\\ \texttt{0.1}\\ \texttt{0.01}\\ $\ \vdots$\\
+fino a circa $10^{-323}$, poi \texttt{0.0}: il computer ha una precisione finita.
+\end{minipage}
+\end{center}
+
+%-----------------------------------------------------  p. 5
+\hn{Consideriamo un sottoinsieme non vuoto dei numeri naturali:}
+\[
+  \emptyset\neq E\subseteq\N
+\]
+\begin{itemize}[nosep,label={}]
+  \item $E=\{n,\ n\in\N\}=\N$
+  \item $E=$ pari $\Rightarrow\{2n,\ n\in\N\}$,\qquad dispari $=\{2n+1,\ n\in\N\}$
+  \item $E=$ primi $\Rightarrow\{2,3,5,7,11,13,\ldots\}$\quad $\hookleftarrow$ non c'è un oggetto
+        matematico (una formula) che li definisce.
+\end{itemize}
+Il successore di un primo $p>2$ non è primo (è pari); fa eccezione 2, il cui successore 3 è primo. I numeri primi sono infiniti. Devo
+andare a tentativi per trovarne di nuovi.
+\begin{itemize}[nosep,label={}]
+  \item $E=\{1,1,2,3,5,8,13,21,34,\ldots\}$ $\to$ successione di Fibonacci
+  \item $E=\{n\in\N:\ \exists\,a,b,c\in\N\setminus\{0\}:\ a^n+b^n=c^n\}$ $\to$ Teorema di Fermat
+        (risulta $E=\{1,2\}$)
+  \item $\{n\in\N,\ n<0\}\Rightarrow$ insieme vuoto $\emptyset$
+\end{itemize}
+Tutti questi insiemi partono da un punto.
+\begin{riq}
+\textbf{Sia $E\subseteq\N$ (non vuoto). $m\in\N$ si dice il minimo di $E$ se:}
+\begin{itemize}[nosep]
+  \item $\boldsymbol{m\in E}$
+  \item $\boldsymbol{\forall n\in E\ \Rightarrow\ m\le n}$\qquad\qquad $\curvearrowright$ se $\exists$ è \underline{unico}.
+\end{itemize}
+\hfill{\color{red!65!black}\small DEFINIZIONE DI MINIMO}
+\end{riq}
+Si dice \underline{il minimo} perché questo è unico. Non esistono sottoinsiemi (non vuoti) di $\N$
+tali che non vi sia un minimo.
+
+\tocv{Principio del buon ordinamento}\textsc{Principio del buon ordinamento} $\to$ Assioma:
+\[
+  \emptyset\neq E\subseteq\N\ \Longrightarrow\ \text{esiste }\min(E)
+\]
+
+%-----------------------------------------------------  p. 6
+Dato $\emptyset\neq E\subseteq\N$, il massimo di $E$ è
+\[
+  M\in\N:\ \begin{cases}M\in E\\ \forall n\in E\quad n\le M\end{cases}
+  \qquad\Big\}\ \text{\small DEFINIZIONE DI MASSIMO}
+\]
+\textbf{Se} esiste un massimo è unico: $\max(E)$.
+
+\hv{Def.: maggioranti e minoranti}{Maggioranti e minoranti di $E$}
+\[
+  \left\{\begin{array}{lll}
+    p\in\N:\ \forall n\in E\Rightarrow n\le p & \textbf{maggioranti} & \to M(E)\\
+    p\in\N:\ \forall n\in E\Rightarrow p\le n & \textbf{minoranti} & \to m(E)
+  \end{array}\right.
+\]
+\begin{tabular}{lll}
+  Se $E=\N$ & $M(E)=\emptyset$ & $m(E)=\{0\}$\\[1ex]
+  Se $E=$ primi & $M(E)=\emptyset$ & $m(E)=\{0,1,2\}$\\[1ex]
+  Se $E=\{72,126,349\}$ & $M(E)=\{349,350,\ldots\}$ & $m(E)=\{0,\ldots,72\}$
+\end{tabular}
+
+Ma allora il più piccolo dei maggioranti è il più grande dell'insieme e il più grande dei
+minoranti è il più piccolo dell'insieme.
+
+\hv{Teorema: minimo dei maggioranti e massimo}{Teorema:}
+Se $M(E)\neq\emptyset$, $\exists\min\big(M(E)\big)=\max(E)$\quad e\quad $\max\big(m(E)\big)=\min(E)$.

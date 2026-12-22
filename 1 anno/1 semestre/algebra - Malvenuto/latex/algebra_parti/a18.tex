@@ -1,0 +1,122 @@
+\newpage
+\section{Albero decisionale: esercizi sui gruppi}
+\providecommand{\ord}{\operatorname{ord}}
+\providecommand{\tit}[1]{{\color{red!65!black}\bfseries #1}}
+\providecommand{\titv}[1]{{\color{green!40!black}\bfseries\boldmath #1}}
+\begin{spieg}
+Schema riassuntivo aggiunto (non è negli appunti): l'ordine in cui affrontare un esercizio sui gruppi. Lagrange, laterali, sottogruppi normali e
+quoziente (Passo 6) negli appunti non sono ancora arrivati: qui sono solo citati.
+\end{spieg}
+\vspace{1mm}
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  every node/.style={align=left},
+  base/.style={draw,rounded corners=3pt,line width=0.6pt,inner sep=4pt},
+  passo/.style={base,fill=red!5,draw=red!65!black},
+  domanda/.style={base,fill=orange!12,draw=orange!75!black,rounded corners=9pt,align=center},
+  caso/.style={base,fill=blue!6,draw=blue!60!black,text width=3.9cm,minimum height=1.55cm},
+  esito/.style={base,fill=green!5,draw=green!40!black},
+  freccia/.style={-{Stealth[length=2.6mm]},line width=0.7pt,draw=black!75},
+  tratt/.style={freccia,dashed,draw=black!50},
+  et/.style={font=\small\bfseries,fill=white,inner sep=1.5pt},
+]
+% colonne: sinistra al centro x=-6.1, spina al centro x=3.2
+\coordinate (sx) at (-6.1,0);
+\coordinate (sp) at (3.2,0);
+\coordinate (c0) at (0,0);
+
+%---------------- PASSO 1
+\node[passo,text width=17.2cm,align=center] (p1) at (0,0)
+  {\tit{PASSO 1 \,·\, Identifica la struttura: che oggetto è?}};
+\node[caso,anchor=north] (cA) at ($(-6.6,0 |- p1.south)+(0,-0.35)$)
+  {\textbf{A.} Insieme numerico noto con un'operazione\\
+   es.\ $(\Z_n,+)$, $(\Q^*,\cdot)$, matrici};
+\node[caso,anchor=north] (cB) at ($(-2.2,0 |- p1.south)+(0,-0.35)$)
+  {\textbf{B.} Gruppo dato con la tavola di moltiplicazione (di Cayley)};
+\node[caso,anchor=north] (cC) at ($(2.2,0 |- p1.south)+(0,-0.35)$)
+  {\textbf{C.} Gruppo di simmetrie\\
+   es.\ diedrale $D_n$, gruppo di Klein $V_4$};
+\node[caso,anchor=north] (cD) at ($(6.6,0 |- p1.south)+(0,-0.35)$)
+  {\textbf{D.} Gruppo dato con generatori e relazioni (presentazione)};
+\coordinate (bar) at ($(cA.south)+(0,-0.35)$);
+\foreach \c in {cA,cB,cC,cD} \draw[line width=0.7pt,black!75] (\c.south) -- (\c.south |- bar);
+\draw[line width=0.7pt,black!75] (cA.south |- bar) -- (cD.south |- bar);
+
+%---------------- PASSO 2
+\node[domanda,text width=10.9cm,anchor=north] (p2) at ($(sp |- bar)+(0,-0.55)$)
+  {\tit{PASSO 2 \,·\, Ordine del gruppo:} \ $|G|$ è finito?};
+\draw[freccia] (sp |- bar) -- (p2.north);
+
+\node[esito,text width=5.1cm,anchor=north east] (inf) at ($(p2.north west)+(-1,0.25)$)
+  {\titv{INFINITO} \ (es.\ $\Z$, $\R$, $GL(n,\R)$)\\[2pt]
+   $\bullet$ È generato da un solo elemento? Allora è \textbf{ciclico infinito}, $\cong\Z$
+   (come $\Z$, generato da $1$ o da $-1$).\\[2pt]
+   $\bullet$ Verifica le proprietà: è abeliano (commutativo) o no?};
+\draw[freccia] (p2.west) -- node[et,above]{no} (p2.west -| inf.east);
+
+%---------------- PASSO 3
+\node[passo,text width=10.9cm,below=9mm of p2] (p3)
+  {\tit{PASSO 3 \,·\, Ordine (periodo) di ogni elemento}\\[3pt]
+   Per ogni $x\neq e$ calcola le potenze $x,\ x^2,\ x^3,\dots$ finché trovi $e$:
+   \[\ord(x)=\min\{k>0 \mid x^k=e\}.\]
+   \textbf{Regola d'oro (Lagrange):} $\ord(x)$ divide $|G|$, quindi gli unici ordini possibili
+   sono i divisori di $|G|$.};
+\draw[freccia] (p2.south) -- node[et,right=2pt]{sì, $|G|=n$} (p3.north);
+
+%---------------- PASSO 4
+\node[domanda,text width=10.9cm,below=8mm of p3] (p4)
+  {\tit{PASSO 4 \,·\, Test di ciclicità:}\\
+   \mbox{esiste $x\in G$ con $\ord(x)=|G|$\,?}};
+\draw[freccia] (p3.south) -- (p4.north);
+
+\node[esito,text width=5.1cm,anchor=north east] (cic) at ($(p4.north west)+(-1,0.2)$)
+  {\titv{CICLICO:} \ $G=\langle x\rangle\cong(\Z_n,+_n)$\\[2pt]
+   $\bullet$ tutti i suoi sottogruppi sono ciclici, uno per ogni divisore di $n$;\\[2pt]
+   $\bullet$ i generatori sono $\varphi(n)$ ($\varphi$ di Eulero).\\[3pt]
+   \textit{Poi, se richiesto:} Passo 6.};
+\draw[freccia] (p4.west) -- node[et,above]{sì} (p4.west -| cic.east);
+
+%---------------- PASSO 5
+\node[domanda,text width=10.9cm,below=9mm of p4] (p5)
+  {\tit{PASSO 5 \,·\, Gruppo non ciclico di ordine piccolo:} quanto vale $|G|$?};
+\draw[freccia] (p4.south) -- node[et,right=2pt]{no: \textbf{non} è ciclico} (p5.north);
+
+\coordinate (k1) at (-5.95,0);
+\coordinate (k2) at (0,0);
+\coordinate (k3) at (5.95,0);
+\node[esito,text width=5.3cm,anchor=north] (r4) at ($(k1 |- p5.south)+(0,-1.05)$)
+  {\titv{$|G|=4=2^2$}\\[2pt]
+   Calcola l'ordine di tutti gli elementi:\\[2pt]
+   $\bullet$ c'è un elemento di ordine $4$ $\Rightarrow$ è ciclico ($\Z_4$): torna al Passo 4;\\[2pt]
+   $\bullet$ tutti gli $x\neq e$ hanno ordine $2$ ($x^2=e$) $\Rightarrow$ è il
+   \textbf{gruppo di Klein} $V_4\cong\Z_2\times\Z_2$: abeliano, tavola simmetrica,
+   $x\cdot x=e$ per ogni $x$ ($e$ su tutta la diagonale).};
+\node[esito,text width=5.3cm,anchor=north] (rp) at ($(k2 |- p5.south)+(0,-1.05)$)
+  {\titv{$|G|=p$ primo} \ (3, 5, 7, \dots)\\[2pt]
+   \textbf{Sempre ciclico!} Ogni gruppo di ordine primo è ciclico, generato da
+   qualsiasi elemento $x\neq e$.\\[2pt]
+   Quindi a questo punto non può capitare: se $|G|$ è primo, il Passo 4 dà sempre «sì».};
+\node[esito,text width=5.3cm,anchor=north] (r2p) at ($(k3 |- p5.south)+(0,-1.05)$)
+  {\titv{$|G|=2p$, $p$ primo dispari} \ (6, 10, \dots)\\[2pt]
+   Può essere il ciclico $\Z_{2p}$ \textbf{oppure} il \textbf{gruppo diedrale} $D_p$
+   (simmetrie del poligono regolare a $p$ lati, non abeliano).\\[2pt]
+   Qui non è ciclico, quindi è $D_p$. \ Es.\ $S_3\cong D_3$ (triangolo).};
+\foreach \r in {r4,rp,r2p} \draw[freccia] (p5.south) -- (\r.north);
+
+%---------------- PASSO 6
+\coordinate (fondo) at (current bounding box.south);
+\node[passo,text width=17.2cm,anchor=north] (p6) at ($(c0 |- fondo)+(0,-0.9)$)
+  {\tit{PASSO 6 \,·\, Sottogruppi e laterali (se richiesto)}\\[3pt]
+   \textbf{1. Lagrange:} gli ordini possibili dei sottogruppi sono solo i divisori di $|G|$.\\[2pt]
+   \textbf{2. Sottogruppi ciclici:} costruisci $\langle x\rangle=\{x^k\}$ per ogni elemento $x$
+   (ha $\ord(x)$ elementi).\\[2pt]
+   \textbf{3. Normalità} ($H\trianglelefteq G$): $gH=Hg$ per ogni $g\in G$, oppure, equivalentemente,
+   $ghg^{-1}\in H$ per ogni $g\in G$, $h\in H$.\\
+   \hspace*{1em}\textit{Trucco:} se $G$ è abeliano (come $\Z_n$ o $V_4$), tutti i sottogruppi sono
+   automaticamente normali.\\[2pt]
+   \textbf{4. Gruppo quoziente} $G/H$: se $H$ è normale, costruisci il quoziente, di ordine
+   $|G|/|H|$, e studiane la tavola o la ciclicità.};
+\foreach \r in {r4,rp,r2p} \draw[tratt] (\r.south) -- (\r.south |- p6.north);
+
+\end{tikzpicture}}

@@ -1,0 +1,232 @@
+\pg{49}
+\begin{spieg}
+La Prop 2 di pag.~48 negli appunti non è dimostrata. Con Bézout: $1=sa+tb$; da $c=ah$ e $c=bk$ moltiplicando per $c$ si ha
+$c=sac+tbc=sa(bk)+tb(ah)=ab(sk+th)$, quindi $ab\mid c$.
+\end{spieg}
+\voce{Irriducibile $\iff$ primo}
+\h{Prop 3:}
+Sia $p$ irriducibile $\Rightarrow p$ è primo.
+
+\textbf{Dim:} Sia $p$ irriducibile. Devo mostrare che se $p\mid a\cdot b$, allora $p\mid b\vee p\mid a$
+
+Si hanno due casi:\quad $\begin{cases}\textcircled{\small1}\ \ p\mid a\to\text{dimostrato}\\ \textcircled{\small2}\end{cases}$
+
+\textcircled{\small2}\ \ $p\nmid a\Rightarrow\MCD(p,a)=1$
+
+perché? Se fosse $\MCD(p,a)=d\neq1$, allora $d$ è divisore di $p$, ma $p$ è irriducibile, quindi necessariamente $\MCD(p,a)=1$. Significherebbe che $p=d\cdot h$ con $h\neq u$, ma se $p$ è irriducibile $h=u$.
+\[
+  \{\to d\text{ o }h=u,\ \text{ma } d\neq u\Rightarrow h=1,\ p=d\text{ e }p\mid a\}
+\]
+
+Allora $1=sp+ta$ per qualche $s,t\in\Z$
+
+Moltiplico per $b\to b=spb+tab=spb+tpq=p(sb+tq)$\qquad (dove $ab=pq$)
+\[
+  b=p(sb+tq)\quad\hookrightarrow\ b\text{ è multiplo di }p,\ p\mid b
+\]
+
+{\color{red!65!black}\textbf{Prop 4:}} Se $a$ è primo, allora è irriducibile.
+\begin{eserc}
+primo $\iff$ irriducibile\quad $\to$ \textbf{da dimostrare.}
+\end{eserc}
+\begin{spieg}
+Soluzione. L'implicazione irriducibile $\Rightarrow$ primo è la Prop 3. Per primo $\Rightarrow$ irriducibile: sia $a$ primo e $a=bc$. Allora
+$a\mid bc$, quindi $a\mid b$ oppure $a\mid c$. Se $a\mid b$: $b=ak$, quindi $a=akc$ e (essendo $a\neq0$) $kc=1$, cioè $c\mid1$: $c$ è un'unità. Se $a\mid c$, allo stesso modo $b$ è un'unità.
+\end{spieg}
+\h{Dim digressione logica}
+\[
+  A\Rightarrow B\ \equiv\ \neg A\vee B\qquad\text{e}\qquad\neg B\Rightarrow\neg A\quad(\leftarrow\text{contronominale})
+\]
+Se $p$ è irriducibile e $p\mid ab\Rightarrow p\mid a\vee p\mid b\ \equiv\ p\nmid a\Rightarrow p\mid b$
+
+\pg{50}
+\voce{Teorema fondamentale dell'aritmetica}
+\h{Teorema fondamentale dell'aritmetica:}
+\begin{eserc}
+$\to$ \textbf{unicità per conto proprio}
+\end{eserc}
+\begin{spieg}
+Soluzione dell'unicità. Sia $n=p_1\cdots p_r=q_1\cdots q_s$ con tutti irriducibili positivi, $r\le s$. $p_1\mid q_1\cdots q_s$ e $p_1$ è primo (Prop 3), quindi $p_1\mid q_j$ per qualche $j$; essendo $q_j$ irriducibile e
+$p_1\neq1$, $p_1=q_j$. Riordino e semplifico. Ripeto con $p_2$ e così via. Alla fine, se fosse $r<s$, resterebbe $1=q_{r+1}\cdots q_s$, impossibile. Quindi $r=s$ e i fattori sono gli stessi a meno dell'ordine.
+\end{spieg}
+$\forall n>1$, $\exists\,p_1,p_2,\ldots,p_s$ irriducibili in $\N$ ed $\exists\,h_1,\ldots,h_s\in\N$, $h_i>0$ $\forall i$:
+\[
+  n=(p_1)^{h_1}\cdot p_2^{h_2}\cdots p_s^{h_s}.
+\]
+E tale fattorizzazione è $!$ a meno dell'ordine dei fattori. (ciò che caratterizza la fattorizzazione è quanti primi appaiono e gli esponenti con cui appaiono).
+
+$p_1,p_2\ldots p_s$ vuol dire che $n=q\cdot p^3$ con $p$ e $q$ irr.\ ($p\neq q$)
+
+Non posso scrivere un prodotto tra primi in modo diverso. Quante volte c'è un primo e quale primo c'è è unico.
+\[
+  30=2\cdot3\cdot5\qquad144=2^4\cdot3^2
+\]
+\textbf{Dim (induzione forte)}
+
+$P(2)$: due è irriducibile poiché presi $n\in\N$, $2=1+1=2\cdot1$
+
+$n=2^1\to$ hyp i: per $k<n\wedge k\ge2$, $k$ ammette fatt.\ in irr.
+
+$P(3)$: tre è irriducibile
+
+Così:
+\begin{itemize}[nosep]
+  \item $n$ è irriducibile lui stesso: $n=n^1$
+  \item $n$ non è irriducibile: $n$ si scrive come prodotto: $n=h\cdot k$ con $h>1$ e $h<n$ e $k<n\wedge k>1$
+\end{itemize}
+Sia $h$ che $k$ soddisfano che: $h$ e $k$ sono nell'intervallo $2\le h,k<n$, quindi vale l'ipotesi induttiva.
+
+Esistono dei primi che fattorizzano $n$ e altrettanti esponenti $t$
+\[
+  h=p_1^{t_1}\cdots p_s^{t_s}\qquad k=q_1^{u_1}\cdots q_r^{u_r}
+\]
+$n=k\cdot h$ è una fattorizzazione di irriducibili.
+
+
+\pg{51}
+\h{Concludiamo Prop 1:}
+Un naturale e il suo successivo sono primi tra loro.
+
+\textbf{Dim.}\quad Sia $m\in\N$, devo mostrare che $\MCD(m,m+1)=1$
+\[
+  1=\underset{s}{1}\cdot(m+1)+\underset{t}{(-1)}(m)
+\]
+Prop 1: ho che $m$ ed $m+1$ sono coprimi
+
+\textbf{Sennò, con Euclide}
+
+Faccio divisione col resto di $m+1$ dividendo per $m$ divisore
+\[
+  m+1=m\cdot1+1\quad r=1\qquad\qquad m=1\cdot m+0
+\]
+
+\voce{I numeri primi sono infiniti}
+{\color{red!65!black}$\to$ grazie a ciò dimostro che $S=\{\text{irriducibili}\}=\{\infty\}$}
+
+Insieme Ir (primi) è infinito.
+
+Sia $P=\{\text{irriducibili}\}$
+
+Se $P=$ insieme finito: $P=\{p_1,p_2,\ldots,p_n\}$ insieme dei primi. Ce ne sono $n$.
+
+Definisco $m$ come il prodotto dei primi:\quad $m=\displaystyle\prod_{i=1}^n p_i$\ \ con $p$ (primo)
+
+Considero\quad $m+1\ge3\ge2$
+
+$\exists$ esponenti $k_1,\ldots k_n$ con $k_i\ge0$ e
+\[
+  m+1=p_1^{k_1}\cdots p_n^{k_n}\quad\text{dove } k_i\text{ non tutti nulli (poiché sennò } m+1=1)
+\]
+$\exists\,j\in\{1,\ldots,n\}$ con $k_j\ge1$
+
+Allora $p_j\mid m+1$ ma $p_j\mid m=p_1\cdots p_n$
+\[
+  p_j\mid\MCD(m+1,m)=1:\ \text{assurdo.}
+\]
+
+\pg{52}
+\[
+  P=\{2,3\}\quad m=6\quad7=m+1=2^h\cdot3^k\qquad\qquad P=\{2,3,5\}\quad m=30\quad m+1=31
+\]
+\begin{spieg}
+Questi esempi fanno vedere il meccanismo: se i primi fossero solo $2,3$, allora $7$ dovrebbe scriversi come $2^h3^k$, e non è possibile: $7$ è un primo che mancava. Attenzione: $m+1$ non è sempre primo
+($2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30031=59\cdot509$), ma ha sempre un fattore primo fuori dalla lista.
+\end{spieg}
+
+\section{Congruenze: resti, proiezione canonica e invertibili}
+\h{Congruenze mod $n$}
+\[
+  x\equiv y\pmod n\iff n\mid x-y\iff x-y=nh\ \text{(per qualche } h)\iff x=y+nh
+\]
+\[
+  x\equiv y\pmod n\iff[x]_n=[y]_n
+\]
+
+\voce{Congruenti $\iff$ stesso resto}
+\h{Prop 1:}
+$\underset{(i)}{x\equiv y\pmod n}\iff\underset{(ii)}{x\text{ e }y\text{ hanno lo stesso resto nella divisione per }n.}$
+
+$i\Rightarrow ii$?
+
+\h{Dim:}
+$y-x=nh$ per qualche $h\in\Z$
+
+Sia $x=nq_1+r_1$ e $y=nq_2+r_2$, $0\le r_1$ ed $r_2<n$
+
+Se $r_1=r_2$, $x$ e $y$ sono congrui
+
+Suppongo per \textbf{assurdo} $r_1\neq r_2$ senza perdita di generalità, $r_2>r_1$
+\[
+  \Rightarrow x-y=n(q_1-q_2)+r_1-r_2
+\]
+Quindi:
+\[
+  y-x=nq_2+r_2-nq_1-r_1\qquad y-x=n(q_2-q_1)+\underbrace{r_2-r_1}_{>0}
+\]
+Poiché $r_1$ ed $r_2<n$ e $r_1,r_2\ge0$
+
+Poiché $y-x=n\cdot h$, si ha $r_2-r_1=y-x-n(q_2-q_1)=n(h-q_2+q_1)$: $r_2-r_1$ è un multiplo di $n$. Ma $0<r_2-r_1<n$, e fra 0 e $n$ non ci sono multipli di $n$.
+
+Ma ciò è impossibile se $r_1\neq r_2$, \textbf{quindi $r_1=r_2$}
+
+
+\pg{53}
+Ora devo dimostrare che $ii\Rightarrow i$
+
+Per ipotesi, $a=nq_1+r_1$ e $b=nq_2+r_1$
+
+Se faccio la differenza:\quad $b-a=nq_2+r_1-(q_1n+r_1)$
+\[
+  b-a=n(q_2-q_1)\Rightarrow n\mid b-a
+\]
+\textbf{Quindi:\quad $a\equiv b\pmod n$}
+
+\textbf{OSS:} fissato $n$, l'\textbf{applicazione $\varphi:\Z_n\to\N$} che manda $[a]_n\to r$ dove $r$ è resto $a$ nella divisione per $n$, è un'applicazione iniettiva non suriettiva.
+\begin{eserc}
+\textbf{DIMOST.}
+\[
+  \{\mathrm{Im}(\varphi)\ /\ \Z(\varphi)?\ =\{0,1\ldots n-1\}\subseteq\N\}
+\]
+Se $n=10$\quad $[142]_{10}=[42]_{10}$
+\end{eserc}
+\begin{spieg}
+Soluzione. Ben definita: per la Prop 1 elementi della stessa classe hanno lo stesso resto, quindi $r$ non dipende dal rappresentante (es.\ 142 e 42 danno entrambi 2). Iniettiva: se $\varphi([a]_n)=\varphi([b]_n)$,
+$a$ e $b$ hanno lo stesso resto, quindi $[a]_n=[b]_n$. Non suriettiva: $\mathrm{Im}(\varphi)=\{0,1,\ldots,n-1\}\neq\N$ ($n$ non è il resto di niente).
+\end{spieg}
+\textbf{app} $\psi:\Z\to\Z_n$,\ \ $a\mapsto[a]_n$\quad è iniettiva? è suriettiva? è biunivoca?
+
+$\downarrow$ NO:\quad per esempio, $[a]_n=[a+n]_n$ ma $a\neq a+n$ in $\Z$
+
+È suriettiva?\quad $\exists\,x\in\Z$: $[x]_n=[b]_n$ quindi sì (basta $x=b$)
+
+È biunivoca? NO
+
+\voce{Proiezione canonica e restrizione}
+\h{La proiezione canonica:}
+{\color{red!65!black}\textbf{Def:}} Sia $(A,\sim)$ un insieme munito di una relazione di equivalenza, allora $\psi:A\to A/\sim$,\ $a\mapsto[a]_\sim$ è suriettiva. $\psi$ è iniettiva $\iff\sim$ è la relazione di \textbf{uguaglianza}.
+
+\pg{54}
+La proiezione canonica è un'applicazione suriettiva. Se $I$ è un insieme di rappresentanti per il quoziente ($I\subseteq A$) allora $\psi|_I:I\to A/\sim$ è biunivoca.
+
+{\color{red!65!black}\textbf{Def.}} Data $f:X\to Y$ e $I\subseteq X$, definisco $f|_I$ la restrizione $f$ al sottoinsieme $I$ come applicazione definita sul dominio $I$ che coincide con $f$ sui valori di $I$. Cioè esplicitamente, $f|_I$ ha come dominio $I\to Y$,\ \ $x\mapsto f|_I(x)\overset{\text{def}}{=}f(x)$ per $x\in I$
+
+La proiezione canonica diviene quindi biunivoca.
+
+\voce{Opposto e inverso}
+Su $\Z_n$ abbiamo definito somma, prodotto, tavola additiva e moltiplicativa.
+
+In $\Z_n$, data $[a]_n$ si definisce
+\begin{itemize}
+  \item l'\textbf{opposto} di $\bar a$ come la classe $\bar b\in\Z_n$: $\bar a+\bar b=\bar0$. Esiste poiché basta prendere $\bar b=\overline{-a}$
+  \item Si definisce l'\textbf{inverso} di $a$ se $\exists$ come $\bar b\in\Z_n$: $\bar a\cdot\bar b=\bar1$
+
+  Non sempre esiste. Es: 0 non è mai invertibile\quad $\forall b\in\Z$\ ($\bar0\cdot\bar b=\bar0$)
+  \[
+    \bar5\cdot\bar5=\overline{25}=\bar1\quad(\text{in }\Z_6)\qquad\text{Quindi}\quad\bar5^{-1}=\bar5
+  \]
+\end{itemize}
+
+\voce{$\bar a$ invertibile $\iff\MCD(a,n)=1$}
+{\color{red!65!black}\textbf{Prop:}} $\bar a\in\Z_n$ è invertibile $\iff\MCD(a,n)=1$ (se $a$ è coprimo del modulo)
+
+\textbf{Dim:} per ipotesi $\exists\,\bar b\in\Z_n$: $\bar a\cdot\bar b=\bar1\iff a\cdot b\equiv1$ mod $n\iff n\mid ab-1\iff\exists\,k\in\Z$: $ab-1=nk$

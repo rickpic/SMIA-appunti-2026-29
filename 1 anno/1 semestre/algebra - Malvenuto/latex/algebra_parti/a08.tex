@@ -1,0 +1,212 @@
+\pg{43}
+$S\subseteq\N$, perché? Poiché non sono entrambi nulli, dunque uno tra $a$ e $b\neq0$; se per esempio $a\neq0$ ho due casi:
+\begin{itemize}[nosep]
+  \item $a>0\Rightarrow x=1$ e $y=0$\quad $xa+yb=a>0$
+  \item $a<0\Rightarrow x=-1$ e $y=0$\quad $xa+yb=-a>0$
+\end{itemize}
+
+Per il principio del minimo del buon ordinamento, essendo $S\neq\emptyset$ e $S\subseteq\N$, allora esiste in $S$ un elemento minimo. Questo è $d$ in $S$: $\forall h\in\N$, $h<d$, $h\notin S$
+
+\textbf{Dim: $\exists$ l'MCD}
+
+Essendo $d\in S$ si ha che per qualche $x_0,y_0\in\Z$, $0<d=x_0\cdot a+y_0\cdot b$. Voglio provare che $d\mid a$ e $d\mid b$ e che se $d'\mid a$ e $d'\mid b$, $d'\mid d$ che è il massimo.
+
+Dimostro che $d\mid a$ poiché $d\mid b$ è analoga.
+
+Quindi: $d\mid a\iff r=0$. Eseguiamo la divisione col resto di $a$ per $d$. $\exists\,q,r\in\Z$: $a=dq+r$ con $r\ge0\wedge r<d$. Questo avviene se:
+\begin{itemize}[nosep]
+  \item se $r=0$: ho fatto
+  \item se $r>0$: arrivo ad un assurdo.
+\end{itemize}
+\[
+  \begin{cases}a=dq+r\\ 0<r<d\end{cases}\to\ r=a+d\cdot(-q)\ \Rightarrow\ a+(x_0a+y_0b)(-q)=a+x_0a(-q)+y_0b(-q)
+\]
+
+$\Rightarrow$ implica che $r\in S$, ma $r<d$ e $d$ è il minimo quindi $r\notin S$.
+
+
+\pg{44}
+$r=a(1-x_0q)+b(-y_0q)\Rightarrow r$ è combinazione di $a$ e $b$
+\begin{itemize}[nosep,label=\textbullet]
+  \item $r>0$
+  \item $r<d$, $d$ è il minimo di $S\Rightarrow r\notin S$
+\end{itemize}
+Ora sia $d'\in\N$: $d'\mid a$ e $d'\mid b$. Prendo il divisore comune ($d'\mid d$)
+
+\textbf{Dimostrazione:}\quad $\exists\,q:\ a=d'q$ ed $\exists\,p:\ b=d'p$ e li sostituisco nella scrittura di $d$.
+
+Ma $d=x_0a+y_0b$
+\[
+  d=x_0d'q+y_0d'p\ \Rightarrow\ d=d'(\underbrace{x_0q+y_0p}_{\sigma})
+\]
+Quindi $d=d'\cdot\sigma$.\quad $\exists\,\sigma\in\Z$: $d'\mid d$.
+
+{\color{red!65!black}\textbf{Lemma:}} Se $d$ è divisore di $a$ e di $b\Rightarrow d\mid$ ogni combinazione.
+
+Quindi $\forall s,t\in\Z$\quad $d\mid sa+tb$.
+
+\h{Unicità: $\exists!\,d$.\quad \normalfont\color{black}(unicità di $\MCD(a,b)$)}
+Siano $d_1,d_2\in\N$, MCD di $a$ e $b$: entrambi:
+\begin{itemize}[nosep]
+  \item $d_1\mid a$ e $d_1\mid b$ ed è multiplo di qualunque altro divisore comune\quad ($d_2\mid d_1$)
+  \item $d_2\mid a$ e $d_2\mid b$ ed è multiplo di qualunque altro divisore comune\quad ($d_1\mid d_2$)
+\end{itemize}
+Ma quindi $d_2\mid d_1$ e $d_1\mid d_2\Rightarrow d_1=d_2$
+
+\voce{Algoritmo di Euclide}
+\h{Algoritmo di Euclide:}
+Come trovo il MCD? Rispetto alle superiori, l'algoritmo di Euclide aiuta con numeri grandi ecc.
+
+es:\ \ $a=108$,\ \ $b=45$,\ \ $\MCD=$?
+
+$a=2^2\cdot3^3$,\ \ $b=3^2\cdot5$.\quad Con questo schema, ottengo $\MCD=3^2=9$
+
+Se però ho un numero con 50 cifre, devo ragionare in modo diverso
+
+\pg{45}
+$\to$ l'algoritmo delle divisioni successive
+
+{\color{red!65!black}Voglio scrivere 9 come combinazione di $a$ e $b$}
+\[
+  9=108x+45y
+\]
+È l'algoritmo che permette di fare divisione successiva.
+
+1° divisione: $a:b\to108:45$?
+\[
+  \left.\begin{array}{l}108=45\cdot2+18\\ 45=18\cdot2+\boxed9\\ 18=9\cdot2+0\end{array}\right\}\ \text{opero così}\qquad
+  \hookrightarrow\ \text{l'ultimo resto non nullo è MCD.}
+\]
+
+Il calcolo di MCD tra $a$ e $b$.
+
+1° divisione: prendo $a$ e faccio $a=bq_1+r_1$
+
+Se $a=bq+r$ e $r=0$, non c'è bisogno di fare nulla.
+
+2° divisione: il ruolo di divisore e dividendo: $b=r_1q_2+r_2\to$ continuo.
+
+Divisione $i$-esima:\quad $r_{i-2}=r_{i-1}q_i+r_i$
+
+$n+1$-esima divisione:\quad $r_{n-1}=r_nq_{n+1}+r_{n+1}$ con $r_{n+1}=0$
+
+\textbf{Teorema:} l'algoritmo di Euclide produce MCD come $r_n$ nelle divisioni successive
+
+\textbf{Lemma 1:} L'algoritmo termina con un resto nullo.
+
+Poiché $b>r_1>r_2>r_3>\ldots r_i>r_{i+1}\ge0$ che sono naturali, allora il peggiore dei casi è $b-1$
+
+{\color{red!65!black}\textbf{Lemma 2:}} se ho che $a=bq+r$, allora $\MCD(a,b)=\MCD(b,r)$
+
+Questa è la base del mio algoritmo.
+
+\pg{46}
+\textbf{Dim:}
+
+Ogni divisore comune di $a$ e $b$ è un divisore di $b$ ed $r$.
+
+\textbf{Dim (aff.\ 1).} Sia $t\in\N$, $t\mid a$ e $t\mid b$. Devo dimostrare che $t\mid b$ e $t\mid r$.
+
+Se $t\mid a$, $\exists\,h$, $a=th$;\quad se $t\mid b$, $\exists\,k$, $b=tk$
+
+Ricavo $r$ dalla relazione $a=bq+r$:
+\[
+  a-bq=r\qquad th-tkq=r\qquad t(h-qk)=r
+\]
+Allora $r=t\cdot$ multiplo. Quindi $t\mid r$.
+
+\textbf{Aff.\ 2.} Sia $H=\{$divisori comuni di $a$ e $b\}$ e $K=\{$divisori comuni di $b$ e $r\}$. L'aff.~1 dice $H\subseteq K$; ora $K\subseteq H$: devo mostrare che se $t\mid b$ e $t\mid r$, allora $t\mid b$ e $t\mid a$
+
+$\exists\,s:\ b=ts$, $\exists\,u:\ r=tu$ e sostituisco in $a=bq+r$:\quad $a=t(sq+u)$
+
+$\max(H)=\MCD(a,b)$, allora è uguale al $\max(K)$.
+\[
+  \MCD(a,b)=\MCD(b,r)
+\]
+
+\h{Dim generale di Euclide}
+\[
+  \MCD(a,b)=\MCD(b,r_1)=\MCD(r_1,r_2)=\MCD(r_i,r_{i+1})=\MCD(r_{n-1},r_n)=\MCD(r_{n+1},r_n)
+\]
+\begin{spieg}
+L'ultimo passaggio: $r_{n+1}=0$ e $\MCD(0,r_n)=r_n$ (ogni numero divide 0). Quindi $\MCD(a,b)=r_n$. Ad ogni divisione i numeri si
+rimpiccioliscono ma il MCD non cambia: per questo funziona anche con numeri enormi, senza dover scomporre in fattori.
+\end{spieg}
+
+\pg{47}
+\voce{Bézout con Euclide: un esempio}
+es2:\qquad 3522,\quad 321
+\begin{align*}
+  3522&=321\cdot10+312\\
+  321&=312\cdot1+9\\
+  312&=9\cdot34+6\\
+  9&=6\cdot1+3\\
+  6&=3\cdot2+0
+\end{align*}
+Risalgo (Bézout):
+\begin{align*}
+  312&=3522+321(-10)\\
+  9&=321-312\\
+  6&=312+9(-34)\\
+  3&=9+6(-1):\qquad 9+[312+(9\cdot-34)](-1)=3\\
+  &312(-1)+9(35)=312\cdot(-1)+[321+312\cdot(-1)](35)=321(35)\\
+  &+312(-1\cdot35-1)=321(35)+312(-36)=\\
+  &=321(35)+[3522+321(-10)](-36)=\\
+  &=3522(-36)+321(395)
+\end{align*}
+
+Una conseguenza di Bézout
+
+\voce{$a,b$ coprimi $\iff 1=sa+tb$}
+\textbullet\ \textbf{Prop:} $a$ e $b$ sono coprimi (MCD è 1) $\iff\exists\,h,k\in\Z$:\ $1=ha+kb$
+
+\textbf{Dim:} Ipotesi: $\MCD(a,b)=1$.\quad Th: $\exists\,h,k\in\Z$: $1=ha+kb$?
+
+L'implicazione è ovvia poiché vale anche quando $\MCD(a,b)\neq1$: infatti abbiamo dimostrato che $d=\MCD(a,b)$, $\exists\,h,k$: $d=ha+kb$
+
+(\textbf{Dim $\Leftarrow$}): hyp: $\exists\,s,t$: $1=sa+tb$.\quad Th: $\MCD(a,b)=1$
+
+Per dimostrare $\exists$ MCD, abbiamo visto che $\MCD(a,b)=\min\{xa+yb>0$
+
+\pg{48}
+$\to$ per $x,y\in\Z\}$\quad ($\to$ \textbf{da rivedere})
+
+Siccome $1\in\{xa+yb>0,\ x,y\in\Z\}=S'$ che non contiene 0, allora il minimo è per forza 1. Questo poiché è un sottoinsieme dei naturali.
+\[
+  \min(S')=1.\qquad1=\MCD(a,b).
+\]
+
+\begin{spieg}
+Avevi segnato ``da rivedere''. L'idea: tutti gli elementi di $S'$ sono naturali positivi, e $1$ è il più piccolo naturale positivo. Se $1$ sta in $S'$, allora è il minimo, e il
+minimo di $S'$ è il MCD (è la dimostrazione di pag.~43). Un'altra via più diretta: se $d\mid a$ e $d\mid b$, allora per il Lemma $d\mid sa+tb=1$, quindi $d=1$.
+
+Attenzione: $sa+tb=d$ \emph{non} implica in generale che $d$ sia il MCD ($2\cdot3+(-1)\cdot1=5$, ma $\MCD(3,1)=1$). Vale solo perché qui $d=1$.
+\end{spieg}
+{\color{red!65!black}\textbf{Prop 1:}} $a$ e $b$ sono coprimi $\iff\exists\,s,t$: $1=sa+tb$ (ovvero $\MCD=1$)
+
+\section{Unità, irriducibili e primi}
+\voce{Unità e associati}
+\h{Def: unità}
+Un intero $u$ si dice \textbf{unità} se $u\mid1$. Ne segue facilmente che le uniche unità in $\Z$ sono i numeri $1$ e $-1$.
+
+\h{Def: associati}
+Dati $a$ e $b\in\Z$, si dicono \textbf{associati} se $a\mid b$ e $b\mid a$.\quad $(3,-3)$, $(14,-14)$
+
+\voce{Irriducibili}
+\h{Def: irriducibili:\quad \normalfont\color{red!65!black}$\to$ attenzione, nei libri del liceo vengono chiamati primi}
+Un numero $a\in\Z$ (con $a\neq0$ e $a$ non unità) si dice irriducibile se, qualora $a=b\cdot c$ allora $b\vee c$ sono unità.
+
+\voce{Numeri primi}
+\h{Def: numeri primi}
+Sia $a\neq0,1,-1$, $a$ si dice primo se:
+\begin{itemize}[nosep]
+  \item qualora $a\mid bc$, $a\mid b\vee a\mid c$
+\end{itemize}
+\begin{spieg}
+Le due definizioni sono diverse. ``Irriducibile'' dice come è fatto $a$ (non si spezza); ``primo'' dice come si comporta $a$ quando divide un prodotto. Es.: $6\mid3\cdot4$, ma $6\nmid3$ e $6\nmid4$: quindi 6 non
+è primo. Più avanti si vede che in $\Z$ sono equivalenti.
+\end{spieg}
+\h{Prop 2:}
+Se due numeri coprimi dividono un terzo numero, allora anche il loro prodotto lo divide.
+
+Siano $a$ e $b$ con $\MCD(a,b)=1$, allora se $a\mid c$ e $b\mid c\to a\cdot b\mid c$

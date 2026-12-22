@@ -1,0 +1,191 @@
+\section{Nucleo, immagine e rango di una matrice}
+\voce{Nucleo di una matrice e nullità}
+Data $A$ di tipo $m\times n$, si definisce (sez.~50)
+\[
+  L_A:\R^n\to\R^m,\qquad X\mapsto L_A(X)=AX .
+\]
+\lab{Oss:}
+\[
+  \operatorname{Ker}L_A=\{X\in\R^n:\ L_A(X)=0_{\R^m}\}=\left\{X\in\R^n:\ AX=\begin{bmatrix}0\\\vdots\\0\end{bmatrix}\right\}
+\]
+è l'insieme delle soluzioni del sistema omogeneo associato ad $A$: il nucleo di $A$, $\operatorname{Ker}A$.
+
+\lab{Def:}
+$\operatorname{Ker}A$ è il nucleo dell'applicazione lineare associata alla matrice $A$.
+\begin{itemize}[nosep]
+  \item La \textbf{nullità} di $A$, denotata da $n(A)$, è la dimensione del nucleo di $A$: $n(A)=\dim_{\R}\operatorname{Ker}A$.
+  \item La nullità di una trasformazione lineare $T:V\to W$ è la dimensione del nucleo di $T$: $n(T):=\dim\operatorname{Ker}T$, dove
+        $\operatorname{Ker}T=\{v\in V:\ T(v)=0_W\}$.
+\end{itemize}
+
+\lab{Oss:}
+$n(T)=0\iff\dim_K(\operatorname{Ker}T)=0\iff\operatorname{Ker}T=\{0_V\}\iff T$ è iniettiva.
+
+\voce{L'immagine è generata dalle immagini di una base}
+\lab{Lemma:}
+Sia $T:V\to W$ lineare e sia $B=\{v_1,\ldots,v_n\}$ una base di $V$. Allora
+\[
+  \operatorname{Im}T=\operatorname{Span}\big(T(v_1),\ldots,T(v_n)\big).
+\]
+
+\lab{Dim:}
+\[
+  \begin{aligned}
+  \operatorname{Im}(T)&=\{T(v):\ v\in V\}=\{T(\alpha_1v_1+\cdots+\alpha_nv_n):\ \alpha_1,\ldots,\alpha_n\in\R\}\\
+  &=\{\alpha_1T(v_1)+\alpha_2T(v_2)+\cdots+\alpha_nT(v_n):\ \alpha_1,\ldots,\alpha_n\in\R\}=\operatorname{Span}\big(T(v_1),\ldots,T(v_n)\big).
+  \end{aligned}
+\]
+Le immagini per $T$ dei vettori di una base $B$ generano il sottospazio $\operatorname{Im}T\le W$.
+
+\voce{L'immagine di una matrice è lo span delle colonne}
+\lab{Oss:}
+Studiamo $L_A$, associata alla matrice $A\in M_{m,n}(\R)$: $L_A:\R^n\to\R^m$, $X\mapsto AX$.
+
+\lab{Def:}
+$\operatorname{Im}(A)\overset{\text{def}}{=}\operatorname{Im}(L_A)$.
+
+Per il lemma, $\operatorname{Im}(L_A)$ è generata dai trasformati dei vettori di una base di $\R^n$. Che cosa succede se si sceglie per $\R^n$ la base
+canonica $B=\{e_1,e_2,\ldots,e_n\}$? Per il lemma
+$\operatorname{Im}(A)=\operatorname{Im}(L_A)=\operatorname{Span}\big(L_A(e_1),\ldots,L_A(e_n)\big)$, e
+\[
+  L_A(e_1)=Ae_1=\begin{bmatrix}a_{11}&\cdots&a_{1n}\\a_{21}&\cdots&a_{2n}\\\vdots&&\vdots\\a_{m1}&\cdots&a_{mn}\end{bmatrix}
+  \begin{bmatrix}1\\0\\\vdots\\0\end{bmatrix}=\begin{bmatrix}a_{11}\\\vdots\\a_{m1}\end{bmatrix}=A^{(1)},
+\]
+\[
+  L_A(e_2)=Ae_2=A^{(2)},\quad\ldots,\quad L_A(e_n)=Ae_n=A^{(n)} .
+\]
+Quindi
+\[
+  \operatorname{Im}(A)=\operatorname{Span}\big(A^{(1)},A^{(2)},\ldots,A^{(n)}\big):
+\]
+l'immagine di $A$ è lo span delle sue colonne.
+
+\lab{Def:}
+Il \textbf{rango} di una trasformazione lineare $T:V\to W$ è $r(T)=\dim_{\R}(\operatorname{Im}T)$.
+
+\voce{Rango = dimensione dell'immagine}
+\lab{Oss:}
+Sia $A$ una matrice $m\times n$ e sia $R$ la sua ridotta a scala, con $\operatorname{rg}(A)=\operatorname{rg}(R)=r$. In $R$ le colonne pivot sono
+$r$ vettori della base canonica, $e_1,\ldots,e_r$, e le altre colonne sono loro combinazioni (hanno zeri sotto la riga $r$). Quindi
+$\dim\big(\operatorname{Span}(\text{colonne di }R)\big)=r$, e
+\[
+  \dim\operatorname{Im}A=\dim\operatorname{Im}L_A=\dim\operatorname{Span}(\text{colonne di }A)=r .
+\]
+Attenzione: $\operatorname{Im}A$ \emph{non} è generata da $e_1,\ldots,e_r$, che sono una base per lo span delle colonne di $R$, non di $A$.
+\begin{spieg}
+Perché le dimensioni coincidono anche se gli span sono diversi: $A$ e $R$ hanno lo stesso nucleo ($AX=0\iff RX=0$), quindi le loro colonne soddisfano
+le stesse relazioni lineari; in particolare le colonne di $A$ nelle posizioni pivot sono indipendenti e generano le altre, esattamente come
+succede in $R$ (sez.~49).
+\end{spieg}
+
+\voce{Una base dell'immagine: le colonne pivot}
+\lab{Prop:}
+Se $j_1<j_2<\cdots<j_r$ sono gli indici dei pivot della matrice ridotta $R$ riga-equivalente ad $A$, allora
+\[
+  \operatorname{Im}A=\operatorname{Span}\big(A^{(1)},\ldots,A^{(n)}\big)=\operatorname{Span}\big(A^{(j_1)},\ldots,A^{(j_r)}\big),
+\]
+e le colonne di $A$ corrispondenti ai pivot di $R$ sono una base per l'immagine di $A$:
+\[
+  \text{base di }\operatorname{Im}L_A=\operatorname{Im}A:\quad\big\{A^{(j_1)},\ldots,A^{(j_r)}\big\}.
+\]
+
+\section{Il teorema delle dimensioni}
+\voce{Nullità più rango}
+\lab{Teorema delle dimensioni:}
+Sia $T:V\to W$ lineare, con $\dim V=n$. Allora
+\[
+  \dim_{\R}V=\dim_{\R}\operatorname{Ker}T+\dim_{\R}\operatorname{Im}(T),\qquad\text{cioè}\qquad n=n(T)+r(T).
+\]
+
+\lab{Dim:}
+Sia $\{v_1,\ldots,v_r\}\subseteq V$ una base per $\operatorname{Ker}T$ ($\dim_K\operatorname{Ker}T=r$). Allora per il teorema del completamento si può
+completare $\{v_1,\ldots,v_r\}$ a una base di $V$ con $n-r$ vettori di $V$. Siano $\{v_{r+1},\ldots,v_n\}$ vettori indipendenti tali che
+$\{v_1,\ldots,v_r,v_{r+1},\ldots,v_n\}$ sia una base di $V$, con $\dim_KV=n$. Vogliamo provare che $\dim_K\operatorname{Im}T=n-r$. Per il lemma
+precedente sappiamo che
+\[
+  \operatorname{Im}T=\operatorname{Span}\big(T(v_1),\ldots,T(v_r),T(v_{r+1}),\ldots,T(v_n)\big),
+\]
+ma $T(v_1),\ldots,T(v_r),T(v_{r+1}),\ldots,T(v_n)$ non sono necessariamente indipendenti. Come ottengo una base di immagini? Pongo
+\[
+  w_1=T(v_{r+1}),\quad w_2=T(v_{r+2}),\quad\ldots,\quad w_{n-r}=T(v_n).
+\]
+Allora
+\[
+  \begin{aligned}
+  \operatorname{Im}T&=\operatorname{Span}\big(T(v_1),\ldots,T(v_r),w_1,\ldots,w_{n-r}\big)\\
+  &=\operatorname{Span}(0_W,\ldots,0_W,w_1,\ldots,w_{n-r})=\operatorname{Span}(w_1,\ldots,w_{n-r}),
+  \end{aligned}
+\]
+perché $v_1,\ldots,v_r\in\operatorname{Ker}T$. Candidati per una base di $\operatorname{Im}T$ sono quindi $w_1,\ldots,w_{n-r}$:
+\begin{enumerate}[label=\arabic*),nosep]
+  \item $\{w_1,\ldots,w_{n-r}\}$ generano $\operatorname{Im}T$: appena visto;
+  \item bisogna vedere che $\{w_1,\ldots,w_{n-r}\}$ sono indipendenti.
+\end{enumerate}
+Siano $\alpha_1,\ldots,\alpha_{n-r}\in K$ tali che
+\[
+  (*)\qquad \alpha_1w_1+\cdots+\alpha_{n-r}w_{n-r}=0_W:
+\]
+voglio dimostrare che $\alpha_1=\alpha_2=\cdots=\alpha_{n-r}=0$. Si ha
+\[
+  (*)\iff \alpha_1T(v_{r+1})+\alpha_2T(v_{r+2})+\cdots+\alpha_{n-r}T(v_n)=0_W
+\]
+e, per la linearità di $T$,
+\[
+  T(\underbrace{\alpha_1v_{r+1}+\alpha_2v_{r+2}+\cdots+\alpha_{n-r}v_n}_{v})=0_W,\qquad\text{cioè}\qquad v\in\operatorname{Ker}T .
+\]
+Allora $v$ è combinazione della base $\{v_1,\ldots,v_r\}$ di $\operatorname{Ker}T$:
+\[
+  \alpha_1v_{r+1}+\cdots+\alpha_{n-r}v_n=\beta_1v_1+\beta_2v_2+\cdots+\beta_rv_r
+\]
+\[
+  \Longrightarrow\ \underbrace{\alpha_1v_{r+1}+\cdots+\alpha_{n-r}v_n-\beta_1v_1-\cdots-\beta_rv_r=0_V}_{\text{combinazione lineare della base di }V},
+\]
+quindi $\alpha_i=0$ per ogni $i$ e $\beta_i=0$ per ogni $i$: l'unica combinazione lineare dei $\{w_j\}$ che dà $0_W$ è la banale. Dunque
+$\dim_K\operatorname{Im}T=n-r$ e $n(T)+r(T)=r+(n-r)=n$.
+\begin{spieg}
+Caso delle matrici (lo schema visto prima). Data $A$ di tipo $m\times n$, si vuole $n=n(A)+r(A)$, con $n(A)=n-r$ e $r(A)=r$. Il nucleo è
+$\operatorname{Ker}A=\operatorname{Ker}R$ (perché $AX=0\iff RX=0$), e per Rouché-Capelli $AX=0$, con $A\sim R$, ha $\infty^{n-r}$ soluzioni: le soluzioni
+di $RX=0$ si scrivono $X=t_1X_1+\cdots+t_{n-r}X_{n-r}$, dove $X_i$ si ottiene ponendo uguale a $1$ l'$i$-esima incognita libera e $0$ le altre. I vettori
+$X_1,\ldots,X_{n-r}$ generano $\operatorname{Ker}A$ e sono indipendenti (ognuno ha un $1$ in un posto dove gli altri hanno $0$), quindi $n(A)=n-r$; e
+$r(A)=\dim\operatorname{Im}A=r$. Dunque $n(A)+r(A)=(n-r)+r=n$.
+\end{spieg}
+
+\voce{Esercizio: nucleo e immagine di una trasformazione di $\R^3$}
+\begin{eserc}
+\textbf{Esercizio.} Sia $T:\R^3\to\R^3$,
+\[
+  \begin{bmatrix}x\\y\\z\end{bmatrix}\mapsto T\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}x-y\\2y-2x\\z\end{bmatrix}.
+\]
+\begin{itemize}[nosep]
+  \item Dimostrare che $T$ è lineare.
+  \item Calcolare $\operatorname{Ker}T$ e $\operatorname{Im}T$, e basi per $\operatorname{Ker}T$ e $\operatorname{Im}T$.
+\end{itemize}
+\end{eserc}
+\lab{Svolgimento:}
+Additività e omogeneità: $T\left(\begin{bmatrix}x\\y\\z\end{bmatrix}+\begin{bmatrix}x'\\y'\\z'\end{bmatrix}\right)=
+T\begin{bmatrix}x+x'\\y+y'\\z+z'\end{bmatrix}$ e $T(c\cdot v)=c\cdot T(v)$:
+\[
+  \begin{bmatrix}x+x'-(y+y')\\2(y+y')-2(x+x')\\z+z'\end{bmatrix}=\begin{bmatrix}x-y\\2y-2x\\z\end{bmatrix}+\begin{bmatrix}x'-y'\\2y'-2x'\\z'\end{bmatrix}.
+\]
+Più semplicemente:
+\[
+  T\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}1&-1&0\\-2&2&0\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix},
+\]
+cioè $T=L_A$, quindi $T$ è lineare. Riduzione:
+\[
+  A=\begin{bmatrix}1&-1&0\\-2&2&0\\0&0&1\end{bmatrix}\xrightarrow{L_{21}(2)}\begin{bmatrix}1&-1&0\\0&0&0\\0&0&1\end{bmatrix}
+  \xrightarrow{L_{23}}\begin{bmatrix}1&-1&0\\0&0&1\\0&0&0\end{bmatrix}=R .
+\]
+$\operatorname{Ker}A=\{X:\ AX=0\}$: $RX=0$ dà $x-y=0$, $z=0$, e $\operatorname{rg}(A)=2$. Con $y$ che varia, $x=y$, $z=0$:
+\[
+  \operatorname{Ker}T=\left\{\begin{bmatrix}y\\y\\0\end{bmatrix}:\ y\in\R\right\}=\operatorname{Span}(v),\qquad v=\begin{bmatrix}1\\1\\0\end{bmatrix},
+\]
+e una base di $\operatorname{Ker}T$ è $\{v\}$. Poi $r(T)=\operatorname{rg}(A)=\operatorname{rg}(R)=2$ e
+\[
+  \operatorname{Im}T=\operatorname{Span}\left(\begin{bmatrix}1\\-2\\0\end{bmatrix},\begin{bmatrix}-1\\2\\0\end{bmatrix},\begin{bmatrix}0\\0\\1\end{bmatrix}\right);
+\]
+una base per $\operatorname{Im}T$ = base per $\operatorname{Im}L_A$ è data dalle colonne pivot (la prima e la terza):
+\[
+  \big\{A^{(1)},A^{(3)}\big\}=\left\{\begin{bmatrix}1\\-2\\0\end{bmatrix},\begin{bmatrix}0\\0\\1\end{bmatrix}\right\}.
+\]
+Controllo con il teorema delle dimensioni: $3=n(T)+r(T)=1+2$.

@@ -1,0 +1,263 @@
+\section{Proprietà del rango e teorema di Rouché-Capelli}
+\voce{Proprietà del rango}
+\lab{Prop:}
+\begin{itemize}[nosep]
+  \item Se $A\sim B$, allora $\operatorname{rg}(A)=\operatorname{rg}(B)$.
+  \item Se $A$ è $m\times n$, allora $\operatorname{rg}(A)\le\min\{m,n\}$.
+  \item $\operatorname{rg}(A\cdot B)\le\min\{\operatorname{rg}(A),\operatorname{rg}(B)\}$.
+  \item $\operatorname{rg}(A^T)=\operatorname{rg}(A)$.
+\end{itemize}
+\begin{spieg}
+Dimostrazione (negli appunti c'è solo l'enunciato). Prima due fatti, con $A\sim R$ e $r=$ numero dei pivot.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Righe.} Le operazioni elementari di riga non cambiano lo span delle righe (ogni riga nuova è combinazione delle vecchie, e si torna
+        indietro con le operazioni inverse). Le righe non nulle di $R$ sono indipendenti, perché ognuna ha $1$ nella sua colonna pivot dove le altre
+        hanno $0$. Quindi $\dim\operatorname{Span}(\text{righe di }A)=r$.
+  \item \emph{Colonne.} $R=PA$ con $P$ invertibile, quindi $AX=0\iff RX=0$: le colonne di $A$ soddisfano le stesse relazioni lineari di quelle di
+        $R$. In $R$ le colonne pivot sono $e_1,\ldots,e_r$ (indipendenti) e le altre sono loro combinazioni, quindi in $A$ le colonne pivot sono una
+        base dello span delle colonne: $\dim\operatorname{Span}(\text{colonne di }A)=r$.
+\end{enumerate}
+Ora le quattro proprietà.
+\begin{itemize}[nosep]
+  \item Se $A\sim B$, hanno la stessa ridotta a scala $R$ ($\sim$ è transitiva e $R$ è unica, sez.~48), quindi lo stesso numero di pivot.
+  \item In $R$ c'è al più un pivot per riga e al più uno per colonna, quindi $r\le m$ e $r\le n$.
+  \item Le colonne di $AB$ sono $A\cdot(\text{colonne di }B)$, cioè combinazioni delle colonne di $A$: lo span delle colonne di $AB$ sta in quello delle
+        colonne di $A$, quindi per (b) $\operatorname{rg}(AB)\le\operatorname{rg}(A)$. Le righe di $AB$ sono $(\text{righe di }A)\cdot B$, cioè
+        combinazioni delle righe di $B$: per (a) $\operatorname{rg}(AB)\le\operatorname{rg}(B)$.
+  \item Le colonne di $A^T$ sono le righe di $A$: per (b) applicato ad $A^T$ e per (a) applicato ad $A$,
+        $\operatorname{rg}(A^T)=\dim\operatorname{Span}(\text{righe di }A)=\operatorname{rg}(A)$.
+\end{itemize}
+\end{spieg}
+
+\voce{Due sistemi con la stessa matrice}
+\begin{eserc}
+\textbf{Esercizio.} Risolvere i sistemi $AX=K_1$ e $AX=K_2$, dove
+\[
+  \begin{cases}x+2y-z\\2x+4y-z\\3x+6y-2z\end{cases}=AX,\qquad
+  K_1=\begin{bmatrix}3\\6\\10\end{bmatrix},\qquad K_2=\begin{bmatrix}0\\1\\1\end{bmatrix}.
+\]
+\end{eserc}
+Si amplia $A$ con $K_1$ e $K_2$ insieme, $[A\,|\,K_1\,|\,K_2]$, e si riduce una volta sola:
+\[
+  \left[\begin{array}{ccc|c|c}1&2&-1&3&0\\2&4&-1&6&1\\3&6&-2&10&1\end{array}\right]
+  \xrightarrow{L_{21}(-2),\ L_{31}(-3)}
+  \left[\begin{array}{ccc|c|c}1&2&-1&3&0\\0&0&1&0&1\\0&0&1&1&1\end{array}\right]
+  \xrightarrow{L_{32}(-1),\ L_{12}(1)}
+  \left[\begin{array}{ccc|c|c}1&2&0&3&1\\0&0&1&0&1\\0&0&0&1&0\end{array}\right].
+\]
+\begin{itemize}[nosep]
+  \item Con $K_1$ la terza riga dice $0=1$: il sistema $AX=K_1$ è \textbf{incompatibile} (la riga di zeri di $A$ ha termine noto non nullo).
+  \item Con $K_2$: $x+2y=1$, $z=1$, e $y$ è libera:
+        \[
+          X=y\begin{bmatrix}-2\\1\\0\end{bmatrix}+\begin{bmatrix}1\\0\\1\end{bmatrix},\qquad y\in\R .
+        \]
+\end{itemize}
+
+\voce{Teorema di Rouché-Capelli}
+\lab{Teorema di Rouché-Capelli:}
+Dato il sistema $AX=K$, con $A$ di tipo $m\times n$, $X=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}$ colonna delle incognite e
+$K=\begin{bmatrix}k_1\\\vdots\\k_m\end{bmatrix}$ colonna dei termini noti:
+\begin{itemize}[nosep]
+  \item se $\operatorname{rg}([A\,|\,K])>\operatorname{rg}(A)$, allora il sistema $AX=K$ è \textbf{incompatibile} (ovvero non ammette soluzioni);
+  \item se $\operatorname{rg}([A\,|\,K])=\operatorname{rg}(A)$, allora il sistema è \textbf{compatibile} e:
+  \begin{enumerate}[label=\roman*),nosep]
+    \item ammette un'unica soluzione se $\operatorname{rg}(A)=n=$ numero delle incognite;
+    \item se $r=\operatorname{rg}(A)=\operatorname{rg}([A\,|\,K])<n$, allora ci sono $\infty^{\,n-r}$ soluzioni, cioè soluzioni che dipendono da $n-r$
+          parametri: le variabili libere, che corrispondono alle colonne non pivot della matrice ridotta a scala $R\sim A$.
+  \end{enumerate}
+\end{itemize}
+\begin{spieg}
+Dimostrazione. Si riduce $[A\,|\,K]$ a $[R\,|\,H]$, che ha le stesse soluzioni. Se $\operatorname{rg}([A\,|\,K])>\operatorname{rg}(A)$, l'ultima colonna ha un
+pivot, cioè c'è una riga $[0\ \cdots\ 0\,|\,1]$, che dice $0=1$. Altrimenti ogni riga non nulla di $R$ ricava l'incognita del suo pivot in funzione delle
+incognite delle colonne non pivot, che sono $n-r$ e si possono scegliere liberamente.
+\end{spieg}
+
+\lab{Def: \gr{(dalla dispensa di Galletti)}}
+Una matrice $A\in M_{m\times n}(\R)$ ha \textbf{rango pieno} se $\operatorname{rg}(A)=n$.
+
+\lab{Corollario: \gr{(dalla dispensa di Galletti)}}
+Sia $A\in M_n(\R)$ quadrata. Il sistema $AX=K$, con $X,K\in\R^n$, ammette un'unica soluzione se e solo se $\operatorname{rg}(A)=n$.
+
+\lab{Dim:}
+($\Leftarrow$) Se $\operatorname{rg}(A)=n$, allora $n=\operatorname{rg}(A)\le\operatorname{rg}([A\,|\,K])\le n$ (la matrice completa ha $n$ righe), quindi
+$\operatorname{rg}([A\,|\,K])=\operatorname{rg}(A)=n=$ numero delle incognite e per Rouché-Capelli c'è un'unica soluzione.
+($\Rightarrow$) Se c'è un'unica soluzione, il sistema è compatibile e non ci sono $\infty^{\,n-r}$ soluzioni con $n-r>0$, quindi
+$\operatorname{rg}(A)=n$.
+
+\voce{Indipendenza e span con Rouché-Capelli}
+\begin{eserc}
+\textbf{Esercizio.} Siano $v_1=\begin{bmatrix}2\\3\\1\end{bmatrix}$, $v_2=\begin{bmatrix}5\\6\\2\end{bmatrix}$, $v_3=\begin{bmatrix}-2\\3\\-1\end{bmatrix}$.
+I vettori $v_1,v_2,v_3$ sono dipendenti o indipendenti?
+\end{eserc}
+\lab{Svolgimento:}
+$v_1,v_2,v_3$ sono indipendenti $\iff$ l'unica terna di numeri $a,b,c$ con $av_1+bv_2+cv_3=0_{\R^3}$ è la terna
+$\begin{bmatrix}a\\b\\c\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}$. Si ha
+\[
+  a\begin{bmatrix}2\\3\\1\end{bmatrix}+b\begin{bmatrix}5\\6\\2\end{bmatrix}+c\begin{bmatrix}-2\\3\\-1\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}
+  \iff
+  \underbrace{\begin{bmatrix}2&5&-2\\3&6&3\\1&2&-1\end{bmatrix}}_{A}\begin{bmatrix}a\\b\\c\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix},
+\]
+con le colonne di $A$ uguali a $v_1,v_2,v_3$. Voglio che ci siano $3$ pivot, così per Rouché-Capelli il sistema omogeneo $AX=0$ ha solo la soluzione
+nulla:
+\[
+  \left[\begin{array}{ccc|c}2&5&-2&0\\3&6&3&0\\1&2&-1&0\end{array}\right]\sim
+  \left[\begin{array}{ccc|c}1&2&-1&0\\2&5&-2&0\\3&6&3&0\end{array}\right]\sim
+  \left[\begin{array}{ccc|c}1&2&-1&0\\0&1&0&0\\0&0&6&0\end{array}\right]\sim
+  \left[\begin{array}{ccc|c}1&2&-1&0\\0&1&0&0\\0&0&1&0\end{array}\right],
+\]
+da cui $c=0$, $b=0$, $a=0$. I vettori sono \textbf{indipendenti}.
+\begin{nota}
+Negli appunti la seconda riga dopo il primo passo è scritta $(0,1,1)$; il conto giusto è $(2,5,-2)-2(1,2,-1)=(0,1,0)$. La conclusione (3 pivot,
+indipendenti) non cambia.
+\end{nota}
+
+\begin{eserc}
+\textbf{Esercizio 2.} $w=\begin{bmatrix}3\\6\\2\end{bmatrix}\in\operatorname{Span}(v_1,v_2,v_3)$?
+\end{eserc}
+\lab{Svolgimento:}
+$w\in\operatorname{Span}(v_1,v_2,v_3)\iff\exists\,a,b,c\in K$ tali che $av_1+bv_2+cv_3=w$, cioè $\iff$ il sistema $AX=w$ è compatibile, con
+$X=\begin{bmatrix}a\\b\\c\end{bmatrix}$ e $A=[v_1\ v_2\ v_3]$:
+\[
+  \left[\begin{array}{ccc|c}2&5&-2&3\\3&6&3&6\\1&2&-1&2\end{array}\right]\sim
+  \left[\begin{array}{ccc|c}1&2&-1&2\\2&5&-2&3\\3&6&3&6\end{array}\right]\sim
+  \left[\begin{array}{ccc|c}1&0&0&4\\0&1&0&-1\\0&0&1&0\end{array}\right],
+  \qquad RX=H:\ \begin{cases}a=4\\b=-1\\c=0 .\end{cases}
+\]
+Quindi $w\in\operatorname{Span}(v_1,v_2,v_3)$ con $a=4$, $b=-1$, $c=0$. Verifica:
+\[
+  4\begin{bmatrix}2\\3\\1\end{bmatrix}-\begin{bmatrix}5\\6\\2\end{bmatrix}+0=\begin{bmatrix}3\\6\\2\end{bmatrix}.
+\]
+\begin{spieg}
+Si poteva rispondere anche senza conti: $v_1,v_2,v_3$ sono 3 vettori indipendenti in $\R^3$, quindi sono una base e generano tutto $\R^3$; il sistema
+serve a trovare i coefficienti, cioè le coordinate di $w$ nella base $\{v_1,v_2,v_3\}$.
+\end{spieg}
+
+\section{Trasformazioni lineari}
+\voce{Trasformazione lineare: additiva e omogenea}
+\lab{Def:}
+Una trasformazione $T:V\to W$ tra spazi vettoriali su $K$ è \textbf{lineare} se è additiva e omogenea:
+\begin{itemize}[nosep]
+  \item \textbf{additiva}: $T(v_1+v_2)=T(v_1)+T(v_2)$;
+  \item \textbf{omogenea}: $\forall c\in K$, $\forall v\in V$: $T(c\cdot v)=c\cdot T(v)$.
+\end{itemize}
+Equivalentemente: per ogni $c,d\in K$ e per ogni $v_1,v_2\in V$
+\[
+  T(cv_1+dv_2)=cT(v_1)+dT(v_2).
+\]
+L'insieme delle trasformazioni lineari da $V$ in $W$ si indica con $\mathcal L(V,W)=\operatorname{Hom}(V,W)$.
+
+\voce{Nucleo e immagine}
+\lab{Sottospazi associati a $T$:}
+\[
+  \operatorname{Ker}T:=\{v\in V:\ T(v)=0_W\}\le V,
+\]
+\[
+  \operatorname{Im}T:=\{w\in W:\ \exists\,v\in V,\ T(v)=w\}=\{T(v):\ v\in V\}\le W .
+\]
+
+\voce{L'applicazione lineare associata a una matrice}
+\lab{Altri esempi:}
+L'applicazione lineare associata a una matrice $A$ di tipo $m\times n$ a coefficienti in $K$ ($=\R$) è
+\[
+  L_A=L(A):\R^n\to\R^m,\qquad X=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}\mapsto L_A(X):=AX,\qquad x_i\in\R .
+\]
+\begin{eserc}
+\textbf{Esercizio.} Dimostrare che $L_A$ è lineare da $\R^n$ in $\R^m$.
+\end{eserc}
+$L_A$ è additiva? Presi $X=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}$, $X'=\begin{bmatrix}x_1'\\\vdots\\x_n'\end{bmatrix}$, si vuole
+$L_A(X+X')=L_A(X)+L_A(X')$:
+\[
+  L_A(X+X')=A\cdot(X+X')=A\begin{bmatrix}x_1+x_1'\\\vdots\\x_n+x_n'\end{bmatrix}
+\]
+\[
+  =\begin{bmatrix}a_{11}(x_1+x_1')+a_{12}(x_2+x_2')+\cdots+a_{1n}(x_n+x_n')\\\vdots\end{bmatrix}=\ldots
+\]
+(usando la distributività; da completare).
+\begin{spieg}
+Conclusione. Per la distributività la riga $i$ è
+$a_{i1}x_1+\cdots+a_{in}x_n+a_{i1}x_1'+\cdots+a_{in}x_n'$, cioè la riga $i$ di $AX$ più la riga $i$ di $AX'$: quindi $A(X+X')=AX+AX'$.
+Omogeneità: la riga $i$ di $A(cX)$ è $a_{i1}(cx_1)+\cdots+a_{in}(cx_n)=c\,(a_{i1}x_1+\cdots+a_{in}x_n)$, quindi $A(cX)=c\,AX$. In breve, $L_A$ è
+lineare perché il prodotto righe per colonne è distributivo e commuta con i multipli scalari.
+\end{spieg}
+
+\voce{Le coordinate sono un isomorfismo}
+\lab{Es: l'applicazione delle coordinate rispetto a una base}
+Se $V$ è uno spazio vettoriale su $K$ e $B=\{v_1,\ldots,v_n\}$ è una sua base, allora
+\[
+  F_B:V\to K^n,\qquad v\mapsto F_B(v)=\begin{bmatrix}c_1\\\vdots\\c_n\end{bmatrix}\iff v=c_1v_1+\cdots+c_nv_n
+\]
+è lineare (lo abbiamo dimostrato, sez.~41), ed è biiettiva: quindi $F_B$ è un \textbf{isomorfismo} di $V$ in $K^n$, e $F_B(v)$ sono le coordinate di
+$v$ nella base $B$. L'isomorfismo $F_B:V\to K^n$ \textbf{non è canonico}: dipende dalla base scelta per $V$. In ogni caso
+\[
+  V\cong K^n .
+\]
+
+\voce{Spazi della stessa dimensione sono isomorfi}
+\lab{Corollario:}
+Tutti gli spazi vettoriali su $K$ di dimensione $n$ sono isomorfi tra loro.
+
+\lab{Dim:}
+Ogni spazio vettoriale di dimensione $n$ è isomorfo a $K^n$; quindi se $V$ e $W$ hanno $\dim_KV=n$ e $\dim_KW=n$, allora $V\cong K^n$ e $W\cong K^n$, e
+dunque $V\cong W$.
+
+\lab{Es:}
+La trasposizione $(\ )^T:M_{m,n}(K)\to M_{n,m}(K)$ è un'applicazione lineare, invertibile, e inversa di se stessa; quindi
+$M_{m,n}(K)\cong M_{n,m}(K)$.
+
+\section{Una trasformazione lineare è determinata dai valori su una base}
+\voce{Estendere per linearità}
+\lab{Prop:}
+``Una trasformazione lineare di $V$ in $W$ è univocamente determinata se si conoscono le immagini dei vettori di una base di $V$.''
+
+Siano $V,W$ spazi vettoriali su $K$ e sia $B=\{v_1,\ldots,v_n\}$ una base di $V$ ($\dim_KV=n$). Allora, dati $w_1,\ldots,w_n\in W$, esiste ed è unica
+$T:V\to W$ lineare tale che
+\[
+  T(v_i)=w_i,\qquad\text{e}\qquad T(v)=\alpha_1w_1+\cdots+\alpha_nw_n\quad\text{se } v=\alpha_1v_1+\cdots+\alpha_nv_n .
+\]
+
+\lab{Dim:}
+Dimostro che $T$ è lineare. $T$ è definita, estendendo per linearità a tutto $V$, da
+\[
+  T(v)=\alpha_1T(v_1)+\cdots+\alpha_nT(v_n)\qquad\text{se } v=\alpha_1v_1+\cdots+\alpha_nv_n . \tag{$*$}
+\]
+Siano $v=\alpha_1v_1+\cdots+\alpha_nv_n$ e $v'=\alpha_1'v_1+\cdots+\alpha_n'v_n$ due vettori di $V$. Voglio dimostrare che $T(v+v')=T(v)+T(v')$:
+\[
+  \begin{aligned}
+  T(v+v')&=T(\alpha_1v_1+\cdots+\alpha_nv_n+\alpha_1'v_1+\cdots+\alpha_n'v_n)=T\big((\alpha_1+\alpha_1')v_1+\cdots+(\alpha_n+\alpha_n')v_n\big)\\
+  &=(\alpha_1+\alpha_1')w_1+\cdots+(\alpha_n+\alpha_n')w_n=\alpha_1w_1+\alpha_1'w_1+\cdots+\alpha_nw_n+\alpha_n'w_n\\
+  &=(\alpha_1w_1+\cdots+\alpha_nw_n)+(\alpha_1'w_1+\cdots+\alpha_n'w_n)=T(v)+T(v').
+  \end{aligned}
+\]
+Q.E.D. Resta da dimostrare l'omogeneità.
+\begin{spieg}
+Completamento (omogeneità). Se $c\in K$, allora $cv=(c\alpha_1)v_1+\cdots+(c\alpha_n)v_n$, e queste sono le coordinate di $cv$ (sono uniche perché $B$ è una base), quindi
+per $(*)$
+\[
+  T(cv)=(c\alpha_1)w_1+\cdots+(c\alpha_n)w_n=c\,(\alpha_1w_1+\cdots+\alpha_nw_n)=c\,T(v).
+\]
+Si noti che $T$ è \emph{ben definita} proprio perché ogni $v$ si scrive in un solo modo come combinazione dei $v_i$: i coefficienti $\alpha_i$ in $(*)$ sono
+determinati da $v$.
+\end{spieg}
+
+\lab{Dim 2 (unicità):}
+Se $S:V\to W$ è lineare e coincide con $T$ sui vettori della base, cioè se $S(v_i)=T(v_i)$ per ogni $v_i\in B$, allora $S(v)=T(v)$ per ogni $v\in V$.
+(Da dimostrare.)
+\begin{spieg}
+Dimostrazione. Sia $v=\alpha_1v_1+\cdots+\alpha_nv_n$. Siccome $S$ è lineare,
+\[
+  S(v)=\alpha_1S(v_1)+\cdots+\alpha_nS(v_n)=\alpha_1T(v_1)+\cdots+\alpha_nT(v_n)=T(v).
+\]
+Quindi $S=T$: una trasformazione lineare non ha ``scelta'' fuori dalla base, perché la linearità la obbliga a rispettare le combinazioni lineari.
+\end{spieg}
+
+\voce{Matrici diverse danno applicazioni diverse}
+\lab{Corollario: \gr{(dalla dispensa di Galletti)}}
+Se $A,B\in M_{m\times n}(\R)$ sono tali che $L_A=L_B$, allora $A=B$.
+
+\lab{Dim:}
+Dobbiamo dimostrare che $a_{ij}=b_{ij}$ per ogni $i,j$. Sia $\{e_1,\ldots,e_n\}$ la base canonica di $\R^n$. Se $L_A=L_B$, allora in particolare
+$L_A(e_i)=L_B(e_i)$ per ogni $i$, cioè
+\[
+  A\cdot e_i=B\cdot e_i\iff A^{(i)}=B^{(i)},
+\]
+perché $A\cdot e_i$ è la $i$-esima colonna di $A$. Tutte le colonne di $A$ e $B$ coincidono, quindi $A=B$.

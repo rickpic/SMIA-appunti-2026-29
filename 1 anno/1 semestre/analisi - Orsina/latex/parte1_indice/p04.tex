@@ -1,0 +1,239 @@
+%=====================================================  pp. 21--26
+\begin{minipage}[t]{0.5\textwidth}
+Si definisce
+\[
+  \log_A:\,]0,+\infty[\ \to\R,\qquad y\mapsto\log_A(y)
+\]
+inversa di $A^x$.
+\[
+  \log_A(A^x)=x\ \ \forall x\in\R
+\]
+\[
+  A^{\log_A(y)}=y\ \ \forall y\in\,]0;+\infty[
+\]
+Se $A>0\wedge A<1$, $A=\frac1b$ con $b>1$. Se $x\in\R$,
+\[
+  A^x=\frac1{b^x}\quad\text{è decrescente.}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}[scale=0.75,>=Stealth]
+  \draw[->] (-2.5,0) -- (4,0);
+  \draw[->] (0,-2.5) -- (0,4);
+  \draw (-2.5,-2.5) -- (4,4);
+  \draw[thick,domain=-2.5:2,samples=60] plot (\x,{2^\x});
+  \draw[thick,domain=0.18:4,samples=60] plot (\x,{ln(\x)/ln(2)});
+  \node at (1.2,3.3) {$A^x$};
+  \node at (3.6,1.4) {$\log_A x$};
+\end{tikzpicture}
+\end{minipage}
+
+\hv{Proprietà dei logaritmi}{Proprietà logaritmi:}
+\[
+  \log_A(x\cdot y)=\log_A x+\log_A y
+\]
+
+\hv{Funzioni periodiche}{Le funzioni periodiche:}
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}[scale=0.9]
+  \draw (-1.6,0) -- (1.6,0); \draw (0,-1.6) -- (0,1.6);
+  \draw (0,0) circle (1);
+  \draw (0,0) -- (1.5,1.5);
+  \draw (0.3,0) arc (0:45:0.3); \node at (0.5,0.22) {\small$x$};
+  \node at (-0.25,-0.25) {\small$O$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[t]{0.6\textwidth}
+Angolo di $x$ radianti se l'arco (sulla circonferenza di raggio 1) è lungo $x$.
+\[
+  360^\circ\iff2\pi\qquad180^\circ\iff\pi\qquad90^\circ\iff\frac\pi2
+\]
+\[
+  \alpha^\circ\iff\frac{\pi}{180}\,\alpha\ \text{radianti}
+\]
+\end{minipage}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+  \draw (0,0) -- (1.3,0);
+  \draw (0,0) -- (0,1.05);
+  \draw (1,0) arc (0:90:1);
+  \draw (0,0) -- (1.2,1.2);
+  \draw (1,0) -- (1,1.2);
+  \draw[dashed] ({cos(45)},0) -- ({cos(45)},{sin(45)});
+  \fill ({cos(45)},{sin(45)}) circle (0.6pt) node[above left] {\small$P$};
+  \draw (0.2,0) arc (0:45:0.2); \node at (0.3,0.1) {\small$x$};
+  \node[below] at ({cos(45)},0) {\small$H$};
+  \node[below] at (1,0) {\small$A$};
+\end{tikzpicture}
+\end{center}
+
+%-----------------------------------------------------  p. 22
+\hv{Proprietà delle funzioni trigonometriche}{\textbf{Proprietà funzioni trigonometriche:}}
+$\sin x$ e $\cos x$ sono periodiche, $T=2\pi$.
+\[
+  \tan x=\frac{\sin x}{\cos x}\qquad\forall x\neq\frac\pi2+k\pi,\ k\in\Z\ \to\ \text{DOMINIO DI }\tan x
+  \qquad(\text{periodo }\pi)
+\]
+$-1\le\sin x,\cos x\le1$ $\forall x\in\R$ e verificano $\cos^2x+\sin^2x=1$.
+
+$\sin x$ e $\tan x$ dispari, $\cos x$ pari.
+
+$\sin x$, $\tan x$ e $\cos x$ sono invertibili restringendo il dominio.
+
+\textbf{Esercizio)}\quad Sia $f(x)=\sqrt{(5-x)(x-6)(x-7)}$: dov'è definita?
+
+Serve che il prodotto sia $\ge0$. Studio il segno dei fattori:
+\[
+  5-x\ge0\iff x\le5\qquad x-6\ge0\iff x\ge6\qquad x-7\ge0\iff x\ge7
+\]
+\begin{center}
+\begin{tabular}{l|c|c|c|c}
+  & $x<5$ & $5<x<6$ & $6<x<7$ & $x>7$\\\hline
+  $5-x$ & $+$ & $-$ & $-$ & $-$\\
+  $x-6$ & $-$ & $-$ & $+$ & $+$\\
+  $x-7$ & $-$ & $-$ & $-$ & $+$\\\hline
+  prodotto & $+$ & $-$ & $+$ & $-$
+\end{tabular}
+\end{center}
+\[
+  E=\{x:\ x\in\R,\ x\le5\ \vee\ 6\le x\le7\}
+\]
+È un intervallo? No (manca $]5,6[$). È limitato? È limitato superiormente, con $\max(E)=7$,
+ma non inferiormente: $\inf(E)=-\infty$.
+\begin{itemize}[nosep]
+  \item $E\cap\Q$ ha massimo? Sì, $x=7$.
+  \item $E\cap\N=\{0,1,2,3,4,5,6,7\}$ ha minimo? Sì, $x=0$ (e massimo $7$).
+  \item $F=\{x^2,\ x\in E\}=[0;+\infty[$:\quad $\min(F)=0$, $\sup(F)=+\infty$.
+\end{itemize}
+\[
+  \sup(A\cup B)=\max\big(\sup(A),\sup(B)\big)\qquad\inf(A\cup B)=\min\big(\inf(A),\inf(B)\big)
+\]
+
+%-----------------------------------------------------  p. 23
+\section{Successioni e successioni divergenti}
+\hv{Def.: successione}{Le successioni}
+Hanno come dominio i numeri naturali e codominio i numeri reali: $a:\N\to\R$, $n\mapsto a_n$.
+L'insieme dei valori della successione è l'immagine della funzione.
+\[
+  c\in\R\qquad a_n=c\quad\forall n\in\N\ \to\ \text{successioni costanti.}
+\]
+\textbf{La successione sarà} $c,\,c,\,c,\ldots$
+\[
+  a_n=\begin{cases}x_n & n<n_0\\ c & n\ge n_0\end{cases}\quad\to\ \text{successioni definitivamente costanti.}
+\]
+Fino a un certo indice assumono un certo valore e poi diventano costanti.
+\[
+  a(\N)=\{\textbf{quello che voglio}\}\cup\{c\}\qquad(\hookrightarrow\text{ insieme finito})
+\]
+Un altro esempio è $a_n=n$ $\forall n\in\N$ $\to$ {\color{red!65!black}LA SUCCESSIONE DEI NATURALI}.
+
+$a_n=n$-esimo numero primo $\to$ l'immagine è l'insieme dei numeri primi.
+\[
+  \begin{cases}F_0=0,\ \ F_1=1\\ F_{n+2}=F_{n+1}+F_n\ \ \forall n\ge0\end{cases}
+  \quad\to\ F_n=0,1,1,2,3,5,8,13,21\ldots
+\]
+altro modo di esprimerla:
+\[
+  {\color{red!65!black}F_n=A\Big(\frac{1+\sqrt5}2\Big)^n+B\Big(\frac{1-\sqrt5}2\Big)^n}
+  \qquad A,B\ \text{fissi}\ \Big(A=\tfrac1{\sqrt5},\ B=-\tfrac1{\sqrt5}\Big).
+\]
+
+%-----------------------------------------------------  p. 24
+Altro esempio:\quad $(-1)^n=\begin{cases}1 & \text{se } n \text{ pari } (n\equiv0\bmod2)\\ -1 & \text{se } n \text{ dispari.}\end{cases}$
+
+oppure\quad $a_n=\dfrac1{n+1}$,\qquad $a(\N)=\Big\{\dfrac1{n+1},\ n\in\N\Big\}$\quad
+$\hookrightarrow$ reciproci dei naturali $\ge1$:\quad $1,\ \frac12,\ \frac13,\ \frac14,\ldots$
+
+oppure\quad $a_n=\dfrac{(-1)^n}{n+1}$,\qquad $a(\N)=\Big\{\dfrac{(-1)^n}{n+1},\ n\in\N\Big\}$
+
+\hn{PER ESEMPIO CON:}
+$a_n=\dfrac{n^3+7}{n^2+5}$\qquad Non posso scrivere tutti i suoi valori.
+
+Se per ogni $M>0$ nella successione c'è un elemento che supera $M$ (cioè non ci sono maggioranti),
+allora $\sup a(\N)=+\infty$; per dire che diverge a infinito serve di più (vedi sotto).
+
+\hn{Il concetto di successione divergente.}
+\[
+  \forall M>0\ \exists\,n_M\in\N:\ a_{n_M}>M\iff M\big(a(\N)\big)=\emptyset\iff\sup\big(a(\N)\big)=+\infty
+\]
+\[
+  \forall M>0\ \exists\,n_M\in\N:\ a_n>M\quad\forall n\ge n_M
+\]
+\phantomsection\addcontentsline{toc}{subsection}{Def.: successione divergente}
+\lab{Definizione (successione divergente)}
+Data $a_n$ la successione di numeri reali, diciamo che $a_n$ diverge a $+\infty$ se vale
+che $\forall M>0\ \exists\,n_M\in\N:\ a_n>M\ \forall n\ge n_M$
+\[
+  \limn a_n=+\infty\qquad\Big[a_n\xrightarrow[n\to+\infty]{}+\infty\Big]
+\]
+Se per esempio\quad $b_n=\begin{cases}\ldots & \text{se } n<n_0\\ a_n & \text{se } n\ge n_0\end{cases}$\quad
+con $a_n\to+\infty$:\qquad $\limn b_n=+\infty$.
+
+%-----------------------------------------------------  p. 25
+\hn{Altre successioni divergenti:}
+$a_n=n$
+
+\underline{Tesi}:\quad $\forall M>0,\ \exists\,n_M\in\N:\ a_n=n>M\quad\forall n\ge n_M$
+
+\textsc{Archimede}:\quad $\forall M>0\ \exists\,\bar n\in\N:\ \bar n>M$
+
+$\Rightarrow\ \forall n\ge\bar n$ si ha $n\ge\bar n>M$, con $n_M=\bar n$ numero naturale dato da Archimede.
+\[
+  n_M=\mathrm{int}(M)+1\quad\to\ \text{la parte intera di un numero reale (+1)}
+\]
+\textbullet\ $a_n=2n$:\quad osservo che $2n\ge n$ $\forall n\in\N$.
+
+\hv{Teorema del confronto (successioni divergenti)}{\textbf{Teorema del confronto}}
+Siano $a_n$ e $b_n$ due successioni tali che $a_n\ge b_n$ $\forall n\ge n_0$:
+\begin{itemize}[nosep]
+  \item se $b_n\to+\infty$, \ $a_n\to+\infty$;
+  \item se $a_n\to-\infty$, \ $b_n\to-\infty$.
+\end{itemize}
+Sia $k\neq0$ con $k\in\R$ e $\alpha>0$, $\alpha\in\R$.
+\[
+  \text{Allora}\quad\limn k\cdot n^\alpha=\begin{cases}+\infty & \text{se } k>0\\ -\infty & \text{se } k<0\end{cases}
+\]
+\textsc{Domanda:} è più veloce $1000n^2$ o $\dfrac{n^5}{1000}$?
+
+Date due successioni divergenti, diciamo che $a_n$ diverge più velocemente di $b_n$ se
+\[
+  \limn\frac{a_n}{b_n}=+\infty .
+\]
+In questo caso $a_n$ è più veloce di $b_n$. (Qui $\frac{n^5/1000}{1000n^2}=\frac{n^3}{10^6}\to+\infty$:
+è più veloce $\frac{n^5}{1000}$.)
+
+%-----------------------------------------------------  p. 26
+Come dimostro che $\displaystyle\limn2^n=+\infty$??
+
+Uso il teorema del confronto, sapendo che $2^n\ge n$. Quindi $\displaystyle\limn2^n=+\infty$ poiché
+$\displaystyle\limn n=+\infty$. Ma come posso sapere che $2^n\ge n$ vale per tutti gli $n\in\N$?
+
+Voglio verificare che sia vero sempre: sono infinite informazioni.
+
+\section{Induzione, Bernoulli e binomio di Newton}
+\hv{Teorema: principio di induzione}{TEOREMA (Principio di induzione)}
+Sia $P(n)$ una proprietà tale che $P(0)$ è vera, e tale che se $P(n)$ è vera, allora $P(n+1)$ è vera.
+
+\textbf{Allora} $P(n)$ è vera $\forall n\in\N$.
+
+\underline{Dim}: $E=\{n\in\N:\ P(n)\text{ è falsa}\}$ $\to$ la tesi: $E=\emptyset$.
+
+\textbullet\ Se $E$ fosse un sottoinsieme non vuoto di $\N$, allora esisterebbe il suo minimo. Uso il
+principio del buon ordinamento: $\exists\,\bar n\in\N$:
+\[
+  \bar n=\min(E)
+\]
+\begin{itemize}[nosep]
+  \item $P(\bar n)$ è falsa ($\bar n\in E$)
+  \item $P(n)$ è vera $\forall n<\bar n$ ($\bar n=\min(E)$)
+\end{itemize}
+$\bar n\neq0$ poiché $P(0)$ è vera!
+
+$\Rightarrow P(\bar n-1)$ è \textbf{vera} $\Rightarrow P(\bar n)$ è vera\quad
+$\nearrow$ {\color{red!65!black}\small CONTRADDICE L'IPOTESI!}
+\[
+  {\color{red!65!black}E=\emptyset}
+\]

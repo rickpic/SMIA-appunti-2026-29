@@ -1,0 +1,200 @@
+\pg{25}
+Consideriamo\quad $[0]_{10}=\{10\cdot h:\ h\in\Z\}=10\Z$\quad multipli di 10.
+
+$n\Z=$ multipli di $n=\{n\cdot h:\ h\in\Z\}$
+
+$a\equiv b\pmod{10}\iff(b-a)$ multiplo di 10, $b=a+k\cdot10$, \underline{per qualche} $k\in\Z$ ($\exists\,k:\ k\in\Z$)
+\[
+  E=\{[0]_{10}\ldots[9]_{10}\}\ \hookrightarrow\ \text{l'insieme delle classi } \Z_{10}
+\]
+$a=n\cdot q+r\iff0\le r<n$\qquad ($n$ divisore, $q$ quoziente, $r$ resto)
+
+$[5]_5\neq[5]_{10}$ per esempio.
+
+I rappresentanti resto in $\Z_{10}=\{0,1,2,3,4,5,6,7,8,9\}$ e i rapp.\ minimi in modulo sono $=\{-4,-3,-2,-1,0,1,2,3,4,5\}$
+
+Facciamo finta di saper sommare algebricamente su $\Z$.
+
+\section{Operazioni e strutture algebriche: la somma e il prodotto in $\Z_n$}
+\h{Operazioni algebriche}
+{\color{red!65!black}\textbf{Def:}} Un'operazione binaria su $S$ è un'applicazione $m:S\times S\to S$ in cui $S$ è il codominio.
+\[
+  S\times S\to S,\qquad(s_1,s_2)\longmapsto m(s_1,s_2)\ \to\ s_1ms_2\ \ (\text{prodotto di } s_1 \text{ ed } s_2)
+\]
+In genere un'operazione binaria si scrive piuttosto con una lettera tramite un simbolo di tipo ($*,\circ,+,\cdot,\square$). Il simbolo di
+una operazione viene messo in mezzo (in notazione infissa).
+\[
+  S\times S\to S,\qquad(s_1,s_2)\mapsto s_1*s_2
+\]
+
+\pg{26}
+\voce{Operazioni binarie}
+\h{Esempi di operazioni binarie:}\quad ($\to$ danno come risultato un elemento di $S$)
+\begin{enumerate}[nosep]
+  \item $\N$ come insieme, operazione binaria è la somma: $(\N,+)$ è binaria.\quad $+:\N\times\N\to\N$,\ $(a,b)\to a+b$
+  \item $(\Z,+)$ è una struttura algebrica $\to3+(-14)=-11$
+  \item $(\R,+)$
+  \item $(\N,\cdot)$:\quad $\N\times\N\to\N$,\ $(a,b)\to a\cdot b$
+\end{enumerate}
+\voce{Somma in $\Z_n$}
+\h{Operare con $\Z_n=\{\bar0,\bar1,\ldots,\overline{n-1}\}$,\ \ $\bar a=[a]_n$}
+È un insieme numerico finito.
+
+Definiamo una somma di classi resto.
+\[
+  +:\Z_n\times\Z_n\to\Z_n,\qquad(\bar a,\bar b)\longmapsto\bar a+\bar b,\quad\text{dove}\quad
+  \bar a+\bar b\overset{\text{def}}{=}\overline{a+b}
+\]
+(vale la proprietà commutativa; $a$ rappresentante di $\bar a$, $b$ rappresentante di $\bar b$: ne sommo e ne prendo la classe)
+\[
+  \Z_5=\{\bar0,\bar1,\bar2,\bar3,\bar4\}\ \Rightarrow\ \bar1+\bar1=\overline{1+1}=\bar2
+\]
+Devo dimostrare però che vale per ogni rappresentante.
+
+\textbullet\ per esempio $\bar1+\bar1=\bar2$ anche per $\overline{-4+26}=\overline{22}$ con $\overline{22}=\bar2$
+
+Per esempio\quad $\bar2+\bar4=\bar6=\bar1$,\quad $\bar3+\bar2=\bar5=\bar0$
+
+\pg{27}
+\h{Tavola additiva:}
+\newcommand{\ov}[1]{\bar{#1}}
+\[
+  \begin{array}{c|ccccc}
+    + & \ov0&\ov1&\ov2&\ov3&\ov4\\\hline
+    \ov0 & \ov0&\ov1&\ov2&\ov3&\ov4\\
+    \ov1 & \ov1&\ov2&\ov3&\ov4&\ov0\\
+    \ov2 & \ov2&\ov3&\ov4&\ov0&\ov1\\
+    \ov3 & \ov3&\ov4&\ov0&\ov1&\ov2\\
+    \ov4 & \ov4&\ov0&\ov1&\ov2&\ov3
+  \end{array}\qquad\text{tavola additiva di 5.}
+\]
+
+\voce{Prodotto in $\Z_n$ e tavole}
+\h{Il prodotto di classi resto:}
+Def: prodotto di classi resto:
+\[
+  \cdot:\Z_n\times\Z_n\to\Z_n,\qquad(\bar a,\bar b)\mapsto\bar a\cdot\bar b\quad\text{dove}\quad
+  \bar a\cdot\bar b\overset{\text{def}}{=}\overline{a\cdot b}\quad(a,b\text{ rappresentanti di }\bar a,\bar b)
+\]
+Es.:\ \ $n=5$\qquad $\bar3\cdot\bar2=\overline{3\cdot2}=\bar6=\bar1$\qquad\qquad $\bar3\cdot\bar2=\overline{13\cdot2}=\bar1$
+\[
+  \begin{array}{c|ccccc}
+    \cdot & \ov0&\ov1&\ov2&\ov3&\ov4\\\hline
+    \ov0 & \ov0&\ov0&\ov0&\ov0&\ov0\\
+    \ov1 & \ov0&\mathbf{\ov1}&\mathbf{\ov2}&\mathbf{\ov3}&\mathbf{\ov4}\\
+    \ov2 & \ov0&\mathbf{\ov2}&\mathbf{\ov4}&\mathbf{\ov1}&\mathbf{\ov3}\\
+    \ov3 & \ov0&\mathbf{\ov3}&\mathbf{\ov1}&\mathbf{\ov4}&\mathbf{\ov2}\\
+    \ov4 & \ov0&\mathbf{\ov4}&\mathbf{\ov3}&\mathbf{\ov2}&\mathbf{\ov1}
+  \end{array}\qquad
+  \begin{array}{l}
+    \to\text{Non sono cicli ma ogni classe di resto è }\neq\bar0\\[1ex]
+    \Z_5^*=\Z_5\setminus\{0\}
+  \end{array}
+\]
+
+\pg{28}
+$n=6$
+\[
+  \begin{array}{c|cccccc}
+    \cdot & \ov0&\ov1&\ov2&\ov3&\ov4&\ov5\\\hline
+    \ov0 & \ov0&\ov0&\ov0&\ov0&\ov0&\ov0\\
+    \ov1 & \ov0&\mathbf{\ov1}&\mathbf{\ov2}&\mathbf{\ov3}&\mathbf{\ov4}&\mathbf{\ov5}\\
+    \ov2 & \ov0&\mathbf{\ov2}&\mathbf{\ov4}&\mathbf{\ov0}&\mathbf{\ov2}&\mathbf{\ov4}\\
+    \ov3 & \ov0&\mathbf{\ov3}&\mathbf{\ov0}&\mathbf{\ov3}&\mathbf{\ov0}&\mathbf{\ov3}\\
+    \ov4 & \ov0&\mathbf{\ov4}&\mathbf{\ov2}&\mathbf{\ov0}&\mathbf{\ov4}&\mathbf{\ov2}\\
+    \ov5 & \ov0&\mathbf{\ov5}&\mathbf{\ov4}&\mathbf{\ov3}&\mathbf{\ov2}&\mathbf{\ov1}
+  \end{array}\qquad\Z_6^*=\Z_6\setminus\{0\}
+\]
+\begin{spieg}
+Il confronto fra le due tabelle è il punto importante. In $\Z_5$ (5 è primo) le righe $\bar1,\ldots,\bar4$ contengono ogni classe
+una volta sola e mai $\bar0$. In $\Z_6$ invece compaiono zeri \emph{fuori} dalla prima riga: $\bar2\cdot\bar3=\bar0$ anche se
+$\bar2,\bar3\neq\bar0$. Quindi in $\Z_6$ non tutti gli elementi hanno un inverso, e $\Z_6\setminus\{\bar0\}$ non è chiuso rispetto al
+prodotto. È questo che più avanti porta a: $\bar a$ è invertibile in $\Z_n\iff\MCD(a,n)=1$.
+\end{spieg}
+\voce{Somma e prodotto sono ben posti}
+La definizione di somma di classe resto data da $\bar a+\bar b=\overline{a+b}$ è ben posta.
+
+\textbf{Dim:} Occorre dimostrare che la definizione non dipende dai rappresentanti.
+
+Siano $a,a'$ rappresentanti di $\bar a$ e $b,b'$ rappresentanti di $\bar b$. Verifico che $\overline{a+b}=\overline{a'+b'}$
+
+Siccome $a'\in\bar a$ ($n$ fissato), $\exists\,k\in\Z$ con $a'=a+nk$.\quad Vale lo stesso per $b$.\qquad $a'+b'\equiv a+b$ mod $n$.
+\[
+  a+b\equiv a'+b'\pmod n
+\]
+\[
+  a'=a+kn,\quad b'=b+\ell n:\qquad a+b+kn+\ell n=(a+b)+n(k+\ell)\quad(\leftarrow\text{ multiplo di } n)
+\]
+Quindi\quad $a'+b'-(a+b)=n\cdot(k+\ell)\ \to\ n\mid(a'+b')-(a+b)$
+\begin{spieg}
+Perché serve ``ben posta'': $\bar a$ è un insieme infinito e per definire la somma ne scelgo un elemento. Se scegliendone un altro venisse
+una classe diversa, ``$\bar a+\bar b$'' non avrebbe un significato unico.
+\end{spieg}
+
+\pg{29}
+\h{Dimostrazione del prodotto}
+Dati $a,a'\in\bar a$;\quad dati $b,b'\in\bar b$:\qquad $\overline{a\cdot b}=\overline{a'\cdot b'}$
+
+Siccome $a'\in\bar a$, allora $a'=a+kn$;\quad siccome $b'\in\bar b$, allora $b'=b+\ell n$
+\begin{align*}
+  \text{allora}\quad a'b'&\equiv ab\pmod n:\\
+  (a+kn)\cdot(b+\ell n)&\equiv ab\\
+  ab+a\ell n+bkn+k\ell n^2&\equiv ab\\
+  ab+\underbrace{n(a\ell+bk+k\ell n)}_{\text{multiplo di }n}&\equiv ab\\
+  a'b'\equiv ab\pmod n\ &\Rightarrow\ \overline{a'b'}=\overline{ab}
+\end{align*}
+\voce{I casi $n=1$ e $n=2$}
+\h{Che succede se $n=1$?}
+$a\equiv b\pmod1\iff a-b=k$ per qualche $k\in\Z$
+
+Se $a=b$:\quad $a\equiv b\pmod1$ $\forall n$, con ($k=0$)
+
+Se $a\neq b$:\quad $a-b=k$ e $a-b\neq0$ con $k=k\cdot1$
+\begin{spieg}
+In breve: per $n=1$ ogni differenza è multiplo di 1, quindi \emph{tutti} gli interi sono congrui tra loro e $\Z_1$ ha una sola classe.
+È il caso ``caotico'' della definizione che segue.
+\end{spieg}
+\textbf{Congruenza banale:} se $A/\sim=\{A\}$ ha una sola classe di equivalenza la chiamo caotica.
+
+\textbullet\ Se $A/\sim=\{\{a_1\},\{a_2\},\{a_3\}\ldots\}$, se ogni classe di equivalenza contiene
+
+\pg{30}
+solo un elemento, l'equivalenza è la relazione di uguaglianza.\quad $a\sim b\iff a=b$
+
+$[a]_==\{a\}$. È banale perché non aggiunge niente di nuovo.
+
+Se parliamo di cong mod $n$ partiamo da 2 anche con questo.
+
+\textsc{Esempio:}\ \ $n=2$\qquad $a\equiv b\pmod2\iff a-b=2\cdot k$, per qualche $k\in\Z$
+
+$\iff a\equiv b$ mod 2 se sono entrambi pari o entrambi dispari.
+
+Chi è\quad $\Z/2\Z=\Z_2=\{[a]_2\mid a\in\Z\}=\{[0]_2,[1]_2\}$
+\[
+  [0]_2=\{2n,\ n\in\Z\}\qquad[1]_2=\{2n-1,\ n\in\Z\}
+\]
+Usiamo quindi la tavola additiva
+\[
+  \Z_2=\{\bar0,\bar1\}\qquad
+  \begin{array}{c|cc} + & \ov0&\ov1\\\hline \ov0&\ov0&\ov1\\ \ov1&\ov1&\ov0\end{array}\qquad
+  \begin{array}{c|cc} \cdot & \ov0&\ov1\\\hline \ov0&\ov0&\ov0\\ \ov1&\ov0&\ov1\end{array}
+\]
+
+\section{Numeri naturali e induzione}
+\h{La definizione degli assiomi di Peano.}
+\begin{itemize}[nosep]
+  \item 0 è un numero naturale
+  \item Il numero naturale
+  \item Il successore
+\end{itemize}
+(primitivi: i concetti di partenza, che non si definiscono)
+
+\voce{Postulati di Peano}
+\textbf{Postulati di Peano:}
+\begin{itemize}[nosep]
+  \item Lo 0 è un numero naturale
+  \item Se $n\in\N$, allora $n'\in\N$, dove $n'=n+1$
+  \item Se $n'=m'$ con $m'=m+1$ con $m\in\N$. Allora $n=m$.\quad La funzione $S$ (successore) è iniettiva.
+  \item Lo 0 non è successore di nessun $n\in\N$.
+  \item Principio di induzione $\to$ se $U$ è un insieme:\quad $\begin{cases}0\in U\\ n\in U\text{ allora }(n+1)\in U\end{cases}$
+\end{itemize}

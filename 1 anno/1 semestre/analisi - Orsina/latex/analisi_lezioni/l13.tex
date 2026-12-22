@@ -1,0 +1,241 @@
+%====================================================================
+\subsection{Integrazione per sostituzione}
+%====================================================================
+Derivata della composizione di due funzioni:
+\[
+  [f(g(x))]'=f'(g(x))\cdot g'(x).
+\]
+Integrando, e usando il teorema fondamentale del calcolo integrale,
+\[
+  f(g(x))=\int[f(g(x))]'\,dx=\int f'(g(x))\,g'(x)\,dx
+\]
+$\longrightarrow$ integrazione per \textbf{sostituzione}.
+
+\lab{Come si usa?}
+\[
+  \int\cos(kx)\,dx=\left[\begin{array}{l}y=kx\\\Rightarrow dy=k\,dx\end{array}\right]=\left[dx=\frac{dy}k\right]
+\]
+\[
+  =\frac1k\int\cos(y)\,dy=\frac{\operatorname{sen}(y)}k+c=[y=kx!!]=\frac{\operatorname{sen}(kx)}k+c .
+\]
+Infatti $\left[\frac{\operatorname{sen}(kx)}k\right]'=\frac{k\cos(kx)}k=\cos(kx)$.
+
+\lab{Il significato di $dy=g'(x)\,dx$}
+Il termine $g'(x)\,dx$ dice di quanto il ``cambio di variabile'' distorce le lunghezze sull'asse $x$ (le basi dei rettangoli di altezza $f(y)$). Se
+$y=g(x)$ (nuova variabile) e $x$ è la vecchia variabile, passando da $x_0$ a $x_0+dx$ la nuova variabile passa da $g(x_0)$ a $g(x_0+dx)$: la nuova
+lunghezza vera è approssimata, sulla retta tangente $g(x_0)+g'(x_0)(x-x_0)$, dall'incremento infinitesimale $g'(x_0)\,dx$. Quindi
+\[
+  \text{se sostituisco } y=g(x)\ \longrightarrow\ dy=g'(x)\,dx .
+\]
+
+\lab{Esempio}
+Il termine ``fastidioso'' è $\operatorname{sen}(x^2)$, quindi pongo $y=x^2$: $dy=2x\,dx\Rightarrow x\,dx=\frac{dy}2$, e
+\[
+  \int x\operatorname{sen}(x^2)\,dx=\int\operatorname{sen}(y)\frac{dy}2=-\frac{\cos(y)}2+c=[y=x^2]=-\frac{\cos(x^2)}2+c .
+\]
+Verifica: $\left(-\frac{\cos(x^2)}2\right)'=\frac{2x\operatorname{sen}(x^2)}2=x\operatorname{sen}(x^2)$.
+
+Fin qui gli integrali indefiniti ($\to$ primitive).
+
+\lab{Integrali definiti: due metodi}
+\[
+  \int_{\sqrt[3]2}^{\sqrt[3]3}x^2e^{x^3}\,dx .
+\]
+(a) Si trova la primitiva e poi si usano gli estremi:
+\[
+  \int x^2e^{x^3}\,dx=\left[\begin{array}{l}y=x^3\\dy=3x^2\,dx\end{array}\right]=\frac13\int e^y\,dy=\frac13e^y+c=[y=x^3]=\frac{e^{x^3}}3+c
+\]
+\[
+  \Rightarrow\ \int_{\sqrt[3]2}^{\sqrt[3]3}x^2e^{x^3}\,dx=\left[\frac{e^{x^3}}3\right]_{\sqrt[3]2}^{\sqrt[3]3}=\frac{e^3-e^2}3 .
+\]
+(b) Si cambiano anche gli estremi:
+\[
+  \int_{\sqrt[3]2}^{\sqrt[3]3}x^2e^{x^3}\,dx=\left[\begin{array}{l}y=x^3,\ dy=3x^2\,dx\\x=\sqrt[3]2\to y=2\\x=\sqrt[3]3\to y=3\end{array}\right]
+  =\frac13\int_2^3e^y\,dy=\frac{e^3-e^2}3 .
+\]
+Scelta libera.
+
+\lab{Altri integrali ``elementari''}
+Per $a\neq0$ e $c\in\R$:
+\[
+  \int\cos(ax)\,dx=\frac{\operatorname{sen}(ax)}a+c,\qquad\int\operatorname{sen}(ax)\,dx=-\frac{\cos(ax)}a+c,\qquad\int e^{ax}\,dx=\frac{e^{ax}}a+c .
+\]
+
+%====================================================================
+\subsection{Integrazione per parti}
+%====================================================================
+Derivata del prodotto:
+\[
+  [f(x)g(x)]'=f'(x)g(x)+f(x)g'(x).
+\]
+Per il teorema fondamentale
+\[
+  f(x)g(x)=\int f'(x)g(x)\,dx+\int f(x)g'(x)\,dx ,
+\]
+da cui la \textbf{formula di integrazione per parti}:
+\[
+  \underbrace{\int f'(x)g(x)\,dx}_{\text{non lo so fare}}=f(x)g(x)-\underbrace{\int f(x)g'(x)\,dx}_{\text{spero di saperlo fare}} .
+\]
+Ho quindi due possibili scelte tra le funzioni: una ($f'(x)$) va \textbf{integrata}, l'altra ($g(x)$) va \textbf{derivata}. Come scegliere?
+
+\lab{Esempio}
+\[
+  \int xe^x\,dx=\left[\begin{array}{ll}f'(x)=e^x&\to f(x)=e^x\\g(x)=x&\to g'(x)=1\end{array}\right]=xe^x-\int e^x\cdot1\,dx=(x-1)e^x+c .
+\]
+
+\lab{Oppure (la scelta sbagliata)}
+\[
+  \int xe^x\,dx=\left[\begin{array}{ll}f'(x)=x&\to f(x)=\frac{x^2}2\\g(x)=e^x&\to g'(x)=e^x\end{array}\right]
+  =\frac{x^2}2e^x-\int\frac{x^2}2e^x\,dx
+\]
+\[
+  =\left[\begin{array}{ll}f'=\frac{x^2}2&f=\frac{x^3}6\\g=e^x&g'=e^x\end{array}\right]
+  =\frac{x^2}2e^x-\frac{x^3}6e^x+\int\frac{x^3}6e^x\,dx
+\]
+\[
+  =\frac{x^2}2e^x-\frac{x^3}6e^x+\frac{x^4}{24}e^x-\int\frac{x^4}{24}e^x\,dx
+  =\left(\sum_{k=2}^4\frac{(-x)^k}{k!}\right)e^x-\int\frac{x^4}{24}e^x\,dx=\cdots
+\]
+\[
+  =\left(\sum_{k=2}^n\frac{(-x)^k}{k!}\right)e^x+(-1)^{n-1}\int\frac{x^n}{n!}e^x\,dx\qquad\forall n\in\N .
+\]
+L'integrale diventa sempre più complicato. Però si può passare al limite: siccome $\sum_{k=0}^{+\infty}\frac{y^k}{k!}=e^y$, si ha
+$\sum_{k=0}^{+\infty}\frac{(-x)^k}{k!}=e^{-x}$ e
+\[
+  \sum_{k=2}^n\frac{(-x)^k}{k!}\ \xrightarrow[n\to+\infty]{}\ \sum_{k=2}^{+\infty}\frac{(-x)^k}{k!}=e^{-x}-(1-x).
+\]
+Il resto tende a zero: per esempio su $[0,a]$
+\[
+  \int_0^a\frac{x^n}{n!}e^x\,dx=\frac1{n!}\int_0^ax^ne^x\,dx\le\frac1{n!}\int_0^aa^ne^a\,dx=\frac{a^{n+1}e^a}{n!}\ \xrightarrow[n\to+\infty]{}\ 0
+\]
+perché $n!\gg a^{n+1}$. Quindi
+\[
+  \int xe^x\,dx=\big[e^{-x}-(1-x)\big]e^x+\lim_{n\to+\infty}(\pm)\int\frac{x^n}{n!}e^x\,dx=1+(x-1)e^x+0,
+\]
+cioè di nuovo $(x-1)e^x$ più una costante.
+
+\lab{Regola per $\int x^n e^x\,dx$, $\int x^n\cos(x)\,dx$, $\int x^n\operatorname{sen}(x)\,dx$}
+Per parti:
+\begin{itemize}[nosep]
+  \item si \textbf{deriva} $x^n$;
+  \item si \textbf{integra} l'altra.
+\end{itemize}
+
+\lab{Esempio}
+\[
+  \int(x^2+3x)e^x\,dx=\left[\begin{array}{l}x^2+3x\to2x+3\\e^x\to e^x\end{array}\right]=(x^2+3x)e^x-\int(2x+3)e^x\,dx
+  =\left[\begin{array}{l}2x+3\to2\\e^x\to e^x\end{array}\right]
+\]
+\[
+  =(x^2+3x)e^x-\left[(2x+3)e^x-2\int e^x\,dx\right]=(x^2+3x-2x-3+2)e^x+c=(x^2+x-1)e^x+c .
+\]
+
+\lab{Polinomio per esponenziale}
+\[
+  [Q_n(x)e^{kx}]'=Q_n'(x)e^{kx}+kQ_n(x)e^{kx}=\big[\underbrace{kQ_n(x)+Q_n'(x)}_{\text{polinomio di grado }n}\big]e^{kx} .
+\]
+Quindi
+\[
+  \int P_n(x)e^{kx}\,dx=Q_n(x)e^{kx}+c,\qquad\text{con}\qquad kQ_n(x)+Q_n'(x)=P_n(x),
+\]
+dove $Q_n(x)$ è incognito e $P_n(x)$ è noto: si trovano i coefficienti di $Q_n$ uguagliando i polinomi.
+
+\lab{Esempio}
+\[
+  \int\underbrace{(3x^2+6x+1)}_{P_2(x)}e^{3x}\,dx=Q_2(x)e^{3x}+c .
+\]
+Con $k=3$: $3Q_2(x)+Q_2'(x)=3x^2+6x+1$. Posto $Q_2(x)=ax^2+bx+c$, $Q_2'(x)=2ax+b$:
+\[
+  3ax^2+3bx+3c+2ax+b=3ax^2+(3b+2a)x+3c+b=3x^2+6x+1 ,
+\]
+quindi $3a=3$, $3b+2a=6$, $3c+b=1$, cioè $a=1$, $b=\frac43$, $c=-\frac19$:
+\[
+  \int(3x^2+6x+1)e^{3x}\,dx=\left(x^2+\frac{4x}3-\frac19\right)e^{3x}+c .
+\]
+
+\lab{Regola per $\int x^n\log(x)\,dx$, $\int x^n\operatorname{arctg}(x)\,dx$}
+Si \textbf{integra} $x^n\to\frac{x^{n+1}}{n+1}$ e si \textbf{deriva} l'altra: $\log(x)\to\frac1x$, $\operatorname{arctg}(x)\to\frac1{x^2+1}$.
+
+\lab{Esempio}
+\[
+  \int x^2\log(x)\,dx=\left[\begin{array}{l}x^2\to\frac{x^3}3\\\log(x)\to\frac1x\end{array}\right]=\frac{x^3}3\log(x)-\int\frac{x^3}3\cdot\frac1x\,dx
+  =\frac{x^3}3\log(x)-\frac{x^3}9+c .
+\]
+
+\lab{Formula ricorsiva per $\int x^n[\log(x)]^m\,dx$}
+Si integra $x^n$ e si deriva $[\log(x)]^m\to\frac{m[\log(x)]^{m-1}}x$:
+\[
+  \int x^n[\log(x)]^m\,dx=\frac{x^{n+1}}{n+1}[\log(x)]^m-\int\frac{x^{n+1}}{n+1}\cdot\frac{m[\log(x)]^{m-1}}x\,dx
+\]
+\[
+  =\frac{x^{n+1}}{n+1}[\log(x)]^m-\frac m{n+1}\int x^n[\log(x)]^{m-1}\,dx :
+\]
+l'esponente $n$ resta uguale e l'esponente $m$ del logaritmo scende di $1$.
+
+Perché funziona? Per $\int x[\log(x)]^m\,dx$ si ponga $y=\log(x)$: $x=e^y$, $dx=e^y\,dy$, e
+\[
+  \int x[\log(x)]^m\,dx=\int e^yy^me^y\,dy=\int e^{2y}y^m\,dy ,
+\]
+che è un polinomio per un esponenziale: si integra $e^{2y}$ e si deriva $y^m$.
+
+%====================================================================
+\subsection{Integrali di potenze di seno e coseno}
+%====================================================================
+\lab{$\int\operatorname{sen}^2(x)\,dx$ per parti}
+\[
+  \int\operatorname{sen}^2(x)\,dx=\int\operatorname{sen}(x)\cdot\operatorname{sen}(x)\,dx
+  =\left[\begin{array}{l}f'=\operatorname{sen}(x)\to-\cos(x)=f\\g=\operatorname{sen}(x)\to g'=\cos(x)\end{array}\right]
+\]
+\[
+  =-\operatorname{sen}(x)\cos(x)+\int\cos^2(x)\,dx
+\]
+\[
+  =-\operatorname{sen}(x)\cos(x)+\int\big(1-\operatorname{sen}^2(x)\big)\,dx=-\operatorname{sen}(x)\cos(x)+x-\int\operatorname{sen}^2(x)\,dx .
+\]
+L'integrale cercato ricompare a destra: portandolo a sinistra,
+\[
+  2\int\operatorname{sen}^2(x)\,dx=x-\operatorname{sen}(x)\cos(x)+c\quad\Longrightarrow\quad\int\operatorname{sen}^2(x)\,dx=\frac{x-\operatorname{sen}(x)\cos(x)}2+c .
+\]
+
+\lab{Lo stesso trucco: $\int e^x\cos(x)\,dx$}
+\[
+  \int e^x\cos(x)\,dx=e^x\cos(x)+\int e^x\operatorname{sen}(x)\,dx .
+\]
+(Negli appunti ci si ferma qui. Integrando ancora per parti,
+\[
+  \int e^x\operatorname{sen}(x)\,dx=e^x\operatorname{sen}(x)-\int e^x\cos(x)\,dx ,
+\]
+e l'integrale di partenza ricompare: $2\int e^x\cos(x)\,dx=e^x(\cos x+\operatorname{sen}x)$, cioè
+$\int e^x\cos(x)\,dx=\frac{e^x(\operatorname{sen}x+\cos x)}2+c$.)
+
+\lab{$\int\cos^2(x)\,dx$ con le formule di duplicazione}
+$\cos(2x)=\cos^2(x)-\operatorname{sen}^2(x)=2\cos^2(x)-1\Rightarrow\cos^2(x)=\frac{\cos(2x)+1}2$, quindi (con la sostituzione per $\cos(2x)$)
+\[
+  \int\cos^2(x)\,dx=\int\frac{\cos(2x)+1}2\,dx=\frac14\operatorname{sen}(2x)+\frac x2+c=\frac{\operatorname{sen}(x)\cos(x)+x}2+c .
+\]
+
+\lab{Potenze dispari: $\int\cos^5(x)\,dx$}
+Si stacca un $\cos(x)$ e si usa $\cos^2=1-\operatorname{sen}^2$:
+\[
+  \int\cos^5(x)\,dx=\int\cos(x)\cdot[\cos(x)]^4\,dx=\int\cos(x)\cdot[\cos^2(x)]^2\,dx=\int\cos(x)\cdot\big[1-\operatorname{sen}^2(x)\big]^2\,dx
+\]
+\[
+  =\left[\begin{array}{l}y=\operatorname{sen}(x)\\dy=\cos(x)\,dx\end{array}\right]=\int(1-y^2)^2\,dy=y-\frac{2y^3}3+\frac{y^5}5+c
+  =\operatorname{sen}(x)-\frac{2\operatorname{sen}^3(x)}3+\frac{\operatorname{sen}^5(x)}5+c .
+\]
+
+\lab{Potenze pari: $\int[\cos(x)]^n\,dx$ con $n$ pari}
+$[\cos(x)]^{2n}$ è combinazione lineare di $\cos(2nx),\cos(2(n-1)x),\ldots,\cos(2x),1$. Per esempio
+\[
+  \cos(4x)=\cos(2x+2x)=2\cos^2(2x)-1,
+\]
+\[
+  \cos(2x)=2\cos^2(x)-1\Rightarrow\cos^2(2x)=4\cos^4(x)+1-4\cos^2(x),
+\]
+\[
+  \Rightarrow\ \cos(4x)=8\cos^4(x)-8\cos^2(x)+2-1=8\cos^4(x)-8\cos^2(x)+1 ,
+\]
+\[
+  \Rightarrow\ \cos^4(x)=\frac{\cos(4x)+8\cos^2(x)-1}8=\underbrace{\frac{\cos(4x)}8}_{\text{lo so integrare}}+\underbrace{\cos^2(x)}_{\text{è ``sceso'' di 2 gradi}}
+  -\underbrace{\frac18}_{\text{lo so integrare}} .
+\]

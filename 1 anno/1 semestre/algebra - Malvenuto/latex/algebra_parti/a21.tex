@@ -1,0 +1,366 @@
+\section{Polinomi come spazio vettoriale e sottospazi vettoriali}
+\voce{Esempio: $\R[x]$ e $\R_t[x]$}
+\lab{Esempio:}
+\[
+  V=\R[x]=\Big\{p(x)=\sum_{i=0}^{t}a_ix^i:\ a_i\in\R,\ t\in\N\Big\}.
+\]
+$V$ è l'insieme dei polinomi in una indeterminata a coefficienti in $\R$. Se $c\in\R$ e $p(x)=a_0+a_1x+\cdots+a_tx^t$, allora
+\[
+  c\cdot p(x)=c\,a_0+c\,a_1x+c\,a_2x^2+\cdots+c\,a_tx^t .
+\]
+$\R[x]$ è uno spazio vettoriale su $\R$.
+\begin{spieg}
+La somma è quella dei polinomi (si sommano i coefficienti dello stesso grado), il vettore nullo è il polinomio nullo e l'opposto di $p$ è $-p$, quindi
+$(\R[x],+)$ è un gruppo abeliano. Il prodotto per uno scalare moltiplica ogni coefficiente per $c$, e i quattro assiomi si verificano coefficiente per
+coefficiente, come in $\R^n$.
+\end{spieg}
+
+\lab{Esempio 2:}
+$V$ = polinomi a coefficienti in $\R$ troncati al grado $t$:
+\[
+  V=\R_t[x]=\{p(x):\ p \text{ ha coefficienti in } \R \text{ e } p=0 \text{ oppure } \deg(p)\le t\}\subseteq\R[x].
+\]
+Se sommo due polinomi di grado al più $t$, la loro somma è un polinomio di grado al più $t$, perché $\deg(p+q)\le\max(\deg p,\deg q)\le t$ (oppure
+$p+q=0$).
+Es: $t=2$, $\R_2[x]=\{a+bx+cx^2\mid a,b,c\in\R\}$.
+
+Se $c\neq0$, allora $c\cdot p(x)$ ha grado $=\deg(p(x))$. Se $c=0$, $c\cdot p(x)=0$ è il polinomio nullo, che sta comunque in $\R_t[x]$.
+\[
+  \R_0[x]=\R\subseteq\R_1[x]\subseteq\cdots\subseteq\R_t[x]\subseteq\R[x].
+\]
+
+\lab{Oss: \gr{(dalla dispensa di Galletti)}}
+Lo stesso vale su un campo finito. Per $K=\Z_5$ e $t=3$:
+\[
+  (\Z_5)_3[x]=\{p(x):\ \deg p\le3,\ \text{coefficienti in }\Z_5\},\qquad p(x)=a_0+a_1x+a_2x^2+a_3x^3,
+\]
+e ogni $a_i$ si sceglie in $5$ modi, quindi $|(\Z_5)_3[x]|=5^4=625$.
+
+$\to$ $\R[x]$ è un anello rispetto al prodotto di polinomi e alla somma di polinomi, ed è commutativo unitario: $(\R[x],+,\cdot)$ è un anello. Inoltre
+$\R[x]$ è un $\R$-spazio vettoriale, con
+\[
+  \R\times\R[x]\to\R[x],\qquad (c,p(x))\mapsto c\cdot p(x).
+\]
+\begin{spieg}
+Ci sono due prodotti diversi. Nell'anello si moltiplicano due polinomi ($\R[x]\times\R[x]\to\R[x]$); nello spazio vettoriale si moltiplica uno scalare
+per un polinomio ($\R\times\R[x]\to\R[x]$). Il secondo è un caso particolare del primo: $c\cdot p(x)$ è il prodotto di $p$ per il polinomio costante $c$.
+\end{spieg}
+
+\voce{Sottospazio vettoriale}
+\lab{Def: sottospazio vettoriale}
+Sia $V$ uno spazio vettoriale su $K$ e sia $W\subseteq V$. Allora $W$ è un \emph{sottospazio vettoriale} di $V$ se $W$, rispetto alla somma di vettori e
+al prodotto per uno scalare definiti in $V$, è esso stesso uno spazio vettoriale.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (0,0) ellipse (1.6 and 1);
+  \draw (0.3,-0.97) .. controls (0.3,0.3) and (0.8,0.8) .. (1.3,0.58);
+  \node at (0.95,0) {$W$};
+  \node at (-1.5,1.05) {$V$};
+\end{tikzpicture}
+\end{center}
+
+\voce{Criteri per i sottospazi}
+\lab{Criterio 1:}
+$W\subseteq V$ è sottospazio di $V$, e si scrive $W\le V$, $\iff$
+\begin{itemize}[nosep]
+  \item $W\neq\emptyset$;
+  \item $\forall u,v\in W$: $u+v\in W$ \hfill (chiuso rispetto alla somma);
+  \item $\forall c\in K$, $\forall u\in W$: $c\cdot u\in W$ \hfill (chiuso rispetto al prodotto per uno scalare).
+\end{itemize}
+\lab{Criterio 2:}
+$W\subseteq V$ è sottospazio $\iff$
+\begin{itemize}[nosep]
+  \item $W\neq\emptyset$;
+  \item $\forall c,d\in K$, $\forall u,v\in W$: $cu+dv\in W$\\
+        \hspace*{\fill}(chiuso rispetto alle combinazioni lineari dei vettori $u,v$).
+\end{itemize}
+\begin{spieg}
+Perché bastano queste condizioni? Gli assiomi 1--4 e le proprietà della somma (associativa, commutativa) valgono già per tutti i vettori di $V$, quindi
+anche per quelli di $W$. Resta da vedere che $W$ contiene lo zero e gli opposti. Preso $u\in W$ (esiste perché $W\neq\emptyset$):
+$0_V=0_K\cdot u\in W$ e $-u=(-1)\cdot u\in W$, per la chiusura rispetto al prodotto per uno scalare. Quindi $(W,+)$ è un sottogruppo di $(V,+)$ e $W$ è
+uno spazio vettoriale. In particolare \emph{ogni sottospazio contiene $0_V$}: se $0_V\notin W$, $W$ non è un sottospazio.
+\end{spieg}
+
+\begin{eserc}
+\textbf{Esercizio:} dimostrare che i due criteri sono equivalenti: C.1 $\iff$ C.2.
+\end{eserc}
+Se C.2 $\Rightarrow$ C.1: se $cu+dv\in W$ e vale $\forall c,d\in K$, allora
+\begin{itemize}[nosep]
+  \item se $c=d=1$: $1u+1v=u+v\in W$;
+  \item se $c=c$ e $d=0$: $cu+0v=cu\in W$.
+\end{itemize}
+\begin{spieg}
+Nel secondo punto si usa $0\cdot v=0_V$ (sez.~36), quindi $cu+0v=cu+0_V=cu$. Manca l'altro verso, C.1 $\Rightarrow$ C.2: se $u,v\in W$ e $c,d\in K$,
+per la chiusura rispetto al prodotto $cu\in W$ e $dv\in W$, e per la chiusura rispetto alla somma $cu+dv\in W$. La condizione $W\neq\emptyset$ è la
+stessa nei due criteri.
+\end{spieg}
+
+\voce{Esempi di sottospazi in $\R^n$}
+\lab{Esercizio:}
+Dato $V=\R^n=\{[x_1,\ldots,x_n]:\ x_i\in\R\}$ ($\to$ matrici $1\times n$), sia
+\[
+  W=\{[x_1,x_2,\ldots,x_n]\in\R^n:\ x_1=0\}\subseteq\R^n .
+\]
+Dimostriamo che $W\le\R^n$.
+
+\lab{Dim:}
+\begin{itemize}[nosep]
+  \item $W\neq\emptyset$, poiché $0_V=[0,\ldots,0]\in W$.
+  \item Siano $u,v\in W$: $u=[x_1,\ldots,x_n]\in W\Rightarrow u=[0,x_2,\ldots,x_n]$ e $v=[y_1,\ldots,y_n]\in W\Rightarrow v=[0,y_2,\ldots,y_n]$.
+        Allora $u+v=[0+0,\ x_2+y_2,\ldots,x_n+y_n]=[0,\ x_2+y_2,\ldots,x_n+y_n]\in W$.
+  \item $\forall c\in\R$, $u=[0,x_2,\ldots,x_n]$: $c\cdot u\in W$? \
+        $c\cdot u=c\cdot[0,x_2,\ldots,x_n]=[c\cdot0,\ c x_2,\ldots,c x_n]=[0,\ c x_2,\ldots,c x_n]\in W$, poiché la prima coordinata è $0$.
+\end{itemize}
+
+$\to$ Il più piccolo sottospazio di un qualunque spazio vettoriale su $K$ è $W=\{0_V\}$.
+\[
+  \boxed{\{0_V\}\le V}\ \text{ banale}\qquad\qquad \boxed{V\le V}\ \text{ banale}
+\]
+\begin{spieg}
+$\{0_V\}$ è un sottospazio perché $0_V+0_V=0_V$ e $c\cdot0_V=0_V$; è il più piccolo perché ogni sottospazio contiene $0_V$. All'altro estremo c'è $V$
+stesso. Questi due sono i sottospazi \emph{banali}.
+\end{spieg}
+
+\lab{Esercizio:}
+$n=2\Rightarrow V=\R^2=\{[x,y]:\ x,y\in\R\}$.
+\begin{itemize}[nosep]
+  \item $W=\{[0,y]:\ y\in\R\}$: visto che $W\le V$ (è l'esercizio sopra con $n=2$), $W$ è l'asse $y$;
+  \item $U=\{[x,0]:\ x\in\R\}$: $U$ è l'asse $x$;
+  \item $T=\{[x,y]\in\R^2:\ x-y=0\iff x=y\}$: la bisettrice del primo e terzo quadrante.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.75]
+  \draw[->,thick] (-2.2,0)--(2.6,0) node[right]{$U$};
+  \draw[->,thick] (0,-2.2)--(0,2.6) node[above]{$W$};
+  \draw[thick] (-2,-2)--(2.3,2.3) node[above right]{$T$};
+\end{tikzpicture}
+\end{center}
+\begin{spieg}
+Sono tutte rette per l'origine. In $\R^2$ i sottospazi sono: $\{0_V\}$, le rette passanti per l'origine e $\R^2$. Una retta che non passa per l'origine,
+come $x-y=1$, non è un sottospazio, perché non contiene $[0,0]$.
+\end{spieg}
+
+$n=3$: $W=\{[0,y,z]:\ y,z\in\R\}\le\R^3$ è il piano $yz$, e $T=\{[x,y,0]:\ x,y\in\R\}$ è il piano $xy$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+  \fill[pattern=north east lines] (0,0)--(2.4,0)--(2.4,2.2)--(0,2.2)--cycle;
+  \fill[pattern=north west lines] (0,0)--(2.4,0)--(1.4,-1.2)--(-1,-1.2)--cycle;
+  \draw[->,thick] (0,0)--(3,0) node[right]{$y$};
+  \draw[->,thick] (0,0)--(0,2.7) node[above]{$z$};
+  \draw[->,thick] (0,0)--(-1.4,-1.7) node[below left]{$x$};
+  \node at (2.8,1.8) {$W$};
+  \node at (1.9,-1.1) {$T$};
+\end{tikzpicture}
+\end{center}
+$U=\{[x,y,z]:\ 2x+y-z=0\}$ è un piano passante per $(0,0,0)$.
+
+\textbf{Una retta in $\R^3$ è l'intersezione di due piani.}
+\begin{spieg}
+Anche $U$ si verifica con il criterio 2: se $u=[x,y,z]$ e $v=[x',y',z']$ soddisfano l'equazione, allora
+$2(cx+dx')+(cy+dy')-(cz+dz')=c(2x+y-z)+d(2x'+y'-z')=0$. In generale in $\R^3$ un'equazione lineare \emph{omogenea} (senza termine noto) dà un piano per
+l'origine, e due equazioni insieme danno l'intersezione di due piani, cioè una retta. Le rette per l'origine sono sottospazi perché l'intersezione di
+due sottospazi è ancora un sottospazio (se $u,v$ stanno in entrambi, $cu+dv$ sta in entrambi).
+\end{spieg}
+
+\voce{Traccia di una matrice quadrata}
+\lab{Def:}
+Data $A\in M_{n,n}(\R)=M_n(\R)$ una matrice quadrata $n\times n$ a coefficienti in $\R$, la \emph{diagonale} di $A$ è data dagli elementi
+\[
+  \begin{bmatrix}
+    a_{11}&&&\\
+    &a_{22}&&\\
+    &&\ddots&\\
+    &&&a_{nn}
+  \end{bmatrix}.
+\]
+Si definisce la \textbf{traccia} di $A$ come
+\[
+  \operatorname{tr}(A)=a_{11}+a_{22}+\cdots+a_{nn}=\sum_{i=1}^{n}a_{ii}\in\R .
+\]
+
+\begin{eserc}
+\textbf{Esercizio:} dimostrare che l'insieme $W$ delle matrici a traccia nulla è un sottospazio delle matrici quadrate, ovvero
+$W=\{A\in M_n(\R):\ \operatorname{tr}(A)=0\}$, si ha $W\le M_n(\R)$.
+\end{eserc}
+\begin{spieg}
+Traccia: $W\neq\emptyset$ perché la matrice nulla ha traccia $0$. Poi la traccia ``rispetta'' le combinazioni lineari:
+$\operatorname{tr}(cA+dB)=\sum_i(c\,a_{ii}+d\,b_{ii})=c\operatorname{tr}(A)+d\operatorname{tr}(B)$. Se $A,B\in W$ questo vale $c\cdot0+d\cdot0=0$, quindi
+$cA+dB\in W$ e si conclude con il criterio 2.
+\end{spieg}
+
+\voce{Esercizi: dimostrare o confutare}
+\begin{eserc}
+\textbf{Esercizio 2:} $V$ spazio vettoriale, $S\subseteq V$. Dimostrare o confutare che $S\le V$.
+\begin{enumerate}[label=\alph*),nosep]
+  \item $V=M_2(\R)$, $S=\left\{\begin{bmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{bmatrix}:\ a_{11}\cdot a_{22}=0\right\}$;
+  \item $V=M_2(\R)$, $S=\{A\in V:\ \operatorname{tr}(A)=1\}$;
+  \item $V=M_2(\R)$, $S=\{$matrici $2\times2$ con la seconda colonna nulla$\}$, cioè\\ $S=\left\{\begin{bmatrix}a_{11}&0\\a_{21}&0\end{bmatrix}:\ a_{11},a_{21}\in\R\right\}$;
+  \item $V=\R[x]$, $S=\R_4[x]$;
+  \item $V=\R[x]$, $S=\{p(x)\in V:\ p(-1)=0\}$ \quad ($-1$ è radice del polinomio $p(x)$).
+\end{enumerate}
+$*$ Usare il teorema di Ruffini.
+\end{eserc}
+\lab{Teorema (di Ruffini):}
+Se $a\in\R$ è una radice dell'equazione $p(x)=0$, allora
+\[
+  (x-a)\mid p(x)\ \Rightarrow\ p(x)=(x-a)\,q(x).
+\]
+\begin{spieg}
+Il teorema segue dalla divisione con resto (sez.~33): dividendo $p$ per $x-a$ si ha $p(x)=(x-a)q(x)+r$ con $r$ costante (grado $<1$), e calcolando in
+$a$ si trova $r=p(a)=0$.
+
+Soluzioni, per controllo.
+\begin{enumerate}[label=\alph*),nosep]
+  \item No: $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ e $\begin{bmatrix}0&0\\0&1\end{bmatrix}$ stanno in $S$, ma la loro somma
+        $\begin{bmatrix}1&0\\0&1\end{bmatrix}$ ha $a_{11}a_{22}=1\neq0$.
+  \item No: la matrice nulla ha traccia $0\neq1$, quindi $0_V\notin S$.
+  \item Sì: la matrice nulla sta in $S$, e una combinazione lineare di matrici con la seconda colonna nulla ha ancora la seconda colonna nulla.
+  \item Sì: $0\in S$ e $\deg(cp+dq)\le\max(\deg p,\deg q)\le4$ (vale per ogni $\R_t[x]$, come visto sopra).
+  \item Sì: il polinomio nullo si annulla in $-1$, e $(cp+dq)(-1)=c\,p(-1)+d\,q(-1)=0$. Con Ruffini si vede anche com'è fatto $S$: sono i
+        polinomi della forma $(x+1)\,q(x)$, cioè i multipli di $x+1$.
+\end{enumerate}
+\end{spieg}
+
+\voce{Lo spazio delle funzioni $\R^U$}
+\begin{eserc}
+\textbf{Esercizio 3:} sia $U$ un insieme, $V=\R^U=\{f:U\to\R\}$ l'insieme delle funzioni da $U$ in $\R$. Dimostrare che $V$ è uno spazio vettoriale
+rispetto a:
+\begin{itemize}[nosep]
+  \item somma di funzioni: se $f,g\in V$, allora $f+g:U\to\R$, $x\mapsto(f+g)(x)$, dove
+        \[
+          (f+g)(x)\overset{\text{def}}{=}f(x)+g(x);
+        \]
+  \item prodotto per scalare: $\forall c\in\R$, $\forall f\in V$: $c\cdot f:U\to\R$, $x\mapsto(c\cdot f)(x)\overset{\text{def}}{=}c\cdot f(x)$.
+\end{itemize}
+\end{eserc}
+\begin{spieg}
+Traccia: le operazioni sono definite ``punto per punto'', quindi ogni proprietà si riduce alla stessa proprietà in $\R$, calcolata in ciascun
+$x\in U$. Il vettore nullo è la funzione costante $0$ ($x\mapsto0$), l'opposto di $f$ è $-f$ ($x\mapsto-f(x)$). Per esempio
+$\big(c\cdot(f+g)\big)(x)=c\,(f(x)+g(x))=c\,f(x)+c\,g(x)=(cf+cg)(x)$. Se $U=\{1,\ldots,n\}$, una funzione $f:U\to\R$ è la stessa cosa della $n$-upla
+$[f(1),\ldots,f(n)]$: $\R^U$ è proprio $\R^n$.
+\end{spieg}
+
+\section{Regole di calcolo, combinazioni lineari, dipendenza lineare}
+\voce{Regole di calcolo negli spazi vettoriali}
+\lab{Regole di calcolo degli spazi vettoriali}
+\lab{Prop:}
+Dato $V$ spazio vettoriale su $K$, valgono le seguenti:
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item $0_K\cdot v=0_V$, $\forall v\in V$;
+  \item $(-c)\,v=-(c\,v)$;
+  \item $c\cdot0_V=0_V$, $\forall c\in K$;
+  \item se $c\cdot v=0_V$, allora $c=0_K$ oppure $v=0_V$.
+\end{enumerate}
+\begin{spieg}
+Dimostrazioni di 1--3, che negli appunti non ci sono.
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item $0_K\cdot v=(0_K+0_K)\cdot v=0_K\cdot v+0_K\cdot v$ (assioma 2); sommando a entrambi i membri l'opposto di $0_K\cdot v$ resta $0_V=0_K\cdot v$.
+  \item $c\,v+(-c)\,v=(c+(-c))\,v=0_K\cdot v=0_V$ per la 1, quindi $(-c)\,v$ è l'opposto di $c\,v$.
+  \item $c\cdot0_V=c\cdot(0_V+0_V)=c\cdot0_V+c\cdot0_V$ (assioma 1), e come nella 1 resta $c\cdot0_V=0_V$.
+\end{enumerate}
+\end{spieg}
+
+\lab{Dim 4:}
+Se $c=0_K\in K$: fatto.
+
+Se $c\neq0_K$ $\Rightarrow$ poiché $K$ è un campo, ogni elemento $\neq0$ è invertibile: $\exists\,c^{-1}\in K$, e
+\[
+  c^{-1}(c\cdot v)=c^{-1}\cdot0_V\ \Rightarrow\ (c^{-1}c)\cdot v=0_V\ \Rightarrow\ 1_K\cdot v=0_V\ \Rightarrow\ v=0_V .
+\]
+
+\voce{Combinazioni lineari}
+\lab{Def: FONDAMENTALE \ $\triangle$!}
+Un vettore $v\in V$ si dice \textbf{combinazione lineare} dei vettori $v_1,v_2,\ldots,v_n\in V$ se $\exists\,c_1,c_2,\ldots,c_n\in K$ tali che
+\[
+  v=c_1v_1+c_2v_2+\cdots+c_nv_n .
+\]
+$\to$ Prova a disegnare il vettore $2u-v$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+  \coordinate (O) at (0,0);
+  \draw[->,thick] (O)--(1.5,0.5) node[pos=0.6,above=1pt]{$u$};
+  \draw[->,thick] (O)--(0.6,1.6) node[left]{$v$};
+  \draw[->,densely dashed] (O)--(3,1) node[below right]{$2u$};
+  \draw[->,densely dashed] (O)--(-0.6,-1.6) node[left]{$-v$};
+  \draw[densely dotted] (3,1)--(2.4,-0.6) (-0.6,-1.6)--(2.4,-0.6);
+  \draw[->,thick] (O)--(2.4,-0.6) node[right]{$2u-v=2u+(-v)$};
+\end{tikzpicture}
+\end{center}
+\begin{spieg}
+$2u$ ha la stessa direzione e lo stesso verso di $u$ e lunghezza doppia; $-v$ ha verso opposto a $v$. Poi si sommano $2u$ e $-v$ con la regola del
+parallelogramma. $2u-v$ è la combinazione lineare di $u,v$ con coefficienti $c_1=2$, $c_2=-1$.
+\end{spieg}
+
+\lab{Oss:}
+Il vettore nullo è sempre combinazione lineare di un qualunque insieme di vettori $v_1,v_2,\ldots,v_n$. Infatti, scegliendo $c_1=0$, $c_2=0$, \ldots,
+$c_n=0$:
+\[
+  0_V=0v_1+0v_2+\cdots+0v_n .
+\]
+\lab{Def:}
+Una tale combinazione lineare di vettori $v_1,\ldots,v_n$, con coefficienti tutti nulli, si chiama \textbf{combinazione lineare banale}.
+
+Lo $0_V$ è combinazione lineare banale degli $n$ vettori $v_1,\ldots,v_n$ quando si scrive
+\[
+  0_V=0v_1+\cdots+0v_n,
+\]
+ovvero se la $n$-upla dei coefficienti della combinazione $(c_1,c_2,\ldots,c_n)$ è $(0,\ldots,0)$. Può succedere che esistano $c_1,c_2,\ldots,c_n$
+\emph{non tutti nulli} con $0_V=c_1v_1+\cdots+c_nv_n$.
+
+\lab{Esempio:} $V=\R^2$, $K=\R$.
+\[
+  v_1=[2,0],\qquad v_2=[1,-1],\qquad v_3=[7,-3].
+\]
+Vedi $c_1=2$, $c_2=3$, $c_3=-1$: $c_1v_1+c_2v_2+c_3v_3=\ ?$
+\[
+  2\cdot[2,0]+3\cdot[1,-1]-[7,-3]=[4,0]+[3,-3]+[-7,3]=[4+3-7,\ 0-3+3]=[0,0]=0_V .
+\]
+Per le leggi dei gruppi (porto $-v_3$ dall'altra parte):
+\[
+  2\cdot[2,0]+3\cdot[1,-1]=[7,-3],
+\]
+quindi $v_3$ è combinazione lineare di $v_1$ e $v_2$.
+
+\voce{Vettori linearmente dipendenti e indipendenti}
+\lab{Def:}
+Un insieme $\{v_1,\ldots,v_n\}$ di vettori di $V$ si dice \textbf{(linearmente) indipendente} $\iff$ l'unico modo di scrivere $0_V$ come combinazione
+lineare di $v_1,\ldots,v_n$ è quella banale, cioè
+\[
+  0_V=c_1v_1+\cdots+c_nv_n\ \Rightarrow\ c_1=0,\ c_2=0,\ \ldots,\ c_n=0 .
+\]
+L'insieme è \textbf{dipendente} se $\exists\,(c_1,\ldots,c_n)$ una $n$-upla di coefficienti (scalari) non tutti nulli (almeno uno diverso da $0$) tali
+che $c_1v_1+c_2v_2+\cdots+c_nv_n=0_V$.
+
+Infatti, se in $(c_1,\ldots,c_n)$ almeno uno scalare è non nullo, sia $c_j\neq0$; allora $\exists\,c_j^{-1}\in K$ e da
+$c_1v_1+\cdots+c_jv_j+\cdots+c_nv_n=0_V$ posso ricavare
+\[
+  c_jv_j=-c_1v_1-\cdots-c_{j-1}v_{j-1}-c_{j+1}v_{j+1}-\cdots-c_nv_n
+\]
+\[
+  \Rightarrow\ v_j=-\frac{c_1}{c_j}v_1-\cdots-\frac{c_{j-1}}{c_j}v_{j-1}-\frac{c_{j+1}}{c_j}v_{j+1}-\cdots-\frac{c_n}{c_j}v_n
+\]
+$\Rightarrow$ il vettore $v_j$ è combinazione lineare dei rimanenti $v_1,\ldots,v_{j-1},v_{j+1},\ldots,v_n$; quindi si può dire che $v_j$
+\emph{dipende} dai rimanenti.
+\begin{spieg}
+È per questo che si chiama ``dipendente'': almeno uno dei vettori si scrive tramite gli altri. Nell'esempio sopra
+$\{v_1,v_2,v_3\}$ è dipendente, con $c_3=-1\neq0$, e infatti $v_3=2v_1+3v_2$. Si moltiplica per $c_j^{-1}$ (cioè si divide per $c_j$), e serve che $K$
+sia un campo.
+\end{spieg}
+
+\begin{eserc}
+\textbf{Esercizio:} verificare se $v_1=[2,0]$ e $v_2=[1,-1]$ sono indipendenti. E invece $v_1=[1,-3]$, $v_2=[1,-1]$?
+\end{eserc}
+\begin{spieg}
+Si impone $c_1v_1+c_2v_2=[0,0]$ e si risolve il sistema nelle incognite $c_1,c_2$. Per la prima coppia:
+$[2c_1+c_2,\ -c_2]=[0,0]$ dà $c_2=0$ e poi $c_1=0$, quindi i vettori sono indipendenti. Per la seconda:
+$c_1+c_2=0$ e $-3c_1-c_2=0$; sommando si ha $-2c_1=0$, quindi $c_1=0$ e $c_2=0$: anche questi sono indipendenti. In generale due vettori sono
+dipendenti esattamente quando uno è multiplo dell'altro (per esempio $[1,-1]$ e $[-2,2]=-2\cdot[1,-1]$).
+\end{spieg}
+
+$\to$ $\{0_V\}$ è sempre un insieme dipendente. Infatti basta prendere $c=1_K$ per avere $1\cdot0_V=0_V$, una combinazione lineare non banale.
+
+Se $v\neq0_V$, allora $\{v\}$ è un insieme indipendente. Infatti, se $c\,v=0_V$, allora $c=0_K$ oppure $v=0_V$ (regola 4); ma $v\neq0_V$, quindi
+$c=0_K$.
+\begin{spieg}
+Più in generale, ogni insieme che contiene $0_V$ è dipendente: basta mettere coefficiente $1$ davanti a $0_V$ e $0$ davanti agli altri vettori.
+\end{spieg}

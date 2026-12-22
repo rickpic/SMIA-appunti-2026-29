@@ -1,0 +1,327 @@
+\pg{101}
+\lab{Dim (2), ultima parte ($\Leftarrow$):}
+Sia $h\equiv k$ (mod $n$) $\iff k=nq+h$. Allora
+\[
+  g^k=g^{nq}\cdot g^h=e^q\cdot g^h=e\cdot g^h=g^h\ \Rightarrow\ g^k=g^h .
+\]
+
+\h{Ricorda:}
+I gruppi simmetrici $S_n$, da $S_3$ in poi, non sono ciclici.
+
+\begin{itemize}[nosep]
+  \item Se $o(g)=n$ $\Rightarrow$ $\langle g\rangle=\{e,g,g^2,\ldots,g^{n-1}\}$, con $g^n=e$;
+  \item $g^h=g^k\iff h\equiv k$ (mod $n$), dove $n=o(g)$.
+\end{itemize}
+\begin{spieg}
+$o(g)$ è il periodo (ordine) dell'elemento $g$, cioè quello che nella sezione precedente è scritto $\mathrm{ord}(g)$. $S_n$ non è ciclico per $n\ge3$
+perché non è nemmeno abeliano: $(1\,2)(1\,3)=(1\,3\,2)$ ma $(1\,3)(1\,2)=(1\,2\,3)$, e un gruppo ciclico è sempre abeliano.
+\end{spieg}
+
+\section{Sottogruppi dei gruppi ciclici}
+\voce{Ogni sottogruppo di un gruppo ciclico è ciclico}
+\lab{Proposizione:}
+``Ogni sottogruppo di un gruppo ciclico è ciclico''.
+
+\lab{Dim:}
+Nel caso in cui $g$ ha periodo finito, $o(g)=n$, e $G=\langle g\rangle=\{g^k:\ 0\le k<n\}$ poiché ciclico. Sia $H\le G=\langle g\rangle$. Voglio dimostrare
+che $H=\langle x\rangle$ con $x\in G$. In particolare voglio mostrare che $H=\langle g^m\rangle$ per qualche $m$ ($x=g^m$).
+
+\textbf{1° caso)} $H=\{e\}$: in questo caso $H=\langle e\rangle$ ($e=g^0$), ed è ciclico.
+
+\textbf{2° caso)} Se $H$ contiene altri elementi oltre a $e$, allora $\exists\,t\in\Z$: $g^t\in H$, $t\neq0$. Se $g^t\in H\Rightarrow g^{-t}\in H$, perché $H$ è un
+sottogruppo e contiene gli inversi di tutti gli elementi. Quindi $g^t$ e $g^{-t}\in H$: in ogni caso uno tra $g^t$ e $g^{-t}$ ha esponente $>0$ \ (1).
+
+Consideriamo dunque
+\[
+  S=\{y\in\N\mid y>0,\ g^y\in H\}\subseteq\N .
+\]
+Per l'argomento (1), $S\neq\emptyset$. Applico il principio del buon ordinamento: $\exists\,m=\min(S)$. In particolare $g^m\in H$: voglio mostrare che $g^m$
+genera $H$, cioè che tutti gli elementi di $H$ si scrivono come potenze di $g^m$. Per dimostrare che $H=\langle g^m\rangle$ devo verificare che:
+
+\textbf{i)} $\langle g^m\rangle\subseteq H$: se $g^m\in H$, allora $(g^m)^h\in H$ $\forall h\in\Z$. È banale.
+
+\textbf{ii)} $H\subseteq\langle g^m\rangle=\{(g^m)^h\mid h\in\Z\}$: sia $g^t\in H$; voglio mostrare che $t$ è multiplo di $m$. Si divide $t$ per $m$:
+$\exists\,q,r\in\Z$: $t=mq+r$, $0\le r<m$. Supponendo per assurdo che $m\nmid t$, ossia che $0<r<m$:
+\[
+  \underbrace{g^t}_{\in H\text{ per ipotesi}}=g^{mq+r}=\underbrace{(g^m)^q}_{\in H\text{ per i)}}\cdot g^r
+  \ \Rightarrow\ \underbrace{g^{t-mq}}_{\substack{\text{prodotto di due}\\\text{elementi di }H}}=g^r
+  \ \Rightarrow\ g^r\in H\ \text{ con } 0<r<m .
+\]
+Contraddizione: va contro la minimalità di $m$. Quindi $r=0$, $t=mq$ e $g^t=(g^m)^q\in\langle g^m\rangle$.
+\begin{spieg}
+Nel prodotto $g^{t-mq}=g^t\cdot\big((g^m)^q\big)^{-1}$ entrambi i fattori stanno in $H$, e $H$ è chiuso rispetto a prodotti e inversi: per questo $g^r\in H$.
+La dimostrazione non usa mai che $n$ è finito (lavora solo con esponenti interi), quindi vale anche se $g$ è aperiodico: è lo stesso ragionamento del
+teorema di struttura dei sottogruppi di $(\Z,+)$ più avanti, scritto in notazione moltiplicativa. Nel caso finito, poiché $g^n=e\in H$, anche $n$ è un
+multiplo di $m$: quindi $m\mid n$.
+\end{spieg}
+
+\textbf{N.B.:} i gruppi non ciclici potrebbero avere sottogruppi ciclici.
+\begin{spieg}
+Anzi, li hanno sempre: per ogni $x\in G$, $\langle x\rangle$ è un sottogruppo ciclico. Per esempio $S_3$ non è ciclico, ma $\langle(1\,2\,3)\rangle$ e
+$\langle(1\,2)\rangle$ sono suoi sottogruppi ciclici.
+\end{spieg}
+
+\voce{Sottogruppi di un gruppo ciclico di ordine $n$}
+\lab{Proposizione:}
+``Sia $G$ un gruppo ciclico generato da un elemento di ordine $n$: $G=\langle g\mid g^n=1\rangle$. Allora:
+\begin{enumerate}[label=\arabic*),nosep]
+  \item l'ordine di un sottogruppo di $G$ divide $o(G)=n$ \ \gr{(Teorema di Lagrange, dim.\ a pg.~240)};
+  \item per ogni divisore $d$ di $n$ esiste uno ed un solo sottogruppo di ordine $d$.''
+\end{enumerate}
+\begin{spieg}
+Si ricavano dalla dimostrazione precedente. Un sottogruppo $H$ è $\langle g^m\rangle$ con $m\mid n$, e $\langle g^m\rangle=\{g^m,g^{2m},\ldots,g^{(n/m)m}=e\}$
+ha $n/m$ elementi: quindi $|H|=n/m$ divide $n$, che è la 1). Per la 2): dato $d\mid n$, il sottogruppo $\langle g^{n/d}\rangle$ ha $d$ elementi (esiste);
+se $H$ ha ordine $d$, allora $H=\langle g^m\rangle$ con $n/m=d$, cioè $m=n/d$ (è unico). Quindi i sottogruppi di $G$ sono esattamente
+$\langle g^{n/d}\rangle$, uno per ogni divisore $d$ di $n$, e il loro diagramma di Hasse è quello dei divisori di $n$ rispetto alla divisibilità.
+\end{spieg}
+
+\voce{Esercizio: sottogruppi di un ciclico di ordine 20}
+\begin{eserc}
+\textbf{Esercizio:} sia $G=\langle g\rangle$, $o(g)=20$. Elencare tutti i sottogruppi distinti di $G$, disegnare il diagramma di Hasse dei sottogruppi,
+individuare un generatore per ogni sottogruppo.
+\end{eserc}
+\[
+  o(g)=20\ \Rightarrow\
+  \begin{cases} g^{20}=e\\ g^h\neq e \text{ se } 0<h<20\end{cases}
+  \ \Rightarrow\ G=\{e,g,g^2,\ldots,g^{19}\}.
+\]
+
+\lab{Svolgimento:}
+I divisori di 20 sono $\{1,2,4,5,10,20\}$. Disegno l'Hasse dei divisori rispetto alla divisibilità; così facendo so già che l'Hasse dei sottogruppi sarà
+dello stesso tipo:
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=2pt,font=\small}]
+  \node (20) at (0,2.4) {$20$};
+  \node (4) at (-1.1,1.4) {$4$};
+  \node (10) at (1.1,1.4) {$10$};
+  \node (2) at (0,0.4) {$2$};
+  \node (5) at (2.2,0.4) {$5$};
+  \node (1) at (1.1,-0.6) {$1$};
+  \draw (20)--(4) (20)--(10) (4)--(2) (10)--(2) (10)--(5) (2)--(1) (5)--(1);
+\end{tikzpicture}
+\hspace{2.5cm}
+\begin{tikzpicture}[every node/.style={inner sep=2pt,font=\small}]
+  \node (G) at (0,2.4) {$\langle g\rangle=G$};
+  \node (g5) at (-1.3,1.4) {$\langle g^5\rangle$};
+  \node (g2) at (1.3,1.4) {$\langle g^2\rangle$};
+  \node (g10) at (0,0.4) {$\langle g^{10}\rangle$};
+  \node (g4) at (2.6,0.4) {$\langle g^4\rangle$};
+  \node (e) at (1.3,-0.6) {$\langle e\rangle$};
+  \draw (G)--(g5) (G)--(g2) (g5)--(g10) (g2)--(g10) (g2)--(g4) (g10)--(e) (g4)--(e);
+\end{tikzpicture}
+\end{center}
+\begin{align*}
+  \langle g\rangle&=G, & o(g)&=20\\
+  \langle g^2\rangle&=\{g^2,g^4,g^6,g^8,g^{10},g^{12},g^{14},g^{16},g^{18},g^{20}=e\}, & o(g^2)&=10=\tfrac{20}{2}\\
+  \langle g^4\rangle&=\{g^4,g^8,g^{12},g^{16},g^{20}=e\}, & o(g^4)&=5=\tfrac{20}{4}\\
+  \langle g^5\rangle&=\{g^5,g^{10},g^{15},g^{20}=e\}, & o(g^5)&=4=\tfrac{20}{5}\\
+  \langle g^{10}\rangle&=\{g^{10},g^{20}=e\}, & o(g^{10})&=2=\tfrac{20}{10}\\
+  \langle e\rangle&=\{e\}, & o(e)&=1
+\end{align*}
+\begin{spieg}
+Nell'Hasse dei sottogruppi $\langle g^k\rangle$ sta nella posizione del divisore $20/k$, cioè del suo ordine: per esempio $\langle g^5\rangle$ ha ordine 4 e
+sta al posto del 4. Il generatore indicato non è l'unico: i generatori di $\langle g^k\rangle$ (di ordine $d=20/k$) sono le potenze $g^{kj}$ con
+$\MCD(j,d)=1$; per esempio $\langle g^4\rangle$, di ordine 5, è generato da $g^4,g^8,g^{12},g^{16}$, e $G$ ha $\varphi(20)=8$ generatori,
+$g^j$ con $j\in\{1,3,7,9,11,13,17,19\}$.
+\end{spieg}
+
+\lab{Lo stesso in $(\Z_{20},+)$:} i sottogruppi sono
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{r@{${}={}$}ll}
+  $\langle\bar0\rangle$ & $\{\bar0\}$ & ord 1\\
+  $\langle\overline{10}\rangle$ & $\{\overline{10},\bar0\}$ & ord 2\\
+  $\langle\bar5\rangle$ & $\{\bar5,\overline{10},\overline{15},\bar0\}$ & ord 4\\
+  $\langle\bar4\rangle$ & $\{\bar4,\bar8,\overline{12},\overline{16},\bar0\}$ & ord 5\\
+  $\langle\bar2\rangle$ & $\{\bar2,\bar4,\bar6,\bar8,\overline{10},\overline{12},\overline{14},\overline{16},\overline{18},\bar0\}$ & ord 10\\
+  $\langle\bar1\rangle$ & $\{\bar0,\bar1,\bar2,\ldots,\overline{19}\}$ & ord 20
+\end{tabular}
+\end{center}
+
+\pg{102}
+\section{Struttura ciclica di una permutazione}
+\voce{Tipo ciclico di una permutazione}
+\lab{Def:}
+Sia $\sigma\in S_n$ e sia $\sigma=C_1\cdots C_t$ il prodotto dei suoi cicli disgiunti, con
+\[
+  m_1=\text{lunghezza di }C_1,\quad\ldots,\quad m_t=\text{lunghezza di }C_t .
+\]
+Allora si dice che $\sigma$ ha \textbf{tipo ciclico} $(m_1,m_2,\ldots,m_t)$.
+
+$m_1+m_2+\cdots+m_t=n$ è una \emph{integer partition} (partizione di un intero) di $n$.
+
+\lab{Esempio:} in $S_{12}$
+\[
+  (1,2)(3,4)(5,6,7)(8,9,10,11)(12)\quad\text{ha tipo ciclico }\{2,2,3,4,1\},\qquad
+  \underbrace{2+2+3+4+1}_{\text{partizione di }12}=12=n .
+\]
+
+$p(n)$ = numero delle partizioni di $n$:
+\begin{center}
+\begin{tabular}{c|c}
+  $n$ & $p(n)$\\\hline
+  1 & 1\\\hline
+  2 & 2\\\hline
+  3 & 3\\\hline
+  4 & 5\\\hline
+  $\vdots$ & $\vdots$
+\end{tabular}
+\qquad\qquad
+\begin{tabular}{l}
+  $2=2$, \quad $2=1+1$
+\end{tabular}
+\end{center}
+\begin{spieg}
+Nel tipo ciclico si contano anche i cicli di lunghezza 1 (i punti fissi, come $(12)$ nell'esempio), così la somma fa sempre $n$; l'ordine dei numeri non
+conta. Perciò i tipi ciclici possibili in $S_n$ sono esattamente $p(n)$. In $S_3$ sono $p(3)=3$: $1+1+1$ (l'identità), $2+1$ (le tre trasposizioni),
+$3$ (i due 3-cicli); in $S_4$ sono $p(4)=5$: $1+1+1+1$, $2+1+1$, $2+2$, $3+1$, $4$. Dal tipo ciclico si leggono subito l'ordine (mcm delle lunghezze:
+nell'esempio $\mathrm{mcm}(2,2,3,4,1)=12$) e la parità (numero di scambi $\sum(m_i-1)$: nell'esempio $1+1+2+3+0=7$, dispari).
+\end{spieg}
+
+\section{Esercizi: sottogruppi, gruppi abeliani, matrici invertibili}
+\voce{Ciclico di ordine 5}
+Sia $G=\langle g\rangle$, con $o(g)=5$. I sottogruppi di $G$ sono tutti ciclici:
+\[
+  G=\{e,g,g^2,g^3,g^4\}.
+\]
+$G$ ha solo sottogruppi banali per la proposizione fatta prima. Quindi Hasse:
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=2pt,font=\small}]
+  \node (G) at (0,1) {$G=\langle g\rangle$};
+  \node (e) at (0,0) {$\{e\}$};
+  \draw (G)--(e);
+\end{tikzpicture}
+\end{center}
+\begin{spieg}
+Gli ordini possibili dei sottogruppi sono i divisori di 5, cioè solo 1 e 5: i sottogruppi sono $\{e\}$ e $G$. Lo stesso vale per ogni gruppo ciclico di
+ordine primo $p$: ogni elemento $\neq e$ lo genera.
+\end{spieg}
+
+\voce{Se $(ab)^2=a^2b^2$ allora $G$ è abeliano}
+\begin{eserc}
+\textbf{Esercizio:} dimostrare che se $(G,\cdot)$ è un gruppo in cui $\forall a,b\in G$ si ha $(ab)^2=a^2b^2$, allora $G$ è abeliano.
+\end{eserc}
+
+\lab{Svolgimento:}
+Hp: $(ab)^2=a^2b^2$ $\forall a,b\in G$. \qquad Th: $ab=ba$ $\forall a,b\in G$.
+
+So che vale $(ab)(ab)=(aa)(bb)$. Moltiplico a sinistra per $a^{-1}$ e a destra per $b^{-1}$:
+\[
+  a^{-1}\,abab\,b^{-1}=a^{-1}\,aabb\,b^{-1}\ \Rightarrow\ e\,ba\,e=e\,ab\,e\ \Rightarrow\ ba=ab\quad\forall a,b\in G .
+\]
+\begin{spieg}
+A sinistra $a^{-1}a=e$ e $bb^{-1}=e$ lasciano in mezzo $ba$; a destra lasciano $ab$. Per l'associatività si possono raggruppare i fattori come si vuole:
+$a^{-1}(ab)(ab)b^{-1}=(a^{-1}a)(ba)(bb^{-1})$ e $a^{-1}(aa)(bb)b^{-1}=(a^{-1}a)(ab)(bb^{-1})$.
+\end{spieg}
+
+\voce{Le matrici $2\times2$ invertibili formano un gruppo}
+\begin{eserc}
+\textbf{Esercizio (Es.~5.13):}
+\[
+  G=\left\{\begin{bmatrix}a&b\\c&d\end{bmatrix}:\ a,b,c,d\in\R \text{ con } ad-bc\neq0\right\}
+\]
+(matrici $2\times2$ con $\det\neq0$). Definiamo il prodotto tra elementi di $G$: è il prodotto righe per colonne tra matrici $2\times2$,
+\[
+  \begin{bmatrix}a&b\\c&d\end{bmatrix}\cdot\begin{bmatrix}a'&b'\\c'&d'\end{bmatrix}=\begin{bmatrix}aa'+bc'&ab'+bd'\\ca'+dc'&cb'+dd'\end{bmatrix},
+\]
+ed è un prodotto binario. Dimostrare che $G$ è un gruppo rispetto al prodotto definito.
+\end{eserc}
+\begin{spieg}
+Righe per colonne: l'elemento al posto (riga $i$, colonna $j$) del prodotto si ottiene moltiplicando la riga $i$ della prima matrice per la colonna $j$
+della seconda, termine a termine, e sommando. Per esempio in alto a destra: riga $(a\ b)$ per colonna $(b'\ d')$ dà $ab'+bd'$.
+\end{spieg}
+
+\textbf{1)} Se $\begin{bmatrix}a&b\\c&d\end{bmatrix},\begin{bmatrix}a'&b'\\c'&d'\end{bmatrix}\in G$, allora
+$\begin{bmatrix}a&b\\c&d\end{bmatrix}\cdot\begin{bmatrix}a'&b'\\c'&d'\end{bmatrix}\in G$? Devo dimostrare che
+\[
+  (aa'+bc')(cb'+dd')-(ca'+dc')(ab'+bd')\neq0
+\]
+sotto l'ipotesi che $\det\neq0$ e $\det'\neq0$.
+\begin{eserc}
+Continua a casa.
+
+\smallskip
+Sviluppando i prodotti, i termini $aa'cb'$ e $bc'dd'$ compaiono con entrambi i segni e si cancellano:
+\begin{align*}
+  &(aa'+bc')(cb'+dd')-(ca'+dc')(ab'+bd')\\
+  &=aa'cb'+aa'dd'+bc'cb'+bc'dd'-ca'ab'-ca'bd'-dc'ab'-dc'bd'\\
+  &=ad\,a'd'+bc\,b'c'-bc\,a'd'-ad\,b'c'\\
+  &=ad\,(a'd'-b'c')-bc\,(a'd'-b'c')=(ad-bc)(a'd'-b'c')=\det\cdot\det'.
+\end{align*}
+Un prodotto di due numeri reali diversi da 0 è diverso da 0, quindi il prodotto sta in $G$: $G$ è chiuso rispetto al prodotto.
+\end{eserc}
+\begin{spieg}
+È la formula di Binet in dimensione 2: $\det(AB)=\det A\cdot\det B$. L'associatività non si deve dimostrare a mano: il prodotto righe per colonne è
+associativo (lo si può verificare sviluppando i due lati, ma è un fatto generale sulle matrici).
+\end{spieg}
+
+\textbf{2)} L'elemento neutro del prodotto sta in $G$?
+\[
+  e=I=\begin{bmatrix}1&0\\0&1\end{bmatrix}
+\]
+poiché $\det=(1\cdot1)-(0\cdot0)=1\neq0$, e
+$\begin{bmatrix}a&b\\c&d\end{bmatrix}\cdot\begin{bmatrix}1&0\\0&1\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}\cdot\begin{bmatrix}a&b\\c&d\end{bmatrix}=\begin{bmatrix}a&b\\c&d\end{bmatrix}$.
+
+\pg{103}
+\textbf{3)} Data $\begin{bmatrix}a&b\\c&d\end{bmatrix}\in G$, $\exists\begin{bmatrix}a'&b'\\c'&d'\end{bmatrix}\in G$:
+$\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}a'&b'\\c'&d'\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}$?
+
+Lo controllo così:
+\[
+  \begin{cases}
+    aa'+bc'=1\\ ab'+bd'=0\\ ca'+dc'=0\\ cb'+dd'=1
+  \end{cases}
+\]
+con $a',b',c',d'$ incognite. La matrice inversa di $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ è
+\[
+  \begin{bmatrix}\dfrac{d}{ad-bc}&\dfrac{-b}{ad-bc}\\[2ex]\dfrac{-c}{ad-bc}&\dfrac{a}{ad-bc}\end{bmatrix}
+  \qquad\text{(il denominatore è il det, }\neq0\text{)}.
+\]
+Sta in $G$: il suo determinante è
+$\dfrac{da-(-b)(-c)}{(ad-bc)^2}=\dfrac{ad-bc}{(ad-bc)^2}=\dfrac{1}{ad-bc}\neq0$.
+\begin{spieg}
+Verifica: la prima equazione dà $a\frac{d}{ad-bc}+b\frac{-c}{ad-bc}=\frac{ad-bc}{ad-bc}=1$, la seconda $a\frac{-b}{ad-bc}+b\frac{a}{ad-bc}=0$, e allo
+stesso modo le altre due. Moltiplicando nell'altro ordine si ottiene ancora $I$, quindi è davvero l'inverso. Con 1), 2), 3) e l'associatività, $G$ è un
+gruppo: si chiama $GL_2(\R)$. Non è abeliano: $\begin{bmatrix}1&1\\0&1\end{bmatrix}\begin{bmatrix}1&0\\1&1\end{bmatrix}=\begin{bmatrix}2&1\\1&1\end{bmatrix}$,
+mentre $\begin{bmatrix}1&0\\1&1\end{bmatrix}\begin{bmatrix}1&1\\0&1\end{bmatrix}=\begin{bmatrix}1&1\\1&2\end{bmatrix}$.
+\end{spieg}
+
+\section{Sottogruppi di $(\Z,+)$}
+\voce{Teorema di struttura dei sottogruppi di $\Z$}
+\lab{Teorema di struttura dei sottogruppi di $(\Z,+)$ (vale anche per i gruppi generati da un aperiodico):}
+``Tutti e soli i sottogruppi di $\Z$ sono ciclici e della forma $a\Z=\{ah\mid h\in\Z\}=$ multipli di $a=\langle a\rangle$, per qualche $a\in\N$''.
+
+\lab{Dim:}
+\textbf{1)} Dimostro che gli insiemi del tipo $a\Z$ ($=\langle a\rangle$) sono sottogruppi di $\Z$: col criterio 2 è sufficiente verificare che
+$\forall x,y\in a\Z$ si ha $x-y\in a\Z$.
+\[
+  \left.\begin{aligned} &x\in a\Z\Rightarrow x=ah,\ h\in\Z\\ &y\in a\Z\Rightarrow y=ak,\ k\in\Z\end{aligned}\right\}
+  \ \Rightarrow\ x-y=ah-ak=a\underbrace{(h-k)}_{\in\Z}\in a\Z .
+\]
+
+\textbf{2)} Sia $H\le\Z$: voglio dimostrare che $H$ è ciclico, cioè $H=\langle a\rangle=a\Z$, $a\in\N$.
+
+\textbf{2a)} $H=\{0\}$: in questo caso è evidente che $H=\langle0\rangle=0\Z$.
+
+\textbf{2b)} $H\neq\{0\}$, cioè $\exists\,t\in H$: $t\neq0$. $H$ è un sottogruppo, quindi $-t\in H$: da $t\in H$ e $-t\in H$ si deduce che
+$S=\{y\in H\mid y>0\}\neq\emptyset$ $\Rightarrow$ $S\subseteq\N$, vale il principio del buon ordinamento per $S$: $a=\min S$. Voglio provare che
+$H=\langle a\rangle$, per doppia inclusione:
+\begin{itemize}[nosep]
+  \item[$*$] $a\Z=\langle a\rangle\subseteq H$, ovvio.
+  \item[$*$] $H\overset{?}{\subseteq}a\Z$. Sia $u\in H$. Voglio provare $u\in a\Z\iff a\mid u$. Divido: $u=aq+r$, $0\le r<a$. Se fosse $r>0$, ricavo
+  \[
+    r=\underbrace{u}_{\in H}-\underbrace{aq}_{\substack{\text{multiplo di }a\\\in H}}\in H .
+  \]
+  Contraddizione: $r\in H$, $r>0$, ma $r<a=\min S$: è contraddetta la minimalità di $a$.
+
+  Allora $r=0\Rightarrow u=aq\in a\Z$.
+\end{itemize}
+\begin{spieg}
+``Ovvio'' perché $a\in H$ e $H$ è chiuso rispetto alla somma e agli opposti: quindi contiene $a+a+\cdots+a=ha$ e i loro opposti, cioè tutti i multipli
+di $a$. Per lo stesso motivo $aq\in H$ nell'altra inclusione. Si prende $a\in\N$ perché $a\Z=(-a)\Z$: il generatore positivo è unico, ed è il più
+piccolo elemento positivo di $H$. Per esempio il sottogruppo generato da $4$ e $6$ contiene $6-4=2$, quindi è $2\Z$.
+
+Il teorema vale anche per un gruppo $\langle g\rangle$ con $g$ aperiodico, perché le sue potenze $g^h$ sono tutte distinte e si moltiplicano come si
+sommano gli esponenti ($g^h\cdot g^k=g^{h+k}$): basta leggere $g^h$ al posto di $h$, e i sottogruppi sono $\langle g^a\rangle$, $a\in\N$. È la stessa
+dimostrazione fatta sopra per i sottogruppi dei gruppi ciclici.
+\end{spieg}

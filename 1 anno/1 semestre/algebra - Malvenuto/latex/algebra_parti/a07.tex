@@ -1,0 +1,211 @@
+\pg{37}
+\voce{Induzione forte e buon ordinamento}
+\h{Altri modi di enunciare il principio di induzione}
+\begin{itemize}[nosep]
+  \item $\N_3$\quad $P(5)\to$ dal libro
+  \item Principio di induzione (forma forte)
+\end{itemize}
+Sia $U\subseteq\N$:
+\begin{itemize}[nosep]
+  \item $0\in U$
+  \item $\forall n\ge1$\quad se $\Z[0;n)\subseteq U$ $\Rightarrow n\in U$
+  \[
+    (\forall k:\ 0\le k<n,\ k\in U),\ k\in\Z\ \Rightarrow\ n\in U
+  \]
+  oppure anche:\quad $\{\forall k:\ k\ge0\wedge k\le n-1,\ k\in U\}$
+\end{itemize}
+Allora $U=\N$.
+
+\begin{eserc}
+\textbullet\ \textbf{Vedere dimostrazione che induzione forte è equivalente a quella normale.}
+\end{eserc}
+\h{Principio del buon ordinamento: (M)}
+Sia $S\subseteq\N$. Se valgono:
+
+Se $S\neq\emptyset$\quad $\exists\,m\in S:\ m=\min(S)$, ossia $\forall x\in S:\ m\le x$
+
+Se $y<m\Rightarrow y\notin S$
+
+Se vale M vale II.\qquad $M\Rightarrow$ II
+
+\begin{eserc}
+\textbf{Teorema (per la lode)}
+
+i) vale $\N_3$;\quad ii) vale II;\quad iii) vale M.\qquad Voglio dimostrare\quad (i)$\Rightarrow$(ii)$\Rightarrow$(iii)$\Rightarrow$(i)
+\end{eserc}
+\begin{spieg}
+La dimostrazione negli appunti non c'è. Eccola, e copre anche l'esercizio qui sopra.
+\begin{itemize}
+  \item \textbf{(i)$\Rightarrow$(ii).} Sia $U$ come in II. Pongo $V=\{n\in\N:\ 0,1,\ldots,n\in U\}$. $0\in V$. Se $n\in V$, tutti i $k<n+1$ stanno in $U$, quindi per
+  ipotesi $n+1\in U$ e $n+1\in V$. Per $\N_3$, $V=\N$, quindi $U=\N$.
+  \item \textbf{(ii)$\Rightarrow$(iii).} Sia $S\neq\emptyset$ senza minimo e $U=\N\setminus S$. $0\in U$ (altrimenti 0 sarebbe il minimo). Se tutti i $k<n$ stanno in $U$, cioè
+  non in $S$, allora $n\notin S$ (altrimenti sarebbe il minimo), quindi $n\in U$. Per II, $U=\N$, cioè $S=\emptyset$: assurdo.
+  \item \textbf{(iii)$\Rightarrow$(i).} Sia $U$ con $0\in U$ e $k\in U\Rightarrow k+1\in U$. Se $S=\N\setminus U\neq\emptyset$, sia $m=\min(S)$. $m\neq0$, e $m-1\notin S$, cioè
+  $m-1\in U$; ma allora $m\in U$: assurdo. Quindi $U=\N$.
+\end{itemize}
+Conclusione: induzione, induzione forte e buon ordinamento sono tre modi di dire la stessa cosa. Si usa quello più comodo.
+\end{spieg}
+
+\pg{38}
+\voce{Come si usa l'induzione forte}
+\h{Come usare II (induzione in forma forte)}
+Serve dimostrare predicati del tipo: $\forall n\ge0$, $P(n)$ è vero.
+\[
+  U\overset{\text{def}}{=}\{n\in\N:\ P(n)\text{ è vera}\}
+\]
+Vorrei che $U=\N$ ma non lo so.
+\begin{enumerate}[nosep,label=\textcircled{\small\arabic*}]
+  \item Si dimostra $P(0)$ è vera
+  \item Ipotesi induttiva per $n\ge1$: so che $P(0)$ e $P(1)$ e \ldots\ $P(n-1)$ è vera.
+  \item Passo induttivo, dimostro che $P(n)$ è vera.
+\end{enumerate}
+Allora che $U=\N$, quindi $\forall n$, $P(n)$ è vera.
+
+\section{Divisione con resto}
+{\color{red!65!black}1) Dimostriamo che in $\Z$ esiste sempre quoziente e resto (con II)}
+
+\voce{Esistenza di quoziente e resto}
+\h{Teorema di Esistenza e unicità di quoziente e resto.}
+\[
+  \forall a\in\N\wedge b\in\N,\ b\neq0,\quad\exists\,q,r:\ a=b\cdot q+r\ \wedge\ 0\le r<b
+\]
+($P(a,b)$;\ \ {\color{green!45!black}$a$ dividendo, $b$ divisore, $q$ quoziente, $r$ resto})
+
+\blu{2) È unico? Se $q',r'\in\N$: $a=bq'+r'\wedge r'<b\wedge r'\ge0\Rightarrow q'=q\wedge r'=r$}
+
+\blu{\textbullet\ Il teorema si dimostra per $\Z$.}
+
+\blu{\textbf{Dim 1:}}\quad \blu{$\forall a\ge0$, $\forall b>0$\ \ $\Big(\exists\,q,r:\ \begin{cases}a=bq+r\\ 0\le r<b\end{cases}\Big)$}
+
+\blu{Fisso $b$ che verifica $P(n)\to$ se lo fisso per un $b$, vale per tutti i $b$.}
+
+\pg{39}
+\blu{$P(a)$:\ \ $\exists\,q,r:\ a=bq+r\wedge0\le r<b$}\qquad \blu{Per induzione su $a$}
+
+\textbullet\ \textbf{Base:}\quad $a=0$
+\[
+  P(0)=\exists\,q,r\in\N:\ \begin{cases}0=bq+r\\ 0\le r<b\end{cases}\qquad 0=b\cdot0+0\ \text{vera}
+\]
+e $0\le0<b$ poiché $b$ è fissato. $P(a)$ è vera per $a=0$
+
+\textbullet\ \textbf{Ipotesi induttiva:}\quad $\forall k\ge0\wedge k<a$, so fare la divisione di $k$ per $b$ con resto (fissato $a\ge1$)
+
+\textbullet\ \textbf{Passo induttivo.} Dimostro che $P(a)$:\ \ $\exists\,q,r\in\N$\ \ $\begin{cases}a=bq+r\\ 0\le r<b\end{cases}$
+
+1°) $a<b$: allora $a=b\cdot0+\boldsymbol{a}$ e $0\le a<b$
+
+2°) $a\ge b$:
+
+se $a=b\Rightarrow q=1$, $r=0$
+
+se $a>b\Rightarrow$ considero $a'=a-b$. Ora $a'\ge0\wedge a'<a$ poiché $b>0$
+
+$P(a')$ cioè\ \ $\exists\,q,r$\ \ $\begin{cases}a'=bq+r\\ 0\le r<b\end{cases}$\quad Equivalente a
+\[
+  \begin{cases}a-b=bq+r\\ 0\le r<b\end{cases}\ \Rightarrow\ \begin{cases}a=b+bq+r=b(q+1)+r\\ 0\le r<b\end{cases}
+\]
+\begin{spieg}
+Perché serve l'induzione \emph{forte}: per passare ad $a$ uso $a-b$, che non è $a-1$ ma un numero più piccolo qualsiasi. Serve poter usare
+tutti i casi precedenti. In parole, la dimostrazione dice: togliere $b$ da $a$ finché il numero non diventa minore di $b$.
+\end{spieg}
+
+\pg{40}
+\voce{Unicità di quoziente e resto}
+\h{Unicità:}
+2) Suppongo che esistano $r$ ed $r'$:\quad $a=bq+r$ e $r<b\wedge r\ge0$\quad $\wedge$\quad $a=bq'+r'\wedge0\le r'<b$
+
+Voglio mostrare che $q=q'$ e $r=r'$
+
+Sottraendo:\quad $0=b(q-q')+r-r'$,\quad $r'=b(q-q')+r$
+
+Suppongo che $r\neq r'$; posso assumere che $r-r'>0$.
+\[
+  \underbrace{b(q'-q)}_{\ge b}=\underbrace{r-r'}_{\substack{<b\\ >0}}\qquad
+  \Big\}\ \text{\color{red!65!black}contraddizione delle condizioni di partenza}
+\]
+Osservo che $q'-q\in\Z$, $\in\N$ e $q'-q\neq0\Rightarrow q'-q\ge1$
+\[
+  \Rightarrow r=r'
+\]
+{\color{red!65!black}$a=bq+r$,\ \ $a=bq'+r'$\ \ $\}\ q=q'$}
+
+\h{Proposizione:}
+\voce{Il caso $a$ negativo}
+$\forall a\in\Z$, $b>0$, $b\in\N$:\ \ $\exists\,q,r\in\Z$ con\ \ $\begin{cases}a=bq+r\\ 0\le r<b\end{cases}$\ \ e tali $q,r$ sono unici.
+
+\textbf{Dim 1:}
+
+a) Già fatto per induzione su $a$ per $a\ge0$. Se faccio un esempio vedo che è vera. Vedo che vale per $\Z$ poiché moltiplico per $-1$.
+
+Però poi ottengo resto negativo. Come faccio per evitarlo?
+
+Per esempio con $a=-12$ e $b=5$:
+\begin{align*}
+  -12&=5\cdot(-2)-2\\
+  -12&=5\cdot(-2)+5-5-2\\
+  -12&=(-2)\cdot5+3-5\\
+  -12&=(-2-1)\cdot5+3\\
+  -12&=\underset{q}{(-3)}\cdot5+\underset{r}{\boxed3}
+\end{align*}
+
+\pg{41}
+Sostanzialmente moltiplico per $-1$ e distribuisco aggiungendo 0 ($c-c$)
+\begin{align*}
+  a&=b(-q)-r\\
+  a&=b(-q)-r+b-b\\
+  a&=b(-q)+(b-r)-b\\
+  a&=b(-q-1)+(b-r)
+\end{align*}
+dove $-q-1=q'$ e $b-r=r'$ con $r'\ge0\wedge r'<b$\quad (qui $-a=bq+r$ con $r>0$; se $r=0$ si ha direttamente $a=b(-q)+0$)
+
+\textbullet\ \textbf{Dimostrazione dell'unicità è la stessa}
+
+\section{MCD, identità di Bézout e algoritmo di Euclide}
+\h{Def:}
+Dati $a$ e $b\in\N$:\ $a\cdot b\neq0$, $d\in\N$ si chiama MCD tra $a$ e $b$ e $d\in\N$:
+\begin{enumerate}[nosep]
+  \item $d\mid a\wedge d\mid b$ è divisore comune
+  \item se $d'\mid a\wedge d'\mid b\Rightarrow d'\mid d$.
+\end{enumerate}
+$\to$ La divisibilità non è antisimmetrica su $\Z$ ($2\mid-2$ e $-2\mid2$ ma $2\neq-2$). Si può però porre che l'MCD tra 2 negativi o tra un positivo e un negativo è
+\[
+  \MCD(a,b)\overset{\text{def}}{=}\MCD(|a|,|b|)
+\]
+
+$\to$ A volte si usa anche la notazione $(a,b)$ per indicare il $\MCD(a,b)$
+
+$\to\MCD(0,0)$ non è definito.
+
+$m\mid n\iff\exists\,q:\ n=m\cdot q$. Possiamo dire che $d\mid0$ se $d\neq0$ poiché $0=0\cdot d$. Qualunque numero divide entrambi. Ci sono infiniti $d\in\N$ che dividono 0 $\Rightarrow$ non può essere il massimo.
+
+$\to$ Se $S\mid T$ con $T$ multiplo di $S$, allora $\MCD(S,T)=S$
+
+\pg{42}
+\voce{Numeri coprimi}
+{\color{red!65!black}\textbf{Def:}} Dati $a,b\in\Z$, diciamo che $a$ e $b$ sono \textbf{co-primi} (primi fra loro) se $\MCD=1$
+
+\voce{Esistenza del MCD e identità di Bézout}
+\h{Teorema ($\exists$ e unicità del MCD)}
+\textbullet\ Comunque presi $a$ e $b\in\Z$, non entrambi nulli, esiste $d$: ($d\mid a$, $d\mid b$) e se [$d'\mid a$ e $d'\mid b$] $\Rightarrow d'\mid d$
+
+\textbullet\ Detto $d$, si può esprimere come combinazione lineare a coefficienti interi di $a$ e $b$, cioè esistono $s$ e $t\in\Z$:
+$\boldsymbol{d=s\cdot a+t\cdot b}$: questa si chiama identità di Bézout
+
+\textbullet\ Tale $d$ è unico.
+
+\medskip
+Chiamo $ax+by+c=0$ un polinomio di due variabili $x,y$ con grado 1. $a,b,c$ sono coefficienti $\in\R$.
+
+\textbullet\ \ $\exists\,s,t\in\Z$:\ \ $d=sa+tb$ con $a$ e $b$ grado 1 e $s,t$ coefficienti della combinazione.
+
+$\to$ Mentre MCD è unico, i coefficienti $s$ e $t$ non sono unici.
+
+Infatti, per $a=7$, $b=5$, $\MCD(7,5)=1$ e scrivo che $1=3\cdot7+(-4)\cdot5$ e $1=-2\cdot7+3\cdot5$
+
+Dimostreremo per $a\cdot b\neq0$
+
+\textbf{Dim $\exists$ di MCD:}
+
+Uso il principio del buon ordinamento. Siano $a,b\in\Z$.
+
+Considero\quad $S\overset{\text{def}}{=}\{xa+yb:\ x,y\in\Z,\ xa+yb>0\}$

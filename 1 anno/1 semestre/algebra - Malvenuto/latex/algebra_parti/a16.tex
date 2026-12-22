@@ -1,0 +1,209 @@
+\pg{96}
+\section{Ordine di un gruppo, isomorfismi, gruppi piccoli}
+\h{Ripresa appunti algebra:}
+$G$ è ciclico se $\exists\,g$ elemento del gruppo $G$: $G=\langle g\rangle=\{g^h:\ h\in\Z\}$.
+
+\voce{Ordine di un gruppo}
+\lab{Def:}
+Si dice $\mathrm{ord}(G)$ la $\mathrm{card}(G)$, cioè il numero di elementi di $G$.
+
+\lab{Es:}
+$(\Z,+)$ è un gruppo numerabile (ha ordine infinito).
+
+\voce{Gruppi di ordine 1}
+$\bullet$ Se $n=1$, $S=\{e\}$: se c'è un'operazione $*$ su $S$, la tavola è:
+\[
+  \begin{array}{c|c} * & e\\\hline e & e\end{array}
+  \qquad\qquad\text{[A meno di isomorfismo c'è un unico gruppo di ordine 1].}
+\]
+$\bullet$ In $(\Z,+)$, $S=\{0\}$:\quad $\begin{array}{c|c} + & 0\\\hline 0 & 0\end{array}$
+
+$\bullet$ In $(\Q\setminus\{0\},\cdot)$ l'insieme $\{1\}$ è un sottogruppo.
+
+\voce{Isomorfismi}
+\lab{Def:}
+Un \emph{isomorfismo} di $(G,*)$ in $(G',\cdot)$ è un'applicazione $F:G\to G'$ biunivoca tale che
+\[
+  \forall g_1,g_2\in G:\quad F(g_1*g_2)=F(g_1)\cdot F(g_2).
+\]
+Per esempio $F:\{0\}\to\{1\}$, $F(0)=1$, porta la tavola di $(\{0\},+)$ in quella di $(\{1\},\cdot)$:
+\[
+  \begin{array}{c|c} + & 0\\\hline 0 & 0+0\end{array}
+  \quad\longrightarrow\quad
+  \begin{array}{c|c} \cdot & 1=F(0)\\\hline 1=F(0) & F(0)\cdot F(0)\end{array}
+\]
+
+\voce{Gruppi di ordine 2}
+Per $n=2$: ho un gruppo $G$, mi chiedo quanti sono i gruppi di ordine 2.\\
+$n=2$, $G=\{e,a\}$ ($e\neq a$):
+\[
+  \begin{array}{c|cc} \cdot & e & a\\\hline e & e & a\\ a & a & ?\end{array}
+  \qquad\Rightarrow\qquad ?=e .
+\]
+Se fosse $aa=a$, cioè $ae=aa$, per cancellazione $a=e$, \textbf{ma $e\neq a$}. Poiché tutti gli elementi della tavola moltiplicativa sono quelli del suo insieme,
+resta solo $aa=e$.
+\begin{spieg}
+Quindi, a meno di isomorfismo, c'è un \emph{unico} gruppo di ordine 2: ogni gruppo con due elementi ha questa tavola. Esempi: $(\Z_2,+)$, $(\{1,-1\},\cdot)$,
+$(S_2,\circ)$; l'isomorfismo manda il neutro nel neutro e l'altro elemento nell'altro.
+\end{spieg}
+
+\pg{97}
+\lab{Def:}
+Due gruppi sono \emph{isomorfi} se $\exists$ un isomorfismo $F:(G,*)\to(G',\cdot)$, e si scrive $G\cong G'$.
+
+\voce{Gruppi di ordine 3}
+$\bullet$ $n=3$, $G=\{e,a,b\}$:
+\[
+  \begin{array}{c|ccc} \cdot & e & a & b\\\hline e & e & a & b\\ a & a & \mathbf{b} & \mathbf{e}\\ b & b & e & a\end{array}
+\]
+Nella riga di $a$ non posso mettere $aa=e$: altrimenti dovrei mettere $ab=b$, e nella colonna di $b$ avrei due volte $b$ (da $eb$ e da $ab$).
+Quindi $aa=b$ e $ab=e$.
+
+$G=\langle a\rangle=\{a,a^2,a^3=e\}$:\quad $a^1\neq e$,\quad $a^2=a\cdot a=b$,\quad $a^3=e$.
+\begin{spieg}
+Una tavola di gruppo è un ``quadrato latino'': in ogni riga e in ogni colonna ogni elemento compare una e una sola volta (per la cancellazione, pag.~87
+degli appunti). Con questa regola la tavola di ordine 3 è obbligata, quindi c'è un \emph{unico} gruppo di ordine 3 a meno di isomorfismo: è ciclico,
+$G\cong(\Z_3,+)$ con $e\mapsto\bar0$, $a\mapsto\bar1$, $b\mapsto\bar2$.
+\end{spieg}
+
+\voce{Gruppi di ordine 4}
+$\bullet$ $n=4$, $G=\{e,a,b,c\}$.
+
+Un esempio è $\Z_4$, i cui generatori sono $\bar1$ e $\bar3$:\quad $\langle\bar2\rangle=\{\bar0,\bar2\}\le\Z_4$,\quad $\langle\bar0\rangle=\{\bar0\}$ banale.
+
+Un altro:
+\[
+  \begin{array}{c|cccc} \cdot & e & a & b & c\\\hline e & \mathbf{e} & a & b & c\\ a & a & \mathbf{e} & c & b\\ b & b & c & \mathbf{e} & a\\ c & c & b & a & \mathbf{e}\end{array}
+\]
+È un gruppo dove $ab=c$, $ac=b$ e $bc=a$, e $a^2=b^2=c^2=e$.
+\begin{spieg}
+A meno di isomorfismo i gruppi di ordine 4 sono \emph{esattamente due}: $\Z_4$ (ciclico) e questo, che è il \textbf{gruppo di Klein}. Non sono isomorfi:
+in $\Z_4$ c'è un elemento, $\bar1$, che genera tutto il gruppo, mentre qui ogni elemento al quadrato dà $e$, quindi nessun elemento genera più di 2 elementi.
+Il gruppo di Klein è quindi abeliano (la tavola è simmetrica) ma \emph{non} ciclico. Per confronto, la tavola di $\Z_4$ (con $e=\bar0$, $a=\bar1$, $b=\bar2$, $c=\bar3$)
+ha sulla diagonale $\bar0,\bar2,\bar0,\bar2$.
+\end{spieg}
+
+\pg{98}
+\voce{Il gruppo di Klein}
+\h{Il gruppo di Klein:}
+Si compone di 4 elementi: $e$, che è l'identità, e altri 3 elementi $a,b,c$. Ci sono sicuramente i sottogruppi $\langle e\rangle$, di ordine 1, e $\langle a\rangle$,
+$\langle b\rangle$ e $\langle c\rangle$, di ordine 2.
+\begin{center}
+\begin{tabular}{c|c} $x$ & $\mathrm{ord}(x)$\\\hline $e$ & 1\\ $a$ & 2\\ $b$ & 2\\ $c$ & 2\end{tabular}
+\hspace{3cm}
+\begin{tikzpicture}[baseline=(K.base),every node/.style={inner sep=2pt}]
+  \node (K) at (0,1.5) {$K$};
+  \node (a) at (-1.5,0.4) {$\langle a\rangle$};
+  \node (c) at (0,0.4) {$\langle c\rangle$};
+  \node (b) at (1.5,0.4) {$\langle b\rangle$};
+  \node (e) at (0,-0.7) {$\langle e\rangle$};
+  \draw (K)--(a) (K)--(c) (K)--(b) (a)--(e) (c)--(e) (b)--(e);
+\end{tikzpicture}
+\end{center}
+\begin{spieg}
+$\mathrm{ord}(x)$ è l'ordine (periodo) dell'elemento $x$, definito alla pagina successiva degli appunti: il più piccolo $h>0$ con $x^h=e$. Il disegno è il
+diagramma di Hasse dei sottogruppi di $K$ ordinati per inclusione: non ce ne sono altri, perché un sottogruppo con tre elementi, per esempio $\{e,a,b\}$,
+non è chiuso ($ab=c$).
+\end{spieg}
+
+$\exists$ il gruppo $K$? Sì: si può realizzare geometricamente come il gruppo dei ``movimenti rigidi del rettangolo''.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (0,0) rectangle (3,1.8); \node at (1.5,0.9) {\Large $R$};
+  \node[above left] at (0,1.8) {$A$}; \node[above right] at (3,1.8) {$B$};
+  \node[below left] at (0,0) {$C$}; \node[below right] at (3,0) {$D$};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=0.5,every node/.style={font=\small}]
+  \foreach \x/\nome/\tl/\tr/\bl/\br in {0/{$\mathrm{id}(R)$}/A/B/C/D, 6.5/{$r(R)$}/D/C/B/A, 13/{$r_v(R)$}/B/A/D/C, 19.5/{$r_h(R)$}/C/D/A/B} {
+    \draw (\x,0) rectangle (\x+2.4,1.4);
+    \node[above left] at (\x,1.4) {$\tl$}; \node[above right] at (\x+2.4,1.4) {$\tr$};
+    \node[below left] at (\x,0) {$\bl$}; \node[below right] at (\x+2.4,0) {$\br$};
+    \node at (\x+1.2,-1.1) {\nome};
+  }
+\end{tikzpicture}
+\end{center}
+$r$ = rotazione di $180^\circ$;\quad $r_v$ = ribaltamento intorno all'asse verticale;\quad $r_h$ = ribaltamento intorno all'asse orizzontale.
+\[
+  \begin{array}{c|cccc} \circ & \mathrm{id} & r & r_v & r_h\\\hline
+  \mathrm{id} & \mathrm{id} & r & r_v & r_h\\
+  r & r & \mathrm{id} & r_h & r_v\\
+  r_v & r_v & r_h & \mathrm{id} & r\\
+  r_h & r_h & r_v & r & \mathrm{id}\end{array}
+\]
+È la stessa tavola del gruppo di ordine 4 di pag.~97, con $a=r$, $b=r_v$, $c=r_h$: quindi è il gruppo di Klein.
+
+\begin{eserc}
+\textbf{ESERCIZIO:} studiare i movimenti rigidi del triangolo equilatero.
+\end{eserc}
+\begin{spieg}
+Numero i vertici $1,2,3$. Ogni movimento rigido è determinato da dove manda i vertici, quindi è una permutazione di $\{1,2,3\}$, e se ne ottengono 6:
+l'identità, le rotazioni di $120^\circ$ e $240^\circ$, cioè $\rho=(1\,2\,3)$ e $\rho^2=(1\,3\,2)$, e i tre ribaltamenti intorno agli assi che passano per un
+vertice: $(2\,3)$, $(1\,3)$, $(1\,2)$. Sono tutte le 6 permutazioni, quindi il gruppo è isomorfo a $S_3$ (la tavola è quella di pag.~87). Non è abeliano:
+per esempio ruotare e poi ribaltare non dà lo stesso risultato che ribaltare e poi ruotare. Le rotazioni formano il sottogruppo ciclico
+$\{\mathrm{id},\rho,\rho^2\}\cong\Z_3$; ogni ribaltamento ha ordine 2.
+\end{spieg}
+
+\pg{99}
+\section{Periodo (ordine) di un elemento}
+\voce{Elementi periodici e aperiodici}
+\lab{Def:}
+Dato $(G,\cdot)$ e $g\in G$, si definisce, se esiste,
+\[
+  \mathrm{ord}(g)\overset{\text{def}}{=}\min\{h>0:\ g^h=e_G,\ h\in\Z\}
+\]
+$\to$ in questo caso $g$ si dice \textbf{periodico}, e $\mathrm{ord}(g)$ si chiama anche \emph{periodo} di $g$.
+
+$\bullet$ $g\in G$ si dice \emph{aperiodico} se $\nexists\,h>0:\ g^h=e_G$.
+
+\lab{Esempi:}
+In $(\Z,+)$ ci sono elementi periodici? L'unico è $0$: $1\cdot0=0$, cioè già la prima ``potenza'' dà il neutro ($0,\ 0+0,\ 0+0+0,\ \ldots$ sono tutti $0$).
+Si scrive $\mathrm{ord}(0)=1$. Ogni $n\neq0$ invece è aperiodico, perché $h\cdot n\neq0$ per ogni $h>0$.
+
+$\triangle$\ In notazione additiva $g^h$ si legge come somma ripetuta, $h\cdot g=g+\cdots+g$, non come esponenziale.
+
+$e_G^1=e_G$: il neutro ha sempre periodo 1, ed è l'unico elemento con periodo 1.
+
+$\bullet$ In $(\Q\setminus\{0\},\cdot)=\Q^*$, $1=e_{\Q^*}$ ha periodo 1;\quad $-1$ ha periodo 2 ($(-1)^2=1$). Tutti gli altri sono aperiodici.
+
+\voce{Le potenze di un elemento}
+\lab{Proposizione:}
+Sia $(G,\cdot)$ un gruppo.
+\begin{enumerate}[label=\arabic*),nosep]
+  \item Se $g\in G$ è aperiodico e se $h\neq k$, allora $g^h\neq g^k$.
+  \item Se $g$ ha periodo $n$, allora $\langle g\rangle=\{g,g^2,g^3,\ldots,g^{n-1},g^n(=e)\}$, e questi $n$ elementi sono distinti. Inoltre $g^h=g^k\iff h\equiv k$ (mod $n$).
+\end{enumerate}
+
+\lab{Dim (1):}
+Se $h\neq k\Rightarrow g^h\neq g^k$. Se fosse $g^h=g^k$, supponendo senza perdita di generalità che $h<k$, moltiplicando da ambo le parti per $g^{-h}$ si ottiene
+\[
+  g^h\cdot g^{-h}=g^k\cdot g^{-h}\ \Rightarrow\ e_G=g^{k-h}\quad\text{dove } k-h>0,
+\]
+ma ciò contraddice che sia aperiodico: si viola l'ipotesi che $g$ sia aperiodico.
+
+In particolare $\langle g\rangle=\{g^h,\ h\in\Z\}$ con le potenze tutte distinte, quindi $\langle g\rangle$ è numerabile (infinito).
+
+\pg{100}
+\lab{Dim (2):}
+$\langle g\rangle=\{g^h,\ h\in\Z\}$: voglio mostrare che è finito. Devo mostrare che $\langle g\rangle\subseteq\{g,\ldots,g^{n-1},g^0\}$.
+
+Sia $g^t\in\langle g\rangle$, $t\in\Z$. Divido $t$ per $n$: $\exists\,q$ ed $r$ tali che
+\[
+  \begin{cases} t=nq+r\\ 0\le r\le n-1\end{cases}
+\]
+\[
+  g^t=g^{nq+r}=g^{nq}\cdot g^r=(\underbrace{g^n}_{=e})^q\cdot g^r=e^q\cdot g^r=g^r\qquad\text{con } 0\le r\le n-1 ,
+\]
+($g^n=e$ perché $n=\mathrm{ord}(g)$). Quindi ogni potenza di $g$ è una tra $g^0=e,g,\ldots,g^{n-1}$.
+
+\emph{Sono distinte, e $g^h=g^k\iff h\equiv k$ (mod $n$).} $g^h=g^k\iff g^{h-k}=e$. Divido $h-k=nq+r$ con $0\le r\le n-1$: per quanto appena visto
+$g^{h-k}=g^r$, e $g^r=e$ con $0\le r<n$ è possibile solo per $r=0$, perché $n$ è il \emph{più piccolo} esponente positivo che dà $e$. Quindi
+$g^h=g^k\iff r=0\iff n\mid h-k\iff h\equiv k$ (mod $n$). In particolare $e,g,\ldots,g^{n-1}$ sono $n$ elementi distinti.
+\begin{spieg}
+Conclusione: \textbf{l'ordine di un elemento è uguale all'ordine del sottogruppo che genera}, $\mathrm{ord}(g)=|\langle g\rangle|$. Per esempio in $\Z_4$:
+$\mathrm{ord}(\bar1)=4=|\Z_4|$, $\mathrm{ord}(\bar2)=2=|\{\bar0,\bar2\}|$. Per le permutazioni è il fatto già visto a pag.~91 (ordine $=$ mcm delle lunghezze
+dei cicli disgiunti): per esempio $(1\,2\,3)$ ha ordine 3 e genera $\{\mathrm{id},(1\,2\,3),(1\,3\,2)\}$. Un gruppo finito $G$ è ciclico se e solo se ha
+un elemento di ordine $|G|$.
+\end{spieg}

@@ -1,0 +1,191 @@
+%=====================================================  pp. 27--32
+Torniamo quindi a:\quad $P(n):\ 2^n\ge n$
+
+$P(0)$ è vera?\quad $2^0=1\ge0$, vera.
+
+\textbullet\ Suppongo di sapere che $2^n\ge n$; voglio mostrare che $2^{n+1}\ge n+1$:
+\[
+  2^{n+1}=2\cdot2^n=2^n+2^n\ \ge\ n+1\qquad(2^n\ge n\ \text{e}\ 2^n\ge1)
+\]
+Ho quindi dimostrato che $2^n\ge n$ $\forall n\in\N$.
+
+\hv{Disuguaglianza di Bernoulli}{\textbf{DISUGUAGLIANZA DI BERNOULLI:}}
+Se $h>-1$, $h\in\R$\quad $\Longrightarrow\quad(1+h)^n\ge1+nh$\quad $\forall n\in\N$
+
+per $n=0$:\quad $1\ge1+0\cdot h$
+
+Suppongo $(1+h)^n\ge1+nh$ e voglio $(1+h)^{n+1}\ge1+(n+1)h$:
+\begin{align*}
+  (1+h)^n\cdot(1+h)&\ge(1+nh)(1+h)\qquad(\text{perché } 1+h>0)\\
+  (1+h)^n\cdot(1+h)&\ge1+(n+1)\,h+nh^2\\
+  &\ge1+(n+1)\,h\qquad(nh^2\ge0)
+\end{align*}
+\[
+  \boldsymbol{(1+h)^{n+1}\ge1+(n+1)\,h}\qquad\text{sono tornato alla situazione iniziale (con } n+1).
+\]
+\hv{Teorema: $A^n\to+\infty$ se $A>1$}{Qual è la conseguenza?}
+Se $A>1$, allora $\displaystyle\limn A^n=+\infty$.
+
+\textsc{Dimostrazione:} se $A>1$, $A=1+B$ con $B>0$.
+\[
+  A^n=(1+B)^n\ \ge\ 1+nB\ \xrightarrow[n\to+\infty]{}\ +\infty
+\]
+(e si conclude con il teorema del confronto).
+
+%-----------------------------------------------------  p. 28
+Tutte le potenze con $A>1$ tendono all'infinito e divergono.
+
+Vale anche che (non da dimostrare): con $A>1$ e $\alpha>0$, $A^n$ è più veloce di $n^\alpha$:
+\[
+  \limn\frac{A^n}{n^\alpha}=+\infty\qquad\text{le successioni esponenziali tendono all'infinito più rapidamente.}
+\]
+\[
+  (a+b)^n=\sum_{k=0}^n\binom nk a^k\,b^{n-k}\qquad\to\ {\color{red!65!black}\text{BINOMIO DI NEWTON.}}
+\]
+Con\quad $\displaystyle\binom nk=\frac{n!}{k!\,(n-k)!}$\quad con\quad $n!=n\cdot(n-1)\cdot(n-2)\cdots1$ \ ($0!=1$)
+
+$n!=n\cdot(n-1)!$. I fattoriali crescono in maniera velocissima.
+\begin{align*}
+  (a+b)^n&=\binom n0b^n+\binom n1ab^{n-1}+\ldots+\binom nna^n=\\
+  &=b^n+nab^{n-1}+\sum_{k=2}^n\binom nka^kb^{n-k}\quad\text{e questo è }\ge b^n+nab^{n-1}\ \ (a,b\ge0).
+\end{align*}
+Se $b=1$:\quad $(a+1)^n\ge1+na$\quad (è la disuguaglianza di Bernoulli, per $a\ge0$).
+
+\hv{Binomio di Newton}{Perché vale il binomio di Newton? ($\forall n$?)}
+Lo dobbiamo dimostrare per induzione. Ma perché il coefficiente è $\binom nk$?
+\[
+  (a+b)^4=(a+b)(a+b)(a+b)(a+b)
+\]
+$a^2b^2$ come lo ottengo? È $\binom42$, poiché sono i modi per scegliere da quali fattori prendere $a$
+e da quali $b$:\quad $a^2b^2=aabb,\ abab,\ abba,\ baab,\ baba,\ bbaa$.
+
+%-----------------------------------------------------  p. 29
+\hn{$\to$ Triangolo di Tartaglia}
+È il triangolo fatto dai $\binom nk$.
+\begin{center}
+\begin{tabular}{l@{\qquad}c}
+$n=0$ & 1\\
+$n=1$ & 1\quad 1\\
+$n=2$ & 1\quad 2\quad 1\\
+$n=3$ & 1\quad 3\quad 3\quad 1\\
+$n=4$ & 1\quad 4\quad 6\quad 4\quad 1\\
+$n=5$ & 1\quad 5\quad 10\quad 10\quad 5\quad 1\\
+$n=6$ & 1\quad 6\quad 15\quad 20\quad 15\quad 6\quad 1
+\end{tabular}
+\end{center}
+Quindi\quad $\displaystyle\binom{n+1}k=\binom nk+\binom n{k-1}$\quad $\to$ vero $\forall k\in\{1,\ldots,n\}$
+
+\textbf{NON DA STUDIARE!!}
+\[
+  P(n):\ (a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}
+\]
+\[
+  P(0):\ (a+b)^0=\sum_{k=0}^0\binom0ka^kb^{0-k}\qquad 1=1\cdot1\cdot1\ \checkmark
+\]
+Voglio:\quad $P(n+1):\ (a+b)^{n+1}=\displaystyle\sum_{k=0}^{n+1}\binom{n+1}ka^k\,b^{n+1-k}
+=\sum_{k=0}^{n+1}\Big[\binom nk+\binom n{k-1}\Big]a^kb^{n+1-k}$
+
+(con la convenzione $\binom n{-1}=\binom n{n+1}=0$).
+
+Calcolo:
+\begin{align*}
+  (a+b)^{n+1}&=(a+b)\sum_{k=0}^n\binom nka^kb^{n-k}
+  =\sum_{k=0}^n\binom nka^{k+1}b^{n-k}+\sum_{k=0}^n\binom nka^kb^{n-k+1}
+\end{align*}
+Nella prima somma l'esponente di $a$ va da 1 a $n+1$: pongo $h=k+1$ e diventa
+$\displaystyle\sum_{h=1}^{n+1}\binom n{h-1}a^hb^{n+1-h}$. Quindi:
+
+%-----------------------------------------------------  p. 30
+\begin{align*}
+  &\sum_{h=1}^{n+1}\binom n{h-1}a^hb^{n+1-h}+\sum_{k=0}^n\binom nka^kb^{n+1-k}\\
+  \Rightarrow\ &\sum_{h=1}^{n}\binom n{h-1}a^hb^{n+1-h}+\binom nna^{n+1}b^{n+1-(n+1)}
+   +\binom n0a^0b^{n+1-0}+\sum_{k=1}^n\binom nka^kb^{n+1-k}
+\end{align*}
+poiché in una c'è $h$ da 1 a $n$ e nell'altra $k$ da 1 a $n$, essendo gli stessi monomi, allora
+sommo le somme:
+\begin{align*}
+  &1\cdot a^{n+1}+\sum_{j=1}^n\Big[\binom nj+\binom n{j-1}\Big]a^jb^{n+1-j}+b^{n+1}\ \Rightarrow\\
+  \Rightarrow\ &\binom{n+1}{n+1}a^{n+1}+\sum_{j=1}^n\binom{n+1}ja^jb^{n+1-j}+\binom{n+1}0b^{n+1}=\\
+  =\ &\sum_{j=0}^{n+1}\binom{n+1}ja^jb^{n+1-j}
+\end{align*}
+
+$\to$ Piccolo aneddoto su Gauss e\quad $\displaystyle\sum_{n=0}^{100}n=5050$.
+
+\hv{Successioni divergenti notevoli}{Tipologie di successioni divergenti.}
+\begin{itemize}[nosep]
+  \item $n!\xrightarrow[n\to+\infty]{}+\infty$
+  \item $n^n\xrightarrow[n\to+\infty]{}+\infty$
+\end{itemize}
+\[
+  n^n\qquad n!\qquad\underset{A>1}{A^n}\qquad n^\alpha\ (\alpha>0)\qquad\underset{B>1}{(\log_B(n))^\beta}\ (\beta>0)
+\]
+$\to$ ordini di ``velocità'' (dal più veloce al più lento)
+
+%-----------------------------------------------------  p. 31
+\hv{Teorema: somme e prodotti di successioni divergenti}{Teorema:}
+Siano $a_n$ e $b_n$ successioni divergenti a $+\infty$.
+\begin{itemize}
+  \item se $k\neq0$:\qquad $k\cdot a_n\to\begin{cases}+\infty & k>0\\ -\infty & k<0\end{cases}$
+  \item se $h,k>0$:\qquad $h\cdot a_n+k\cdot b_n\to+\infty$,\qquad $a_n\cdot b_n\to+\infty$
+\end{itemize}
+\begin{riq}
+$\dfrac{a_n}{b_n}\ \to\ ?$\quad FORMA INDETERMINATA
+
+\medskip
+$a_n-b_n\ ?$\quad $\to$ conta quella che diverge più rapidamente
+\end{riq}
+Metto in evidenza $b_n$:
+\[
+  a_n-b_n=\Big(\boldsymbol{\frac{a_n}{b_n}-1}\Big)\,b_n
+\]
+se $\frac{a_n}{b_n}\to+\infty$, il primo fattore $\to+\infty$, $b_n$ diverge, quindi il prodotto diverge.
+
+Oppure\quad $3^n-n^{1000}\simeq3^n$ come successione divergente.
+
+\hn{Altro sulle successioni:}
+\[
+  a:\N\to\R,\quad n\mapsto a_n\qquad a(\N)=\{a_n,\ n\in\N\}\subseteq\R .
+\]
+\textsc{Domanda:} esistono successioni tali che $a(\N)$ è un intervallo di $\R$? (No: vedi la
+cardinalità qui sotto.)
+
+$\N$ è un insieme infinito, ossia ha questa proprietà: è in corrispondenza biunivoca con un
+insieme più piccolo di lui (un suo sottoinsieme proprio):
+
+%-----------------------------------------------------  p. 32
+\[
+  T:\N\to\N\setminus\{0\},\ \ n\mapsto n+1\qquad\Bigg|\qquad S:\N\to\{\text{pari}\},\ \ n\mapsto2n
+\]
+
+\section{Cardinalità}
+\hn{\underline{CARDINALITÀ:}}
+$A$ e $B$ hanno la stessa cardinalità se esiste $S:A\to B$ biunivoca.
+
+Se $\mathrm{card}(E)=\mathrm{card}(\N)$, $E$ si dice \textbf{numerabile}.
+
+L'immagine $a(\N)$ di una successione è numerabile o finita.
+
+$\Z$ è numerabile ad esempio:\quad
+$n\mapsto\begin{cases}n/2 & n\text{ pari}\\ -\dfrac{n+1}2 & n\text{ dispari}\end{cases}$\quad
+($0,-1,1,-2,2,\ldots$)
+
+\hv{$\Q$ è numerabile}{Pure $\Q$ è numerabile:}
+\[
+  \begin{array}{ll}
+    \text{den } 1: & \frac01,\ \frac11,\ \frac21,\ \frac31,\ \ldots\ \frac n1\\
+    \quad\vdots & \\
+    \text{den } n: & \frac0n,\ \frac1n,\ \frac2n,\ \frac3n,\ \ldots\ \frac nn
+  \end{array}
+  \qquad n\in\N\ \text{con } n\to+\infty
+\]
+(e lo stesso con i numeratori negativi). Per prenderli tutti mi muovo a zig-zag (anche più volte
+sullo stesso numero, ad es.\ $\frac11=\frac22$). $\Q$ è quindi l'immagine di una successione $a_n$, e
+$\mathrm{card}(\Q)=\mathrm{card}(\N)$.
+
+$\R$ \textbf{NON} è numerabile, perché non lo è nemmeno $[0;1]$. Supponiamo di elencarli tutti: tra 0
+e 1 c'è un decimale che non sta nella tabella (si costruisce cambiando la $n$-esima cifra
+dell'$n$-esimo numero: argomento diagonale di Cantor), e ci sono infiniti numeri così. Non riesco a
+contarli, quindi $\mathrm{card}(\R)>\mathrm{card}(\N)$!
+\[
+  \mathrm{card}(\R)=\mathrm{card}\big(\mathcal P(\N)\big)
+\]

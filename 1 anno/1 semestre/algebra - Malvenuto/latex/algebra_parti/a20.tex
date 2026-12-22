@@ -1,0 +1,249 @@
+\section{Sottoanelli e divisione tra polinomi}
+\voce{Sottoanello}
+\lab{Def:}
+Sia $(A,+,\cdot)$ un anello e $S\subseteq A$. $S$ è un \emph{sottoanello} di $A$ se $(S,+,\cdot)$, con le stesse operazioni di $A$, è un anello.
+\begin{spieg}
+Come per i sottogruppi non serve rifare tutti gli assiomi: associatività e distributività valgono già in $A$, quindi valgono anche per gli elementi di
+$S$. Basta controllare che $S$ sia un sottogruppo di $(A,+)$ e che sia chiuso rispetto al prodotto ($s,t\in S\Rightarrow st\in S$).
+\end{spieg}
+
+\voce{I sottoanelli di $\Z$ sono gli $a\Z$}
+\lab{Prop:}
+In $\Z$ come anello, tutti e soli i sottoanelli di $\Z$ sono della forma $a\Z$, $a\in\N$.
+
+\lab{Dim:}
+Se $S\subseteq A$ è un sottoanello di $A$, allora $S$ è un sottogruppo di $(A,+)$.
+
+$\to$ In $\Z$ un sottoanello dovrà essere un sottogruppo $\Rightarrow$ $S=\langle a\rangle=a\Z$, come gruppo (sez.~26).
+
+È sufficiente verificare che $a\Z$ è chiuso rispetto al prodotto:
+\[
+  a\Z\times a\Z\to a\Z,\qquad (ah,ak)\mapsto(ah)(ak)=a(ahk)\in a\Z .
+\]
+\begin{spieg}
+I due versi della dimostrazione: ogni sottoanello è in particolare un sottogruppo di $(\Z,+)$, quindi è uno degli $a\Z$ (``solo''); viceversa ogni
+$a\Z$ è un sottogruppo ed è chiuso rispetto al prodotto, quindi è un sottoanello (``tutti''). Per esempio $2\Z$, i numeri pari, è un sottoanello:
+somma e prodotto di pari sono pari. Nota che $2\Z$ non contiene $1$: è un anello \emph{non} unitario. (Se nella definizione si chiede che il
+sottoanello contenga $1_A$, l'unico sottoanello di $\Z$ è $\Z$ stesso.)
+\end{spieg}
+
+\textbf{Altro esempio di anello:} $A=\Z[x]$, i polinomi a coefficienti interi.
+\begin{spieg}
+$\Z[x]$ si costruisce come $K[x]$ (sez.~32), con somma e prodotto dati dalle stesse formule; è un anello commutativo unitario anche se $\Z$ non è un
+campo. $\Z$ (i polinomi costanti) è un sottoanello di $\Z[x]$, e $\Z[x]$ è a sua volta un sottoanello di $\Q[x]$.
+\end{spieg}
+
+\voce{Divisione con resto tra polinomi}
+\lab{Teorema:}
+Sia $K$ un campo. Dati $f(x),g(x)\in K[x]$ polinomi, con $g(x)\neq0$, $\exists!$ due polinomi $q(x)$ ed $r(x)$ tali che:
+\[
+  \begin{cases}
+    f(x)=g(x)\,q(x)+r(x)\\
+    r(x)=0\ \text{ oppure }\ \deg(r(x))<\deg(g(x)).
+  \end{cases}
+\]
+Confronto con la divisione con resto in $\Z$:
+\[
+  \begin{cases}
+    f=g\cdot q+r\\
+    0\le r<g .
+  \end{cases}
+\]
+\begin{spieg}
+Il ruolo della grandezza dei numeri lo prende il \emph{grado}: in $\Z$ il resto è più piccolo del divisore, in $K[x]$ ha grado più piccolo.
+$q$ si chiama quoziente e $r$ resto, e si trovano con la divisione in colonna. Esempio in $\R[x]$: dividendo $f=x^3+2x+1$ per $g=x^2+1$,
+\[
+  x^3+2x+1=(x^2+1)\cdot x+(x+1),\qquad q=x,\quad r=x+1,\quad \deg r=1<2=\deg g .
+\]
+Serve che $K$ sia un campo per poter dividere per il coefficiente direttore di $g$ a ogni passo: in $\Z[x]$, per esempio, $x$ non si divide per $2x$
+con quoziente a coefficienti interi.
+\end{spieg}
+
+\section{Algebra lineare: spazi vettoriali}
+\voce{Il campo degli scalari}
+Useremo il campo, detto l'insieme degli \emph{scalari}:
+\begin{itemize}[nosep]
+  \item campi infiniti: $\R$, $\Q$, $\C$;
+  \item campi finiti: $\Z_p$ ($p$ primo).
+\end{itemize}
+Prendo un campo $K$ generico.
+
+\voce{Spazio vettoriale}
+\lab{Def: Spazio vettoriale}
+Uno \emph{spazio vettoriale} (spazio lineare) $V$ su un campo $K$ è:
+\begin{itemize}[nosep]
+  \item un insieme non vuoto $V$, detto insieme dei \emph{vettori}, munito di un'operazione binaria $(+)$ tale che $(V,+)$ è un gruppo abeliano, con
+        $0_V$ elemento neutro della somma e $-v$ opposto di $v$;
+  \item munito di un'operazione esterna, che indichiamo con ``$\cdot$'',
+        \[
+          \cdot:K\times V\to V,\qquad (c,v)\mapsto c\cdot v=\text{prodotto per uno scalare},
+        \]
+\end{itemize}
+dove ``$\cdot$'' soddisfa le seguenti proprietà:
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item distributività rispetto ai vettori (somma di vettori): $\forall c\in K$, $\forall u,v\in V$: $c\cdot(u+v)=c\cdot u+c\cdot v$;
+  \item distributività rispetto alla somma di scalari: $\forall c,d\in K$, $v\in V$: $(c+d)\cdot v=c\cdot v+d\cdot v$;
+  \item associatività del prodotto per gli scalari: $\forall c,d\in K$, $\forall v\in V$:
+        $c\cdot\underbrace{(d\cdot v)}_{\in V}=\underbrace{(c\cdot d)}_{\in K}\cdot v$;
+  \item $\forall v\in V$: $1_K\cdot v=v$.
+\end{enumerate}
+\begin{spieg}
+L'operazione è ``esterna'' perché i due fattori stanno in insiemi diversi: uno scalare (in $K$) e un vettore (in $V$), e il risultato è un vettore.
+Nella 2 il $+$ a sinistra è la somma in $K$, quello a destra è la somma in $V$; nella 3 il prodotto $c\cdot d$ è quello del campo.
+\end{spieg}
+
+\voce{Esempio: i vettori del piano}
+\lab{Esempio 0: vettori geometrici}
+I vettori del piano applicati nell'origine $O_V$, con la somma data dalla regola del parallelogramma; l'opposto $-v$ ha stessa direzione e verso
+opposto.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+  \coordinate (O) at (0,0);
+  \draw[->,thick] (O)--(2.2,0.8) node[below right]{$u$};
+  \draw[->,thick] (O)--(0.4,1.8) node[left]{$v$};
+  \draw[densely dashed] (2.2,0.8)--(2.6,2.6) (0.4,1.8)--(2.6,2.6);
+  \draw[->,thick] (O)--(2.6,2.6) node[above right]{$u+v$};
+  \node[below left] at (O) {$O_V$};
+  \begin{scope}[xshift=5cm]
+  \draw[->,thick] (0,0)--(1.4,1.2) node[above right]{$v$};
+  \draw[->,thick] (0,0)--(-1.4,-1.2) node[below left]{$-v$};
+  \fill (0,0) circle (1.2pt);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Il prodotto per uno scalare $c\in\R$:
+\[
+  c\cdot v=
+  \begin{cases}
+    0_V & c=0\\
+    \text{vettore applicato in }O_V\text{, stessa direzione e verso di }v\text{, lunghezza }c\cdot|v| & c>0\\
+    \text{stessa direzione, verso opposto, lunghezza }|c|\cdot|v| & c<0
+  \end{cases}
+\]
+\begin{spieg}
+``Stessa direzione'' vuol dire sulla stessa retta per l'origine. Per esempio $2v$ è lungo il doppio di $v$, $-v=(-1)\cdot v$ è l'opposto, e $0\cdot v$
+è il vettore nullo.
+\end{spieg}
+
+\voce{Esempio: $\R^n$ e $K^n$}
+\lab{Esempio 1: lo spazio vettoriale delle $n$-uple di numeri reali, con $n\ge1$}
+Sia
+\[
+  V=\R^n=\R\times\R\times\ldots\times\R=\{[x_1,x_2,\ldots,x_n]:\ x_i\in\R\}.
+\]
+Fissato $n$, definiamo come segue una somma di $n$-uple e un prodotto per uno scalare reale: se
+\[
+  u=[x_1,x_2,\ldots,x_n],\qquad v=[y_1,y_2,\ldots,y_n],\qquad c\in\R,
+\]
+allora
+\[
+  u+v=[x_1+y_1,\ x_2+y_2,\ \ldots,\ x_n+y_n],\qquad c\cdot u=[c\,x_1,\ c\,x_2,\ \ldots,\ c\,x_n].
+\]
+\begin{eserc}
+\textbf{Esercizio:} dimostrare che $V$, rispetto alla somma e al prodotto per uno scalare appena definiti, è uno spazio vettoriale.
+\end{eserc}
+Per esempio: $1_\R\cdot u=1\cdot u=[x_1,x_2,\ldots,x_n]=u$, \quad $0\cdot u=[0,\ldots,0]=0_{\R^n}$.
+\begin{spieg}
+Traccia per l'esercizio: tutto si fa \emph{componente per componente} e si riduce alle proprietà di $\R$. $(\R^n,+)$ è un gruppo abeliano con
+neutro $[0,\ldots,0]$ e opposto $-u=[-x_1,\ldots,-x_n]$. Per la 1: $c(u+v)=[c(x_1+y_1),\ldots]=[cx_1+cy_1,\ldots]=cu+cv$, per la distributività in
+$\R$; la 2 e la 3 sono analoghe, e la 4 è il calcolo qui sopra.
+\end{spieg}
+
+Tale $V=\R^n$ è lo spazio dei vettori riga. Le stesse $n$-uple si possono scrivere in colonna (vettori colonna):
+\[
+  \R^n=\left\{\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}:\ x_i\in\R,\ i=1,\ldots,n\right\}
+  \qquad\Rightarrow\qquad
+  \boxed{\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}+\begin{bmatrix}y_1\\\vdots\\y_n\end{bmatrix}=\begin{bmatrix}x_1+y_1\\\vdots\\x_n+y_n\end{bmatrix}}
+\]
+
+\lab{Esempio:}
+Prendo il punto $P(2,1)$ del piano: corrisponde al vettore $P=\begin{bmatrix}2\\1\end{bmatrix}\in\R^2$, la freccia dall'origine a $P$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+  \draw[->] (-0.5,0)--(3,0); \draw[->] (0,-0.5)--(0,1.8);
+  \draw[->,thick] (0,0)--(2,1) node[above right]{$P$};
+  \draw (2,0.08)--(2,-0.08) node[below]{$2$}; \draw (0.08,1)--(-0.08,1) node[left]{$1$};
+\end{tikzpicture}
+\end{center}
+In generale, se $K$ è un campo, $K^n$ = $n$-uple a valori in $K$ è uno spazio vettoriale su $K$, con le stesse operazioni.
+
+\lab{Esempio:}
+\[
+  V=\Z_2^3=\{[a,b,c]:\ a,b,c\in\{\bar0,\bar1\}\},\qquad\text{per esempio } v=[\bar0,\bar1,\bar0].
+\]
+Non ha senso $3\cdot v$, perché $3\notin K$. Posso però scrivere
+\[
+  \bar3\cdot[\bar0,\bar1,\bar0]=[\bar0,\bar1,\bar0].
+\]
+\begin{spieg}
+Gli scalari devono stare nel campo $K=\Z_2$, che contiene solo $\bar0$ e $\bar1$. La classe $\bar3$ è proprio $\bar1$ (perché $3\equiv1\pmod2$), quindi
+$\bar3\cdot v=\bar1\cdot v=v$. $\Z_2^3$ è uno spazio vettoriale \emph{finito}: ha $2^3=8$ vettori.
+\end{spieg}
+
+\voce{Esempio: le matrici $m\times n$}
+\lab{Esempio 2: lo spazio vettoriale su $K$ ($=\R$) delle matrici $m\times n$}
+Una matrice $m\times n$ a coefficienti in $K$ è uno schema con $m$ righe e $n$ colonne, in cui negli spazi corrispondenti alle varie posizioni
+$(i,j)$ dello schema si mettono $m\cdot n$ coefficienti di $K$. Per esempio con $m=2$, $n=3$:
+\[
+  \begin{array}{c@{\ }c}
+    & \begin{array}{ccc}1&2&3\end{array}\\
+    \begin{array}{c}1\\2\end{array} &
+    \begin{pmatrix}\bullet&\bullet&\bullet\\\bullet&\bullet&\bullet\end{pmatrix}
+  \end{array}
+  \qquad
+  A=\begin{bmatrix}1&0&-2\\3&1{,}5&\pi\end{bmatrix}.
+\]
+$A_{ij}$ = coefficiente di $A$ nella posizione $(i,j)$, cioè in riga $i$ e colonna $j$ (nell'esempio $A_{13}=-2$, $A_{22}=1{,}5$). In generale una
+matrice $m\times n$ si scrive
+\[
+  A=\begin{bmatrix}
+    a_{11}&\cdots&a_{1n}\\
+    a_{21}&\cdots&a_{2n}\\
+    \vdots&&\vdots\\
+    a_{m1}&\cdots&a_{mn}
+  \end{bmatrix}
+  =[a_{ij}]_{\substack{i=1,\ldots,m\\ j=1,\ldots,n}} .
+\]
+L'insieme delle matrici $m\times n$ a coefficienti in $K$ si indica con $M_{m,n}(K)$.
+
+\lab{Somma tra matrici}
+Date $A=[a_{ij}]$ e $B=[b_{ij}]$ in $M_{m,n}(K)$:
+\[
+  A+B=[a_{ij}+b_{ij}],\qquad\text{cioè}\qquad (A+B)_{ij}:=A_{ij}+B_{ij} .
+\]
+Perché è commutativa? Perché si sommano i coefficienti posto per posto, e la somma in $K$ è commutativa:
+$(A+B)_{ij}=a_{ij}+b_{ij}=b_{ij}+a_{ij}=(B+A)_{ij}$.
+
+\lab{Prodotto scalare $\cdot$ matrice}
+Dato $c\in\R$ e $A=[a_{ij}]$:
+\[
+  (c\cdot A)_{ij}=c\cdot(A_{ij}) .
+\]
+\begin{itemize}[nosep]
+  \item Opposto di una matrice: $-A=[-a_{ij}]$, perché $A+(-A)$ ha tutti i coefficienti nulli.
+  \item Neutro: la matrice nulla $0_{m,n}(\R)=\begin{bmatrix}0&\cdots&0\\\vdots&&\vdots\\0&\cdots&0\end{bmatrix}_{m\times n}$.
+\end{itemize}
+\begin{spieg}
+Con queste operazioni $M_{m,n}(K)$ è uno spazio vettoriale su $K$: è come $K^{mn}$, con gli $m\cdot n$ coefficienti disposti in una tabella invece
+che in fila, e tutte le verifiche si fanno coefficiente per coefficiente come per $\R^n$.
+\end{spieg}
+
+\lab{Oss:}
+Se $m=1$: $M_{1,n}(\R)=\{[\ \cdot\ \cdots\ \cdot\ ]\}$, le matrici con una sola riga, cioè i vettori riga di $\R^n$.
+
+Se $n=1$: $M_{m,1}(\R)=\left\{\begin{bmatrix}\cdot\\[-3pt]\vdots\\\cdot\end{bmatrix}\right\}$, le matrici con una sola colonna, cioè i vettori colonna di
+$\R^m$.
+
+\voce{Matrici e vettori colonna}
+\lab{Oss:}
+C'è una biiezione $\omega:M_{m,n}(\R)\to\R^{m\cdot n}$ che a una matrice associa il vettore colonna ottenuto mettendo le sue righe una sotto
+l'altra:
+\[
+  A=\begin{bmatrix}A_{(1)}\\\vdots\\A_{(m)}\end{bmatrix}\longmapsto\omega(A)=\begin{bmatrix}A_{(1)}^T\\\vdots\\A_{(m)}^T\end{bmatrix}
+  =\begin{bmatrix}a_{11}\\\vdots\\a_{1n}\\\vdots\\a_{m1}\\\vdots\\a_{mn}\end{bmatrix},
+  \qquad\text{per esempio}\quad
+  \begin{bmatrix}2&4&0\\3&5&1\end{bmatrix}\longmapsto\begin{bmatrix}2\\4\\0\\3\\5\\1\end{bmatrix}.
+\]
+Somma e prodotto per uno scalare si fanno coefficiente per coefficiente in entrambi gli spazi, quindi $\omega$ rispetta le operazioni: le matrici
+$m\times n$ sono, come spazio vettoriale, ``la stessa cosa'' di $\R^{mn}$.
+

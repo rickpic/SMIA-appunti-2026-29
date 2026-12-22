@@ -1,0 +1,433 @@
+%====================================================================
+\section{La formula di Taylor}
+\subsection{Il miglior polinomio che approssima $f$}
+%====================================================================
+Nella sezione \emph{La derivata} abbiamo trovato la migliore costante e la migliore retta che approssimano $f$ vicino a $x_0$. Ora si va avanti
+con il grado.
+
+\lab{Grado 0}
+Qual è il \textbf{miglior} polinomio di grado $0$ che approssima $f(x)$ ``vicino'' a $x_0$? Se $f$ è \textbf{continua}, è
+\[
+  P_0(x)=f(x_0),
+\]
+dove ``migliore'' significa
+\[
+  \lim_{x\to x_0}\big[f(x)-P_0(x)\big]=0 .
+\]
+
+\lab{Grado 1}
+Qual è il \textbf{miglior} polinomio di grado $1$ che approssima $f(x)$ vicino a $x_0$? Se $f$ è \textbf{derivabile}, è la retta tangente
+\[
+  P_1(x)=f(x_0)+f'(x_0)(x-x_0),
+\]
+dove ``migliore'' significa
+\[
+  \lim_{x\to x_0}\frac{f(x)-P_1(x)}{x-x_0}=0 .
+\]
+L'errore $f(x)-P_1(x)$ non solo tende a $0$, ma tende a $0$ \emph{più velocemente} di $x-x_0$.
+
+\lab{Grado 2}
+Cerco $P_2(x)=a_0+a_1(x-x_0)+a_2(x-x_0)^2$ tale che
+\[
+  \lim_{x\to x_0}\frac{f(x)-P_2(x)}{(x-x_0)^2}=0 .
+\]
+Se questo è vero, allora a maggior ragione (moltiplicando per $(x-x_0)^2$ o per $(x-x_0)$, che tendono a $0$)
+\[
+  \lim_{x\to x_0}\frac{f(x)-P_2(x)}{(x-x_0)^k}=0\qquad k=0,1,
+\]
+cioè
+\[
+  \lim_{x\to x_0}\big[f(x)-P_2(x)\big]=0\iff a_0=f(x_0),\qquad
+  \lim_{x\to x_0}\frac{f(x)-P_2(x)}{x-x_0}=0\iff a_1=f'(x_0).
+\]
+(La prima: $f(x)-P_2(x)\to f(x_0)-a_0$. La seconda: con $a_0=f(x_0)$, il quoziente è
+$\frac{f(x)-f(x_0)}{x-x_0}-a_1-a_2(x-x_0)\to f'(x_0)-a_1$.) Quindi i primi due coefficienti sono quelli della retta tangente:
+\[
+  P_2(x)=f(x_0)+f'(x_0)(x-x_0)+a_2(x-x_0)^2,
+\]
+e resta da trovare $a_2$:
+\begin{align*}
+  &\lim_{x\to x_0}\frac{f(x)-\big[f(x_0)+f'(x_0)(x-x_0)+a_2(x-x_0)^2\big]}{(x-x_0)^2}=0\\
+  \iff\ &\lim_{x\to x_0}\left(\frac{f(x)-\big[f(x_0)+f'(x_0)(x-x_0)\big]}{(x-x_0)^2}-a_2\right)=0\\
+  \iff\ &a_2=\lim_{x\to x_0}\frac{f(x)-\big[f(x_0)+f'(x_0)(x-x_0)\big]}{(x-x_0)^2}\in\R .
+\end{align*}
+Il numeratore è la distanza tra $f$ e la retta tangente: sappiamo che tende a $0$ più velocemente di $|x-x_0|$, ma ora lo dividiamo per
+$(x-x_0)^2$, che vicino a $x_0$ è ancora più piccolo ($(x-x_0)^2<|x-x_0|$ se $|x-x_0|<1$). Il limite è una forma indeterminata $\frac00$, e
+non è detto che sia finito.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[-{Stealth}] (-0.3,0)--(5,0); \draw[-{Stealth}] (0,-0.3)--(0,3);
+  \draw[thick] (0.3,0.3) .. controls (1.5,1.0) and (2.8,1.4) .. (4.4,2.0);
+  \draw (0.3,0.65)--(4.4,2.75);
+  \draw[densely dashed] (1.8,0)--(1.8,1.42); \node[below] at (1.8,0) {$x_0$};
+  \draw[densely dashed] (3.8,0)--(3.8,2.44); \node[below] at (3.8,0) {$x$};
+  \draw[{Stealth}-{Stealth}] (3.95,1.8)--(3.95,2.42); \node[right] at (4,2.1) {\small $f-$ retta tangente};
+  \draw[{Stealth}-{Stealth}] (1.8,0.35)--(3.8,0.35); \node[above] at (2.8,0.35) {\small $x-x_0$};
+\end{tikzpicture}
+\end{center}
+Per calcolare questo tipo di limiti serve uno strumento nuovo: il teorema di de l'Hôpital, che a sua volta si dimostra con il teorema di
+Cauchy.
+
+%====================================================================
+\subsection{I teoremi di Cauchy e di de l'Hôpital}
+%====================================================================
+\lab{Teorema (Cauchy)}
+Siano $f,g:[a,b]\to\R$ tali che
+\begin{itemize}[nosep]
+  \item $f$ e $g$ sono continue in $[a,b]$;
+  \item $f$ e $g$ sono derivabili in $(a,b)$;
+  \item $g'(x)\neq0$ $\forall x\in(a,b)$.
+\end{itemize}
+Allora
+\[
+  \exists\,x_0\in(a,b):\quad\frac{f'(x_0)}{g'(x_0)}=\frac{f(b)-f(a)}{g(b)-g(a)} .
+\]
+Il denominatore a destra non è zero: se fosse $g(b)=g(a)$, per Rolle esisterebbe un punto con $g'=0$, contro l'ipotesi.
+
+\lab{Dimostrazione (non alla lavagna)}
+Come per Lagrange, si costruisce una funzione a cui applicare Rolle:
+\[
+  h(x)=f(x)\,\big[g(b)-g(a)\big]-g(x)\,\big[f(b)-f(a)\big].
+\]
+$h$ è continua in $[a,b]$ e derivabile in $(a,b)$, e
+\[
+  h(a)=f(a)g(b)-g(a)f(b)=h(b)
+\]
+(sviluppando i prodotti, i termini $f(a)g(a)$ e $f(b)g(b)$ si cancellano). Per Rolle $\exists\,x_0\in(a,b)$ con
+\[
+  0=h'(x_0)=f'(x_0)\big[g(b)-g(a)\big]-g'(x_0)\big[f(b)-f(a)\big],
+\]
+e dividendo per $g'(x_0)\big[g(b)-g(a)\big]\neq0$ si ottiene la tesi.
+
+\lab{Osservazione}
+Cauchy $\Rightarrow$ Lagrange: basta prendere $g(x)=x$, che ha $g'(x)=1\neq0$ e $g(b)-g(a)=b-a$. E Lagrange $\Rightarrow$ Rolle. Quindi
+\[
+  \text{Cauchy}\ \Rightarrow\ \text{Lagrange}\ \Rightarrow\ \text{Rolle},
+\]
+e la dimostrazione qui sopra mostra che Cauchy si ottiene da Rolle: i tre teoremi sono equivalenti.
+
+\lab{Teorema (de l'Hôpital)}
+Siano $f$ e $g$ continue e derivabili (vicino a $x_0$, tranne al più in $x_0$), con $g'(x)\neq0$ per $x\neq x_0$ vicino a $x_0$, e tali che
+\[
+  \lim_{x\to x_0}f(x)=0=\lim_{x\to x_0}g(x).
+\]
+Se esiste (finito o infinito)
+\[
+  \lim_{x\to x_0}\frac{f'(x)}{g'(x)}=\begin{cases}L\\+\infty\\-\infty\end{cases}
+  \qquad\text{allora}\qquad
+  \lim_{x\to x_0}\frac{f(x)}{g(x)}=\begin{cases}L\\+\infty\\-\infty\end{cases}
+\]
+(lo stesso valore).
+
+\lab{Dimostrazione}
+Siccome $f$ e $g$ sono continue e tendono a $0$, si ha $f(x_0)=g(x_0)=0$ (se non sono definite in $x_0$, le si definisce così). Allora, per
+$x\neq x_0$, applicando Cauchy all'intervallo di estremi $x_0$ e $x$:
+\[
+  \frac{f(x)}{g(x)}=\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{f'(x_1)}{g'(x_1)},\qquad x_1\ \text{tra}\ x_0\ \text{e}\ x .
+\]
+Quando $x\to x_0$, anche $x_1\to x_0$ (carabinieri), con $x_1\neq x_0$. Quindi
+\[
+  \lim_{x\to x_0}\frac{f(x)}{g(x)}=\lim_{x_1\to x_0}\frac{f'(x_1)}{g'(x_1)}=\begin{cases}L\\+\infty\\-\infty.\end{cases}
+\]
+
+\lab{Attenzione: de l'Hôpital solo per le forme $\frac00$ e $\frac{\pm\infty}{\pm\infty}$}
+Se il limite non è una forma indeterminata, il teorema non si applica e dà risultati sbagliati:
+\[
+  \lim_{x\to0}\frac{x+2}{x+1}=2,\qquad\text{ma}\qquad\lim_{x\to0}\frac{(x+2)'}{(x+1)'}=\lim_{x\to0}\frac11=1\neq2 ;
+\]
+\[
+  \lim_{x\to0}\frac{x+2}{x}\ \text{non esiste}\ \big(\to\pm\infty\ \text{da destra e da sinistra}\big),\qquad\text{ma}\qquad
+  \lim_{x\to0}\frac{(x+2)'}{(x)'}=\lim_{x\to0}\frac11=1 .
+\]
+(La versione con $\frac{\pm\infty}{\pm\infty}$ è stata solo enunciata; la dimostrazione è più delicata.)
+
+\lab{Esempio}
+\[
+  \lim_{x\to0}\frac{\sin(x)}{x}\qquad\Big(\tfrac00\Big):\qquad \lim_{x\to0}\frac{\cos(x)}{1}=1\quad\Longrightarrow\quad\lim_{x\to0}\frac{\sin(x)}{x}=1 .
+\]
+È il limite notevole già noto. (Attenzione però: per calcolare $(\sin x)'$ abbiamo usato proprio questo limite, quindi questa non è una nuova
+dimostrazione, solo una verifica.)
+
+%====================================================================
+\subsection{Il polinomio di Taylor}
+%====================================================================
+\subsubsection{Il coefficiente di secondo grado}
+Torno al limite che dà $a_2$:
+\[
+  a_2=\lim_{x\to x_0}\frac{f(x)-\big[f(x_0)+f'(x_0)(x-x_0)\big]}{(x-x_0)^2}\qquad\Big(\frac00\Big).
+\]
+Provo de l'Hôpital, derivando numeratore e denominatore rispetto a $x$ ($f(x_0)$ e $f'(x_0)$ sono costanti):
+\[
+  \lim_{x\to x_0}\frac{f'(x)-f'(x_0)}{2(x-x_0)}=\frac12\lim_{x\to x_0}\frac{f'(x)-f'(x_0)}{x-x_0}.
+\]
+Quest'ultimo è il \textbf{rapporto incrementale di $f'$ in $x_0$}: esiste (finito) ed è $f''(x_0)$ se $f$ è derivabile $2$ volte in $x_0$.
+(Non serve chiedere che $f'$ sia continua in $x_0$: basta che sia derivabile, che è un'ipotesi più forte.) Quindi
+\[
+  a_2=\frac{f''(x_0)}{2}.
+\]
+
+\lab{Risultato}
+Se $f$ è derivabile $2$ volte in $x_0$:
+\[
+  P_2(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2}(x-x_0)^2 .
+\]
+
+\lab{Il coefficiente di terzo grado}
+Allo stesso modo, se $f$ è derivabile $3$ volte, il coefficiente $a_3$ di $(x-x_0)^3$ si trova applicando de l'Hôpital due volte:
+\begin{align*}
+  a_3&=\lim_{x\to x_0}\frac{f(x)-\Big[f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2}(x-x_0)^2\Big]}{(x-x_0)^3}\\
+  &=\lim_{x\to x_0}\frac{f'(x)-\big[f'(x_0)+f''(x_0)(x-x_0)\big]}{3(x-x_0)^2}\\
+  &=\lim_{x\to x_0}\frac{f''(x)-f''(x_0)}{3\cdot2\,(x-x_0)}=\frac16\,f'''(x_0),
+\end{align*}
+dove $6=3\cdot2\cdot1=3!$.
+
+\subsubsection{Il polinomio di Taylor di ordine $n$}
+Si vede lo schema: il coefficiente di $(x-x_0)^k$ è $\dfrac{f^{(k)}(x_0)}{k!}$.
+
+\lab{Definizione}
+Il ``miglior'' polinomio di grado $n$ che approssima $f$ vicino a $x_0$ (se $f$ è derivabile $n$ volte in $x_0$) è
+\begin{align*}
+  T_n(f(x);x_0)&=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k\\
+  &=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2}(x-x_0)^2\\
+  &\quad+\frac{f'''(x_0)}{6}(x-x_0)^3+\dots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n,
+\end{align*}
+e si chiama \textbf{polinomio di Taylor di $f$ di ordine $n$, centrato in $x_0$}. (Per convenzione $0!=1$ e $f^{(0)}=f$.)
+
+\lab{Teorema (Taylor, con il resto di Peano)}
+Se $f$ è derivabile $n$ volte in $x_0$, $T_n(f(x);x_0)$ è l'\textbf{unico} polinomio $P_n$ di grado $\le n$ tale che
+\[
+  \lim_{x\to x_0}\frac{f(x)-P_n(x)}{(x-x_0)^n}=0,
+\]
+cioè l'unico polinomio di grado $\le n$ tale che
+\[
+  f(x)=P_n(x)+o\big((x-x_0)^n\big),
+\]
+dove $o\big((x-x_0)^n\big)$ (si legge ``o piccolo di $(x-x_0)^n$'') indica un infinitesimo di ordine superiore a $n$: è definito qui sotto.
+
+\lab{Perché (idea della dimostrazione)}
+\emph{Esistenza.} Il quoziente $\dfrac{f(x)-T_n(x)}{(x-x_0)^n}$ è $\frac00$; applicando de l'Hôpital $n-1$ volte (a ogni passo numeratore e
+denominatore tendono ancora a $0$, perché le derivate di $T_n$ in $x_0$ coincidono con quelle di $f$ fino all'ordine $n$) si arriva a
+\[
+  \frac1{n!}\lim_{x\to x_0}\left(\frac{f^{(n-1)}(x)-f^{(n-1)}(x_0)}{x-x_0}-f^{(n)}(x_0)\right)=\frac1{n!}\big(f^{(n)}(x_0)-f^{(n)}(x_0)\big)=0,
+\]
+proprio come nel calcolo di $a_2$ e $a_3$. \emph{Unicità.} Se due polinomi $P$ e $Q$ di grado $\le n$ vanno bene entrambi, la loro differenza
+$R=P-Q$ soddisfa $\dfrac{R(x)}{(x-x_0)^n}\to0$; scritto $R(x)=\sum_k c_k(x-x_0)^k$, facendo tendere $x\to x_0$ in
+$\dfrac{R(x)}{(x-x_0)^j}$ per $j=0,1,\dots,n$ si trova uno alla volta $c_0=0$, $c_1=0$, \dots, $c_n=0$. Quindi $P=Q$.
+
+%====================================================================
+\subsection{Gli o piccoli}
+%====================================================================
+\lab{Definizione}
+Una funzione $g(x)$ è un $o\big((x-x_0)^n\big)$, con $n\ge0$ (``un infinitesimo di ordine superiore a $n$ in $x_0$''), se
+\[
+  \lim_{x\to x_0}\frac{g(x)}{(x-x_0)^n}=0 .
+\]
+Per $n=0$: $o(1)$ è semplicemente una funzione che tende a $0$.
+
+\lab{Esempi}
+Con $x_0=0$: $f(x)=x^3$ è un $o(1)=o(x^0)$, un $o(x)$ e un $o(x^2)$, perché $\dfrac{x^3}{x^k}=x^{3-k}\to0$ per $k=0,1,2$. Non è un $o(x^3)$,
+perché $\dfrac{x^3}{x^3}=1\not\to0$. In generale $x^k=o(x^{k-1})$ (e $=o(x^j)$ per ogni $j<k$).
+
+Se $g(x)=o\big((x-x_0)^n\big)$, allora $g(x)=o\big((x-x_0)^k\big)$ per ogni $0\le k\le n-1$: infatti
+\[
+  \frac{g(x)}{(x-x_0)^k}=\frac{g(x)}{(x-x_0)^n}\cdot(x-x_0)^{n-k}\to0\cdot0=0 .
+\]
+
+\lab{Regole di calcolo}
+Valgono (tutte per $x\to x_0$, con $A\in\R$, $A\neq0$, e $n,m\ge0$):
+\begin{itemize}[nosep]
+  \item $o\big(A(x-x_0)^n\big)=o\big((x-x_0)^n\big)$: le costanti moltiplicative non contano;
+  \item $o\big((x-x_0)^n\big)\pm o\big((x-x_0)^n\big)=o\big((x-x_0)^n\big)$;
+  \item $o\big((x-x_0)^n\big)\pm o\big((x-x_0)^m\big)=o\big((x-x_0)^{\min(n,m)}\big)$: vince l'ordine più basso;
+  \item $o\big((x-x_0)^n\big)\cdot o\big((x-x_0)^m\big)=o\big((x-x_0)^{n+m}\big)$;
+  \item $(x-x_0)^m\cdot o\big((x-x_0)^n\big)=o\big((x-x_0)^{n+m}\big)$;
+  \item $\dfrac{o\big((x-x_0)^m\big)}{(x-x_0)^n}=o\big((x-x_0)^{m-n}\big)$, con $m\ge n$.
+\end{itemize}
+Vanno lette ``da sinistra a destra'': per esempio la seconda dice che la somma (o la differenza) di due funzioni che sono $o\big((x-x_0)^n\big)$
+è ancora un $o\big((x-x_0)^n\big)$. In particolare $o-o$ \textbf{non} fa $0$: le due funzioni possono essere diverse.
+
+Nell'ultima regola il denominatore è la potenza $(x-x_0)^n$, non un altro o piccolo: il quoziente di due o piccoli non si può semplificare
+(per esempio $x^3=o(x^2)$ e $x^{10}=o(x^2)$, ma $\dfrac{x^3}{x^{10}}\to\infty$). Ognuna delle regole si verifica dalla definizione; per
+esempio per la terza, se $n\le m$,
+\[
+  \frac{g_1(x)\pm g_2(x)}{(x-x_0)^n}=\underbrace{\frac{g_1(x)}{(x-x_0)^n}}_{\to0}\pm\underbrace{\frac{g_2(x)}{(x-x_0)^m}}_{\to0}\cdot(x-x_0)^{m-n}\to0 .
+\]
+
+%====================================================================
+\subsection{Calcolo dei polinomi di Taylor}
+%====================================================================
+Riscritto con gli o piccoli, il teorema di Taylor dice: se $f$ è derivabile $n$ volte in $x_0$,
+\[
+  f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o\big((x-x_0)^n\big),
+\]
+e $T_n(f(x);x_0)$ è l'unico polinomio di grado $\le n$ con questa proprietà.
+
+\subsubsection{Polinomi}
+\lab{Esempio}
+$f(x)=x^2+2x+2$, $x_0=0$. Con $f(0)=2$, $f'(x)=2x+2$, $f''(x)=2$, $f'''(x)=0$:
+\begin{align*}
+  T_0(f(x);0)&=f(0)=2,\\
+  T_1(f(x);0)&=f(0)+f'(0)\,x=2+2x,\\
+  T_2(f(x);0)&=f(0)+f'(0)\,x+\frac{f''(0)}{2}\,x^2=2+2x+x^2,\\
+  T_3(f(x);0)&=f(0)+f'(0)\,x+\frac{f''(0)}{2}\,x^2+\frac{f'''(0)}{6}\,x^3=2+2x+x^2 .
+\end{align*}
+Si poteva arrivare allo stesso risultato \emph{senza derivare}, usando l'unicità:
+\begin{itemize}[nosep]
+  \item $f(x)=2+(2x+x^2)=2+o(x^0)$, perché $2x+x^2\to0$: quindi $T_0=2$;
+  \item $f(x)=2+2x+x^2=2+2x+o(x)$, perché $x^2=o(x)$: quindi $T_1=2+2x$;
+  \item $f(x)=2+2x+x^2+o(x^n)$ per ogni $n\ge2$ (con $o(x^n)=0$): quindi $T_n(f(x);0)=f(x)$ per ogni $n\ge2$.
+\end{itemize}
+In generale, se $f$ è un polinomio di grado $n$, il suo polinomio di Taylor in $0$ di ordine $\ge n$ è $f$ stesso.
+
+\lab{Esempio: centro diverso da $0$}
+Come si scrive $T_1(f(x);1)$ per la stessa $f$? Bisogna scrivere $f$ in potenze di $(x-1)$. Si sostituisce $x=(x-1)+1$:
+\begin{align*}
+  f(x)&=2+2\big[(x-1)+1\big]+\big[(x-1)+1\big]^2\\
+      &=2+2(x-1)+2+(x-1)^2+2(x-1)+1=5+4(x-1)+(x-1)^2 .
+\end{align*}
+Quindi
+\[
+  T_1(f(x);1)=5+4(x-1),
+\]
+e infatti $f(1)=5$, $f'(1)=2\cdot1+2=4$.
+
+\subsubsection{Dai coefficienti alle derivate}
+Per l'unicità vale anche il viceversa: se
+\[
+  f(x)=\sum_{k=0}^n a_k(x-x_0)^k+o\big((x-x_0)^n\big),
+\]
+allora quella somma è $T_n(f(x);x_0)$, e confrontando i coefficienti con $\dfrac{f^{(k)}(x_0)}{k!}$:
+\[
+  \boxed{f^{(k)}(x_0)=k!\,a_k}\qquad k=0,\dots,n .
+\]
+\lab{Esempio}
+Se
+\[
+  f(x)=1+(x-1)^2+6(x-1)^7+\underbrace{o\big((x-1)^9\big)}_{\text{resto di Taylor}},
+\]
+allora (il centro è $x_0=1$, e i coefficienti mancanti sono $0$)
+\[
+  f(1)=1,\quad f'(1)=0,\quad f''(1)=2!\cdot1=2,\quad f^{(3)}(1)=\dots=f^{(6)}(1)=0,
+\]
+\[
+  f^{(7)}(1)=6\cdot7!,\qquad f^{(8)}(1)=0,\qquad f^{(9)}(1)=0 .
+\]
+Sulle derivate oltre la nona non si può dire nulla: il resto $o\big((x-1)^9\big)$ non dà informazioni.
+
+\subsubsection{$\dfrac1{1-x}$}
+Per $|x|<1$ vale la serie geometrica:
+\begin{align*}
+  f(x)=\frac1{1-x}&=\sum_{k=0}^{+\infty}x^k=1+x+x^2+\dots+x^n+\sum_{k=n+1}^{+\infty}x^k\\
+  &=1+x+\dots+x^n+x^{n+1}\sum_{k=n+1}^{+\infty}x^{k-(n+1)}
+   =1+x+\dots+x^n+x^{n+1}\sum_{h=0}^{+\infty}x^h\\
+  &=1+x+\dots+x^n+\frac{x^{n+1}}{1-x} .
+\end{align*}
+L'ultimo termine è un $o(x^n)$, perché $\dfrac{x^{n+1}/(1-x)}{x^n}=\dfrac{x}{1-x}\to0$. Quindi
+\[
+  \frac1{1-x}=1+x+\dots+x^n+o(x^n)\qquad\forall n\ge0,
+\]
+e per l'unicità
+\[
+  T_n\Big(\frac1{1-x};0\Big)=\sum_{k=0}^n x^k=1+x+\dots+x^n .
+\]
+Anche qui senza calcolare nessuna derivata.
+
+\subsubsection{$e^x$}
+Questa volta uso le derivate. $f(x)=e^x$, $x_0=0$:
+\[
+  f(0)=1,\qquad f'(x)=e^x\Rightarrow f'(0)=1,\qquad f^{(k)}(x)=e^x\Rightarrow f^{(k)}(0)=1\quad\forall k .
+\]
+Quindi
+\[
+  T_n(e^x;0)=\sum_{k=0}^n\frac{x^k}{k!},\qquad
+  e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+\dots+\frac{x^n}{n!}+o(x^n).
+\]
+Per un centro $x_0$ qualsiasi si usa $e^x=e^{x_0}\,e^{x-x_0}$ e lo sviluppo appena trovato con $x-x_0$ al posto di $x$:
+\[
+  e^x=e^{x_0}\sum_{k=0}^n\frac{(x-x_0)^k}{k!}+o\big((x-x_0)^n\big).
+\]
+(Infatti tutte le derivate di $e^x$ in $x_0$ valgono $e^{x_0}$.)
+
+\subsubsection{$\sin x$ e $\cos x$}
+Le derivate di $\sin x$ in $0$ si ripetono con periodo $4$: $\sin0=0$, $\cos0=1$, $-\sin0=0$, $-\cos0=-1$, \dots; quindi compaiono solo le
+potenze dispari, con segni alterni:
+\[
+  \sin x=x-\frac{x^3}{6}+\frac{x^5}{5!}-\frac{x^7}{7!}+\dots=\sum_{k=0}^n\frac{(-1)^k}{(2k+1)!}\,x^{2k+1}+o\big(x^{2n+2}\big).
+\]
+Il resto è $o(x^{2n+2})$ e non solo $o(x^{2n+1})$, perché il termine successivo, di grado $2n+2$, ha coefficiente $0$. Quindi
+\[
+  T_{2n+2}(\sin x;0)=T_{2n+1}(\sin x;0)=\sum_{k=0}^n\frac{(-1)^k}{(2k+1)!}\,x^{2k+1} .
+\]
+Allo stesso modo per il coseno compaiono solo le potenze pari:
+\[
+  \cos x=1-\frac{x^2}{2}+\frac{x^4}{4!}-\dots,\qquad
+  T_{2n+1}(\cos x;0)=T_{2n}(\cos x;0)=\sum_{k=0}^n\frac{(-1)^k}{(2k)!}\,x^{2k} .
+\]
+
+\lab{In generale}
+Una funzione \textbf{dispari} ha un polinomio di Taylor in $0$ \textbf{dispari} (solo potenze dispari); una funzione \textbf{pari} ha un polinomio
+di Taylor in $0$ \textbf{pari}. (Le derivate di ordine pari di una funzione dispari sono dispari, quindi valgono $0$ in $0$; e viceversa.)
+
+\subsubsection{Sostituzione: $e^{3x^2}$}
+Quanto vale $T_n(e^{3x^2};0)$? Con le derivate, $f(x)=e^{3x^2}$:
+\begin{align*}
+  f(0)&=1,\\
+  f'(x)&=6x\,e^{3x^2}\ \Rightarrow\ f'(0)=0,\\
+  f''(x)&=6\,e^{3x^2}+36x^2e^{3x^2}\ \Rightarrow\ f''(0)=6,\\
+  f'''(0)&=0,\qquad f^{(4)}(0)=108,
+\end{align*}
+e i conti diventano presto lunghi. Il risultato è
+\[
+  f(x)=1+3x^2+\frac92x^4+\Big[\frac92x^6+\frac{81}{24}x^8\Big]+\dots
+\]
+(per esempio $\frac{f^{(4)}(0)}{4!}=\frac{108}{24}=\frac92$), cioè
+\[
+  1+\frac{(3x^2)^1}{1!}+\frac{(3x^2)^2}{2!}+\frac{(3x^2)^3}{3!}+\dots :
+\]
+è lo sviluppo di $e^t=1+\frac t{1!}+\frac{t^2}{2!}+\dots$ con $3x^2$ al posto di $t$.
+
+\lab{Il metodo veloce: sostituire}
+\[
+  e^t=1+t+\frac{t^2}{2}+\frac{t^3}{6}+o(t^3).
+\]
+Pongo $t=3x^2$ (che tende a $0$ per $x\to0$):
+\[
+  e^{3x^2}=1+3x^2+\frac{(3x^2)^2}{2}+\frac{(3x^2)^3}{6}+o\big((3x^2)^3\big),
+\]
+e siccome $o\big((3x^2)^3\big)=o(27x^6)=o(x^6)$,
+\[
+  e^{3x^2}=1+3x^2+\frac92x^4+\frac92x^6+o(x^6).
+\]
+Per l'unicità questo è $T_6(e^{3x^2};0)$. Quindi, per esempio,
+\[
+  \frac{f^{(6)}(0)}{6!}=\frac92\quad\Longrightarrow\quad f^{(6)}(0)=\frac92\cdot6!=3240,
+\]
+senza calcolare sei derivate.
+
+\lab{Il principio di sostituzione}
+Se $f(t)=T_n(f(t);0)+o(t^n)$, allora, sostituendo $t=Ax^k$ ($A\in\R$, $k\ge1$),
+\[
+  f(Ax^k)=T_n(f(t);0)\Big|_{t=Ax^k}+o\big(x^{nk}\big),
+\]
+e quindi il polinomio ottenuto sostituendo è $T_{nk}\big(f(Ax^k);0\big)$.
+
+%====================================================================
+\subsection{Il resto nella forma di Lagrange}
+%====================================================================
+Il resto di Peano $o\big((x-x_0)^n\big)$ dice solo che l'errore è piccolo \emph{vicino} a $x_0$, senza dire quanto. Con un'ipotesi in più si ha
+una formula esplicita per l'errore.
+
+\lab{Teorema (Taylor con il resto di Lagrange)}
+Se $f$ è derivabile $n+1$ volte, allora per ogni $x$ esiste $\xi$ compreso tra $x_0$ e $x$ tale che
+\[
+  f(x)=T_n(f(x);x_0)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
+\]
+Per $n=0$ è esattamente il teorema di Lagrange: $f(x)=f(x_0)+f'(\xi)(x-x_0)$.
+
+\lab{Esempio}
+Per $f(x)=e^x$ e $x_0=0$, con $f^{(n+1)}(\xi)=e^{\xi}$:
+\[
+  e^x=\sum_{k=0}^n\frac{x^k}{k!}+\frac{e^{\xi}}{(n+1)!}\,x^{n+1},\qquad \xi\ \text{tra}\ 0\ \text{e}\ x .
+\]
+Per esempio con $x=1$: $e=\sum_{k=0}^n\frac1{k!}+\frac{e^{\xi}}{(n+1)!}$ con $0<\xi<1$, e siccome $e^{\xi}<e<3$ l'errore che si commette
+approssimando $e$ con $\sum_{k=0}^n\frac1{k!}$ è minore di $\dfrac{3}{(n+1)!}$.

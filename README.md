@@ -1,6 +1,6 @@
 # SMIA appunti 2026-29
 
-Appunti del corso di laurea SMIA (Sapienza), scritti in LaTeX. Viene aggiornato a ogni nuova lezione.
+Appunti del corso di laurea SMIA (Sapienza), scritti in LaTeX. Vengono aggiornati a ogni nuova lezione.
 
 ## Struttura
 
@@ -13,3 +13,23 @@ Appunti del corso di laurea SMIA (Sapienza), scritti in LaTeX. Viene aggiornato 
 - **3 anno**: 1 semestre, 2 semestre
 
 I file «Teoremi» contengono solo definizioni, teoremi, proposizioni, osservazioni e dimostrazioni, senza esempi ed esercizi.
+
+## Sorgenti LaTeX
+
+Ogni materia ha una cartella `latex/` con tutto quello che serve per ricompilare i due PDF. Basta compilare il file principale due volte (per l'indice), per esempio:
+
+```
+pdflatex "algebra - latex.tex"
+```
+
+- **Algebra:**
+  - le lezioni sono in `algebra_parti/` (`a01.tex`, `a02.tex`, …);
+  - `algebra - latex.tex` le mette insieme.
+- **Analisi:**
+  - la seconda parte è in `analisi_lezioni/` (`l1.tex`, …);
+  - la prima parte è in `parte1_indice/`;
+  - `analisi 1 orsina 1-2.tex` le unisce.
+- **Teoremi:** i file `estratto.tex` nelle cartelle `teoremi_*` vengono rigenerati in automatico a partire dalle lezioni. Per correggere un teorema, conviene modificare la lezione corrispondente.
+- **Barra in alto:** in ogni pagina mostra capitolo e argomento; è definita in `intestazione.tex`.
+
+Per proporre una correzione: fai una modifica (o una pull request) sui file in `latex/`.

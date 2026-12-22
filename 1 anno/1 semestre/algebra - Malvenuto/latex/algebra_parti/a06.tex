@@ -1,0 +1,195 @@
+\pg{31}
+allora $U$ sarà $\N$. Questo perché $0\in U$ e da ogni elemento di $U$ si passa al successivo: partendo da 0 si raggiunge ogni naturale. $\N$ è il più piccolo insieme che contiene lo 0 ed è chiuso rispetto al successore.
+
+I postulati permettono di costruire $\N$, partendo dal concetto di successore.
+
+\voce{Somma e prodotto di naturali}
+\h{Def: somma di naturali:}
+\[
+  +:\N\times\N\to\N,\qquad(n,m)\longmapsto n+m=
+  \begin{cases}\underbrace{\sigma(\sigma(\sigma(n)))}_{m\text{ volte}}\\ n\quad\text{se } m=0\end{cases}
+  \qquad\text{dove}\quad\sigma:\N\to\N,\ n\mapsto\sigma(n)=n'
+\]
+\[
+  3+4=\sigma(\sigma(\sigma(\sigma(3))))
+\]
+\begin{eserc}
+\textbf{Esercizio:}\quad Dimostrare le usuali proprietà della somma tra naturali.\qquad $\{n+m=m+n$
+\end{eserc}
+\begin{spieg}
+Traccia (per induzione, usando $n+\sigma(m)=\sigma(n+m)$):
+\begin{enumerate}[nosep]
+  \item associativa: $(a+b)+m=a+(b+m)$, induzione su $m$;
+  \item $0+m=m$, induzione su $m$: $0+\sigma(m)=\sigma(0+m)=\sigma(m)$;
+  \item $\sigma(n)+m=\sigma(n+m)$, induzione su $m$;
+  \item commutativa: induzione su $m$: per $m=0$ è il punto 2; poi $n+\sigma(m)=\sigma(n+m)=\sigma(m+n)=\sigma(m)+n$ per il punto 3.
+\end{enumerate}
+\end{spieg}
+\h{Prodotto di naturali:}
+\[
+  \cdot:\N\times\N\to\N,\qquad(n,m)\longmapsto n\cdot m=
+  \begin{cases}0 & \text{se } n=0\\ \underbrace{m+m+\ldots m}_{n\text{ volte}} & \text{se } n\ge1\end{cases}
+\]
+$\to$ varie proprietà prodotto.
+
+\pg{32}
+{\color{red!65!black}\textbf{Dal libro:}}
+\begin{itemize}[nosep]
+  \item[N1] $\sigma$ è iniettiva
+  \item[N2] $0\notin$ immagine di $\sigma$
+  \item[N3] Ogni sottoinsieme $U\subseteq\N$: $0\in U$, $k\in U\Rightarrow\sigma(k)\in U$ coincide con $\N$.
+\end{itemize}
+
+L'insieme dei naturali è costituito dalla terna $(\N,\sigma,0)$ dove $\N$ è un insieme, $\sigma$ è applicazione su $\N$ e $0$ è elemento di $\N$,
+tali che $n'\in\N$.
+
+\voce{Tavole di verità}
+\h{Tavole di verità:}
+
+$P$ e $Q$ sono predicati. Voglio sapere se $P\wedge Q$ è vero o falso. Uso la tavola della verità.
+\[
+  \begin{array}{cc|c}
+    P&Q&P\wedge Q\\\hline V&V&V\\ V&F&F\\ F&V&F\\ F&F&F
+  \end{array}\qquad\qquad
+  \begin{array}{cc|c}
+    P&Q&P\vee Q\\\hline V&V&V\\ V&F&V\\ F&V&V\\ F&F&F
+  \end{array}\qquad\qquad
+  \begin{array}{cc|c}
+    P&Q&P\Rightarrow Q\\\hline V&V&V\\ V&F&F\\ F&V&V\\ F&F&V
+  \end{array}
+\]
+Se ne ho 3, allora: $P,Q,R$
+\[
+  \begin{array}{ccc|c|c}
+    P&Q&R&P\wedge Q&(P\wedge Q)\wedge R\\\hline
+    V&V&V&V&V\\ V&V&F&V&F\\ V&F&V&F&F\\ V&F&F&F&F\\ F&V&V&F&F\\ F&V&F&F&F\\ F&F&V&F&F\\ F&F&F&F&F
+  \end{array}
+\]
+
+
+\pg{33}
+\voce{Il principio di induzione}
+\h{Il principio di induzione:}
+Supponiamo che $P$ sia predicato che dipende da $n$, con $n\in\N$.\quad $P(n)$
+
+Ad esempio, $P(n)$: $n$ è pari. Voglio dimostrare che è sempre vera. Non lo è, poiché $P(3)=F$
+
+Se voglio dimostrare che, $\forall n\in\N$, $P(n)$ (è vera)
+
+Uso il principio di induzione. Se $U\subseteq\N$ con $0\in U$ e se $n\in U$ allora $\sigma(n)=n+1\in U$
+
+allora chiamo\quad $U=\{n\in\N:\ P(n)\text{ è vera}\}\subseteq\N$
+
+Dico che $P(0)$ è vera e devo vedere che se $P(n)$ è vera allora $P(n+1)$ è vera.
+\[
+  P(n)\Rightarrow P(n+1)\quad\text{per } n\ge0
+\]
+
+\begin{spieg}
+Il collegamento: se $P(0)$ è vera e $P(n)\Rightarrow P(n+1)$, allora l'insieme $U$ dei naturali per cui $P$ è vera soddisfa N3, quindi
+$U=\N$: $P$ è vera per tutti. L'induzione è dunque un assioma di Peano riscritto in termini di predicati.
+\end{spieg}
+\begin{eserc}
+$\to$ \textbf{Esercizio:}\quad Dimostrare che la somma dei naturali è $\dfrac{n(n+1)}2$ $\forall n\ge1$
+\end{eserc}
+\begin{spieg}
+Soluzione. Base $n=1$: $1=\frac{1\cdot2}2$. Passo: se $1+\cdots+n=\frac{n(n+1)}2$, allora
+$1+\cdots+n+(n+1)=\frac{n(n+1)}2+(n+1)=\frac{(n+1)(n+2)}2$, che è la formula per $n+1$.
+\end{spieg}
+
+\pg{34}
+\voce{Sommatorie}
+\h{Notazione di sommatoria}
+Sia\quad $\{a_i:\ i\in\N\}=\{a_0,a_1\ldots\}$\quad una successione di $\N\to\R$, $i\mapsto a_i$
+\[
+  \sum_{i=0}^n a_i=a_0+a_1+a_2+a_3+\ldots a_n
+\]
+Somma per $i$ che va da 0 ad $n$.
+
+Se $a_i=i$ definiamo per la successione i termini della sommatoria.\qquad $\displaystyle\sum_{i=0}^n a_i=\sum_{i=0}^n i$
+
+\begin{eserc}
+\textbf{Esercizi:}\qquad $\displaystyle\sum_{i=0}^n a_i=\frac{(n+1)n}2$\quad (con $a_i=i$)
+
+\textsc{Proprietà:}\quad $\displaystyle\sum_{i=0}^n a_i=\Big(\sum_{i=0}^{n-1}a_i\Big)+a_n$\qquad\qquad
+$\displaystyle\sum_{i=k}^n a_i=0$\quad se $k>n$
+
+\medskip
+\textcircled{\small1}\quad $\displaystyle\sum_{i=0}^n(4i+1)=(2n+1)(n+1)$
+
+$P(0)=1\Rightarrow(1\cdot1)=1$ \checkmark
+
+$P(n+1)$:
+\begin{align*}
+  (2n+1)(n+1)+(4(n+1)+1)&=(2(n+1)+1)(n+2)\\
+  (2n^2+2n+n+1)+(4n+5)&=(2n+3)(n+2)\\
+  2n^2+3n+1+4n+5&=(2n+3)(n+2)\\
+  \checkmark\quad2n^2+7n+6&=2n^2+4n+3n+6\quad\checkmark
+\end{align*}
+
+\pg{35}
+\textcircled{\small2}\quad $1^2+2^2+3^2+4^2\ldots=\dfrac{n(n+1)(2n+1)}6$
+\[
+  \sum_{i=1}^n i^2=\frac{n(n+1)(2n+1)}6
+\]
+$P(1)=1$
+
+$P(n+1)\Rightarrow$
+\begin{align*}
+  \frac{n(n+1)(2n+1)}6+(n+1)^2&=\frac{(n+1)(n+2)(2n+3)}6\\
+  \frac{n(n+1)(2n+1)+6(n+1)^2}{\not6}&=\frac{(n+1)(n+2)(2n+3)}{\not6}\\
+  (n^2+n)(2n+1)+6(n^2+1+2n)&=(n^2+2n+n+2)(2n+3)\\
+  2n^3+n^2+2n^2+n+6n^2+6+12n&=2n^3+3n^2+4n^2+6n+2n^2+3n+4n+6\\
+  2n^3+9n^2+13n+6&=2n^3+9n^2+13n+6\quad\checkmark
+\end{align*}
+\end{eserc}
+
+\voce{Successioni ricorsive e fattoriale}
+\h{Successioni ricorsive}
+Vengono definite per un caso base o più valori successivi.
+
+\textsc{Esempi:} Il fattoriale $n!$
+
+Si definisce la successione a partire da $n=0$\quad $\{0!,1!,2!,3!\ldots\}$
+\begin{itemize}[nosep]
+  \item Definisco $0!\overset{\text{def}}{=}1$
+  \item[$\to$] il passo ricorsivo: noto $n!$ si definisce come\quad $(n+1)!\overset{\text{def}}{=}(n+1)\cdot n!$
+\end{itemize}
+
+\pg{36}
+\voce{Numeri di Fibonacci}
+\h{I numeri di Fibonacci:}
+Si definiscono ricorsivamente:
+\begin{itemize}[nosep]
+  \item Base $F_0\overset{\text{def}}{=}0$
+  \item Successivo $F_1\overset{\text{def}}{=}1$
+\end{itemize}
+$F_n$ per $n\ge2$:\quad $F_n\overset{\text{def}}{=}F_{n-1}+F_{n-2}$
+
+\begin{eserc}
+\textcircled{\small1}\quad $\forall n\ge1$,\quad $F_1^2+\ldots F_n^2=F_n\cdot F_{n+1}$
+
+$P(1)$:\quad $F_1^2=1=F_1\cdot F_2=1\cdot1$
+\begin{align*}
+  P(n+1):\quad F_n\cdot F_{n+1}+(F_{n+1})^2&=F_{n+1}\cdot F_{n+2}\\
+  \not F_{n+1}(F_n+F_{n+1})&=\not F_{n+1}\cdot F_{n+2}\quad\hookrightarrow\text{regola di Fibonacci}
+\end{align*}
+\end{eserc}
+
+\begin{eserc}
+\textbf{Dimostrare che:}\qquad $F_1+F_3+\ldots+F_{2n-1}=F_{2n}$\quad $\forall n\ge1$, base 1
+
+$P(1)\Rightarrow F_1=F_2$
+
+Uso il principio di induzione.\qquad $\displaystyle\sum_{k=1}^n F_{2k-1}=F_{2n}$
+\[
+  P(n+1):\quad\sum_{k=1}^{n+1}F_{2k-1}=F_{2(n+1)}
+\]
+\[
+  P(n+1):\quad F_{2(n+1)-1}+F_{2n}=F_{2(n+1)}
+\]
+\[
+  F_{2n+1}+F_{2n}=F_{2n+2}\qquad\textbf{vero per definizione di Fibonacci}
+\]
+\end{eserc}
+

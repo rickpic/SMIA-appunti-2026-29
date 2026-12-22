@@ -1,0 +1,474 @@
+%====================================================================
+\section{Limiti di funzioni}
+\subsection{Le definizioni di limite}
+%====================================================================
+Finora abbiamo studiato le successioni, cioè le funzioni $a:\N\to\R$, $n\mapsto a_n$, e il loro limite per $n\to+\infty$. Ora passiamo alle funzioni
+$f:\R\to\R$, $x\mapsto f(x)$ (o definite su un sottoinsieme $E\subseteq\R$). Per le funzioni la variabile $x$ può tendere a tre tipi di ``punti'':
+\[
+  x\to+\infty,\qquad x\to x_0\in\R,\qquad x\to-\infty .
+\]
+Per le successioni invece c'era solo $n\to+\infty$, perché $n$ è un numero naturale e non può avvicinarsi a un numero reale.
+
+\voce{Limiti per $x\to+\infty$}
+\subsubsection{Limiti per $x\to+\infty$}
+Le definizioni ricalcano quella per le successioni, $\lim_{n\to+\infty}a_n=+\infty\iff\forall M>0\ \exists\,n_M\in\N:\ a_n>M\ \forall n\ge n_M$, con una
+sola differenza: la soglia $n_M\in\N$ diventa una soglia reale $x_M\in\R$, e ``per ogni $n\ge n_M$'' diventa ``per ogni $x\ge x_M$''.
+
+\lab{Definizione (limite per $x\to+\infty$)}
+\begin{align*}
+  \lim_{x\to+\infty}f(x)=+\infty &\iff \forall M>0\ \ \exists\,x_M\in\R:\ f(x)>M\quad\forall x\ge x_M,\\
+  \lim_{x\to+\infty}f(x)=-\infty &\iff \forall M<0\ \ \exists\,x_M\in\R:\ f(x)<M\quad\forall x\ge x_M,\\
+  \lim_{x\to+\infty}f(x)=L\in\R &\iff \forall \varepsilon>0\ \ \exists\,x_\varepsilon\in\R:\ |f(x)-L|<\varepsilon\quad\forall x\ge x_\varepsilon .
+\end{align*}
+Le tre definizioni hanno sempre la stessa struttura in tre pezzi:
+\begin{itemize}[nosep]
+  \item \textbf{dove va $x$}: ``$x\to+\infty$'' corrisponde a ``$\forall x\ge x_M$'' (da una certa soglia in poi);
+  \item \textbf{dove va $f(x)$}: ``$=+\infty$'' corrisponde a ``$\forall M>0\dots f(x)>M$'', ``$=-\infty$'' a ``$\forall M<0\dots f(x)<M$'',
+  ``$=L$'' a ``$\forall\varepsilon>0\dots|f(x)-L|<\varepsilon$'';
+  \item in mezzo, l'\textbf{esistenza della soglia}, che dipende dalla precisione richiesta ($x_M$ dipende da $M$, $x_\varepsilon$ da $\varepsilon$).
+\end{itemize}
+
+\voce{Limiti per $x\to-\infty$}
+\subsubsection{Limiti per $x\to-\infty$}
+\lab{Definizione (limite per $x\to-\infty$)}
+\begin{align*}
+  \lim_{x\to-\infty}f(x)=+\infty &\iff \forall M>0\ \ \exists\,x_M\in\R:\ f(x)>M\quad\forall x\le x_M,\\
+  \lim_{x\to-\infty}f(x)=-\infty &\iff \forall M<0\ \ \exists\,x_M\in\R:\ f(x)<M\quad\forall x\le x_M,\\
+  \lim_{x\to-\infty}f(x)=L\in\R &\iff \forall \varepsilon>0\ \ \exists\,x_\varepsilon\in\R:\ |f(x)-L|<\varepsilon\quad\forall x\le x_\varepsilon .
+\end{align*}
+Cambia solo il pezzo ``dove va $x$'': ora $x$ deve stare \emph{a sinistra} della soglia, $x\le x_M$.
+
+In pratica i limiti a $-\infty$ si riportano a quelli a $+\infty$ cambiando segno alla variabile: se $x\to-\infty$, allora $-x\to+\infty$. Quindi
+\[
+  f(x)\xrightarrow[x\to-\infty]{}\begin{cases}+\infty\\ L\\ -\infty\end{cases}
+  \iff
+  f(-x)\xrightarrow[x\to+\infty]{}\begin{cases}+\infty\\ L\\ -\infty\end{cases}
+\]
+
+\voce{Limiti per $x\to x_0\in\R$}
+\subsubsection{Limiti per $x\to x_0\in\R$}
+Sia $f:E\to\R$, $x\mapsto f(x)$, con $E\subseteq\R$. Per parlare di $\lim_{x\to x_0}f(x)$ bisogna che $x_0$ ``sia raggiungibile da $E$'', cioè che ci
+si possa avvicinare a $x_0$ restando dentro $E$, dove $f$ è definita. Qui lo richiediamo nella forma seguente.
+
+\lab{Definizione ($x_0$ raggiungibile da $E$)}
+$x_0$ è raggiungibile da $E$ se esiste un intervallo $I\subseteq E\cup\{x_0\}$ della forma
+\[
+  I=(x_0-\delta,\,x_0+\delta)\qquad\text{per qualche }\delta>0 .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \draw (-3.2,0)--(3.2,0);
+  \draw (-2,0.15)--(-2,-0.15) node[below]{$x_0-\delta$};
+  \draw (2,0.15)--(2,-0.15) node[below]{$x_0+\delta$};
+  \draw[line width=2pt] (-2,0)--(-0.06,0); \draw[line width=2pt] (0.06,0)--(2,0);
+  \node at (0,0) {$\times$}; \node[above] at (0,0.1) {$x_0$};
+  \node[above] at (-1,0.1) {$\in E$}; \node[above] at (1,0.1) {$\in E$};
+\end{tikzpicture}
+\end{center}
+Cioè tutti i punti vicini a $x_0$ (a distanza minore di $\delta$) stanno in $E$, tranne al più $x_0$ stesso: \textbf{$f$ può anche non essere definita
+in $x_0$}. Per esempio $f(x)=\frac{\sin x}{x}$ non è definita in $0$, ma $0$ è raggiungibile da $E=\R\setminus\{0\}$, e ha senso chiedersi quanto vale
+$\lim_{x\to0}\frac{\sin x}{x}$.
+
+\lab{Definizione (limite per $x\to x_0$)}
+Se $x_0$ è raggiungibile da $E$:
+\begin{align*}
+  \lim_{x\to x_0}f(x)=+\infty &\iff \forall M>0\ \ \exists\,\delta_M>0:\ f(x)>M\quad\forall x\in E\text{ t.c. }0<|x-x_0|<\delta_M,\\
+  \lim_{x\to x_0}f(x)=-\infty &\iff \forall M<0\ \ \exists\,\delta_M>0:\ f(x)<M\quad\forall x\in E\text{ t.c. }0<|x-x_0|<\delta_M,\\
+  \lim_{x\to x_0}f(x)=L\in\R &\iff \forall \varepsilon>0\ \ \exists\,\delta_\varepsilon>0:\ |f(x)-L|<\varepsilon\quad\forall x\in E\text{ t.c. }0<|x-x_0|<\delta_\varepsilon .
+\end{align*}
+Ora ``$x\to x_0$'' corrisponde a ``$0<|x-x_0|<\delta$'': $x$ dista da $x_0$ meno di $\delta$, ma \textbf{è diverso da $x_0$}. La condizione
+$0<|x-x_0|$ è fondamentale: il limite descrive cosa fa $f$ \emph{vicino} a $x_0$, non \emph{in} $x_0$. Il valore $f(x_0)$, se esiste, non conta.
+
+\lab{Esempio (perché serve $0<|x-x_0|$)}
+\[
+  f(x)=\begin{cases}1 & x\neq0\\ 3 & x=0\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-3,0)--(3,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-0.5)--(0,3.5);
+  \draw[line width=1.2pt] (-3,1)--(-0.08,1); \draw[line width=1.2pt] (0.08,1)--(3,1);
+  \draw (0,1) circle (2.5pt);
+  \fill (0,3) circle (2.5pt) node[right]{$\ 3$};
+  \node[below left] at (0,1) {$1$};
+\end{tikzpicture}
+\end{center}
+Se scrivessimo la definizione senza escludere $x=0$, cioè
+\[
+  \lim_{x\to0}f(x)=L\iff\forall\varepsilon>0\ \exists\,\delta_\varepsilon>0:\ |f(x)-L|<\varepsilon\quad\forall x:\ |x|<\delta_\varepsilon,
+\]
+scritta così, $\lim_{x\to0}f(x)$ \textbf{non esiste}: per $x\neq0$ servirebbe $|1-L|<\varepsilon$, e per $x=0$ servirebbe $|3-L|<\varepsilon$, per
+ogni $\varepsilon$; quindi $L=1$ e $L=3$ insieme, impossibile.
+
+Se invece usiamo la definizione giusta,
+\[
+  \lim_{x\to0}f(x)=L\iff\forall\varepsilon>0\ \exists\,\delta_\varepsilon>0:\ |f(x)-L|<\varepsilon\quad\forall x:\ 0<|x|<\delta_\varepsilon,
+\]
+allora il punto $x=0$ non viene considerato, $f(x)=1$ per tutti gli $x$ in gioco, e il limite esiste:
+\[
+  \boxed{L=1} .
+\]
+È quello che ci si aspetta guardando il grafico: avvicinandosi a $0$ da destra o da sinistra, $f$ vale sempre $1$; il valore isolato $f(0)=3$ non
+cambia il limite.
+
+\voce{Riepilogo grafico}
+\subsubsection{Riepilogo grafico delle nove definizioni}
+Le definizioni viste sono nove: $x$ può tendere a $-\infty$, a $x_0$ o a $+\infty$ (colonne), e $f(x)$ può tendere a $+\infty$, a $L$ o a $-\infty$
+(righe). In ogni riquadro la parte di grafico in grassetto è quella che, da una certa soglia in poi (o in un intorno di $x_0$), sta nella fascia
+richiesta.
+\begin{center}
+\input{analisi_lezioni/riepilogo}
+\end{center}
+In tutti i casi:
+\begin{itemize}[nosep]
+  \item \textbf{riga $+\infty$}: oltre la soglia il grafico sta sopra la retta $y=M$;
+  \item \textbf{riga $L$}: oltre la soglia il grafico sta nella fascia $L-\varepsilon<y<L+\varepsilon$; nel riquadro centrale si vede che il valore
+  $f(x_0)$ può stare fuori dalla fascia senza cambiare il limite;
+  \item \textbf{riga $-\infty$}: oltre la soglia il grafico sta sotto la retta $y=-M$ (cioè sotto un livello negativo qualsiasi);
+  \item \textbf{colonna $x_0$}: la ``soglia'' è un intervallo $(x_0-\delta,x_0+\delta)$ privato di $x_0$; nelle colonne $\pm\infty$ è una semiretta.
+\end{itemize}
+
+\voce{Unicità del limite e teorema ponte}
+\subsubsection{Unicità del limite e teorema ponte}
+\lab{Teorema (unicità del limite)}
+Il limite, se esiste, è \textbf{unico}.
+
+La dimostrazione è la stessa vista per le successioni: se $f(x)$ tendesse a due limiti diversi $L_1\neq L_2$, prendendo $\varepsilon=\frac{|L_1-L_2|}{2}$
+le due fasce $(L_1-\varepsilon,L_1+\varepsilon)$ e $(L_2-\varepsilon,L_2+\varepsilon)$ sarebbero disgiunte, ma vicino al punto limite $f(x)$ dovrebbe
+stare in entrambe. (Allo stesso modo si escludono i casi con $\pm\infty$.)
+
+\lab{Teorema (ponte)}
+Sia $x_0\in\R$ oppure $x_0=\pm\infty$, e $L\in\R$ oppure $L=\pm\infty$. Allora
+\[
+  \lim_{x\to x_0}f(x)=L
+  \iff
+  \forall\{a_n\}:\ a_n\to x_0\ (a_n\neq x_0)\ \text{ si ha }\ \lim_{n\to+\infty}f(a_n)=L .
+\]
+Il teorema fa da ``ponte'' tra i limiti di funzioni e i limiti di successioni: il limite di $f$ in $x_0$ è $L$ se e solo se, \emph{comunque} ci si
+avvicini a $x_0$ lungo una successione, i valori di $f$ tendono a $L$. Serve soprattutto per dimostrare che un limite \textbf{non esiste}:
+
+\begin{itemize}
+  \item se troviamo 2 successioni $a_n,b_n\to x_0$ t.c.
+  \[
+    \lim_{n\to+\infty}f(a_n)\neq\lim_{n\to+\infty}f(b_n)\ \Longrightarrow\ \nexists\lim_{x\to x_0}f(x);
+  \]
+  \item oppure: se $\exists\,a_n\to x_0$ (oppure $\to\pm\infty$) t.c.
+  \[
+    \nexists\lim_{n\to+\infty}f(a_n)\ \Longrightarrow\ \nexists\lim_{x\to x_0}f(x)\quad(x_0\text{ anche }\pm\infty).
+  \]
+\end{itemize}
+Infatti, se il limite di $f$ esistesse e valesse $L$, per il teorema ponte \emph{tutte} le successioni $f(a_n)$ dovrebbero tendere allo stesso $L$.
+
+\lab{Esempio: $f(x)=\cos\left(\frac1x\right)$, $x\neq0$}
+Mostriamo che $\nexists\lim_{x\to0}f(x)$.
+\begin{itemize}[nosep]
+  \item $a_n=\dfrac{1}{2n\pi}\to0$, \quad $f(a_n)=\cos(2n\pi)\equiv1\to1$;
+  \item $b_n=\dfrac{1}{(2n+1)\pi}\to0$, \quad $f(b_n)=\cos\big((2n+1)\pi\big)\equiv-1\to-1$.
+\end{itemize}
+Due successioni che tendono a $0$, con limiti di $f$ diversi ($1\neq-1$): il limite non esiste. In alternativa basta una sola successione:
+\begin{itemize}[nosep]
+  \item $c_n=\dfrac{1}{n\pi}\to0$, \quad $f(c_n)=\cos(n\pi)=(-1)^n$, che non ha limite.
+\end{itemize}
+Il motivo, guardando il grafico: quando $x\to0$, $\frac1x$ diventa enorme e il coseno oscilla sempre più velocemente tra $-1$ e $1$, senza
+avvicinarsi a nessun valore.
+
+\lab{Esempio: la funzione di Dirichlet}
+\[
+  D(x)=\begin{cases}1 & x\in\Q\\ 0 & x\notin\Q\end{cases}
+\]
+Allora $\forall x_0\in\R$: $\nexists\lim_{x\to x_0}D(x)$.
+
+Il ``grafico'' è fatto di due rette tratteggiate, $y=1$ sopra i razionali e $y=0$ sopra gli irrazionali, entrambe ``piene di buchi'': vicino a ogni
+punto ci sono sia razionali sia irrazionali, quindi $D$ salta continuamente tra $0$ e $1$.
+
+Si usa la densità di $\Q$ in $\R$:
+\[
+  \forall x,y\in\R,\ x<y\quad\exists\,q\in\Q:\ x<q<y .
+\]
+Prendendo $x=x_0$ e $y=x_0+\frac1n$, $n\ge1$, $\exists\,q_n\in\Q$: $x_0<q_n<x_0+\frac1n$. Allora $q_n\to x_0$ (per il teorema dei carabinieri) e
+\[
+  D(q_n)\equiv1\to1 .
+\]
+Ora sia $x_n=q_n+\dfrac{\sqrt2}{n}$. È irrazionale (razionale più irrazionale non è razionale: se lo fosse, $\sqrt2=n(x_n-q_n)$ sarebbe razionale),
+e $x_n\to x_0$ perché $q_n\to x_0$ e $\frac{\sqrt2}{n}\to0$. Quindi
+\[
+  D(x_n)\equiv0\to0 .
+\]
+Due successioni che tendono a $x_0$ con limiti di $D$ diversi:
+\[
+  \nexists\lim_{x\to x_0}D(x)\qquad\forall x_0\in\R .
+\]
+
+\lab{Dimostrazione (teorema ponte)}
+\textbf{($\Rightarrow$)} Supponiamo che $\lim_{x\to x_0}f(x)=L$ e sia $a_n\to x_0$ ($a_n\neq x_0$): voglio mostrare che $f(a_n)\to L$.
+
+Per ipotesi
+\[
+  \forall\varepsilon>0\ \exists\,\delta_\varepsilon>0:\ |f(x)-L|<\varepsilon\quad\forall x:\ 0<|x-x_0|<\delta_\varepsilon .
+\]
+cioè
+\[
+  \forall\varepsilon>0\ \exists\,\delta_\varepsilon>0:\ |f(x)-L|<\varepsilon\quad\text{se }0<|x-x_0|<\delta_\varepsilon. \tag{$\square$}
+\]
+So che $a_n\to x_0$, cioè
+\[
+  \forall\rho>0\ \exists\,n_\rho\in\N:\ |a_n-x_0|<\rho\quad\forall n\ge n_\rho. \tag{$*$}
+\]
+Fisso $\varepsilon>0$ e prendo il $\delta_\varepsilon>0$ dato da ($\square$). Scelgo $\rho=\delta_\varepsilon$ in ($*$):
+\[
+  \Rightarrow\ \exists\,n_{\delta_\varepsilon}=n_\varepsilon\in\N:\ |a_n-x_0|<\delta_\varepsilon\quad\forall n\ge n_\varepsilon .
+\]
+Inoltre $a_n\neq x_0$, quindi $0<|a_n-x_0|<\delta_\varepsilon$ per ogni $n\ge n_\varepsilon$. Uso la ($\square$) con $x=a_n$:
+\[
+  \Rightarrow\ |f(a_n)-L|<\varepsilon\quad\forall n\ge n_\varepsilon .
+\]
+Poiché $\varepsilon>0$ era qualsiasi, per definizione di limite $\boxed{f(a_n)\to L}$.
+
+L'idea: la successione $a_n$, da un certo indice in poi, entra nell'intorno $(x_0-\delta_\varepsilon,x_0+\delta_\varepsilon)$, e lì la funzione dista
+da $L$ meno di $\varepsilon$.
+
+\smallskip
+\textbf{($\Leftarrow$)} Dimostriamo l'implicazione contronominale: se $f(x)\not\to L$ per $x\to x_0$, allora $\exists\,\{a_n\}$: $a_n\to x_0$ t.c.
+$f(a_n)\not\to L$. (Se tutte le successioni danno $L$, allora $f$ tende a $L$: è equivalente a dire che se $f$ non tende a $L$, almeno una successione non
+dà $L$.)
+
+Qual è la negazione di
+\[
+  \forall\varepsilon>0\ \exists\,\delta_\varepsilon>0:\ |f(x)-L|<\varepsilon\quad\forall x:\ 0<|x-x_0|<\delta_\varepsilon\ ?
+\]
+Si scambiano $\forall$ ed $\exists$ e si nega la disuguaglianza finale:
+\[
+  \exists\,\bar\varepsilon>0:\ \forall\delta>0\ \exists\,x_\delta:\ 0<|x_\delta-x_0|<\delta\quad\text{e}\quad|f(x_\delta)-L|\ge\bar\varepsilon>0 .
+\]
+In parole: c'è una precisione $\bar\varepsilon$ che non si riesce a garantire, per quanto vicino a $x_0$ ci si metta.
+
+Poiché vale per ogni $\delta>0$, la uso con $\delta=\frac1n$: per ogni $n\in\N$, $n\ge1$,
+\[
+  \exists\,x_n:\ 0<|x_n-x_0|<\frac1n\quad\text{ma}\quad|f(x_n)-L|\ge\bar\varepsilon .
+\]
+Allora:
+\begin{itemize}[nosep]
+  \item $\lim_{n\to+\infty}x_n=x_0$ (per i carabinieri, da $0<|x_n-x_0|<\frac1n$), e $x_n\neq x_0$;
+  \item $f(x_n)\not\to L$, perché $|f(x_n)-L|\ge\bar\varepsilon$ per \emph{ogni} $n$, quindi $f(x_n)$ non entra mai nella fascia di ampiezza
+  $\bar\varepsilon$ attorno a $L$.
+\end{itemize}
+Abbiamo costruito $\{x_n\}$, $x_n\to x_0$, t.c. $f(x_n)\not\to L$. \qed
+
+(Abbiamo scritto la dimostrazione per $x_0\in\R$ e $L\in\R$; negli altri casi è identica, cambiando le definizioni di limite coinvolte.)
+
+\voce{Dai limiti di successioni ai limiti di funzioni}
+\subsubsection{Dai teoremi sulle successioni ai teoremi sulle funzioni}
+Il teorema ponte permette di trasportare i risultati sulle successioni alle funzioni senza rifare le dimostrazioni. Per esempio:
+\[
+  \lim_{x\to x_0}f(x)=L,\quad\lim_{x\to x_0}g(x)=M\ \Longrightarrow\ \lim_{x\to x_0}\big[f(x)\pm g(x)\big]=L\pm M .
+\]
+Infatti:
+\begin{itemize}[nosep]
+  \item per il teorema ponte ($\Rightarrow$): $f(a_n)\to L$ e $g(a_n)\to M$ per ogni successione $a_n\to x_0$ ($a_n\neq x_0$);
+  \item per il teorema sui limiti di successioni: $f(a_n)\pm g(a_n)\to L\pm M$ per ogni tale $a_n$;
+  \item per il teorema ponte ($\Leftarrow$), applicato alla funzione $f\pm g$: $f(x)\pm g(x)\to L\pm M$.
+\end{itemize}
+\textbf{Tutti} i teoremi sui limiti di successioni diventano teoremi sui limiti di funzioni: limite della somma, del prodotto, del quoziente, le forme
+indeterminate, la permanenza del segno, il confronto e i carabinieri.
+
+\voce{Limiti notevoli per $x\to0$}
+\subsubsection{Limiti notevoli per $x\to0$}
+Dai limiti notevoli delle successioni, col teorema ponte, si ottengono i corrispondenti limiti di funzioni. \textbf{Quando $x\to0$}:
+\[
+\begin{array}{ll@{\qquad\qquad}ll}
+  \dfrac{\sin x}{x}\to1, & \dfrac{\tan x}{x}\to1, & \dfrac{1-\cos x}{x}\to0, & \dfrac{1-\cos x}{x^2}\to\dfrac12,\\[3ex]
+  \dfrac{\arcsin x}{x}\to1, & \dfrac{\arctan x}{x}\to1, & & \\[3ex]
+  \dfrac{e^x-1}{x}\to1, & \dfrac{\log(1+x)}{x}\to1. & &
+\end{array}
+\]
+Al posto di $x$ può esserci qualsiasi quantità che tende a $0$: per esempio, se $t=3x$, quando $x\to0$ anche $t\to0$, quindi
+$\frac{\sin(3x)}{3x}=\frac{\sin t}{t}\to1$. È il trucco che si usa negli esempi seguenti.
+
+\voce{Limite destro e sinistro}
+\subsubsection{Limite destro e limite sinistro}
+\lab{Esempio introduttivo}
+\[
+  f(x)=\begin{cases}2x+3 & x\ge0\\[1ex] \dfrac{\sin(3x)}{x} & x<0\end{cases}
+\]
+Quanto vale $\lim_{x\to0}f(x)$? Esiste?
+
+$f$ è definita da due formule diverse a destra e a sinistra di $0$. Chiamiamo $g(x)=2x+3$ e $h(x)=\frac{\sin(3x)}{x}$ ($x\neq0$):
+\[
+  \lim_{x\to0}g(x)=\boxed{3},\qquad
+  \lim_{x\to0}h(x)=\lim_{x\to0}\frac{\sin(3x)}{x}=\lim_{x\to0}3\cdot\frac{\sin(3x)}{3x}=3\cdot1=\boxed{3}.
+\]
+Le due formule tendono allo stesso valore, quindi viene da dire $\lim_{x\to0}f(x)=3$. Per renderlo preciso servono i limiti da destra e da sinistra.
+
+\lab{Definizione (limite destro e sinistro)}
+\begin{align*}
+  \lim_{x\to x_0^+}f(x)=L &\iff \forall\varepsilon>0\ \ \exists\,\delta_\varepsilon>0:\ |f(x)-L|<\varepsilon\quad\forall x:\ 0<x-x_0<\delta_\varepsilon,\\
+  \lim_{x\to x_0^-}f(x)=L &\iff \forall\varepsilon>0\ \ \exists\,\delta_\varepsilon>0:\ |f(x)-L|<\varepsilon\quad\forall x:\ 0<x_0-x<\delta_\varepsilon .
+\end{align*}
+Nel limite destro ($x\to x_0^+$) si guardano solo gli $x$ a destra di $x_0$, cioè $x_0<x<x_0+\delta$; nel limite sinistro ($x\to x_0^-$) solo quelli
+a sinistra, $x_0-\delta<x<x_0$. Allo stesso modo si definiscono i limiti destro e sinistro uguali a $\pm\infty$.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[-{Stealth}] (-0.5,0)--(3.5,0); \draw[-{Stealth}] (0,-0.5)--(0,2.6);
+  \node[below left] at (0,0) {$x_0$};
+  \draw[thick] (0,2) .. controls (1,1.95) and (2,1.6) .. (3,1);
+  \node[left] at (0,2) {$L$};
+  \draw[-{Stealth}] (2,-0.25)--(0.4,-0.25);
+  \node at (1.5,-1) {$x\to x_0^+$};
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[scale=0.75]
+  \draw[-{Stealth}] (-3.5,0)--(0.8,0); \draw[-{Stealth}] (0,-0.5)--(0,2.6);
+  \node[below right] at (0,0) {$x_0$};
+  \draw[thick] (-3,1) .. controls (-2,1.6) and (-1,1.95) .. (0,2);
+  \node[right] at (0,2) {$L$};
+  \draw[-{Stealth}] (-2,-0.25)--(-0.4,-0.25);
+  \node at (-1.5,-1) {$x\to x_0^-$};
+\end{tikzpicture}
+\end{center}
+
+\lab{Teorema}
+\[
+  \lim_{x\to x_0}f(x)=L\ (\text{o }\pm\infty)
+  \iff
+  \lim_{x\to x_0^+}f(x)=\lim_{x\to x_0^-}f(x)=L\ (\text{o }\pm\infty).
+\]
+Il limite esiste se e solo se esistono il limite destro e quello sinistro e sono uguali. Il motivo: la condizione $0<|x-x_0|<\delta$ è esattamente
+``$0<x-x_0<\delta$ oppure $0<x_0-x<\delta$''; per avere entrambe basta prendere il più piccolo dei due $\delta$ (quello del limite destro e quello del
+limite sinistro).
+
+\lab{Ricetta (funzioni definite a tratti)}
+Se
+\[
+  f(x)=\begin{cases}h(x) & x\ge x_0\\ k(x) & x<x_0\end{cases}
+\]
+allora $\exists\lim_{x\to x_0}f(x)$ se e solo se
+\[
+  \lim_{x\to x_0^+}h(x)=\lim_{x\to x_0^-}k(x).
+\]
+Quindi: \textcircled{1} calcolo $\lim_{x\to x_0^+}f(x)$; \ \textcircled{2} calcolo $\lim_{x\to x_0^-}f(x)$; \ \textcircled{3} sono uguali?
+
+Nell'esempio introduttivo:
+\[
+  \lim_{x\to0^+}f(x)=\lim_{x\to0^+}(2x+3)=3,\qquad \lim_{x\to0^-}f(x)=\lim_{x\to0^-}\frac{\sin(3x)}{x}=3 :
+\]
+sono uguali, quindi $\lim_{x\to0}f(x)=3$.
+
+\lab{Esercizio}
+\[
+  f(x)=\begin{cases}\dfrac{e^{ax}-1}{x} & x>0\\[1.5ex] b & x=0\\[0.5ex] 3x^2+c & x<0\end{cases}
+\]
+Determinare $a,b,c$ t.c. $\exists\lim_{x\to0}f(x)$.
+
+\emph{Ricetta}: calcolare $\lim_{x\to0^+}$ e $\lim_{x\to0^-}$ e chiedere che siano uguali.
+\[
+  \lim_{x\to0^-}f(x)=\lim_{x\to0^-}(3x^2+c)=\boxed{c},
+\]
+\[
+  \lim_{x\to0^+}f(x)=\lim_{x\to0^+}\frac{e^{ax}-1}{x}=\lim_{x\to0^+}\frac{e^{ax}-1}{ax}\cdot a=1\cdot a=\boxed{a}
+\]
+(per $a\neq0$ si usa il limite notevole con $t=ax\to0$; se $a=0$ la funzione vale $0$ per $x>0$ e il limite è $0=a$ lo stesso). Quindi
+\[
+  \text{se }\boxed{a=c}\ \Rightarrow\ \exists\lim_{x\to0}f(x).
+\]
+Cioè per
+\[
+  f(x)=\begin{cases}\dfrac{e^{ax}-1}{x} & x>0\\[1.5ex] b & x=0\\[0.5ex] 3x^2+a & x<0\end{cases}
+  \qquad a\in\R,\ \ b\in\R\ \underline{\text{qualsiasi}},
+\]
+si ha $\exists\lim_{x\to0}f(x)=a$. Il valore $b=f(0)$ non ha nessun ruolo, perché nel limite il punto $x=0$ è escluso.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-2.5,0)--(2.5,0); \draw[-{Stealth}] (0,-0.3)--(0,3.4);
+  \draw[thick,domain=-2:0,samples=40] plot (\x,{0.45*\x*\x+1});
+  \draw[thick,domain=0:2,samples=40] plot (\x,{1+0.6*\x+0.12*\x*\x});
+  \draw (0,1) circle (2pt); \fill (0,2.8) circle (2pt) node[right]{$\ b$};
+  \node[below right] at (0,1) {$a$};
+  \node at (-2.1,3.1) {$3x^2+a$}; \node at (2.2,2.7) {$\frac{e^{ax}-1}{x}$};
+  \node at (0,-0.9) {$a=c$: il limite esiste};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-2.5,0)--(2.5,0); \draw[-{Stealth}] (0,-0.3)--(0,3.4);
+  \draw[thick,domain=-2:0,samples=40] plot (\x,{0.3*\x*\x+1.8});
+  \draw[thick,domain=0:2,samples=40] plot (\x,{0.6+0.6*\x+0.12*\x*\x});
+  \draw (0,1.8) circle (2pt); \draw (0,0.6) circle (2pt); \fill (0,2.8) circle (2pt) node[right]{$\ b$};
+  \node at (-0.45,2.15) {$c$}; \node[below right] at (0,0.6) {$a$};
+  \node at (0,-0.9) {$a\neq c$: il limite non esiste};
+\end{tikzpicture}
+\end{center}
+
+\lab{Esercizio}
+\[
+  f(x)=\begin{cases}2x+a & x\ge1\\ x^2+3cx & x<1\end{cases}
+\]
+Determinare $a,c$ t.c. $\exists\lim_{x\to1}f(x)$.
+\[
+  \lim_{x\to1^+}f(x)=\lim_{x\to1^+}(2x+a)=a+2,\qquad
+  \lim_{x\to1^-}f(x)=\lim_{x\to1^-}(x^2+3cx)=1+3c .
+\]
+Il limite esiste se e solo se $a+2=1+3c$, cioè
+\[
+  \boxed{a=3c-1}
+\]
+(per esempio $c=1$, $a=2$; $c=0$, $a=-1$): c'è un'intera famiglia di soluzioni, una per ogni $c\in\R$.
+
+\lab{Esercizio}
+\[
+  H(x)=\begin{cases}x & x\in\Q\\ x^2 & x\notin\Q\end{cases}
+\]
+Per quali $x_0$ esiste $\lim_{x\to x_0}H(x)$?
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[-{Stealth}] (-1.5,0)--(2,0); \draw[-{Stealth}] (0,-1.2)--(0,2.2);
+  \draw[dashed,domain=-1.2:1.9] plot (\x,\x) node[right]{$y=x$};
+  \draw[densely dotted,thick,domain=-1.4:1.45,samples=40] plot (\x,{\x*\x}) node[above]{$y=x^2$};
+  \fill (0,0) circle (1.6pt); \fill (1,1) circle (1.6pt);
+  \draw (1,0.05)--(1,-0.05) node[below]{$1$}; \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+Sui razionali $H$ segue la retta $y=x$, sugli irrazionali la parabola $y=x^2$. Avvicinandosi a $x_0$ lungo i razionali e lungo gli irrazionali (che
+sono entrambi densi, come per la funzione di Dirichlet):
+\[
+  \lim_{\substack{x\to x_0\\x\in\Q}}H(x)=\lim_{\substack{x\to x_0\\x\in\Q}}x=x_0,\qquad
+  \lim_{\substack{x\to x_0\\x\notin\Q}}H(x)=\lim_{\substack{x\to x_0\\x\notin\Q}}x^2=x_0^2 .
+\]
+Per il teorema ponte questi due valori devono essere uguali:
+\[
+  x_0=x_0^2\ \Longrightarrow\ \boxed{x_0=0,\ x_0=1}.
+\]
+Sono i punti dove la retta e la parabola si incontrano. Per ogni altro $x_0$ il limite non esiste (si prendono una successione di razionali e una di
+irrazionali che tendono a $x_0$, come per Dirichlet). In $x_0=0$ e $x_0=1$ invece il limite esiste e vale $x_0$: per ogni $x$, $H(x)$ è uguale a $x$
+oppure a $x^2$, quindi
+\[
+  |H(x)-x_0|\le|x-x_0|+|x^2-x_0^2|\xrightarrow[x\to x_0]{}0\quad(\text{perché }x_0=x_0^2),
+\]
+e si conclude con i carabinieri.
+
+\lab{Esempio: $f(x)=e^{1/x}$, $x\neq0$}
+$\nexists\lim_{x\to0}\frac1x$, infatti
+\[
+  \lim_{x\to0^+}\frac1x=+\infty\ \neq\ \lim_{x\to0^-}\frac1x=-\infty .
+\]
+Di conseguenza
+\[
+  \lim_{x\to0^+}e^{1/x}=\text{``}e^{+\infty}\text{''}=+\infty,\qquad
+  \lim_{x\to0^-}e^{1/x}=\text{``}e^{-\infty}\text{''}=0 ,
+\]
+quindi $\nexists\lim_{x\to0}e^{1/x}$: il limite destro e il limite sinistro esistono ma sono diversi.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[-{Stealth}] (-3,0)--(3,0); \draw[-{Stealth}] (0,-2.6)--(0,2.8);
+  \draw[thick,domain=0.38:3,samples=50] plot (\x,{1/\x});
+  \draw[thick,domain=-3:-0.38,samples=50] plot (\x,{1/\x});
+  \node at (1.8,2.2) {$y=\frac1x$};
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[scale=0.7]
+  \draw[-{Stealth}] (-3,0)--(3,0); \draw[-{Stealth}] (0,-0.6)--(0,4.6);
+  \draw[thick,domain=0.62:3,samples=60] plot (\x,{exp(1/\x)});
+  \draw[thick,domain=-3:-0.08,samples=60] plot (\x,{exp(1/\x)});
+  \draw (0,0) circle (2pt);
+  \node at (2,3.6) {$y=e^{1/x}$};
+\end{tikzpicture}
+\end{center}
+(Per $x\to\pm\infty$, invece, $\frac1x\to0$ ed $e^{1/x}\to e^0=1$: la retta $y=1$ è un asintoto orizzontale.)

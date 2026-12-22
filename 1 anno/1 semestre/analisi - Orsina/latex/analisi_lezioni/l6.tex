@@ -1,0 +1,457 @@
+%====================================================================
+\subsection{Il teorema di Rolle}
+%====================================================================
+Il teorema di Fermat dice che nei punti di massimo e minimo relativo \emph{interni}, se $f$ è derivabile, la tangente è orizzontale. Il teorema
+di Rolle usa questo fatto, insieme a Weierstrass, per garantire che un punto a tangente orizzontale \emph{esiste}.
+
+\lab{Teorema (Rolle)}
+Sia $f:[a,b]\to\R$ tale che
+\begin{itemize}[nosep]
+  \item $f$ è continua in $[a,b]$;
+  \item $f$ è derivabile in $(a,b)$;
+  \item $f(a)=f(b)$.
+\end{itemize}
+Allora
+\[
+  \exists\,x_0\in(a,b):\quad f'(x_0)=0 .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[-{Stealth}] (-0.4,0)--(5.4,0); \draw[-{Stealth}] (0,-0.3)--(0,3);
+  \draw (0.5,0)--(0.5,2.8); \draw (4.5,0)--(4.5,2.8);
+  \node[below] at (0.5,0) {$a$}; \node[below] at (4.5,0) {$b$};
+  \draw[thick] (0.5,1.5) .. controls (1.2,2.9) and (1.9,2.6) .. (2.5,1.4) .. controls (3,0.4) and (3.7,0.5) .. (4.5,1.5);
+  \draw[densely dashed] (0.5,1.5)--(4.5,1.5);
+  \node[left] at (0.5,1.5) {$f(a)$}; \node[right] at (4.5,1.5) {$f(b)$};
+  \draw (1.05,2.3)--(2.05,2.3); \draw (2.85,0.62)--(3.85,0.62);
+  \fill (1.55,2.3) circle (1.5pt); \fill (3.35,0.62) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+Nel disegno i punti con $f'(x_0)=0$ sono due (il massimo e il minimo): il teorema ne garantisce \emph{almeno uno}.
+
+\lab{Dimostrazione}
+$f$ è continua sull'intervallo chiuso e limitato $[a,b]$, quindi per il teorema di Weierstrass
+\[
+  \exists\,x_m,\,x_M\in[a,b]:\qquad f(x_m)\le f(x)\le f(x_M)\quad\forall x\in[a,b],
+\]
+cioè $x_m$ è di minimo assoluto e $x_M$ è di massimo assoluto. Un minimo (massimo) assoluto è in particolare un minimo (massimo) relativo.
+Ci sono due possibilità per ciascuno dei due punti:
+\begin{align*}
+  f'(x_m)&\ \begin{cases}
+    =0 & \text{se } a<x_m<b\ \text{(Fermat)}, \quad\text{(a)}\\
+    \ ? & \text{se } x_m\in\{a,b\}, \quad\text{(b)}
+  \end{cases}\\
+  f'(x_M)&\ \begin{cases}
+    =0 & \text{se } a<x_M<b\ \text{(Fermat)}, \quad\text{(c)}\\
+    \ ? & \text{se } x_M\in\{a,b\}. \quad\text{(d)}
+  \end{cases}
+\end{align*}
+(Fermat si può applicare perché nei punti interni $f$ è derivabile.)
+\begin{itemize}[nosep]
+  \item Se vale (a), basta prendere $x_0=x_m$.
+  \item Se vale (c), basta prendere $x_0=x_M$.
+  \item Resta il caso in cui (a) e (c) sono entrambe false, cioè $x_m\in\{a,b\}$ e $x_M\in\{a,b\}$. Siccome $f(a)=f(b)$, il minimo e il
+        massimo hanno lo stesso valore:
+        \[
+          f(a)=f(x_m)\le f(x)\le f(x_M)=f(b)=f(a)\qquad\forall x\in[a,b].
+        \]
+        Quindi $f(x)=f(a)$ per ogni $x$: $f$ è \textbf{costante}, e allora $f'(x)=0$ per ogni $x\in(a,b)$. Qualsiasi $x_0\in(a,b)$ va bene.
+\end{itemize}
+
+\lab{Osservazione: le tre ipotesi servono tutte}
+Se manca anche una sola delle tre ipotesi, il teorema è falso.
+\begin{itemize}[nosep]
+  \item \textbf{Senza derivabilità:} $f(x)=|x|$ su $[-1,1]$ è continua e $f(-1)=f(1)$, ma $f'(x)=\pm1$ per $x\neq0$ e $f'(0)$ non esiste: non
+        c'è nessun $x_0$ con $f'(x_0)=0$.
+  \item \textbf{Senza $f(a)=f(b)$:} $f(x)=x$ su $[0,1]$ è continua e derivabile, ma $f(0)=0\neq1=f(1)$ e $f'(x)=1$ per ogni $x$.
+  \item \textbf{Senza continuità in $[a,b]$:} $f(x)=x$ per $x\in[0,1)$ e $f(1)=0$ è derivabile in $(0,1)$ e $f(0)=f(1)$, ma $f'(x)=1$ in
+        $(0,1)$. (Questo esempio non è alla lavagna: mostra che serve la continuità anche negli estremi.)
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[-{Stealth}] (-1.4,0)--(1.4,0); \draw[-{Stealth}] (0,-0.2)--(0,1.3);
+  \draw[thick] (-1,1)--(0,0)--(1,1); \draw[densely dashed] (-1,1)--(1,1);
+  \node[below] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$};
+  \node at (0,-0.65) {\small $|x|$: non derivabile in $0$};
+  \begin{scope}[xshift=4cm]
+  \draw[-{Stealth}] (-0.4,0)--(1.5,0); \draw[-{Stealth}] (0,-0.2)--(0,1.3);
+  \draw[thick] (0,0)--(1,1);
+  \node[below] at (1,0) {$1$};
+  \node at (0.5,-0.65) {\small $x$: $f(0)\neq f(1)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+%====================================================================
+\subsection{Il teorema di Lagrange (del valor medio)}
+%====================================================================
+\lab{Teorema (Lagrange)}
+Sia $f:[a,b]\to\R$ tale che
+\begin{itemize}[nosep]
+  \item $f$ è continua in $[a,b]$;
+  \item $f$ è derivabile in $(a,b)$.
+\end{itemize}
+Allora
+\[
+  \exists\,x_0\in(a,b):\quad f'(x_0)=\frac{f(b)-f(a)}{b-a}.
+\]
+\textbf{Significato geometrico.} $\dfrac{f(b)-f(a)}{b-a}$ è il coefficiente angolare della retta che passa per $(a,f(a))$ e $(b,f(b))$ (la
+\emph{corda}). Il teorema dice che c'è un punto in cui la tangente è \emph{parallela} alla corda. Se si ruota il disegno in modo che la corda
+diventi orizzontale, si ritrova esattamente il disegno del teorema di Rolle: Lagrange è Rolle ``inclinato''.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[-{Stealth}] (-0.4,0)--(5.4,0); \draw[-{Stealth}] (0,-0.3)--(0,3.4);
+  \draw (0.5,0)--(0.5,3.2); \draw (4.5,0)--(4.5,3.2);
+  \node[below] at (0.5,0) {$a$}; \node[below] at (4.5,0) {$b$};
+  \draw[thick] (0.5,0.5) .. controls (1.5,2.6) and (2.8,2.9) .. (4.5,2.1);
+  \draw (0.5,0.5)--(4.5,2.1);
+  \draw (0.4,1.55)--(4.3,3.11);
+  \draw[densely dashed] (2.2,2.27)--(2.2,0) node[below]{$x_0$};
+  \fill (2.2,2.27) circle (1.5pt);
+  \node[right] at (4.5,2.1) {$f(b)$}; \node[left] at (0.5,0.5) {$f(a)$};
+  \node at (3.3,1.35) {\small corda};
+  \node at (1.2,2.4) {\small tangente};
+\end{tikzpicture}
+\end{center}
+
+\lab{Dimostrazione}
+L'idea è togliere a $f$ la corda, in modo da ottenere una funzione che assume lo stesso valore in $a$ e in $b$, e applicarle Rolle. Pongo
+\[
+  g(x)=f(x)-\frac{f(b)-f(a)}{b-a}\,(x-a).
+\]
+Verifico le tre ipotesi di Rolle per $g$:
+\begin{itemize}[nosep]
+  \item $g$ è continua in $[a,b]$: è $f$ meno un polinomio di primo grado;
+  \item $g$ è derivabile in $(a,b)$, per lo stesso motivo;
+  \item $g(a)=g(b)$:
+        \begin{align*}
+          g(a)&=f(a)-\frac{f(b)-f(a)}{b-a}\,\underbrace{(a-a)}_{=0}=f(a),\\
+          g(b)&=f(b)-\frac{f(b)-f(a)}{b-a}\,(b-a)=f(b)-\big(f(b)-f(a)\big)=f(a).
+        \end{align*}
+\end{itemize}
+Per Rolle $\exists\,x_0\in(a,b)$ con $g'(x_0)=0$. Ma
+\[
+  g'(x)=f'(x)-\frac{f(b)-f(a)}{b-a}\cdot1,
+\]
+quindi $g'(x_0)=0$ significa proprio
+\[
+  f'(x_0)=\frac{f(b)-f(a)}{b-a}.
+\]
+
+\lab{Osservazione}
+Lagrange contiene Rolle come caso particolare: se vale Lagrange e in più $f(a)=f(b)$, allora
+\[
+  f'(x_0)=\frac{f(b)-f(a)}{b-a}=0 .
+\]
+Quindi i due teoremi sono equivalenti: abbiamo dimostrato Lagrange usando Rolle, e Rolle segue da Lagrange.
+
+%====================================================================
+\subsection{Monotonia e segno della derivata}
+%====================================================================
+Nella sezione \emph{Derivata e monotonia} avevamo visto che se $f$ è crescente allora $f'\ge0$, e avevamo lasciato aperta la domanda opposta:
+$f'\ge0$ implica $f$ crescente? Con Lagrange si risponde di sì.
+
+\lab{Teorema (applicazione di Lagrange)}
+Sia $f:[a,b]\to\R$ continua in $[a,b]$ e derivabile in $(a,b)$.
+\begin{itemize}[nosep]
+  \item Se $f'(x)\ge0$ $\forall x\in(a,b)$ $\Rightarrow$ $f$ è crescente su $[a,b]$.
+  \item Se $f'(x)\le0$ $\forall x\in(a,b)$ $\Rightarrow$ $f$ è decrescente su $[a,b]$.
+  \item Se $f'(x)>0$ $\forall x\in(a,b)$ $\Rightarrow$ $f$ è strettamente crescente su $[a,b]$.
+  \item Se $f'(x)<0$ $\forall x\in(a,b)$ $\Rightarrow$ $f$ è strettamente decrescente su $[a,b]$.
+\end{itemize}
+
+\lab{Dimostrazione}
+Dimostro il primo punto; gli altri sono uguali cambiando il verso (o la stretta disuguaglianza). Ricordo che
+\[
+  f\text{ crescente}\iff\frac{f(x)-f(y)}{x-y}\ge0\qquad\forall x,y\in[a,b],\ x\neq y .
+\]
+Siano $x,y\in[a,b]$, e per esempio $y<x$ (il quoziente è simmetrico in $x$ e $y$, quindi non è restrittivo). Allora $f$ soddisfa le ipotesi
+del teorema di Lagrange sull'intervallo $[y,x]$: è continua in $[y,x]\subseteq[a,b]$ e derivabile in $(y,x)\subseteq(a,b)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (0,0)--(5,0);
+  \foreach \p/\n in {0.3/a,1.4/y,3.3/x,4.7/b} {\draw (\p,0.12)--(\p,-0.12); \node[below] at (\p,-0.1) {$\n$};}
+  \draw (2.3,0.08)--(2.3,-0.08); \node[above] at (2.3,0.05) {$x_0$};
+\end{tikzpicture}
+\end{center}
+Quindi $\exists\,x_0\in(y,x)$ tale che
+\[
+  \frac{f(x)-f(y)}{x-y}=f'(x_0)\ \ge0,
+\]
+dove l'ultima disuguaglianza è l'ipotesi. Per il caso stretto: se $f'>0$, allora $\dfrac{f(x)-f(y)}{x-y}=f'(x_0)>0$.
+
+\lab{Teorema (riassunto)}
+Sia $f$ una funzione derivabile su $[a,b]$. Allora, con le disuguaglianze intese $\forall x\in[a,b]$:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcl}
+  $f'(x)\ge0$ & $\iff$ & $f$ crescente\\
+  $f'(x)\le0$ & $\iff$ & $f$ decrescente\\
+  $f'(x)>0$ & $\Rightarrow$ & $f$ strettamente crescente\\
+  $f'(x)<0$ & $\Rightarrow$ & $f$ strettamente decrescente\\
+  $f$ strettamente crescente & $\Rightarrow$ & $f'(x)\ge0$\\
+  $f$ strettamente decrescente & $\Rightarrow$ & $f'(x)\le0$
+\end{tabular}
+\end{center}
+Le doppie frecce mettono insieme il teorema appena dimostrato e quello della sezione \emph{Derivata e monotonia}. Per la monotonia stretta la
+freccia è una sola: $x^3$ è strettamente crescente ma $f'(0)=0$.
+
+\lab{Attenzione}
+Il teorema usa Lagrange su $[y,x]$, quindi serve che tutto l'intervallo $[y,x]$ stia nel dominio: il dominio deve essere un
+\textbf{intervallo}. Per esempio $f(x)=-\frac1x$ ha $f'(x)=\frac1{x^2}>0$ su $\R\setminus\{0\}$ ma non è crescente, perché $f(-1)=1>-1=f(1)$.
+
+\subsubsection{Classificare i punti stazionari}
+Sia $x_0$ tale che $f'(x_0)=0$: si dice che $x_0$ è un \textbf{punto stazionario}. Per Fermat i massimi e minimi relativi interni (dove $f$ è
+derivabile) vanno cercati tra i punti stazionari; per capire di che tipo è $x_0$ si studia il segno di $f'$, cioè la disequazione
+$f'(x)\ge0$, a sinistra e a destra di $x_0$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \foreach \y/\l/\r/\t/\a/\b in {0/+/-/{massimo relativo}/1/-1, -1.3/-/+/{minimo relativo}/-1/1, -2.6/+/+/{né massimo né minimo}/1/1, -3.9/-/-/{né massimo né minimo}/-1/-1}{
+    \draw (0,\y)--(5,\y); \draw (2.5,\y+0.12)--(2.5,\y-0.12);
+    \node[above] at (2.5,\y+0.05) {$x_0$};
+    \node[above] at (1.1,\y+0.05) {$\l$}; \node[above] at (3.9,\y+0.05) {$\r$};
+    \draw[-{Stealth}] (0.6,\y-0.45-0.15*\a)--(1.8,\y-0.45+0.15*\a);
+    \draw[-{Stealth}] (3.2,\y-0.45-0.15*\b)--(4.4,\y-0.45+0.15*\b);
+    \node[right] at (5.6,\y-0.2) {$\Rightarrow$ \t};
+  }
+\end{tikzpicture}
+\end{center}
+Se $f'$ è positiva a sinistra e negativa a destra, $f$ cresce fino a $x_0$ e poi decresce: $x_0$ è di massimo relativo. Se il segno passa da
+$-$ a $+$, è di minimo relativo. Se il segno non cambia, $f$ è monotona attorno a $x_0$ e quindi $x_0$ non è né di massimo né di minimo (è
+quello che succede a $x^3$ in $0$).
+
+\lab{Esempio}
+Trovare i punti stazionari di $f(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}$ e dire di che tipo sono.
+\[
+  f'(x)=\frac{4x^3}{4}-\frac{2x}{2}=x^3-x=x\,(x^2-1).
+\]
+I punti stazionari sono $x=-1$, $x=0$, $x=1$. Studio il segno dei due fattori:
+\[
+  x\ge0;\qquad x^2-1\ge0\iff x\le-1\ \text{oppure}\ x\ge1 .
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c|c|c}
+             & $x<-1$ & $-1<x<0$ & $0<x<1$ & $x>1$\\ \hline
+  $x$        & $-$ & $-$ & $+$ & $+$\\
+  $x^2-1$    & $+$ & $-$ & $-$ & $+$\\ \hline
+  $f'(x)$    & $-$ & $+$ & $-$ & $+$\\
+  $f$        & $\searrow$ & $\nearrow$ & $\searrow$ & $\nearrow$
+\end{tabular}
+\end{center}
+Quindi $x=-1$ e $x=1$ sono punti di \textbf{minimo relativo}, $x=0$ è un punto di \textbf{massimo relativo}. (Con $f(\pm1)=-\frac14$ e
+$f(0)=0$; siccome $f(x)\to+\infty$ per $x\to\pm\infty$, i due minimi sono anche assoluti, mentre il massimo è solo relativo.)
+
+%====================================================================
+\subsection{Derivabilità delle funzioni definite a tratti}
+%====================================================================
+\lab{Esercizio}
+Sia
+\[
+  f(x)=\begin{cases} ax+b & x\ge0,\\ x^2+2x & x<0.\end{cases}
+\]
+Determinare $a,b\in\R$ tali che $f$ sia derivabile su $\R$.
+
+\textbf{Fuori da $0$ non ci sono problemi.}
+\begin{itemize}[nosep]
+  \item Per $x>0$: $f(x)=ax+b$ è derivabile e $f'(x)=a$.
+  \item Per $x<0$: $f(x)=x^2+2x$ è derivabile e $f'(x)=2x+2$.
+\end{itemize}
+(Vicino a un punto $x>0$ la funzione coincide con $ax+b$ su tutto un intorno, quindi il rapporto incrementale è quello di $ax+b$; lo stesso per
+$x<0$.) Quindi
+\[
+  f'(x)=\begin{cases} a & x>0,\\ 2x+2 & x<0.\end{cases}
+\]
+\textbf{Che succede in $x=0$?} È l'unico punto da studiare.
+
+\lab{Attenzione: due errori tipici}
+\begin{itemize}[nosep]
+  \item Non si può scrivere $f'(x)=a$ per $x\ge0$, cioè ``derivare il tratto'' anche nel punto di raccordo: in $x=0$ il rapporto incrementale
+        usa i valori di $f$ sia a destra sia a sinistra, quindi la derivata in $0$ dipende da \emph{entrambi} i tratti. Per $x>0$ va bene, per
+        $x=0$ no.
+  \item Il valore di $f$ in $0$ conta. Se per esempio
+        \[
+          f(x)=\begin{cases} ax+b & x>0,\\ 3 & x=0,\\ x^2+2x & x<0,\end{cases}
+        \]
+        sarebbe sbagliato dire ``$f'(0)=0$ perché la derivata di $3$ è $0$'': un singolo punto non ha un intorno su cui $f$ è costante. Anzi,
+        qui $f$ non è nemmeno continua in $0$ (il limite da sinistra è $0\neq3$), quindi non può essere derivabile.
+\end{itemize}
+
+\lab{Passo 1: continuità}
+Prima di chiedersi se esiste $f'(0)$ bisogna chiedere che $f$ sia \textbf{continua} in $x_0=0$, perché derivabile $\Rightarrow$ continua.
+\[
+  \lim_{x\to0^+}f(x)=\lim_{x\to0^+}(ax+b)=b=f(0),\qquad \lim_{x\to0^-}f(x)=\lim_{x\to0^-}(x^2+2x)=0 .
+\]
+$f$ è continua in $0$ se e solo se i due limiti coincidono con $f(0)$:
+\[
+  \boxed{b=0} .
+\]
+
+\lab{Passo 2: derivabilità}
+Ora $f(x)=ax$ per $x\ge0$ e $f(x)=x^2+2x$ per $x<0$, con $f(0)=0$. $f$ è derivabile in $0$ se e solo se i limiti destro e sinistro del rapporto
+incrementale esistono finiti e sono uguali:
+\[
+  \lim_{h\to0^+}\frac{f(0+h)-f(0)}{h}=\lim_{h\to0^-}\frac{f(0+h)-f(0)}{h}\in\R .
+\]
+Calcolo i due limiti:
+\[
+  \lim_{h\to0^+}\frac{f(h)-f(0)}{h}=\lim_{h\to0^+}\frac{a\,h}{h}=a,\qquad
+  \lim_{h\to0^-}\frac{f(h)-f(0)}{h}=\lim_{h\to0^-}\frac{h^2+2h}{h}=\lim_{h\to0^-}(h+2)=2 .
+\]
+Quindi
+\[
+  \boxed{a=2}\quad\Longrightarrow\quad\exists\,f'(0)=2 .
+\]
+
+\lab{Risultato}
+Con $a=2$, $b=0$:
+\[
+  f(x)=\begin{cases} 2x & x\ge0,\\ x^2+2x & x<0,\end{cases}\qquad
+  f'(x)=\begin{cases} 2 & x>0,\\ 2 & x=0,\\ 2x+2 & x<0\end{cases}
+  =\begin{cases} 2 & x>0,\\ 2x+2 & x\le0.\end{cases}
+\]
+Solo \emph{ora}, dopo aver verificato che $f'(0)$ esiste e vale $2$, si può includere $x=0$ in uno dei due tratti della derivata.
+
+\lab{Una scorciatoia}
+Nell'esercizio, per $x\neq0$
+\[
+  \lim_{x\to0^+}f'(x)=\lim_{x\to0^+}a=a,\qquad \lim_{x\to0^-}f'(x)=\lim_{x\to0^-}(2x+2)=2,
+\]
+e questi sono esattamente i due limiti del rapporto incrementale calcolati sopra. Non è un caso: lo dice il teorema seguente.
+
+\subsubsection{Il teorema del limite della derivata}
+\lab{Teorema}
+Sia $f:[a,b]\to\R$ e sia $x_0\in(a,b)$. Supponiamo che
+\begin{itemize}[nosep]
+  \item $f$ è \textbf{continua} in $[a,b]$ (in particolare in $x_0$);
+  \item $f$ è derivabile per $x\neq x_0$.
+\end{itemize}
+Se esiste
+\[
+  \lim_{x\to x_0}f'(x)=L\in\R,
+\]
+allora $f$ è derivabile in $x_0$ e
+\[
+  \boxed{f'(x_0)=L} .
+\]
+
+\lab{Dimostrazione}
+Per ipotesi $\lim_{x\to x_0}f'(x)=L$, quindi anche i due limiti laterali valgono $L$:
+\[
+  \lim_{x\to x_0^+}f'(x)=L=\lim_{x\to x_0^-}f'(x).
+\]
+\textbf{Limite destro del rapporto incrementale.} Sia $h>0$ (piccolo, in modo che $x_0+h\le b$). Considero $f$ su $[x_0,x_0+h]$:
+\begin{itemize}[nosep]
+  \item $f$ è continua su $[x_0,x_0+h]$;
+  \item $f$ è derivabile su $(x_0,x_0+h)$, perché lì $x\neq x_0$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (0,0)--(4,0);
+  \draw (0.8,0.12)--(0.8,-0.12) node[below]{$x_0$};
+  \draw (3.2,0.12)--(3.2,-0.12) node[below]{$x_0+h$};
+  \draw (1.9,0.08)--(1.9,-0.08); \node[above] at (1.9,0.05) {$x_h$};
+\end{tikzpicture}
+\end{center}
+Per Lagrange $\exists\,x_h\in(x_0,x_0+h)$ tale che
+\[
+  \frac{f(x_0+h)-f(x_0)}{h}=f'(x_h),\qquad x_0<x_h<x_0+h .
+\]
+Quando $h\to0^+$, per il teorema dei carabinieri $x_h\to x_0$, e $x_h>x_0$. Quindi
+\[
+  \lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{h\to0^+}f'(x_h)=\lim_{x\to x_0^+}f'(x)=L .
+\]
+\textbf{Limite sinistro.} Per $h<0$ si applica Lagrange su $[x_0+h,x_0]$ e si trova $y_h\in(x_0+h,x_0)$ con
+\[
+  \frac{f(x_0+h)-f(x_0)}{h}=\frac{f(x_0)-f(x_0+h)}{x_0-(x_0+h)}=f'(y_h),
+\]
+e come prima $y_h\to x_0^-$ quando $h\to0^-$:
+\[
+  \lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{h\to0^-}f'(y_h)=\lim_{x\to x_0^-}f'(x)=L .
+\]
+\textbf{Conclusione.} Il limite destro e il limite sinistro del rapporto incrementale esistono e valgono entrambi $L\in\R$, quindi $f$ è
+derivabile in $x_0$ e $f'(x_0)=L$.
+
+\lab{Osservazione}
+Se invece
+\[
+  \lim_{x\to x_0^+}f'(x)\neq\lim_{x\to x_0^-}f'(x)
+\]
+(con $f$ continua in $x_0$ e i due limiti esistenti), allora $f$ \textbf{non} è derivabile in $x_0$: la dimostrazione mostra che i due limiti
+laterali del rapporto incrementale sono proprio questi due numeri, che sono diversi. Esempio: $|x|$ in $0$, con $f'\to1$ da destra e
+$f'\to-1$ da sinistra.
+
+\lab{Attenzione: la continuità è indispensabile}
+\[
+  f(x)=\begin{cases} x+1 & x\ge0,\\ x & x<0.\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-1.8,0)--(1.8,0); \draw[-{Stealth}] (0,-1.6)--(0,2.6);
+  \draw[thick] (0,1)--(1.4,2.4); \draw[thick] (-1.4,-1.4)--(0,0);
+  \fill (0,1) circle (1.8pt); \draw[fill=white] (0,0) circle (1.8pt);
+\end{tikzpicture}
+\end{center}
+Qui $f'(x)=1$ sia per $x>0$ sia per $x<0$, quindi $\lim_{x\to0}f'(x)=1$: i due limiti della derivata sono uguali. Eppure $f'(0)$ \textbf{non
+esiste}, perché $f$ è discontinua in $0$. Infatti il rapporto incrementale da sinistra è
+\[
+  \frac{f(h)-f(0)}{h}=\frac{h-1}{h}\to+\infty\qquad(h\to0^-).
+\]
+Il teorema non si applica perché manca l'ipotesi di continuità: per questo nell'esercizio si è imposta \emph{prima} la continuità ($b=0$).
+
+\lab{Osservazione (non alla lavagna)}
+Il teorema dà una condizione sufficiente, non necessaria: se $\lim_{x\to x_0}f'(x)$ non esiste, $f$ può essere derivabile lo stesso. Per esempio
+$f(x)=x^2\sin(1/x)$, $f(0)=0$, è derivabile in $0$ con $f'(0)=0$ (perché $|f(h)/h|\le|h|$), ma $f'(x)=2x\sin(1/x)-\cos(1/x)$ non ha limite
+per $x\to0$. In quel caso bisogna tornare al rapporto incrementale.
+
+\subsubsection{Raccordo di polinomi}
+Nell'esercizio, con $a=2$ e $b=0$,
+\[
+  f(x)=\begin{cases} \fbox{$2x$} & x\ge0,\\ x^2+\fbox{$2x$} & x<0.\end{cases}
+\]
+Sappiamo che è continua in $0$. Si può ``capire a occhio'' che è derivabile in $0$? Sì: i due tratti hanno lo \emph{stesso termine noto}
+($0$) e lo \emph{stesso termine di primo grado} ($2x$). Il termine noto decide la continuità, il termine di primo grado la derivata.
+
+Per esempio
+\[
+  g(x)=\begin{cases} 2x+\fbox{$1$} & x\ge0,\\ x^2+2x+\fbox{$0$} & x<0\end{cases}
+\]
+ha i termini di primo grado uguali ma termini noti diversi: è discontinua in $0$, quindi non derivabile (è il caso di $x+1$ e $x$ visto sopra).
+
+\lab{In generale}
+Sia
+\[
+  h(x)=\begin{cases} P(x) & x\ge0,\\ Q(x) & x<0,\end{cases}\qquad P,Q\ \text{polinomi}.
+\]
+Per $x\neq0$ è derivabile con $h'=P'$ o $h'=Q'$, che sono polinomi e quindi continui. Allora
+\begin{itemize}[nosep]
+  \item $h$ è continua in $0$ $\iff$ $P(0)=Q(0)$, cioè i termini noti sono uguali;
+  \item se è continua, per il teorema del limite della derivata $h$ è derivabile in $0$ $\iff$ $P'(0)=Q'(0)$, cioè i coefficienti di $x$ sono
+        uguali.
+\end{itemize}
+Lo stesso ragionamento, ripetuto sulle derivate, dice che $h$ è derivabile $k$ volte in $0$ se e solo se $P$ e $Q$ hanno gli stessi
+coefficienti fino al grado $k$, cioè $P^{(j)}(0)=Q^{(j)}(0)$ per $j=0,1,\dots,k$.
+
+\lab{Esempi}
+\[
+  q(x)=\begin{cases} x^2+2x & x\ge0,\\ x^3+x^2+2x & x<0.\end{cases}
+\]
+I due polinomi coincidono fino al grado $2$ e differiscono nel termine di grado $3$: $q$ è derivabile due volte in $0$
+($q'(0)=2$, $q''(0)=2$), ma $q'''(0)$ non esiste (da destra $q'''=0$, da sinistra $q'''=6$).
+
+Lo stesso vale anche quando un tratto non è un polinomio:
+\[
+  f(x)=\begin{cases} e^x-1 & x\ge0,\\[0.5ex] x+\dfrac{x^2}{2}+\dfrac{x^3}{6} & x<0.\end{cases}
+\]
+Per $x>0$ le derivate sono $e^x$, $e^x$, $e^x,\dots$; per $x<0$ sono $1+x+\frac{x^2}2$, $1+x$, $1$, $0$. I loro limiti in $0$ sono
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|cccc}
+                          & $f(0)$ & $f'(0)$ & $f''(0)$ & $f'''(0)$ \\ \hline
+  da destra ($e^x-1$)     & $0$ & $1$ & $1$ & $1$\\
+  da sinistra ($x+\frac{x^2}2+\frac{x^3}6$) & $0$ & $1$ & $1$ & $1$
+\end{tabular}
+\end{center}
+e i valori coincidono fino alla derivata terza: quindi esiste $f'''(0)=1$. Invece la derivata quarta da destra è $e^x\to1$ e da sinistra è
+$0$: $f^{(4)}(0)$ \textbf{non} esiste. Il motivo, che si capirà con la formula di Taylor, è che $x+\frac{x^2}{2}+\frac{x^3}{6}$ è esattamente
+``l'inizio'' di $e^x-1$ fino al grado $3$.

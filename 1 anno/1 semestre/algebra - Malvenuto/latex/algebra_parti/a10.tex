@@ -1,0 +1,224 @@
+\pg{55}
+\begin{spieg}
+Conclusione della parte $\Rightarrow$, che negli appunti si ferma a $ab-1=nk$: da qui $1=ab-nk=b\cdot a+(-k)\cdot n$, quindi $1$ è combinazione di $a$ e $n$, e per la Prop~1 di pag.~48 $\MCD(a,n)=1$.
+\end{spieg}
+($\Leftarrow$) Per ipotesi $\MCD(a,n)=1$. Allora posso scrivere identità di Bézout per 1, cioè $\exists\,s,t\in\Z$: $1=sa+tn$.
+\[
+  \bar1=\overline{sa+tn}\ \Rightarrow\ \bar n=\bar0,\ \text{quindi}\ \overline{sa}+\bar0=\overline{sa}\qquad\bar s^{-1}=\bar a
+\]
+
+\textbf{es:}\quad $\MCD(a,n)=1$
+\begin{itemize}[nosep]
+  \item $1=sa+tn$ con Euclide
+  \item $\bar s=(\bar a)^{-1}$ passando per Euclide
+\end{itemize}
+\voce{Come si calcola l'inverso}
+1)\quad $\overline{-29}$ in $\Z_7=[6]_7$\qquad $\MCD(6,7)=1$
+
+$\bar6$ è invertibile
+\[
+  1=7\cdot1+6\cdot(-1)\qquad\bar1=\underbrace{\bar7}_{\bar0}\cdot\bar1+\bar6\cdot\overline{-1}\qquad\bar1=\bar6\cdot(\overline{-1})\quad\text{con }\overline{-1}
+\]
+(cioè $\bar6^{-1}=\overline{-1}=\bar6$; si controlla: $6\cdot6=36=35+1$.)
+
+2)\quad Inverso di $\overline{31}$ in $\Z_{290}$
+
+Calcolo con Euclide:
+\[
+  \begin{array}{ll}
+    290=31\cdot9+11 & 11=290+31(-9)\\
+    31=11\cdot2+9 & 9=31+11(-2)\\
+    11=9\cdot1+2 & 2=11+9(-1)\\
+    9=2\cdot4+1\\
+    2=1\cdot2+0
+  \end{array}
+\]
+
+$\MCD(31,290)=1$
+\begin{align*}
+  1&=9+[11+9(-1)](-4)=11(-4)+9(5)\\
+  &=11(-4)+[31+11(-2)](5)=31(5)+11(-14)\\
+  &=290(-14)+31(131)
+\end{align*}
+
+\pg{56}
+\[
+  290(-14)+31(131)=1
+\]
+\[
+  \bar1=\overline{290(-14)}+\overline{31(131)}\qquad\bar1=\overline{31}\cdot\overline{131}\ \Rightarrow\ \overline{31}^{-1}=\overline{131}
+\]
+\voce{L'insieme $U(\Z_n)$}
+\h{Def. L'insieme $U(\Z_n)$}
+è il sottoinsieme di $\Z_n$ delle classi invertibili ovvero:
+\begin{align*}
+  U(\Z_n)&=\{\bar a\in\Z_n\mid\exists\,\bar b\in\Z_n\text{ con }\overline{ab}=\bar1\}\\
+  &=\{\bar a\in\Z_n\mid\MCD(a,n)=1\text{ e }1\le a<n\}\quad\text{o}\quad1\le a\le n-1
+\end{align*}
+\h{Def:}
+\voce{La funzione $\varphi$ di Eulero}
+Dato $n\in\N$, $n\ge1$, la funzione $\varphi$ di Eulero è definita dalla seguente $\varphi:\N\setminus\{0\}\to\N\setminus\{0\}$
+\[
+  \text{con}\quad\varphi(n)=\mathrm{card}\,|\{a\in\N^*:\ \MCD(a,n)=1\ \text{e}\ 1\le a\le n\}|
+\]
+Quanti sono coprimi con $n$?
+\[
+  \begin{array}{c|cccccccccccc}
+    n & 1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+    \varphi(n) & 1&1&2&2&4&2&6&4&6&4&10&4
+  \end{array}
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,xscale=0.75,yscale=0.32]
+  \draw[->] (-0.3,0) -- (13,0) node[right] {$n$};
+  \draw[->] (0,-0.5) -- (0,11.5) node[left] {$\varphi(n)$};
+  \foreach \x in {1,...,12} \draw (\x,0.15) -- (\x,-0.15) node[below] {\scriptsize\x};
+  \foreach \y in {2,4,6,8,10} \draw (0.08,\y) -- (-0.08,\y) node[left] {\scriptsize\y};
+  \draw (1,1)--(2,1)--(3,2)--(4,2)--(5,4)--(6,2)--(7,6)--(8,4)--(9,6)--(10,4)--(11,10)--(12,4);
+  \foreach \p in {(1,1),(2,1),(3,2),(4,2),(5,4),(6,2),(7,6),(8,4),(9,6),(10,4),(11,10),(12,4)} \fill \p circle (2pt);
+\end{tikzpicture}
+\end{center}
+\begin{spieg}
+Quindi $|U(\Z_n)|=\varphi(n)$. Dal grafico: i picchi sono ai numeri primi, perché se $p$ è primo tutti gli $1,\ldots,p-1$ sono coprimi con $p$: $\varphi(p)=p-1$ e tutte le classi $\neq\bar0$ sono invertibili (per questo la tavola di $\Z_5$ era ``piena'' e quella di $\Z_6$ no).
+\end{spieg}
+
+\pg{57}
+\textsc{Esempio:}\quad Determinare $U(\Z_{12})$:
+\begin{itemize}[nosep]
+  \item scrivere gli elementi.
+  \item Determinare la tavola moltiplicativa
+  \item Det.\ gli inversi
+\end{itemize}
+Ci sono 4 classi resto $=\{\bar1,\bar5,\bar7,\overline{11}\}$
+\[
+  \begin{array}{c|cccc}
+    \cdot & \bar1&\bar5&\bar7&\overline{11}\\\hline
+    \bar1 & \bar1&\bar5&\bar7&\overline{11}\\
+    \bar5 & \bar5&\bar1&\overline{11}&\bar7\\
+    \bar7 & \bar7&\overline{11}&\bar1&\bar5\\
+    \overline{11} & \overline{11}&\bar7&\bar5&\bar1
+  \end{array}
+\]
+\begin{spieg}
+Gli inversi (che negli appunti mancano) si leggono dalla diagonale: c'è sempre $\bar1$, quindi ogni elemento è inverso di sé stesso. Inoltre nella tabella non escono mai classi fuori da $U(\Z_{12})$: è quello che dice la proposizione seguente.
+\end{spieg}
+\h{Proposizione:}
+Se $\bar a$ e $\bar b$ sono invertibili in $\Z_n$, ovvero se $\bar a$ e $\bar b\in U(\Z_n)$ allora $\overline{ab}$ è invertibile.
+
+\textbf{Dim:} Devo dimostrare che $\MCD(ab,n)=1$.\quad $\MCD(a,n)=1\Rightarrow\exists\,u,v\in\Z$: $1=ua+vn$
+
+$\MCD(b,n)=1$\quad $\exists\,s,t\in\Z$: $1=sb+tn$.
+
+Moltiplico membro a membro
+\begin{align*}
+  1&=(au+vn)(sb+tn)\\
+  1&=usab+vnsb+uatn+vn^2t=\\
+  1&=\boxed{us}\,ab+n(uta+vsb+vnt)\ \to\ 1\text{ è combinazione di } ab\text{ ed }n
+\end{align*}
+
+
+\pg{58}
+\h{Su $\R$:}
+Se $a=b\to a+c=b+c$ e $ac=bc$
+
+e se $d=c$:\quad $a+c=b+d$
+
+Se $a,b,c\in\R$:\quad se $ac=bc$ allora $a=b$ se $c\neq0$
+
+\voce{Proprietà delle congruenze}
+\h{Proposizioni:}
+$a\equiv b$ mod $n\to[a]=[b]\in\Z_n$
+
+$\forall c,d\in\Z$, si hanno le seguenti
+\begin{eserc}
+\textbf{a)} se $c\equiv d$ mod $n$, $a+c\equiv b+d$ mod $n\to$ se $[c]=[d]$ in $\Z_n$, allora $[a]+[c]=[b]+[d]$\quad\textbf{(da soli)}
+\end{eserc}
+\begin{spieg}
+Soluzione di a). $b-a=nh$ e $d-c=nk$, quindi $(b+d)-(a+c)=n(h+k)$.
+\end{spieg}
+\begin{itemize}[nosep]
+  \item[\textbf{b)}] $(a+c)\equiv(b+c)$ mod $n$\qquad $[a]+[c]=[b]+[c]$ in $\Z_n$
+  \item[c)] $ac\equiv bc$ (mod $n$)\qquad con $\bar a\bar c=\bar b\bar c$ in $\Z_n$
+  \item[d)] $a^i\equiv b^i$ (mod $n$) $\forall i\ge0$, $i\in\N$:\quad $\bar a^i=\bar b^i$ $\forall i\ge0$ in $\Z_n$
+  \item[e)] Se $c\equiv d$ mod $n$ allora $ac\equiv bd$ mod $n$
+\end{itemize}
+\textbf{Dim 1}
+
+So che $a\equiv b$ (mod $n$) cioè $n\mid(b-a)$. Devo mostrare che $a+c\equiv b+c$ (mod $n$) e devo mostrare che è equivalente a $n\mid(b+c)-(a+c)=b-a+c-c=b-a$.
+\begin{spieg}
+Le altre, che negli appunti non sono dimostrate:
+\begin{itemize}[nosep]
+  \item c) $bc-ac=(b-a)c$ è multiplo di $n$;
+  \item e) $bd-ac=bd-bc+bc-ac=b(d-c)+(b-a)c$: somma di multipli di $n$;
+  \item d) induzione su $i$: per $i=0$ è $1\equiv1$; se $a^i\equiv b^i$, per e) moltiplicando con $a\equiv b$ si ha $a^{i+1}\equiv b^{i+1}$.
+\end{itemize}
+In sostanza: le congruenze si sommano e si moltiplicano come le uguaglianze. È di nuovo la buona definizione di somma e prodotto in $\Z_n$.
+\end{spieg}
+\textbf{Oss:} Non si può sempre dividere un fattore comune in una congruenza.
+
+$42\equiv12$ mod (15)\quad $7\cdot6\equiv2\cdot6$ mod 15 ma non posso dire che $7\equiv2$ mod 15. Questo poiché 6 non è coprimo col modulo
+
+\pg{59}
+\h{Prop:}
+\voce{Quando si può cancellare}
+Se $ac\equiv bc$ mod $n$ e se $\MCD(c,n)=1$, allora $a\equiv b$ mod $n$
+
+posso ``cancellare'' $c$.\quad $[c]\in U(\Z_n)$ ossia $\MCD(c,n)=1$
+
+\underline{\textbf{Dim:}} Per ipotesi $n\mid ac-bc=c(a-b)$. Inoltre $\exists\,s,t\in\Z$ con $1=sc+tn$. Devo dimostrare che $n\mid a-b$. Se moltiplico i membri per $a-b$:
+\[
+  a-b=(a-b)(sc+tn)
+\]
+\[
+  a-b=\underbrace{(a-b)sc}_{\substack{\text{multiplo di } n\\ \text{(ipotesi)}}}+\underbrace{tn(a-b)}_{\text{multiplo di } n}
+  \qquad\Big(\text{\color{green!45!black}somma di multipli di } n\Big)
+\]
+\begin{eserc}
+\textbf{Prop: (esercizio)}
+
+Se $a\equiv b$ mod $n$ e $d$ è divisore di $a,b,n$, allora $a:d\equiv b:d$ (mod $(n:d)$)
+
+Es:\quad $42\equiv12$ (mod 15)\qquad $7\not\equiv2$ mod 15\qquad $3\mid42$ e $3\mid12$ e $3\mid15$
+\[
+  14\equiv4\ \text{mod } 5\iff42\equiv12\ \text{mod } (15)
+\]
+\end{eserc}
+
+\begin{spieg}
+Soluzione. $a=da'$, $b=db'$, $n=dn'$. Da $a-b=nk$ si ha $d(a'-b')=dn'k$, e semplificando $d$ (in $\Z$, non in una congruenza): $a'-b'=n'k$, cioè $a'\equiv b'$ mod $n'$. Vale anche il viceversa.
+
+Differenza con la Prop precedente: lì si cancella $c$ e il modulo resta $n$ (ma serve $c$ coprimo con $n$); qui si divide tutto per $d$, \emph{modulo compreso}, e non serve nessuna ipotesi.
+\end{spieg}
+\section{Congruenze lineari}
+\h{Soluzioni per le cong.\ lineari:}
+Una cong lineare è un'equazione alle congruenze, ovvero una congruenza del tipo \textbf{$ax\equiv b$ mod $n$} dove $a$ e $b\in\Z$, $n\in\N$, $n\ge2$ e $x$ è indeterminata.
+
+Imitiamo la teoria delle equazioni lineari nell'indeterminata in $\R$, quindi ogni equazione di primo grado si riporta nella forma $ax=b$ con $a,b\in\R$ e $x$ una indeterminata che prende valori in $\R$. Quindi trovo l'insieme delle soluzioni:\quad $\mathrm{Sol}:=\{x_0\in\R:\ ax_0=b\}$
+
+
+\pg{60}
+\voce{Il modello: $ax=b$ su $\R$}
+\h{Equazioni lineari su $\R$}
+$ax=b$ con $a,b\in\R$\qquad $\mathrm{Sol}=\{x_0\in\R:\ ax_0=b\}$
+\begin{itemize}[nosep]
+  \item[1.] $a\neq0\Rightarrow\exists\,a^{-1}\in\R\Rightarrow a^{-1}ax=a^{-1}b$\qquad $x_0=a^{-1}b$ è unica soluzione
+  \item[2.] $a=0$,\ $b=0$:\quad $0x=0$, $0=0$ è sempre vera.\quad $\mathrm{Sol}=\{x\in\R\}$\quad {\color{red!65!black}indeterminata}
+  \item[3.] $a=0$,\ $b\neq0$:\quad $0x-b\neq0$,\ $0=b\neq0$.\quad $\nexists\,x\in\R$: $0=b\Rightarrow\mathrm{Sol}=\emptyset$.\quad \textbf{equazione è incompatibile}
+\end{itemize}
+{\color{red!65!black}\textbf{Def:}} equazione è incompatibile se $\mathrm{Sol}=\emptyset$
+
+\h{Equazioni congruenze lineari.}
+In forma normale\quad $ax\equiv b$ (mod $n$)
+
+$n\in\N$, $n\ge2\to$ il modulo è fissato
+
+\voce{Risolvere una congruenza lineare}
+\h{Risolvere una congruenza lineare:}
+Trovare l'insieme\quad $\mathrm{Sol}=\{x_0\in\Z:\ ax_0\equiv b\text{ mod } n\}$
+
+Traduzione del problema in $\Z_n$:
+
+l'equazione si scrive come $\bar aX=\bar b$ con $\bar a,\bar b\in\Z_n$
+\[
+  \mathrm{Sol}=\{\bar c\in\Z_n:\ \bar a\cdot\bar c=\bar b\}\subseteq\Z_n
+\]

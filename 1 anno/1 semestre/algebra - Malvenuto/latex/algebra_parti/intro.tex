@@ -1,0 +1,187 @@
+\tableofcontents
+
+\newpage
+\phantomsection
+\section*{La logica degli argomenti: perché ci muoviamo così}
+\addcontentsline{toc}{section}{La logica degli argomenti: perché ci muoviamo così}
+
+Questa è la mia ricostruzione a partire dall'ordine dei tuoi appunti: il prof potrebbe presentarla con altre parole.
+
+\medskip
+\textbf{L'idea in una frase.} Il corso prende una cosa che credi di conoscere già, i numeri interi, e la ricostruisce da zero con un linguaggio preciso. Lo scopo è capire $\Z$ e i suoi ``parenti finiti'' $\Z_n$, dove si fanno i conti con i resti. Tutto il resto o è linguaggio per dirlo, o è strumento per dimostrarlo.
+
+\bigskip
+\textbf{1. Prima il linguaggio} \gr{(sez.~1--3)}\\
+Servono parole precise prima di poter dire qualcosa di vero. Si parte quindi dagli \emph{insiemi} e dai connettivi logici. Il \emph{prodotto cartesiano} serve a una cosa sola: formare coppie. Una volta che ho le coppie, una \emph{relazione} è semplicemente un insieme di coppie. Il passo è furbo: per dire ``questi due oggetti sono legati'' non serve niente di nuovo, bastano gli insiemi. Anche una \emph{funzione} è una relazione, con una regola in più: ogni input ha una sola uscita.
+
+\bigskip
+\textbf{2. Tre tipi di relazioni, tre modi di usarle} \gr{(sez.~2--4)}
+\begin{itemize}[nosep]
+  \item \emph{Equivalenza} = ``per quello che mi interessa, sono la stessa cosa''. Il risultato chiave è che equivalenze e partizioni sono la stessa cosa. Questo permette di \emph{creare oggetti nuovi}: il quoziente $A/\rho$, i cui elementi sono interi gruppi trattati come un solo oggetto.
+  \item \emph{Ordinamento} = ``questo viene prima di quello''. Serve a confrontare: $\le$, $\subseteq$, la divisibilità. Tornerà nel MCD, che è il ``più grande'' rispetto alla divisibilità.
+  \item \emph{Funzione} = ``a ogni input un'uscita''. Tornerà nella proiezione canonica e nella cardinalità.
+\end{itemize}
+
+\bigskip
+\textbf{3. Il primo frutto: $\Z_n$} \gr{(sez.~5--6)}\\
+Il quoziente è astratto, quindi lo si applica subito all'esempio che conta: su $\Z$ dico ``uguali se hanno lo stesso resto'', e nasce $\Z_n$, un insieme finito di numeri. Voglio farci i conti, ma c'è un problema: una classe è un insieme infinito, e la somma la definisco scegliendo un rappresentante. Per questo si dimostra che somma e prodotto sono \emph{ben posti}. Poi scrivendo le tavole salta fuori una stranezza: in $\Z_5$ tutto ciò che non è zero ha un inverso, in $\Z_6$ no ($\bar2\cdot\bar3=\bar0$). \textbf{Perché? È la domanda che regge tutta la parte centrale del corso.}
+
+\bigskip
+\textbf{4. Il passo indietro: i naturali e l'induzione} \gr{(sez.~7)}\\
+Questo è il salto che può sembrare strano. Per rispondere servono fatti veri \emph{per tutti gli interi}, come ``esistono sempre quoziente e resto''. Ma infiniti casi non si controllano uno a uno. Serve quindi uno strumento per dimostrare ``per ogni $n$'', e lo strumento nasce da come sono fatti i naturali: gli \emph{assiomi di Peano} contengono l'\emph{induzione}. Si vede poi che induzione, induzione forte e buon ordinamento sono equivalenti: tre versioni della stessa arma, e si usa quella più comoda. Fibonacci e le sommatorie sono palestra.
+
+\bigskip
+\textbf{5. L'aritmetica di $\Z$: ogni teorema serve al successivo} \gr{(sez.~8--10)}\\
+Qui la catena è molto stretta.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=4mm,every node/.style={font=\small,align=center}]
+  \node[draw,rounded corners] (a) {Induzione forte};
+  \node[draw,rounded corners,right=7mm of a] (b) {Divisione\\con resto};
+  \node[draw,rounded corners,right=7mm of b] (c) {MCD e\\Bézout};
+  \node[draw,rounded corners,right=7mm of c] (d) {irriducibile\\$\iff$ primo};
+  \node[draw,rounded corners,right=7mm of d] (e) {Teorema\\fondamentale};
+  \node[draw,rounded corners,below=5mm of c] (f) {Euclide\\(calcola il MCD)};
+  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+  \draw[->] (b)|-(f); \draw[->] (f)--(c);
+\end{tikzpicture}
+\end{center}
+La divisione con resto si dimostra per induzione forte. Il MCD, grazie al buon ordinamento, risulta il più piccolo positivo fra le combinazioni $xa+yb$: da qui Bézout, il risultato più usato di tutti. Bézout permette di dimostrare che irriducibile implica primo, e questo dà l'unicità della fattorizzazione. Euclide rende tutto calcolabile anche con numeri enormi.
+
+\bigskip
+\textbf{6. Si torna a $\Z_n$ con gli strumenti giusti} \gr{(sez.~11--12)}\\
+Ora la domanda del punto 3 ha risposta: $\bar a$ è invertibile in $\Z_n\iff\MCD(a,n)=1$. In $\Z_5$ tutti sono coprimi col modulo, in $\Z_6$ no. La dimostrazione è Bézout letto in $\Z_n$, e l'inverso si calcola con Euclide. Da qui nascono $U(\Z_n)$ e la funzione $\varphi$ che lo conta. Si capisce anche quando in una congruenza si può ``cancellare''. A questo punto si risolvono equazioni: la \emph{congruenza lineare} $ax\equiv b$ è l'analogo di $ax=b$ su $\R$, e dove su $\R$ conta se $a=0$, qui conta $\MCD(a,n)$.
+
+\bigskip
+\textbf{7. Le potenze: Fermat, Eulero, RSA} \gr{(sez.~13)}\\
+Dopo somma, prodotto e inverso restano le potenze. Fermat ed Eulero dicono che in $\Z_n$ le potenze si ripetono, quindi esponenti enormi si riducono a piccoli. È il primo risultato con un'applicazione concreta: la crittografia RSA.
+
+\bigskip
+\textbf{8. Contare} \gr{(sez.~14)}\\
+Nelle parti precedenti si è già dovuto contare senza una teoria: i $2^k$ sottoinsiemi, $\varphi(n)$, i coefficienti $\binom pi$ nella dimostrazione di Fermat. Il calcolo combinatorio mette ordine: funzioni, funzioni iniettive, permutazioni (biiezioni, quindi di nuovo funzioni), sottoinsiemi, binomiali. Anche il binomio di Newton diventa un fatto di conteggio.
+
+\bigskip
+\textbf{9. Contare l'infinito} \gr{(sez.~15)}\\
+Contare un insieme finito vuol dire metterlo in biiezione con $\{0,\ldots,n-1\}$. Se tengo solo l'idea di \emph{biiezione}, posso confrontare anche gli insiemi infiniti: è la cardinalità. Qui tutto il corso si richiude: l'equipotenza è una \emph{relazione di equivalenza}, la cardinalità è una \emph{classe}, e $\Q$ è un \emph{quoziente} di $\Z\times\Z^*$. Si usano le stesse idee della sezione 2.
+
+\bigskip
+\textbf{10. Le equazioni diofantee} \gr{(sez.~16)}\\
+Dopo aver capito gli interi, si risolvono equazioni cercando solo soluzioni intere. Per $x^2+y^2=z^2$ ce ne sono infinite (terne pitagoriche), per
+$x^n+y^n=z^n$ con $n\ge3$ nessuna (Fermat). Il caso di primo grado $ax+by=c$ si chiude completamente: ha soluzioni $\iff\MCD(a,b)\mid c$, ed è di nuovo Bézout.
+
+\bigskip
+\textbf{11. Le strutture algebriche} \gr{(sez.~17)}\\
+Qui si cambia punto di vista. Finora si sono incontrate tante ``operazioni'': somma e prodotto in $\Z$ e in $\Z_n$, unione di insiemi, composizione di funzioni,
+concatenazione di parole. Invece di studiarle una per una, si guardano le \emph{proprietà} che hanno in comune e si dà loro un nome: \emph{semigruppo} (solo
+associativa), \emph{monoide} (più il neutro), \emph{gruppo} (più gli inversi). Ogni teorema dimostrato una volta per i gruppi (unicità del neutro e
+dell'inverso, $(ab)^{-1}=b^{-1}a^{-1}$, cancellazione) vale subito per tutti gli esempi. Si ritrova ciò che si sapeva: $(\Z_n,+)$ è un gruppo, $(\Z_n,\cdot)$
+solo un monoide, e i suoi invertibili $U(\Z_n)$ formano un gruppo.
+
+\bigskip
+\textbf{12. Il gruppo simmetrico e i sottogruppi} \gr{(sez.~18--19)}\\
+Le permutazioni (sez.~14) con la composizione formano il gruppo $S_n$, il primo esempio importante di gruppo \emph{non} abeliano ($S_3$ è il più piccolo).
+Per lavorarci serve una notazione comoda: la relazione $\equiv_\sigma$ è di equivalenza (sez.~2!), le sue classi sono le orbite, e ogni orbita è un ciclo. Da qui
+la scrittura in cicli disgiunti, l'ordine come mcm delle lunghezze, la scrittura come prodotto di scambi e la parità. Infine i \emph{sottogruppi}: i
+sottoinsiemi che sono gruppi con la stessa operazione. Per riconoscerli non si rifanno tutti gli assiomi: basta un criterio ($s*t^{-1}\in S$), e il primo
+esempio di applicazione è il centro $Z(G)$.
+
+\bigskip
+\textbf{13. Sottogruppo generato e gruppi ciclici} \gr{(sez.~20)}\\
+Le intersezioni di sottogruppi sono sottogruppi: questo permette di definire il \emph{più piccolo} sottogruppo che contiene un insieme $X$, cioè il
+sottogruppo generato $\langle X\rangle$. Quando $X=\{g\}$ si ottengono le potenze di $g$, e un gruppo fatto solo di potenze di un elemento è \emph{ciclico}
+(quindi abeliano). Gli esempi tornano all'aritmetica: $(\Z,+)$ e $(\Z_n,+)$ sono ciclici, e $\bar a$ genera $\Z_n$ esattamente quando $\MCD(a,n)=1$, di nuovo
+Bézout. Anche l'mcm ricompare: $m\Z\cap n\Z=\mathrm{mcm}(m,n)\Z$.
+
+\bigskip
+\textbf{14. Gruppi piccoli, isomorfismi e periodo} \gr{(sez.~21--22)}\\
+Due gruppi con tavole ``uguali a meno dei nomi'' sono la stessa cosa: è l'\emph{isomorfismo}. Con questa idea si classificano i gruppi con pochi elementi,
+usando solo la cancellazione (ogni elemento compare una volta per riga e per colonna): con 1, 2 o 3 elementi c'è un solo gruppo (ciclico), con 4 ce ne
+sono due, $\Z_4$ e il gruppo di Klein, che si vede anche come movimenti rigidi del rettangolo. Per distinguerli serve il \emph{periodo} di un elemento,
+il più piccolo $h>0$ con $g^h=e$: si dimostra che coincide con il numero di elementi di $\langle g\rangle$, e la dimostrazione usa ancora la divisione
+con resto, come per le classi resto.
+
+\bigskip
+\textbf{15. Sottogruppi dei gruppi ciclici, tipo ciclico, sottogruppi di $\Z$} \gr{(sez.~23--26)}\\
+I sottogruppi di un gruppo ciclico sono ancora ciclici, e sono pochi e facili da trovare: uno per ogni divisore dell'ordine, quindi il loro diagramma di
+Hasse è quello dei divisori. La dimostrazione è la stessa che classifica i sottogruppi di $(\Z,+)$, tutti della forma $a\Z$, e usa ancora il buon
+ordinamento e la divisione con resto. In mezzo, il tipo ciclico di una permutazione (le lunghezze dei suoi cicli, una partizione di $n$) e due esercizi:
+un gruppo in cui $(ab)^2=a^2b^2$ è abeliano, e le matrici $2\times2$ invertibili formano un gruppo.
+
+\bigskip
+\textbf{16. Albero decisionale per gli esercizi sui gruppi} \gr{(sez.~27)}\\
+Uno schema in una pagina che mette in fila tutto quello visto sui gruppi: che oggetto è, se è finito, gli ordini degli elementi, se è ciclico, e,
+se non lo è, quale gruppo piccolo può essere (Klein, diedrale); in fondo, cosa fare per sottogruppi e quozienti.
+
+\bigskip
+\textbf{17. Lagrange, omomorfismi, anelli e polinomi} \gr{(sez.~28--32)}\\
+Il teorema di Lagrange (l'ordine di un sottogruppo divide l'ordine del gruppo) ha conseguenze immediate: i gruppi di ordine primo sono ciclici, l'ordine
+di ogni elemento divide $|G|$, $a^{|G|}=e$, e applicato a $U(\Z_n)$ dà il teorema di Eulero, che generalizza il piccolo teorema di Fermat. Poi le
+funzioni tra gruppi che rispettano l'operazione: omomorfismi, il loro nucleo (un sottogruppo) e il criterio ``iniettivo $\iff$ nucleo banale''; i gruppi
+ciclici sono, a meno di isomorfismi, solo $\Z$ e i $\Z_n$. Infine una struttura con due operazioni, l'\emph{anello}: campi, $\Z_n$ campo esattamente
+quando $n$ è primo, domini di integrità, regole di calcolo, e l'anello dei polinomi $K[x]$.
+
+\bigskip
+\textbf{18. Sottoanelli, divisione tra polinomi, spazi vettoriali} \gr{(sez.~33--34)}\\
+I sottoanelli si riconoscono come i sottogruppi, più la chiusura rispetto al prodotto: in $\Z$ sono gli $a\Z$, gli stessi sottogruppi della sez.~26.
+In $K[x]$ c'è una divisione con resto come in $\Z$, con il grado al posto della grandezza. Poi comincia l'algebra lineare: uno \emph{spazio vettoriale}
+è un gruppo abeliano di vettori che si possono moltiplicare per gli scalari di un campo. Gli esempi sono i vettori del piano, $\R^n$ e $K^n$ (anche
+finito, come $\Z_2^3$) e le matrici $m\times n$.
+
+\bigskip
+\textbf{19. Sottospazi, combinazioni lineari, dipendenza lineare} \gr{(sez.~35--36)}\\
+Anche i polinomi ($\R[x]$ e quelli di grado al più $t$) e le funzioni $U\to\R$ formano spazi vettoriali. Un \emph{sottospazio} è un sottoinsieme
+chiuso rispetto alle combinazioni lineari, e contiene sempre $0_V$: in $\R^2$ e $\R^3$ sono le rette e i piani per l'origine, tra le matrici quadrate
+quelle a traccia nulla. Poi le regole di calcolo ($c\,v=0_V$ solo se $c=0$ o $v=0_V$) e i concetti centrali dell'algebra lineare: combinazione lineare
+di vettori, e insiemi di vettori linearmente dipendenti (uno si scrive tramite gli altri) o indipendenti.
+
+\bigskip
+\textbf{20. Sottospazio generato, applicazioni lineari, nucleo e immagine} \gr{(sez.~37--39)}\\
+L'indipendenza passa ai sottoinsiemi. L'intersezione di sottospazi è un sottospazio (l'unione no), e questo permette di definire lo \emph{span} di un
+insieme di vettori: il più piccolo sottospazio che li contiene, che risulta essere l'insieme di tutte le loro combinazioni lineari. Togliendo un vettore
+che è combinazione degli altri lo span non cambia. Poi le funzioni tra spazi vettoriali che rispettano le operazioni: \emph{applicazioni lineari}
+($f(cv_1+dv_2)=cf(v_1)+df(v_2)$) e isomorfismi, con nucleo e immagine che sono sottospazi.
+
+\bigskip
+\textbf{21. Basi, dimensione, somma di sottospazi, sistemi lineari} \gr{(sez.~40--45)}\\
+Una \emph{base} è un insieme di generatori indipendente: ogni vettore si scrive in un solo modo con i suoi vettori, e i coefficienti sono le sue
+\emph{coordinate}, che trasformano $V$ in $K^n$ (un isomorfismo). Da ogni insieme finito di generatori si estrae una base, e ogni insieme indipendente
+si completa a una base: per questo tutte le basi hanno lo stesso numero di elementi, la \emph{dimensione}, cioè il numero di parametri che servono per
+descrivere i vettori. Poi la somma di sottospazi $U+W$, diretta quando $U\cap W=\{0_V\}$, con la formula di Grassmann. Infine le matrici (trasposta,
+prodotto righe per colonne) e i \emph{sistemi lineari} $AX=K$: risolverli vuol dire scrivere $K$ come combinazione delle colonne di $A$, e si fa
+con l'eliminazione per righe.
+
+\bigskip
+\textbf{22. Operazioni elementari, matrici elementari, inversa, Gauss-Jordan e rango} \gr{(sez.~46--48)}\\
+Le tre \emph{operazioni elementari di riga} (moltiplicare una riga per $b\neq0$, scambiare due righe, sommare a una riga un multiplo di un'altra)
+definiscono l'equivalenza per righe $A\sim B$. Ogni operazione è il prodotto a sinistra per una \emph{matrice elementare}, quindi $A\sim B$ vuol dire
+$B=PA$ con $P$ prodotto di matrici elementari: riducendo $[A\,|\,I_n]$ a $[I_n\,|\,P]$ si trova $P=A^{-1}$. L'algoritmo di Gauss-Jordan porta ogni
+matrice all'unica \emph{matrice ridotta a scala} equivalente, e il numero dei suoi pivot è il \emph{rango} di $A$.
+
+\bigskip
+\textbf{23. Rouché-Capelli e trasformazioni lineari} \gr{(sez.~49--51)}\\
+Le proprietà del rango e il \emph{teorema di Rouché-Capelli}: un sistema $AX=K$ ha soluzioni esattamente quando $A$ e $[A\,|\,K]$ hanno lo stesso rango
+$r$, e allora le soluzioni dipendono da $n-r$ parametri. Con lo stesso strumento si decide se dei vettori sono indipendenti o se un vettore sta nel loro
+span. Poi le \emph{trasformazioni lineari} (additive e omogenee) con nucleo e immagine, l'applicazione $X\mapsto AX$ di una matrice, le coordinate come
+isomorfismo $V\cong K^n$, e il fatto che una trasformazione lineare è determinata dai valori che assume su una base.
+
+\bigskip
+\textbf{24. Nucleo, immagine e teorema delle dimensioni} \gr{(sez.~52--53)}\\
+Il nucleo di una matrice $A$ sono le soluzioni di $AX=0$, e la sua dimensione è la \emph{nullità}. L'immagine di una trasformazione lineare è generata
+dalle immagini dei vettori di una base; per una matrice è lo span delle colonne, e una base sono le colonne corrispondenti ai pivot della ridotta a
+scala, quindi la sua dimensione è il rango. Il \emph{teorema delle dimensioni} lega le due cose: $\dim V=n(T)+r(T)$.
+
+\bigskip
+\textbf{25. Teorema del calcolo, $\mathcal L(V,W)$, invertibilità e determinante} \gr{(sez.~54--59)}\\
+Le matrici riga-equivalenti hanno stessi nuclei, stesso rango, e le colonne pivot dicono quali colonne sono indipendenti: da qui il
+\emph{teorema del calcolo}, cioè tutto quello che si fa con Gauss-Jordan. Le applicazioni lineari $V\to W$ formano uno spazio vettoriale, gli
+endomorfismi un anello, e $M_{m\times n}(K)\cong\mathcal L(K^n,K^m)$. Quindici modi di dire ``$A$ è invertibile'', l'ultimo è $\det A\neq0$; il
+determinante come somma sulle permutazioni, le sue proprietà e lo sviluppo di Laplace.
+
+\bigskip
+\textbf{26. Autovalori, autovettori e diagonalizzazione} \gr{(sez.~60--63)}\\
+Al prodotto di matrici corrisponde la composizione, $L_{AB}=L_A\circ L_B$, con tre esercizi su composizioni e isomorfismi. Poi gli
+\emph{autovettori} di un endomorfismo, cioè i vettori non nulli con $T(v)=\lambda v$, e gli \emph{autovalori} $\lambda$: lo \emph{spettro},
+gli \emph{autospazi} $V_\lambda=\operatorname{Ker}(T-\lambda\,\mathrm{id})$, il caso delle matrici diagonali e scalari. Un endomorfismo è
+\emph{diagonalizzabile} se ha una base di autovettori; gli autovalori sono le radici del \emph{polinomio caratteristico} $\det(A-\lambda I_n)$, che
+non cambia tra matrici simili.
+
+\newpage

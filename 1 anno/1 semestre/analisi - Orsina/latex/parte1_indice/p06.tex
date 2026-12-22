@@ -1,0 +1,227 @@
+\section{Limiti di successioni}
+%=====================================================  pp. 33--38
+Se $|a_n|\to+\infty$, che proprietà ha $b_n=\dfrac1{|a_n|}$? È tale che:
+
+siccome $|a_n|$ tende a $+\infty$, da un certo $n$ in poi è sicuramente diverso da 0, quindi $b_n$ è ben definita.
+\begin{itemize}[nosep]
+  \item $\forall M>0\ \exists\,n_M\in\N:\ \dfrac1{|a_n|}<\dfrac1M\quad\forall n\ge n_M$
+\end{itemize}
+\[
+  \boldsymbol{\forall r>0\ \exists\,n_r\in\N:\ \frac1{|a_n|}<r,\quad\forall n\ge n_r}\qquad\text{PROPRIETÀ FONDAMENTALE}
+\]
+E, più in generale:
+
+\textbf{Sia $b_n$ successione di numeri reali. Si dice che $b_n$ è infinitesima se verifica la proprietà:
+$\forall\varepsilon>0,\ \exists\,n_\varepsilon\in\N:\ |b_n|<\varepsilon\quad\forall n\ge n_\varepsilon$}
+\[
+  \limn b_n=0\qquad\text{quando}\qquad b_n\xrightarrow[n\to+\infty]{}0
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (-2.5,0) -- (2.5,0);
+  \draw[line width=4pt,yellow!60] (-1,0) -- (1,0);
+  \foreach \x/\l in {-1/-\varepsilon,0/0,1/\varepsilon} {\draw (\x,0.1) -- (\x,-0.1); \node[below] at (\x,-0.1) {$\l$};}
+  \node[blue!60!black] at (1.6,0.45) {\small intorno};
+\end{tikzpicture}
+\end{center}
+\[
+  b_n\to0\iff\forall\varepsilon>0\ \exists\,n_\varepsilon\in\N:\ |b_n|<\varepsilon\ \ \forall n\ge n_\varepsilon
+  \iff-\varepsilon<b_n<\varepsilon\ \ \forall n\ge n_\varepsilon
+\]
+\tocv{Teorema: $|a_n|\to+\infty\iff\frac1{|a_n|}\to0$}\textbf{TEOREMA:}
+\[
+  |a_n|\to+\infty\iff\frac1{|a_n|}\to0
+\]
+Se $a_n\to0\Rightarrow|a_n|\to0$? Sì, ed è vero anche il contrario:
+\[
+  \boldsymbol{\forall\varepsilon>0\ \exists\,n_\varepsilon\in\N:\ |a_n|<\varepsilon\ \ \forall n\ge n_\varepsilon}
+\]
+\[
+  \boldsymbol{\forall\varepsilon>0\ \exists\,n_\varepsilon\in\N:\ \big||a_n|\big|<\varepsilon\ \ \forall n\ge n_\varepsilon}
+\]
+$\nwarrow$ siccome vale questa, vale anche l'altra (è la stessa condizione, perché $\big||a_n|\big|=|a_n|$).
+\tocv{Teorema: $a_n\to0\iff|a_n|\to0$}\textbf{TEO:}\quad $a_n\to0\iff|a_n|\to0$
+
+%-----------------------------------------------------  p. 34
+\phantomsection\addcontentsline{toc}{subsection}{Def.: limite di una successione}
+\lab{Definizione (limite di una successione)}
+Data $a_n$ successione di reali, diciamo che $a_n\to\ell$ se $(a_n-\ell)\to0$:
+\[
+  \limn a_n=\ell\iff\forall\varepsilon>0\ \exists\,n_\varepsilon\in\N:\ |a_n-\ell|<\varepsilon\quad\forall n\ge n_\varepsilon
+  \qquad\boldsymbol{a_n\to\ell}
+\]
+\[
+  -\varepsilon<a_n-\ell<\varepsilon\qquad\ell-\varepsilon<a_n<\ell+\varepsilon
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (-3,0) -- (4,0);
+  \draw[line width=3pt,blue!50] (-1.3,0) -- (1.3,0);
+  \foreach \x/\l in {-1.3/\ell-\varepsilon,1.3/\ell+\varepsilon} {\draw (\x,0.12) -- (\x,-0.12); \node[below] at (\x,-0.12) {$\l$};}
+  \node[above] at (0,0.1) {$\ell$};
+\end{tikzpicture}
+\end{center}
+(da un certo $n_\varepsilon$ in poi, tutti i termini stanno nell'intorno di centro $\ell$ e raggio $\varepsilon$).
+
+\hv{Teorema: unicità del limite}{TEOREMA UNICITÀ DEL LIMITE:}\quad ($\curvearrowright$ da rivedere con dim.\ inglese)
+Se $\exists\displaystyle\limn a_n=\ell$, tale limite è unico, $\ell\in\R$.
+
+\textsc{Dim:} Supponiamo che tenda a $\ell$ e $\ell'$ contemporaneamente, con $\ell'>\ell$. Allora,
+definitivamente,
+\[
+  \ell-\varepsilon<a_n<\ell+\varepsilon\qquad\text{e}\qquad\ell'-\varepsilon<a_n<\ell'+\varepsilon
+\]
+Scelgo $\varepsilon<\dfrac{\ell'-\ell}2$.
+
+Ma allora $a_n$ è compreso tra $\ell'$ e $\ell$, tale che
+\[
+  \ell'-\varepsilon<a_n<\ell+\varepsilon
+\]
+ma allora
+\[
+  \ell'-\varepsilon<\ell+\varepsilon\iff\frac{\ell'-\ell}2<\varepsilon
+\]
+ma contraddice l'ipotesi: tale limite è unico.
+
+%-----------------------------------------------------  p. 35
+Non tutte le successioni ammettono limite:
+
+$a_n=(-1)^n$: per $n\to+\infty$ non esiste il limite di $a_n$.
+
+$a(\N)=\{-1,1\}\subseteq\R$ è limitato.
+
+Una successione si dice limitata se la sua immagine è limitata in $\R$
+\[
+  \Longrightarrow\ \exists\,M>0:\ |a_n|\le M\ \ \forall n\in\N\iff\exists\,M>0:\ -M\le a_n\le M\ \ \forall n\in\N .
+\]
+Se $a_n$ converge a un limite finito, il suo valore è limitato.
+
+\hv{Teorema: una successione convergente è limitata}{\textbf{Teorema:}}
+Se $a_n\xrightarrow[n\to+\infty]{}L\ \Longrightarrow\ a_n$ è limitata.
+
+So che $a_n\to L$:
+\begin{align*}
+  &\forall\varepsilon>0\ \exists\,n_\varepsilon\in\N:\ |a_n-L|<\varepsilon\ \ \forall n\ge n_\varepsilon
+  \iff\forall\varepsilon>0\ \exists\,n_\varepsilon\in\N:\ -\varepsilon<a_n-L<\varepsilon\\
+  \iff&\forall\varepsilon>0\ \exists\,n_\varepsilon\in\N:\ L-\varepsilon<a_n<L+\varepsilon\quad\forall n\ge n_\varepsilon
+\end{align*}
+Scelgo io $\varepsilon$ positivo, $\varepsilon=1$:\quad $\exists\,n_1\in\N$:
+\[
+  -|L|-1\le L-1<a_n<L+1\le|L|+1\qquad\forall n\ge n_1
+\]
+\[
+  \exists\,n_1:\ |a_n|<|L|+1\quad\forall n\ge n_1
+\]
+\[
+  M_1=\max\big(\{|a_n|,\ n<n_1\}\big)=\max\big(\underbrace{\{|a_0|,|a_1|,|a_2|,\ldots,|a_{n_1-1}|\}}_{\color{red!65!black}\text{numero finito}}\big)
+\]
+\[
+  M=\max\big(|L|+1,\ M_1\big)
+\]
+\[
+  |a_n|\le\begin{cases}M_1\le M & n<n_1\\ |L|+1\le M & n\ge n_1\end{cases}\qquad\text{Quindi } |a_n|\le M.
+\]
+
+%-----------------------------------------------------  p. 36
+Preso\quad $E=\Big\{\dfrac1{n+1},\ n\in\N\Big\}$, è limitato?
+
+$E=a(\N)$ dove $a_n=\dfrac1{n+1}$. Siccome $a_n=\dfrac1{n+1}\to0$, \ \textbf{$a_n$ è limitata}.
+\begin{itemize}[nosep]
+  \item Se $a_n\to+\infty$, è limitata inferiormente (non superiormente).
+  \item Se $a_n\to-\infty$, è limitata superiormente (non inferiormente).
+\end{itemize}
+Qui:\quad $1\ge a_n>0$.
+
+Sia $a_n\to L\Rightarrow a(\N)$ è limitato in $\R$.
+\[
+  \exists\,S=\sup\big(a(\N)\big)\in\R\qquad\exists\,I=\inf\big(a(\N)\big)\in\R
+\]
+Che legame c'è tra $S$, $I$, $L$?
+
+Se $a_n\to L$ e se $S=\sup(\{a_n\})$ e $I=\inf(\{a_n\})$, $L$ è compreso tra $I$ e $S$.
+
+In generale, $L\in[I,S]$. Ciò è vero se $a_n\to L$; se invece $a_n\to+\infty$ (o $-\infty$), allora
+$S=+\infty$ (o $I=-\infty$).
+
+Quando $L=S$ o $L=I$?
+
+Ad esempio quando ho una successione costante ($\ast$ è crescente e decrescente contemporaneamente).
+
+\section{Successioni monotone, sottosuccessioni e Bolzano--Weierstrass}
+\phantomsection\addcontentsline{toc}{subsection}{Def.: successione monotona}
+\lab{Definizione (successione monotona)}
+\begin{itemize}[nosep,label={}]
+  \item {\color{red!65!black}Monotona crescente:} se $a_{n+1}\ge a_n$ $\forall n\in\N$ $\nearrow$
+  \item {\color{red!65!black}Monotona decrescente:} se $a_{n+1}\le a_n$ $\forall n\in\N$ $\searrow$
+\end{itemize}
+Se la disuguaglianza è stretta parlo di \underline{strettamente}.
+
+%-----------------------------------------------------  p. 37
+\hv{Teorema: limite delle successioni monotone}{TEOREMA:}
+Sia $a_n\nearrow$. Allora $\inf\big(a(\N)\big)=a_0=\min(a_n)$ e $\sup\big(a(\N)\big)$ è $\displaystyle\limn a_n$.
+
+Se $a_n\searrow$. Allora $\sup\big(a(\N)\big)=a_0=\max(a_n)$ e $\inf\big(a(\N)\big)$ è $\displaystyle\limn a_n$.
+
+\medskip
+(caso $a_n\nearrow$)\quad $\Rightarrow\ \exists\displaystyle\limn a_n=S$ (tesi),\qquad $a_{n+1}\ge a_n$ $\forall n\in\N$
+
+\textbf{Caso $S=+\infty$.}
+
+$\sup(E)=+\infty$ se $M(E)=\emptyset\iff\forall M>0\ \exists\,x_M\in E:\ x_M>M$
+\[
+  \sup(\{a_n,\ n\in\N\})=+\infty\iff\forall M>0,\ \exists\,x_M\in\{a_n,\ n\in\N\}:\ x_M>M
+\]
+\[
+  \iff\forall M>0\ \exists\,n_M\in\N:\ a_{n_M}>M
+\]
+$S=\sup(\{a_n,\ n\in\N\})=+\infty$ (ipotesi):
+\[
+  \forall M>0\ \exists\,n_M\in\N:\ a_{n_M}>M\ \to\ \text{siccome } a_{n+1}\ge a_n,\quad a_n\ge a_{n_M}>M\ \ \forall n\ge n_M
+\]
+quindi $a_n\to+\infty=S$.
+
+\textbf{Caso più complicato:}\quad $S\in\R$, con $S=\sup\big(a(\N)\big)$.
+
+$S$ è $\sup(E)$ se:
+\begin{itemize}[nosep]
+  \item[A] $S\in M(E)\iff\forall x\in E:\ S\ge x$
+  \item[B] $S$ è il minimo dei maggioranti:\quad $\forall\varepsilon>0\ \exists\,x_\varepsilon:\ S-\varepsilon<x_\varepsilon$ con $x_\varepsilon\in E$.
+\end{itemize}
+
+%-----------------------------------------------------  p. 38
+\[
+  \boldsymbol{S=\sup\big(a(\N)\big)}.
+\]
+\begin{itemize}[nosep]
+  \item[A] $S\in M(E)$ ed è $\min\big(M(E)\big)$, quindi $a_n\le S$ per ogni $n$;
+  \item[B] siccome $S$ è $\min\big(M(E)\big)$, $\forall\varepsilon>0\ \exists\,n_\varepsilon:\ S-\varepsilon<a_{n_\varepsilon}$.
+\end{itemize}
+Se $n\ge n_\varepsilon$:
+\[
+  S-\varepsilon\underset{\text{B}}{<}a_{n_\varepsilon}\overset{\text{monotonia}}{\le}a_n\underset{\text{A}}{\le}S<S+\varepsilon
+\]
+Ma quindi
+\[
+  S-\varepsilon<a_n<S+\varepsilon
+\]
+\[
+  |a_n-S|<\varepsilon\quad\forall n\ge n_\varepsilon\ \to\ a_n\ \text{converge a } S
+\]
+($\hookrightarrow$ \textbf{concetto di limite})
+
+Quindi:
+\[
+  a_n\ \text{crescente:}\ \limn a_n=\sup\big(a(\N)\big)\qquad
+  a_n\ \text{decrescente:}\ \limn a_n=\inf\big(a(\N)\big)
+\]
+\textbf{Ma quando sono max/min?}
+
+$\displaystyle\limn a_n=\max\big(a(\N)\big)$?\ \ $\to$ solo se $a_n$ è definitivamente costante:
+\[
+  a_n\le S=a_{n_1},\quad\exists\,n_1\in\N
+\]
+se $n\ge n_1$, $S\ge a_n\ge a_{n_1}=S$, cioè $a_n=S$.
+
+In generale se $a_n$ è $\nearrow$ monotona e $a_n\to S$, $S=\sup$ ma non max, a meno che $a_n=S$ $\forall n\ge n_1$.
+
+Se $a_n$ è $\searrow$ monotona, $I=\inf$ ma non è minimo, a meno che $a_n=I$ $\forall n\ge n_1$.

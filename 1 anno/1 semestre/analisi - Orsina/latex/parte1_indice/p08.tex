@@ -1,0 +1,294 @@
+%=====================================================  pp. 45--51
+\hv{Teorema: algebra dei limiti}{TEOREMA (Algebra dei limiti)}
+$a_n$, $b_n$ 2 successioni:\quad $a_n\to L\in\R$,\ \ $b_n\to M\in\R$
+\begin{itemize}[nosep]
+  \item $\forall\alpha\in\R$,\ $\alpha a_n\to\alpha L$
+  \item $a_n\pm b_n\to L\pm M$
+  \item $a_n\cdot b_n\to L\cdot M$
+  \item $a_n/b_n\to L/M$\quad se $M\neq0$
+  \item $a_n^{\,b_n}\to L^M$\quad se $L>0$\ \ o se $L=0$, $M>0$
+\end{itemize}
+\hn{Dim:}
+\[
+  \left.\begin{array}{l}a_n\to L\\ b_n\to M\end{array}\right.
+  \ \Longrightarrow\ a_n+b_n\to L+M
+\]
+\begin{align*}
+  0\le\big|(a_n+b_n)-(L+M)\big|&=\big|(a_n-L)+(b_n-M)\big|\\
+  &\le|a_n-L|+|b_n-M|\qquad\text{\color{red!65!black}disuguaglianza triangolare } |x+y|\le|x|+|y|
+\end{align*}
+\[
+  0\le\big|(a_n+b_n)-(L+M)\big|\le\underbrace{|a_n-L|}_{\to0}+\underbrace{|b_n-M|}_{\to0}
+\]
+Le ipotesi $a_n\to L$ e $b_n\to M$ dicono proprio che $|a_n-L|\to0$ e $|b_n-M|\to0$ (non è
+ciò che devo dimostrare: quello è che tende a $L+M$ la \emph{somma}). Per i carabinieri
+$\big|(a_n+b_n)-(L+M)\big|\to0$.
+
+\hv{Limite del prodotto}{LIMITE DEL PRODOTTO}
+\[
+  0\le|a_n\cdot b_n-L\cdot M|=|a_nb_n-Lb_n+Lb_n-LM|=\big|(a_n-L)\,b_n+L\,(b_n-M)\big|
+\]
+\[
+  \le|a_n-L|\cdot|b_n|+|L|\cdot|b_n-M|
+\]
+$|a_n-L|\to0$ e $b_n$ è limitata (converge) $\Rightarrow$ il primo addendo $\to0$;
+$|b_n-M|\to0$ $\Rightarrow$ anche il secondo $\to0$. Si conclude con i carabinieri.
+
+%-----------------------------------------------------  p. 46
+1)\quad $a_n=\dfrac{\sin(n)}{n}$
+\[
+  \underbrace{-\frac1n}_{\to0}\le\underbrace{\frac{\sin(n)}{n}}_{\to0}\le\underbrace{\frac1n}_{\to0}
+\]
+\begin{itemize}[nosep]
+  \item $\sin(n)$ limitata
+  \item $1/n\to0$ infinitesima
+\end{itemize}
+
+\hv{Forme indeterminate}{Rimangono non trattati (f.\ indet.)}
+\[
+  \infty-\infty;\quad0\cdot\infty;\quad\frac00,\quad\frac\infty\infty,\quad1^\infty,\quad0^0,\quad\infty^0
+\]
+($L\cdot(\pm\infty)$ con $L\neq0$ invece non è indeterminata: fa $\pm\infty$ con la regola dei segni.)
+
+Dipende da come sono fatte le successioni.
+
+{\color{red!65!black}$\to$ Forme indeterminate}
+
+Se $a_n\to L\neq0$, se $b_n\to0$:\qquad $\dfrac{a_n}{b_n}\to$\,?
+
+se $a_n\to L$, $b_n\to0$, $b_n>0$
+\[
+  \frac{a_n}{b_n}\to\begin{cases}+\infty&L>0\\-\infty&L<0\end{cases}
+\]
+se $a_n\to L$, $b_n\to0$, $b_n<0$
+\[
+  \frac{a_n}{b_n}\to\begin{cases}+\infty&L<0\\-\infty&L>0\end{cases}
+\]
+Se $b_n\to0$, $b_n\gtrless0$ ($\exists$ 2 sottosuccessioni $\begin{smallmatrix}>0\\<0\end{smallmatrix}$)
+\[
+  \left|\frac{a_n}{b_n}\right|\to+\infty\quad\text{ma}\quad\nexists\ \lim_{n\to\infty}\frac{a_n}{b_n}
+\]
+
+%-----------------------------------------------------  p. 47
+Che succede se $a_n\to0$ e $b_n\to0$:\quad $\displaystyle\lim_{n\to\infty}\frac{a_n}{b_n}=\frac00$\quad
+forma indeterminata.
+
+\hv{Limiti notevoli}{LIMITI NOTEVOLI:}
+\begin{minipage}{0.62\textwidth}
+\begin{itemize}[nosep]
+  \item Sia $a_n\to0$, allora $\sin(a_n)\to0$
+\end{itemize}
+\[
+  \limn\frac{\sin(a_n)}{a_n}=1\quad(a_n\to0,\ a_n\neq0)\qquad\text{poiché}
+\]
+\end{minipage}
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw (-1.3,0) -- (1.6,0); \draw (0,-1.2) -- (0,1.2);
+  \draw (0,0) circle (1);
+  \draw (1,-1.1) -- (1,1.5);
+  \draw (0,0) -- (1,1.2);
+  \draw (0.3,0) arc (0:50:0.3);
+\end{tikzpicture}
+\end{minipage}
+\[
+  |\sin x|\le|x|\quad\forall x\in\R.
+\]
+Quindi
+\[
+  \underbrace{0}_{\to0}\le\underbrace{|\sin(a_n)|}_{\to0}\le\underbrace{|a_n|}_{\to0}
+\]
+Ma per $0<x<\frac\pi2$:\quad $\sin x<x<\tan x$ (seno, arco e tangente sulla circonferenza);
+per $-\frac\pi2<x<0$ vale lo stesso coi valori assoluti.
+\[
+  \frac{|\sin(a_n)|}{\cos(a_n)}\ge|a_n|\ge|\sin(a_n)|
+\]
+\[
+  \underbrace{\cos(a_n)}_{\to1}\le\underbrace{\frac{\sin(a_n)}{a_n}}_{\to1}\le\underbrace{1}_{\to1}
+  \qquad\qquad
+  \text{Possiamo dire che }\ \limn\cos(a_n)=\cos\big(\limn a_n\big)
+\]
+\[
+  \limn\frac{\sin(a_n)}{a_n}=1
+  \qquad\qquad
+  \text{poiché }\ \cos(a_n)=\sqrt{1-\sin^2(a_n)}\ \to1\ \ (\text{per }|a_n|<\tfrac\pi2)
+\]
+
+\hv{Teorema: $\frac{\sin a_n}{a_n}\to1$}{TEOREMA}
+Se $a_n\to0$,\quad $\displaystyle\limn\frac{\sin(a_n)}{a_n}=1$
+\[
+  \limn\frac{\arcsin(a_n)}{a_n}=1\qquad\qquad\limn\frac{\arctan(a_n)}{a_n}=1
+\]
+
+%-----------------------------------------------------  p. 48
+\hn{Limiti notevoli}\quad (con $a_n\to0$, $a_n\neq0$)
+\begin{itemize}[nosep]
+  \item $\displaystyle\limn\frac{\sin(a_n)}{a_n}=1$
+  \item $\displaystyle\limn\frac{1-\cos(a_n)}{a_n}=0$\qquad
+        $\bullet\ \displaystyle\limn\frac{1-\cos(a_n)}{(a_n)^2}=\frac12$
+\end{itemize}
+infatti
+\[
+  \frac{1-\cos(a_n)}{a_n^2}=\frac{1-\cos^2(a_n)}{a_n^2(1+\cos(a_n))}
+  =\Big(\frac{\sin(a_n)}{a_n}\Big)^2\cdot\frac{1}{1+\cos(a_n)}\to1\cdot\frac12 .
+\]
+
+Un'altra forma indet.\ è $a_n\to1$, $b_n\to+\infty$:\quad $1^\infty$
+\[
+  a_n=\Big(1+\frac1n\Big)^n\quad\text{per }n\ge1
+\]
+Si dimostra che:
+\[
+  3\ge a_n\ge2
+\]
+\begin{itemize}[nosep]
+  \item[$\swarrow$] monotona crescente
+  \item[$\searrow$] per la disuguaglianza di Bernoulli: $\Big(1+\dfrac1n\Big)^n\ge1+n\cdot\dfrac1n=2$
+\end{itemize}
+\[
+  \exists\ \limn\Big(1+\frac1n\Big)^n=e\ \to\ \text{numero tra 2 e 3.}
+\]
+\[
+  e=2{,}71828\ldots\qquad e\in(2,3)
+\]
+
+\hv{Teorema: $\big(1+\frac1{a_n}\big)^{a_n}\to e$}{Teorema:}
+Se $a_n\to+\infty$,\quad $\Big(1+\dfrac1{a_n}\Big)^{a_n}\to e$
+
+\hn{Dim:}
+\[
+  \mathrm{int}(a_n)=k_n\qquad k_n\le a_n<k_n+1
+\]
+\[
+  1+\frac1{k_n+1}<1+\frac1{a_n}\le1+\frac1{k_n}
+\]
+\[
+  \Big(1+\frac1{k_n+1}\Big)^{k_n}<\Big(1+\frac1{a_n}\Big)^{a_n}<\Big(1+\frac1{k_n}\Big)^{k_n+1}
+\]
+$k_n$ è una successione di interi che $\to+\infty$ (non per forza una sottosuccessione: può ripetere valori).
+\[
+  \frac{\big(1+\frac1{k_n+1}\big)^{k_n+1}}{1+\frac1{k_n+1}}\ \le\ \Big(1+\frac1{a_n}\Big)^{a_n}
+  \ \le\ \Big(1+\frac1{k_n}\Big)^{k_n}\Big(1+\frac1{k_n}\Big)
+\]
+
+%-----------------------------------------------------  p. 49
+Poiché $k_n\to+\infty$ e $\big(1+\frac1m\big)^m\to e$ per $m\to+\infty$ intero: dato $\varepsilon>0$ esiste $N$
+con $\big|(1+\frac1m)^m-e\big|<\varepsilon$ per ogni $m\ge N$, e definitivamente $k_n\ge N$.
+Quindi $\big(1+\frac1{k_n}\big)^{k_n}\to e$ e $\big(1+\frac1{k_n+1}\big)^{k_n+1}\to e$; il primo
+membro tende a $\frac e1=e$, il terzo a $e\cdot1=e$, e per i carabinieri
+$\big(1+\frac1{a_n}\big)^{a_n}\to e$.
+
+Se $a_n\to+\infty$ e $A\in\R$, $A\neq0$\quad COROLLARIO
+\[
+  \limn\Big(1+\frac{A}{a_n}\Big)^{a_n}=e^A
+  \ \to\ \Big(1+\frac{A}{a_n}\Big)^{a_n}=\Big[\Big(1+\frac{A}{a_n}\Big)^{\frac{a_n}{A}}\Big]^A\to e^A
+\]
+(se $A<0$, $\frac{a_n}{A}\to-\infty$ e si usa il caso $-\infty$; con $A=0$ vale banalmente $1=e^0$).
+\begin{itemize}[nosep]
+  \item Se $a_n\to-\infty$ e $A\in\R$,\quad $\displaystyle\limn\Big(1+\frac A{a_n}\Big)^{a_n}=e^A$
+\end{itemize}
+
+\hv{Teorema: $\big(1+\frac A{a_n}\big)^{a_n}\to e^A$}{TEOREMA}
+Se $A\in\R$ e $a_n\to\pm\infty$\ $\Longrightarrow$\ $\displaystyle\limn\Big(1+\frac{A}{a_n}\Big)^{a_n}=e^A$
+
+\hv{Teorema: limite notevole del logaritmo}{TEOREMA (LIMITE NOT.\ DEL LOGARITMO)}
+Se $a_n\to0$
+\[
+  \Longrightarrow\ \limn\frac{\log(1+a_n)}{a_n}=1\qquad\qquad\log(1+a_n)\simeq a_n
+\]
+\hn{Dim:}
+\[
+  \log(1+a_n)\cdot\frac1{a_n}=\log\Big[(1+a_n)^{1/a_n}\Big]
+  \qquad b_n=\frac1{a_n}\ \Rightarrow\ |b_n|\to+\infty\ \ \text{se }a_n\to0
+\]
+\[
+  (1+a_n)^{1/a_n}=\Big(1+\frac1{b_n}\Big)^{b_n}\to e
+\]
+(se $a_n$ cambia segno si separano i termini positivi da quelli negativi), e per la continuità del
+logaritmo $\log(\ldots)\to\log e=1$.
+
+$\to$ Tutti i limiti notevoli della tabella sono per $a_n\to0$ (tranne $\big(1+\frac1{a_n}\big)^{a_n}\to e$,
+dove $a_n\to\pm\infty$).
+
+%-----------------------------------------------------  p. 50
+\begin{itemize}[nosep]
+  \item $1-\cos(a_n)\sim\dfrac12\,a_n^2$\quad con $a_n\to0$ (il rapporto tende a 1)
+  \item $e^{a_n}-1\sim a_n$\quad con $a_n\to0$
+\end{itemize}
+
+Se ho\quad $\displaystyle\limn\frac{(1+1/n)\,\sin(3/n)}{e^{2/n}-1}=\frac{3/n}{2/n}=\frac32$
+
+Se ho\quad $\displaystyle\limn\Big(1+\frac{3}{n^2}\Big)^{2n}
+=\limn\Big[\Big(1+\frac3{n^2}\Big)^{n^2}\Big]^{2n/n^2}=(e^3)^0=1$
+
+se ho\quad $\displaystyle\limn\Big(2+\frac3{n^2}\Big)^{n^3}=\ ?$
+\[
+  \hookrightarrow\ \text{poiché }\ \Big(2+\frac3{n^2}\Big)^{n^3}\ge2^{n^3}\to+\infty
+  \qquad(\text{non è una forma indeterminata: la base}\to2>1)
+\]
+
+\hv{Teorema: sottosuccessioni di una successione convergente}{Teorema}
+Se $a_n\to L\ \Longrightarrow\ a_{k_n}\to L\ \ \forall$ sottosuccessione.
+
+\hv{Corollario: quando il limite non esiste}{Corollario:}
+$\nexists\lim a_n$ se:
+\begin{itemize}[nosep]
+  \item da $a_n$ posso estrarre una sottosuccessione senza limite;
+  \item oppure due sottosucc.\ che convergono a limiti $\neq$;
+  \item ad esempio se $a_n$ ha almeno una sottosuccessione $\to M$ $\forall M\in\N$
+        (es.\ $0,\ 0,1,\ 0,1,2,\ 0,1,2,3,\ldots$).
+\end{itemize}
+
+\section{Serie numeriche}
+\hv{Def.: serie}{Serie}
+Sia $a_n$ una succ.\ di $\R$. Sia per $n\in\N$
+\[
+  S_n=\sum_{k=0}^{n}a_k=a_0+a_1+a_2+\ldots+a_n
+\]
+\phantomsection\addcontentsline{toc}{subsection}{Def.: somme parziali di una serie}
+\lab{Definizione (somme parziali di una serie)}
+La successione $S_n$ si chiama successione delle somme parziali della serie di termine
+generico $a_k$.
+
+Data $a_k$,\quad $S_0=a_0$,\quad $S_1=a_0+a_1$,\quad $S_2=a_0+a_1+a_2$
+\[
+  S_{n+1}=\sum_{k=0}^{n+1}a_k=\sum_{k=0}^{n}a_k+a_{n+1}=S_n+a_{n+1}
+\]
+
+%-----------------------------------------------------  p. 51
+$\forall n\in\N$,\quad $S_{n+1}=S_n+a_{n+1}$
+
+Ci chiediamo quindi se $S_n$ converge, diverge o altro. Parto da $a_k$, costruisco
+$S_n=\sum_{k=0}^n a_k$ e mi chiedo che fa $S_n$ quando $n\to+\infty$?
+
+\phantomsection\addcontentsline{toc}{subsection}{Def.: serie convergente, divergente, indeterminata}
+\lab{Definizione (serie convergente, divergente, indeterminata)}
+se $\displaystyle\limn S_n=L$, $L\in\R$, dico che la serie di termine generico $a_k$ è
+convergente in $L$ e scrivo:\quad
+$\displaystyle\sum_{k=0}^\infty a_k=L\ \Big(\sum_{k=0}^\infty a_k<\infty\Big)$
+
+Se $\displaystyle\limn S_n=L$, allora converge.\quad $\hookrightarrow$ parlo di limite di somme parziali
+
+Parlo di serie divergenti; se
+\[
+  \sum_{k=0}^{+\infty}a_k=\pm\infty\quad\textbf{divergente}
+\]
+Parlo di serie indeterminate:\quad se $\nexists\ \displaystyle\limn S_n$
+
+Anche se conosco $a_k$, non è detto che posso esplicitare $S_n=\sum_{k=0}^n a_k$
+\[
+  a_k=\frac1{k+1}\qquad S_n=\sum_{k=0}^n a_k=\ ?
+\]
+$\exists\ \displaystyle\limn S_n$?\quad Poiché
+\[
+  S_{n+1}=S_n+a_{n+1}=S_n+\frac1{n+2}>S_n
+\]
+$\Longrightarrow$ $S_n$ è crescente $\nearrow$, monotona strettamente.
+\blu{$\to$ Quindi ammette limite!}
+
+Solo 2 casi:\quad $\displaystyle\limn S_n\ \begin{cases}+\infty\\ L>0\end{cases}$
+
+Diverge:
+
+Raggruppo tutti i termini:\quad $1+\dfrac12+\Big(\dfrac13+\dfrac14\Big)+\Big(\dfrac15+\ldots+\dfrac18\Big)+\ldots$

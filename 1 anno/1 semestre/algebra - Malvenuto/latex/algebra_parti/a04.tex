@@ -1,0 +1,242 @@
+\pg{19}
+\section{Ordinamenti e diagrammi di Hasse}
+\h{Gli ordinamenti:}
+Una relazione $(A,\rho)$ su $A$ si dice ordinamento oppure relazione di ordine se $\rho$ soddisfa le proprietà:
+\begin{itemize}[nosep]
+  \item RIFLESSIVITÀ, $\forall a\in A$, $a\rho a$
+  \item ANTISIMMETRICA, $\forall a,b\in A$, se $a\rho b\wedge b\rho a\Rightarrow a=b$\quad
+        ($\leftarrow$ non esistono $a,b\in A$ con $a\neq b$, $a\rho b$ e $b\rho a$.)
+  \item TRANSITIVA, $\forall a,b,c\in A$, se $(a\rho b\wedge b\rho c)$ allora $a\rho c$
+\end{itemize}
+
+Per capire uso il simbolo di $\le$ su $\R$.
+
+Se una relazione d'ordine $\rho$ soddisfa anche la proprietà totale, allora $\rho$ si dice essere un ordinamento totale,
+altrimenti sarebbe un ordinamento parziale. Se $\rho$ non è totale è perché con $a,b$ ci sono coppie incomparabili.
+
+Se $a\neq b\wedge a\not\!\rho\,b$ e $b\not\!\rho\,a\to$ NON È TOTALE.
+
+\h{Simboli usati per gli ordinamenti:}
+$\le,\ \subseteq,\ \preceq,\ \le_1,\ \le_2,\ \le_3\ldots$\quad ($<$ e $\subsetneq$ sono le versioni strette: $a<b$ vuol dire $a\le b$ e $a\neq b$)
+
+Es.\ se $a\neq b$, $a\le b\vee b\le a$\ $\to$ TOTALE.
+
+Altri esempi sono:\quad $(\Q,\le)$,\ $(\Z,\le)$,\ $(\R,\le)$\quad $\}$ ordinamento totale
+
+Es 2:\quad $A=\cP(X)$ con $X$ fissato.\quad $\cP(X)=\{T:\ T\subseteq X\}$\quad (famiglia dei sottoinsiemi di $X$ / insieme delle parti)
+
+$\cP(X)$ definiamo l'inclusione. Considero su $\cP(X)$ una relazione: inclusione insiemistica. $T,S$ sono in relazione $\iff S\subseteq T$
+
+\pg{20}
+$(\cP(X),\subseteq)$ è un insieme parzialmente ordinato. La relazione ``essere contenuto'' è una relazione d'ordine su
+$\cP(X)$. Verifichiamo le proprietà.
+
+se $S\subseteq T\overset{\text{def}}{\iff}\forall x:$ se $x\in S\Rightarrow x\in T$
+\begin{itemize}[nosep]
+  \item[(R)] La $\subseteq$ è riflessiva: $\forall S\in\cP(X)$: $S\subseteq S$, $x\in S\Rightarrow x\in S$
+  \item[(AS)] $\forall S,T$: $[S\subseteq T\wedge T\subseteq S]\Rightarrow S=T$ vale per la def.\ dell'uguaglianza tra insiemi.
+  \item[(T)] $\forall S,T,Q\subseteq X$, se $S\subseteq T\wedge T\subseteq Q\Rightarrow S\subseteq Q$?\\
+        ($S\subseteq T$: $\forall x$, se $x\in S$, $x\in T$;\quad $T\subseteq Q$: $\forall y$, se $y\in T$, $y\in Q$.)
+
+        Prendo $x\in S$, per ipotesi $x\in T$. Ma allora $x\in Q$ poiché $T\subseteq Q$. Allora anche $S\subseteq Q$.
+\end{itemize}
+\textbf{Esempio:}\quad $X=\{1,2\}$\qquad $\cP(X)=\{\emptyset,\{1\},\{2\},\{1,2\}\}$
+
+È TOTALE? NO, perché $\{1\},\{2\}$ sono incomparabili, poiché $\{1\}\not\subseteq\{2\}$ e $\{2\}\not\subseteq\{1\}$
+
+\voce{Diagramma di Hasse}
+\h{Il diagramma di Hasse:}
+Dato $(A,\le)$ una relazione d'ordine su $A$, il diagramma di Hasse si ottiene come segue:
+
+Rappresento gli elementi di $A$ come punti di un piano. Se $x\le y$, con $y,x\in A$ e ($x\neq y$), disegno $x$ più in basso di $y$.
+
+Si disegna un segmento o un arco di curva se:
+
+\pg{21}
+\begin{itemize}[nosep]
+  \item $x\le y$
+  \item inoltre se non esiste $z\neq x$, $z\neq y$, con $x\le z\le y$. Tra $x$ e $y$ non c'è nulla.
+\end{itemize}
+La condizione vera è che se $x\le z\le y$, allora $z=x\vee z=y$. Questo è perché se non posso mettere niente allora per forza
+$x=z$ o $y=z$. Connetto quindi $x$ e $y$.
+
+Si dice che $x$ precede $y$. In mezzo non c'è nient'altro.
+
+\begin{minipage}{0.6\textwidth}
+$\cP(X)$ disegniamo Hasse.
+
+Non posso mettere segmenti tra $\emptyset$ e $\{1,2\}$ poiché:\quad $\emptyset\subseteq\{1\}\subseteq\{1,2\}$
+\end{minipage}
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \node (t) at (0,2) {\small$\{1,2\}$};
+  \node (a) at (-1,1) {\small$\{1\}$};
+  \node (b) at (1,1) {\small$\{2\}$};
+  \node (o) at (0,0) {\small$\emptyset$};
+  \draw (o)--(a)--(t)--(b)--(o);
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+Es 3:\quad $(\cP(\{1,2,3\}),\subseteq)$\qquad $\cP(\{1,2,3\})=\{\emptyset,\{1\},\{2\},\{3\}\ldots\}$
+\[
+  \{1\}\subseteq\{1,2\}\ \wedge\ \{1\}\subseteq\{1,3\}\ \wedge\ \{1\}\subseteq\{1,2,3\}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \node (t) at (0,3) {\small$\{1,2,3\}$};
+  \node (ab) at (-1.8,2) {\small$\{1,2\}$};
+  \node (ac) at (0,2) {\small$\{1,3\}$};
+  \node (bc) at (1.8,2) {\small$\{2,3\}$};
+  \node (a) at (-1.8,1) {\small$\{1\}$};
+  \node (b) at (0,1) {\small$\{2\}$};
+  \node (c) at (1.8,1) {\small$\{3\}$};
+  \node (o) at (0,0) {\small$\emptyset$};
+  \draw (o)--(a) (o)--(b) (o)--(c);
+  \draw (a)--(ab) (a)--(ac) (b)--(ab) (b)--(bc) (c)--(ac) (c)--(bc);
+  \draw (ab)--(t) (ac)--(t) (bc)--(t);
+\end{tikzpicture}\qquad\raisebox{1.5cm}{È un \textbf{cubo}}
+\end{center}
+\begin{spieg}
+$\{1\}\subseteq\{1,2,3\}$ è vera, ma nel diagramma non si disegna il segmento diretto, perché in mezzo c'è $\{1,2\}$. Si
+legge salendo: $x\le y$ se da $x$ si arriva a $y$ andando solo verso l'alto.
+\end{spieg}
+
+\pg{22}
+\begin{eserc}
+\begin{minipage}{0.75\textwidth}
+\textbf{Esercizio:}\quad $D$ di $(\N,\le)$\\
+È una retta
+\end{minipage}
+\begin{minipage}{0.2\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.55]
+  \draw (0,0) -- (0,2); \draw[dotted] (0,2) -- (0,3.2);
+  \foreach \y/\l in {0/0,1/1,2/2} {\fill (0,\y) circle (2pt); \node[right] at (0,\y) {\scriptsize\l};}
+  \node[right] at (0,3.2) {\scriptsize$n$};
+\end{tikzpicture}
+\end{minipage}
+\end{eserc}
+\voce{Ordinamento di divisibilità}
+\begin{eserc}
+\textbf{Esercizio 2:}
+
+Ordinamento di divisibilità su $\N\setminus\{0\}=\N^*$\qquad $\N^*=\{1,2,3\ldots n\}$
+
+Si dice che $a$ divide $b$ e si scrive $a\mid b\iff\exists\,q\in\N^*:\ b=q\cdot a$
+
+È un ordinamento NON TOTALE, ma perché?
+
+\textcircled{\small1} Dobbiamo provare che la divisibilità non ha la proprietà totale. Infatti $2\nmid3\wedge3\nmid2$
+\begin{itemize}[nosep]
+  \item[a)] (R)\ \ $a\mid a$ $\forall a\in A$?\quad $\exists\,q:\ a=q\cdot a$\quad $q=1$
+  \item[b)] (T)\ \ $a\mid b$ e $b\mid c\Rightarrow a\mid c$?\quad $\exists\,q:\ b=q\cdot a\ \wedge\ \exists\,q':\ c=q'\cdot b$
+  \[
+    c=q'q\cdot a\quad\text{con}\ (q'q)\in\N,\ \neq0\Rightarrow a\mid c
+  \]
+\end{itemize}
+\end{eserc}
+\begin{spieg}
+Per essere un ordinamento manca l'antisimmetria: se $a\mid b$ e $b\mid a$, allora $b=qa$ e $a=q'b$, quindi $a=q'q\,a$ e
+$q'q=1$; essendo naturali $q=q'=1$, cioè $a=b$. (In $\Z$ non varrebbe: $2\mid-2$ e $-2\mid2$, ma $2\neq-2$. Per questo si lavora in $\N^*$.)
+\end{spieg}
+\textcolor{red!65!black}{\textbf{Appunti mancanti.}}
+\begin{spieg}
+Qui hai segnato tu che mancano degli appunti, e non posso sapere cosa contenessero. Da quello che segue si nota l'assenza di: composizione e funzione inversa (che gli appunti di questa parte non trattano) e dimostrazione che $\equiv_n$ è un'equivalenza (la trovi nella spiegazione qui sotto). Conviene controllare con il materiale del corso.
+\end{spieg}
+
+\section{Congruenze e classi resto}
+\h{Le classi di congruenza mod $n$.}
+$n\ge1$, $n\in\N$ fissato
+\[
+  a\equiv b\pmod n\iff n\mid(b-a)\ \vee\ n\mid(a-b)\qquad\text{con } a,b\in\Z
+\]
+$\equiv$ mod $n$ è un'equivalenza nell'insieme $\Z$. Notazione: $a\equiv b$ mod $n$ oppure $a\equiv_n b$
+
+Il quoziente di $\Z$ = relazione di equivalenza si denota in tanti modi:\quad $\Z/\equiv_n\ \vee\ \Z/n\Z\ \vee\ \Z_n$
+\begin{spieg}
+Le due condizioni $n\mid(b-a)$ e $n\mid(a-b)$ sono la stessa cosa, quindi basta una: $a\equiv b$ vuol dire $b-a=kn$ con $k\in\Z$.
+(Qui ``divide'' è inteso in $\Z$: $q$ può essere negativo.)
+
+Perché è un'equivalenza:
+\begin{itemize}[nosep]
+  \item riflessiva: $a-a=0=0\cdot n$;
+  \item simmetrica: se $b-a=kn$ allora $a-b=(-k)n$;
+  \item transitiva: se $b-a=kn$ e $c-b=hn$, allora $c-a=(k+h)n$.
+\end{itemize}
+\end{spieg}
+
+\pg{23}
+\voce{Classi resto}
+Il quoziente è l'insieme delle classi resto mod $n$.
+\[
+  \Z/\equiv_n=\{[a]_{\equiv_n}:\ a\in\Z\}
+\]
+La classe di $a$ nella congr.\ (mod.\ $n$) si scrive:
+\begin{itemize}[nosep]
+  \item $[a]_{\equiv_n}$
+  \item $[a]_n$
+  \item $\bar a\to$ ambigua poiché non c'è scritto ``$n$'', sottinteso. Se però cambio modulo, non capisco più nulla.
+\end{itemize}
+\[
+  [a]_n=\{b\in\Z:\ a\equiv b\pmod n\}
+\]
+$b\in[a]\iff\exists\,k\in\Z$ con $b=a+kn\to$ nella progressione aritmetica di passo $n$.
+\[
+  [a]_n=\{a+kn:\ k\in\Z\}\to\{\ldots,a-2n,a-n,a,a+n,a+2n\ldots\}
+\]
+Chi c'è in una classe?
+
+Prendo $n=5$ e studio il quoziente e le classi resto.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (0,0) -- (8,0);
+  \draw (2.5,0.1) -- (2.5,-0.1) node[below] {\small2};
+  \draw (5.5,0.1) -- (5.5,-0.1) node[below] {\small7};
+  \draw[->] (2.5,0.1) to[bend left=50] (5.5,0.1);
+\end{tikzpicture}
+\end{center}
+Se prendo\quad $[17]_5=\{y\in\Z:\ y=17+5k,\ k\in\Z\}=\{\ldots,2,7,12,17,22,27,32\ldots\}$
+
+Tra 2 e 7 c'è una classe, la classe di 2 mod 5 $=[17]_5$
+
+Se prendo\quad $[-1]$ mod $5=\{-1+kn\}=\{\ldots,-6,\ldots,-1,4,9,14\ldots\}$
+
+Ci sono quindi $n$ progressioni di passo $n$.
+
+\pg{24}
+\[
+  \Z/\equiv_5=\Z/5\Z=\Z_5=\{[-1]_5,\ [6]_5,\ [13]_5,\ [17]_5,\ [0]_5\}
+\]
+Ci sono $n$ elementi in $\Z_n=\{\ldots\}$
+
+\voce{Rappresentanti}
+Scelgo dei rappresentanti per il quoziente. \underline{Def} $(A,\sim)$ è un insieme con una relazione di equivalenza.
+$I\subseteq A$ è l'insieme dei rappresentanti distinti del quoziente $A/\sim$, un insieme tale che:
+\begin{itemize}[nosep]
+  \item Se $i\neq j$ con $j,i\in I$, $[i]_n\neq[j]_n$
+  \[
+    I=\{-1,6,17,0,13\}\qquad I'=\{6,7,8,9,10\}\to\text{Inequivalenti.}
+  \]
+  \item $\forall a\in A$, $\exists\,i\in I$ con $[a]_n=[i]_n$\quad (ogni classe ha un rappresentante in $I$, e uno solo)
+\end{itemize}
+
+per $A=\Z$ è numerico
+\begin{itemize}[nosep]
+  \item Per $\Z_n$ ci sono due insiemi di rappresentanti canonici
+  \item[--] RAPPRESENTANTI: i resti della divisione per $n$. I rappresentanti dati dai resti sono $I=\{0,1,2,3,4\}$
+\end{itemize}
+Due numeri sono $\equiv$ mod$(n)$ se il resto della divisione dei due numeri è uguale.
+
+\voce{Rappresentanti minimi in modulo}
+\h{Rappresentanti minimi in modulo.}
+Se $n=5$\quad $I'=\{0,1,2,-1,-2\}$\quad (minimi)
+\[
+  \begin{cases}
+    I'=\{-[n/2],\ldots,-1,0,1,\ldots,[n/2]\} & \text{se } n\text{ dispari}\\
+    I'=\{-[n/2]+1,\ldots,-2,-1,0,\ldots,[n/2]\} & \text{se } n\text{ pari}
+  \end{cases}
+\]
+
+Una funzione, per ogni elemento del dominio ha un suo corrispondente (ripasso)

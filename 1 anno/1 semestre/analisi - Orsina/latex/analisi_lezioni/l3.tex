@@ -1,0 +1,360 @@
+%====================================================================
+\subsection{Teoremi sulle funzioni continue}
+%====================================================================
+
+\voce{Teorema di esistenza degli zeri}
+\subsubsection{Teorema di esistenza degli zeri}
+\lab{Teorema (esistenza degli zeri)}
+Sia $f:[a,b]\to\R$ \textbf{continua} t.c.
+\[
+  f(a)\cdot f(b)<0 .
+\]
+$\Rightarrow\ \exists\,c\in(a,b):\ f(c)=0$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (-0.6,0)--(4.6,0); \draw (0,-1.6)--(0,2.6); \draw (3.6,-1.6)--(3.6,2.6);
+  \draw[thick] (0,-1.2) .. controls (0.6,-1.1) and (0.9,-0.6) .. (1.2,0) .. controls (1.6,0.9) and (2.4,1.6) .. (3.6,2);
+  \fill (0,-1.2) circle (2pt) node[left]{$f(a)<0$}; \fill (3.6,2) circle (2pt) node[right]{$f(b)>0$};
+  \fill (1.2,0) circle (2pt) node[below right]{$c$};
+  \node[above left] at (0,0) {$a$}; \node[above right] at (3.6,0) {$b$};
+\end{tikzpicture}
+\end{center}
+$f(a)\cdot f(b)<0$ vuol dire che $f(a)$ e $f(b)$ hanno segni opposti: il grafico parte da una parte dell'asse $x$ e arriva dall'altra, e se non si
+``stacca la penna'' deve attraversare l'asse almeno una volta.
+
+\lab{Le ipotesi servono tutte}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw (-0.5,0)--(4.5,0); \draw (0,-1.8)--(0,2.4); \draw (3.6,-1.8)--(3.6,2.4);
+  \draw[thick] (0,1) .. controls (1.5,1.2) and (2.5,1.5) .. (3.6,1.8);
+  \draw[thick] (0,-0.8) .. controls (1.5,-0.9) and (2.6,-1) .. (3.6,-1.5);
+  \node at (1.8,-2.6) {$f(a)\cdot f(b)<0$ \textbf{no}};
+\end{tikzpicture}
+\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.55]
+  \draw (-0.5,0)--(4.5,0); \draw (0,-1.8)--(0,2.4); \draw (3.6,-1.8)--(3.6,2.4);
+  \draw[thick] (0,-1.2)--(1.8,-1.2); \draw[thick] (1.8,1.6)--(3.6,1.6);
+  \draw[densely dotted] (1.8,-1.2)--(1.8,1.6); \draw (1.8,1) circle (3pt);
+  \node at (1.8,-2.6) {$f$ continua \textbf{no}};
+\end{tikzpicture}
+\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.55]
+  \draw (-0.5,0)--(6.5,0); \draw (0,-1.8)--(0,2.4); \draw (2,-1.8)--(2,2.4); \draw (4,-1.8)--(4,2.4); \draw (6,-1.8)--(6,2.4);
+  \draw[thick] (0,-1)--(2,-1); \draw[thick] (4,1.6)--(6,1.6);
+  \node at (3,-2.6) {$f$ su un intervallo \textbf{no}};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[nosep]
+  \item Se $f(a)$ e $f(b)$ hanno lo stesso segno, $f$ può non annullarsi mai (primo disegno: due funzioni, una sempre positiva e una sempre negativa).
+  \item Se $f$ non è continua, può ``saltare'' l'asse $x$ (secondo disegno).
+  \item Se $f$ non è definita su un intervallo ma, per esempio, su $[0,1]\cup[2,3]$, può cambiare segno nel ``buco'' senza mai annullarsi (terzo
+  disegno).
+\end{itemize}
+
+\lab{Dimostrazione (metodo di bisezione)}
+È la stessa idea del metodo di bisezione visto alla fine della sezione precedente.
+
+Pongo $a_0=a$, $b_0=b$, $c_0=\frac{a_0+b_0}{2}$ (il punto medio). Ci sono tre possibilità per $f(c_0)$:
+\begin{itemize}[nosep]
+  \item $f(c_0)=0$: abbiamo trovato lo zero, e la dimostrazione è finita;
+  \item $f(c_0)\cdot f(a_0)<0$: $f$ cambia segno tra $a_0$ e $c_0$;
+  \item $f(c_0)\cdot f(a_0)>0$: $f(c_0)$ ha lo stesso segno di $f(a_0)$, quindi il segno opposto a $f(b_0)$, e $f$ cambia segno tra $c_0$ e $b_0$.
+\end{itemize}
+Se $f(c_0)\neq0$ scelgo la metà in cui c'è il cambio di segno:
+\[
+  \text{se }f(c_0)\cdot f(a_0)<0:\ \begin{cases}a_1=a_0\\ b_1=c_0\end{cases}
+  \qquad\qquad
+  \text{se }f(c_0)\cdot f(a_0)>0:\ \begin{cases}a_1=c_0\\ b_1=b_0\end{cases}
+\]
+In entrambi i casi
+\[
+  f(a_1)\cdot f(b_1)<0,\qquad a_0\le a_1\le b_1\le b_0,\qquad b_1-a_1=\frac{b_0-a_0}{2} .
+\]
+Il nuovo intervallo $[a_1,b_1]$ ha le stesse proprietà di quello di partenza (agli estremi $f$ ha segni opposti), ed è lungo la metà. Si ripete con
+$c_1=\frac{a_1+b_1}{2}$: se $f(c_1)\neq0$ si ottiene $[a_2,b_2]$ con
+\[
+  f(a_2)\cdot f(b_2)<0,\qquad a_0\le a_1\le a_2\le b_2\le b_1\le b_0,\qquad b_2-a_2=\frac{b_1-a_1}{2}=\frac{b_0-a_0}{4} .
+\]
+Se prima o poi $f(c_n)=0$ abbiamo finito. Se sono sfortunato ($f(c_n)\neq0$ $\forall n$), costruisco due successioni $a_n$, $b_n$ con:
+\begin{itemize}[nosep]
+  \item $f(a_n)\cdot f(b_n)<0$ $\forall n\in\N$;
+  \item $a_n$ crescente, $b_n$ decrescente;
+  \item $b_n-a_n=\dfrac{b_0-a_0}{2^n}$.
+\end{itemize}
+Allora:
+\begin{itemize}[nosep]
+  \item $a_n$ è crescente e $a_n\le b_0$ (limitata superiormente) $\Rightarrow$ $a_n\to L\in\R$;
+  \item $b_n$ è decrescente e $b_n\ge a_0$ (limitata inferiormente) $\Rightarrow$ $b_n\to R\in\R$
+\end{itemize}
+(per il teorema sulle successioni monotone). Passando al limite in $b_n-a_n=\frac{b_0-a_0}{2^n}$ per ogni $n$:
+\[
+  R-L=0\ \Rightarrow\ \boxed{L=R}=:c .
+\]
+Quindi $a_n\to c\leftarrow b_n$, e $c\in[a,b]$ perché $a\le a_n\le b$ per ogni $n$. Sappiamo che
+\[
+  f(a_n)\cdot f(b_n)<0\qquad\forall n\in\N .
+\]
+Poiché $f$ è continua in $c$, per il teorema ponte
+\[
+  f(a_n)\xrightarrow[n\to+\infty]{}f(c),\qquad f(b_n)\xrightarrow[n\to+\infty]{}f(c).
+\]
+Passando al limite (per la permanenza del segno delle successioni, una disuguaglianza stretta diventa larga):
+\[
+  f(a_n)\cdot f(b_n)<0\ \longrightarrow\ f(c)\cdot f(c)\le0
+  \ \Rightarrow\ 0\le f^2(c)\le0\ \Rightarrow\ \boxed{f(c)=0} .
+\]
+Infine $c\neq a$ e $c\neq b$, perché $f(a)\neq0$ e $f(b)\neq0$; quindi $c\in(a,b)$. \qed
+
+\voce{Applicazioni del teorema degli zeri}
+\subsubsection{Applicazioni}
+\lab{Il problema dello scalatore}
+Uno scalatore parte alle 8:00 dalla base di una montagna e arriva in cima (al rifugio) alle 12:00. Il giorno dopo riparte alle 8:00 dalla cima e
+scende per lo stesso sentiero, arrivando alla base alle 12:00, magari con velocità diverse e fermandosi quando vuole. C'è un punto del sentiero in cui
+si trova \emph{alla stessa ora} nei due giorni?
+
+Sì. Sia
+\[
+  F(t)=\text{Altezza}_{\text{salendo}}(t)-\text{Altezza}_{\text{scendendo}}(t),\qquad t\in[8{:}00,\,12{:}00].
+\]
+$F$ è continua (le altezze cambiano con continuità) e
+\[
+  F(8{:}00)<0\ \ (\text{salendo è alla base, scendendo è in cima}),\qquad F(12{:}00)>0\ \ (\text{il contrario}).
+\]
+Per il teorema degli zeri $\exists\,t$: $F(t)=0$, cioè alla stessa ora (24 ore dopo) è alla stessa altezza, quindi nello stesso punto del sentiero.
+Si capisce bene immaginando due scalatori nello stesso giorno, uno che sale e uno che scende: prima o poi si incontrano.
+
+\lab{Tagliare una figura a metà}
+Data una figura piana (anche con dei buchi) e una direzione qualsiasi, esiste una retta in quella direzione che la divide in due parti di area uguale.
+Infatti, facendo scorrere la retta parallelamente a se stessa, la differenza
+\[
+  F=\text{area a destra}-\text{area a sinistra}
+\]
+cambia con continuità: è negativa quando la retta ha tutta la figura a sinistra, e positiva quando la ha tutta a destra. Quindi in qualche posizione
+intermedia vale $0$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] plot[smooth cycle,tension=0.8] coordinates {(-2.8,0) (-1.5,1.8) (0.5,2.2) (2.6,1.4) (3,-0.6) (1.2,-1.8) (-1.4,-1.6)};
+  \foreach \p in {(-1.6,0.2),(-0.4,1),(0.2,-0.7),(1.6,0.5),(1.7,-1)} \draw \p circle (0.32);
+  \draw (-0.15,-2.6)--(0.15,2.9);
+  \draw[-{Stealth}] (0.4,2.6)--(1.4,2.6) node[right]{dx}; \draw[-{Stealth}] (-0.2,2.6)--(-1.2,2.6) node[left]{sx};
+\end{tikzpicture}
+\end{center}
+
+\lab{Esistenza di soluzioni di un'equazione}
+L'equazione
+\[
+  x^3-3x^2+5=0
+\]
+ha almeno una soluzione. Sia $f(x)=x^3-3x^2+5$, continua (è un polinomio):
+\[
+  f(0)=5>0,\qquad f(-6)=-216-108+5=-319<0 .
+\]
+Per il teorema degli zeri su $[-6,0]$, $\exists\,c\in(-6,0)$: $f(c)=0$. Restringendo l'intervallo si localizza meglio la soluzione: $f(-1)=1>0$ e
+$f(-2)=-15<0$, quindi $c\in(-2,-1)$. Proseguendo con la bisezione la si calcola con la precisione voluta.
+
+\voce{Teorema dei valori intermedi}
+\subsubsection{Teorema dei valori intermedi}
+\lab{Teorema (valori intermedi 1.0)}
+Sia $f:[a,b]\to\R$ \textbf{continua}. Allora $f$ assume \textbf{tutti} i valori compresi tra $f(a)$ e $f(b)$.
+
+Ovvero: se $f(a)\le t\le f(b)$ \ [ovvero $f(b)\le t\le f(a)$]
+\[
+  \Rightarrow\ \exists\,x_t\in[a,b]:\ f(x_t)=t .
+\]
+
+\lab{Dimostrazione}
+Sia $g(x)=f(x)-t$. $g$ è continua (continua meno costante), e
+\[
+  g(a)=f(a)-t\le0,\qquad g(b)=f(b)-t\ge0\ \Rightarrow\ g(a)\cdot g(b)\le0 .
+\]
+Se $g(a)\cdot g(b)=0$, allora $g(a)=0$ oppure $g(b)=0$, cioè $f(a)=t$ oppure $f(b)=t$, e si prende $x_t=a$ oppure $x_t=b$. Se invece
+$g(a)\cdot g(b)<0$, per il teorema degli zeri
+\[
+  \exists\,c\in(a,b):\ g(c)=0\ \Rightarrow\ f(c)=t ,
+\]
+e si prende $x_t=c$. (Il caso $f(b)\le t\le f(a)$ è identico.) \qed
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw (-0.5,0)--(4.5,0); \draw (0,-0.4)--(0,3.4); \draw (3.6,-0.4)--(3.6,3.4);
+  \draw[thick] (0,0.8) .. controls (0.8,2) and (2,2.7) .. (3.6,2.9);
+  \draw (-0.5,1.8)--(4.5,1.8) node[right]{$t$};
+  \draw[densely dotted] (1.05,1.8)--(1.05,0) node[below]{$x_t$};
+  \node[left] at (0,0.8) {$f(a)$}; \node[right] at (3.6,2.9) {$f(b)$};
+  \node[below] at (0,0) {$a$}; \node[below] at (3.6,0) {$b$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[scale=0.55]
+  \draw (-0.5,0)--(4.5,0); \draw (0,-0.4)--(0,3.4); \draw (3.6,-0.4)--(3.6,3.4);
+  \draw[thick] (0,1.6) .. controls (0.8,4) and (1.6,3.2) .. (2,1.5) .. controls (2.4,0) and (3.1,0.2) .. (3.6,1.6);
+  \draw (-0.5,1.6)--(4.5,1.6);
+  \node[left] at (0,1.6) {$f(a)$}; \node[right] at (3.6,1.6) {$f(b)$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[scale=0.55]
+  \draw (-0.5,0)--(4.5,0); \draw (0,-0.4)--(0,3.4); \draw (3.6,-0.4)--(3.6,3.4);
+  \draw[thick] (0,2) .. controls (0.6,3.8) and (1.4,3.6) .. (2,2) .. controls (2.6,0.6) and (3,0.4) .. (3.6,0.4);
+  \draw (-0.5,2)--(4.5,2); \draw (-0.5,0.4)--(4.5,0.4);
+  \node[left] at (0,2) {$f(a)$}; \node[right] at (3.6,0.4) {$f(b)$};
+\end{tikzpicture}
+\end{center}
+Il teorema garantisce solo i valori \emph{tra} $f(a)$ e $f(b)$, ma una funzione continua può assumerne molti altri: nel secondo disegno
+$f(a)=f(b)$ e il teorema non dice nulla, eppure la funzione sale e scende. I valori assunti davvero vanno dal minimo $m$ al massimo $M$ della funzione:
+\[
+  M=\max f([a,b]),\qquad m=\min f([a,b]),\qquad
+  \boxed{[m,M]=f([a,b])}\quad\text{se }f\text{ è continua}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (-1.5,0)--(5.6,0);
+  \draw (0,-0.3)--(0,4.3); \draw (4.4,-0.3)--(4.4,4.3);
+  \draw[thick] (0,2.1) .. controls (0.4,3.5) and (0.8,3.9) .. (1.1,3.9) .. controls (1.6,3.9) and (2,2.4) .. (2.5,1.3) .. controls (2.9,0.5) and (3.2,0.5) .. (3.5,0.7) .. controls (3.9,1) and (4.2,1.5) .. (4.4,1.8);
+  \draw (-1.5,3.9)--(5.6,3.9) node[right]{$M$};
+  \draw (-1.5,0.55)--(5.6,0.55) node[right]{$m$};
+  \draw[densely dotted] (-1.5,2.8)--(5.6,2.8) node[right]{$t$};
+  \draw[densely dotted] (-1.5,4.4)--(5.6,4.4) node[right]{$t$ (nessuna soluzione)};
+  \draw[{Stealth}-{Stealth}] (-1,0.55)--(-1,3.9); \node[left] at (-1,2.2) {$f([a,b])$};
+  \node[below] at (0,0) {$a$}; \node[below] at (4.4,0) {$b$};
+\end{tikzpicture}
+\end{center}
+Ogni retta orizzontale $y=t$ con $m\le t\le M$ incontra il grafico; quelle sopra $M$ o sotto $m$ no.
+
+Qui
+\[
+  f([a,b])=\{f(x),\ x\in[a,b]\}\subseteq\R
+\]
+è l'\textbf{immagine} di $f$, l'insieme dei valori assunti; $m=\min f([a,b])$ e $M=\max f([a,b])$. Che minimo e massimo esistano è il contenuto del
+teorema di Weierstrass.
+
+\voce{Teorema di Weierstrass}
+\subsubsection{Teorema di Weierstrass}
+\lab{Teorema (Weierstrass)}
+Sia $f:[a,b]\to\R$ \textbf{continua}, con $[a,b]$ intervallo \textbf{chiuso e limitato}.
+\[
+  \Rightarrow\ \exists\,x_m,x_M\in[a,b]:\quad m=f(x_m)\le f(x)\le f(x_M)=M\qquad\forall x\in[a,b].
+\]
+Cioè $f$ ha minimo e massimo su $[a,b]$: $x_m$ è un punto di minimo e $x_M$ un punto di massimo.
+
+\lab{Le ipotesi servono}
+\begin{itemize}
+  \item $f(x)=x$ su $(0,1)$: $\inf f=0$, $\sup f=1$, ma $0,1\notin f((0,1))$. Non ha né massimo né minimo: \textbf{l'intervallo non è chiuso}.
+  \item $f(x)=x$ su $\R$: $\inf=-\infty$, $\sup=+\infty$. Né massimo né minimo: \textbf{l'intervallo non è limitato}.
+  \item La funzione
+  \[
+    f(x)=\begin{cases}-x & \text{in }[0,1)\\ 0 & \text{in }1\\ 2-x & \text{in }(1,2]\end{cases}
+  \]
+  Su $[0,1)$ i valori vanno da $0$ verso $-1$ (senza raggiungerlo), su $(1,2]$ da $1$ (senza raggiungerlo) verso $0$: $\inf f=-1$, $\sup f=1$, ma
+  nessuno dei due è assunto. Né massimo né minimo: \textbf{$f$ è discontinua} (in $x=1$).
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[-{Stealth}] (-0.5,0)--(2.2,0); \draw[-{Stealth}] (0,-0.4)--(0,2.2);
+  \draw[thick] (0.05,0.05)--(1.45,1.45); \draw (0,0) circle (2.5pt); \draw (1.5,1.5) circle (2.5pt);
+  \draw[densely dotted] (1.5,0)--(1.5,1.5); \node[below] at (1.5,0) {$1$}; \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[scale=0.85]
+  \draw[-{Stealth}] (-0.5,0)--(2.6,0); \draw[-{Stealth}] (0,-1.4)--(0,1.4);
+  \draw[thick] (0,0)--(0.96,-0.96); \draw (1,-1) circle (2pt); \fill (0,0) circle (2pt);
+  \fill (1,0) circle (2pt);
+  \draw[thick] (1.04,0.96)--(2,0); \draw (1,1) circle (2pt); \fill (2,0) circle (2pt);
+  \draw[densely dotted] (0,1)--(1,1) (0,-1)--(1,-1) (1,-1)--(1,1);
+  \node[left] at (0,1) {$1$}; \node[left] at (0,-1) {$-1$}; \node[below right] at (2,0) {$2$};
+\end{tikzpicture}
+\end{center}
+
+Per la dimostrazione serve un lemma sull'estremo superiore.
+
+\lab{Lemma}
+Sia $\emptyset\neq E\subseteq\R$ e sia $S=\sup(E)$ ($S\in\R$ oppure $S=+\infty$). Allora $\exists\,\{y_n\}\subseteq E$ t.c. $y_n\to S$.
+
+($\{y_n\}$ si dice \textbf{successione massimizzante}.)
+
+\lab{Dimostrazione}
+\textbf{Caso $S=+\infty$.} Allora $E$ non è limitato superiormente: l'insieme dei maggioranti è vuoto, $\mathcal{M}(E)=\emptyset$, quindi ogni $M\in\R$
+non è un maggiorante. In particolare $n\in\N$ non è un maggiorante di $E$, $\forall n$:
+\[
+  \Rightarrow\ \exists\,y_n\in E\ \text{t.c.}\ \boxed{y_n>n} .
+\]
+Per il confronto, $\lim_{n\to+\infty}y_n\ge\lim_{n\to+\infty}n=+\infty$ $\Rightarrow$ $\boxed{y_n\to S}$.
+
+\textbf{Caso $S=\sup(E)\in\R$.} Per le proprietà dell'estremo superiore:
+\begin{itemize}[nosep]
+  \item $S\ge y$ $\forall y\in E$ ($S$ è un maggiorante);
+  \item $\forall\varepsilon>0$ $\exists\,y_\varepsilon\in E$: $y_\varepsilon>S-\varepsilon$ ($S-\varepsilon$ non è un maggiorante: $S$ è il più piccolo).
+\end{itemize}
+La seconda vale per ogni $\varepsilon>0$; la uso con $\varepsilon=\frac1n$ $\Rightarrow$ $\exists\,y_n\in E$:
+\[
+  S-\frac1n<y_n\le S .
+\]
+Per $n\to+\infty$ il lato sinistro tende a $S$ e il lato destro vale $S$: per i carabinieri $y_n\to S=\sup(E)$. \qed
+
+\lab{Dimostrazione (Weierstrass)}
+Sia $f:[a,b]\to\R$ continua e sia
+\[
+  E=f([a,b])=\{f(x),\ x\in[a,b]\},\qquad S=\sup(E)
+\]
+(\emph{osservazione}: a priori potrebbe essere $S=+\infty$ oppure $S\in\R$).
+
+Per il lemma $\exists\,\{y_n\}\subseteq E=f([a,b])$ t.c. $y_n\to S$. Che cosa vuol dire che $y_n\in f([a,b])$? Che $y_n$ è un valore assunto da $f$:
+\[
+  \forall n\in\N\ \exists\,x_n\in[a,b]:\ \boxed{y_n=f(x_n)} .
+\]
+Quindi: se $S=\sup(f([a,b]))$,
+\[
+  \exists\,\{x_n\}\subseteq[a,b]:\ f(x_n)\to S .
+\]
+\begin{itemize}
+  \item \emph{Osservazione}: $\{x_n\}$ è \textbf{limitata}, infatti $a\le x_n\le b$ (qui si usa che l'intervallo è \textbf{limitato}).
+  \item Per il teorema di Bolzano--Weierstrass [BW], $\exists$ una sottosuccessione $x_{n_k}\to x_0$, e $x_0\in[a,b]$ perché $a\le x_{n_k}\le b$ e le
+  disuguaglianze larghe passano al limite (qui si usa che l'intervallo è \textbf{chiuso}: su $(a,b)$ il limite potrebbe essere $a$ o $b$, fuori dal
+  dominio).
+  \item $f(x_{n_k})\to f(x_0)$ (qui si usa la \textbf{continuità} di $f$ in $x_0$, col teorema ponte).
+  \item $f(x_{n_k})$ è una sottosuccessione di $f(x_n)$, che tende a $S$ $\Rightarrow$ anche $f(x_{n_k})\to S$.
+\end{itemize}
+Per l'unicità del limite
+\[
+  \Rightarrow\ \boxed{f(x_0)=S},\qquad\text{in particolare } S\in\R
+\]
+(non può essere $S=+\infty$, perché $f(x_0)$ è un numero reale). Quindi, se $f:[a,b]\to\R$ è continua,
+\[
+  \exists\,x_0\in[a,b]:\ f(x_0)=\sup\big(f([a,b])\big).
+\]
+Siccome $f(x_0)\in f([a,b])$, l'estremo superiore appartiene all'insieme, cioè è un massimo:
+\[
+  \Rightarrow\ f(x_0)=\max\big(f([a,b])\big).
+\]
+Se $f:[a,b]\to\R$ è continua, $\exists\max\big(f([a,b])\big)$, e $x_M=x_0$.
+
+Per il minimo si procede allo stesso modo con l'estremo inferiore e una successione minimizzante (oppure si applica quanto appena visto alla funzione
+$-f$, che è continua: il massimo di $-f$ è il minimo di $f$ cambiato di segno). \qed
+
+\voce{Valori intermedi 2.0}
+\subsubsection{Teorema dei valori intermedi 2.0}
+\lab{Teorema (valori intermedi 2.0), corollario di Weierstrass}
+Sia $f:[a,b]\to\R$ continua. Allora
+\[
+  f([a,b])=[m,M] .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (-1,0.6)--(5.2,0.6); \draw (0,0.2)--(0,4.4); \draw (4.4,0.2)--(4.4,4.4);
+  \draw[thick] (0,2.6) .. controls (0.5,3.6) and (0.9,4) .. (1.3,4) .. controls (1.9,4) and (2.4,2.6) .. (2.9,1.6) .. controls (3.3,0.9) and (3.6,0.9) .. (3.9,1.2) .. controls (4.1,1.4) and (4.3,1.7) .. (4.4,1.9);
+  \draw (-1,4)--(5.2,4); \draw (-1,0.9)--(5.2,0.9);
+  \node[left] at (-1,4) {$M$}; \node[left] at (-1,0.9) {$m$};
+  \draw[densely dotted] (1.3,4)--(1.3,0.6) node[below]{$x_M$}; \draw[densely dotted] (3.6,0.9)--(3.6,0.6) node[below]{$x_m$};
+  \draw (-1,3)--(5.2,3) node[right]{$t$}; \draw (-1,1.5)--(5.2,1.5) node[right]{$t$};
+  \fill (2.3,3) circle (2pt); \fill (2.95,1.5) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\lab{Dimostrazione}
+Per Weierstrass esistono $x_m,x_M\in[a,b]$ con $f(x_m)=m$ e $f(x_M)=M$, e $m\le f(x)\le M$ per ogni $x$, quindi $f([a,b])\subseteq[m,M]$. Viceversa,
+sia $t\in[m,M]$: applico i valori intermedi 1.0 a $f$ sull'intervallo di estremi $x_m$ e $x_M$ (cioè $[x_m,x_M]$ oppure $[x_M,x_m]$), dove $f$ è
+continua e agli estremi vale $m$ e $M$. Allora esiste $x_t$ tra $x_m$ e $x_M$ con $f(x_t)=t$. Quindi $[m,M]\subseteq f([a,b])$. \qed
+
+\lab{E se $f:\R\to\R$? E se $f:(a,b)\to\R$? (continua)}
+Il teorema di Weierstrass non vale più: gli esempi visti sopra, $f(x)=x$ su $\R$ e su $(0,1)$, sono continui ma non hanno né massimo né minimo. Un
+altro esempio: $f(x)=\frac1x$ su $(0,1)$ non è nemmeno limitata superiormente. Resta vero invece che una funzione continua su un intervallo (di qualsiasi
+tipo) assume tutti i valori compresi tra due suoi valori: basta applicare i valori intermedi 1.0 su un intervallo chiuso $[x_1,x_2]$ contenuto nel
+dominio. Quindi l'immagine di un intervallo è ancora un intervallo, ma non necessariamente chiuso e limitato: per esempio $\frac1x$ manda $(0,1)$ in
+$(1,+\infty)$.

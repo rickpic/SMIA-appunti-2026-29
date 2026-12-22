@@ -1,0 +1,365 @@
+%====================================================================
+\subsection{La funzione integrale quando $f$ è solo integrabile}
+%====================================================================
+Se $f$ è continua, $F(t)=\int_a^tf(x)\,dx$ è una primitiva di $f$ (teorema fondamentale). Se $f$ è soltanto integrabile non si può dire tanto, ma
+qualcosa resta.
+
+\lab{Prop}
+Se $f$ è integrabile su $[a,b]$, la funzione integrale $F(t)=\displaystyle\int_a^tf(x)\,dx$ è lipschitziana.
+
+\lab{Dim}
+Siano $t>s$. Poiché $f$ è integrabile, è limitata: $|f(x)|\le M$. Allora
+\[
+  \begin{aligned}
+  |F(t)-F(s)|&=\left|\int_a^tf(x)\,dx-\int_a^sf(x)\,dx\right|=\left|\int_a^tf(x)\,dx+\int_s^af(x)\,dx\right|\\
+  &=\left|\int_s^tf(x)\,dx\right|\le\int_s^t|f(x)|\,dx\le\int_s^tM\,dx=M(t-s)=M|t-s| .
+  \end{aligned}
+\]
+Quindi $|F(t)-F(s)|\le M|t-s|$, cioè $F$ è lipschitziana (in particolare continua).
+
+%====================================================================
+\subsection{Struttura dell'insieme delle primitive}
+%====================================================================
+\lab{Teorema}
+Se $G(x)$ è una primitiva di $f(x)$, allora $G(x)+c$ è una primitiva di $f(x)$ per ogni $c\in\R$.
+
+\lab{Dim}
+$[G(x)+c]'=G'(x)+[c]'=G'(x)=f(x)$.
+
+\lab{Teorema}
+Siano $G(x)$ e $H(x)$ due primitive di $f(x)$ su un intervallo $[a,b]$. Allora esiste $c\in\R$ tale che
+\[
+  H(x)=G(x)+c .
+\]
+La costante si può calcolare come $c=H(b)-G(b)=H(a)-G(a)$.
+
+\lab{Dim}
+$H'(x)=f(x)$ e $G'(x)=f(x)$, quindi $[H(x)-G(x)]'=0$ su $[a,b]$. Per un corollario del teorema di Lagrange, una funzione con derivata nulla su
+un intervallo è costante: $H(x)-G(x)=c$, con $c\in\R$.
+
+\lab{Attenzione: serve un intervallo}
+Su un insieme che non è un intervallo, per esempio $[a,b]\cup[c,d]$ con $b<c$, una funzione può avere $f'(x)=0$ senza essere costante: può valere
+una costante su $[a,b]$ e un'altra su $[c,d]$.
+
+Conclusione: su $[a,b]$ esistono infinite primitive, determinate a meno di una costante.
+
+%====================================================================
+\subsection{Calcolo dell'integrale definito}
+%====================================================================
+Sia $f$ continua e $F(t)=\int_a^tf(x)\,dx$; per il teorema fondamentale $F'(t)=f(t)$. Voglio calcolare $\int_a^bf(x)\,dx=F(b)$. Siccome
+$\int_a^af(x)\,dx=0=F(a)$,
+\[
+  \int_a^bf(x)\,dx=F(b)-F(a)=G(b)-G(a)\qquad\text{qualunque sia la primitiva } G .
+\]
+Infatti, se $G$ è un'altra primitiva, $G(x)=F(x)+c$, quindi $G(b)=F(b)+c$ e $G(a)=F(a)+c$; facendo la differenza, $G(b)-G(a)=F(b)-F(a)$.
+
+\lab{Teorema (formula fondamentale)}
+Se $f$ è continua su $[a,b]$,
+\[
+  \int_a^bf(x)\,dx=G(b)-G(a)=\Big[G(x)\Big]_a^b,
+\]
+dove $G(x)$ è una \emph{qualsiasi} primitiva di $f(x)$.
+
+\lab{Esempio}
+$\displaystyle\int_0^2x^2\,dx$. Mi dicono che $\frac{x^3}3+\pi e^2$ è una primitiva. Verifico: $\left(\frac{x^3}3+\pi e^2\right)'=\frac{3x^2}3+0=x^2$.
+Quindi
+\[
+  \int_0^2x^2\,dx=\left(\frac83+\pi e^2\right)-\left(0+\pi e^2\right)=\frac83 .
+\]
+
+\lab{Oss}
+$H(x)=\frac{x^3}3+\pi e^2$ è una primitiva di $x^2$, ma non è $\int_0^xt^2\,dt$ (la funzione integrale associata a $x^2$), perché $H(0)\neq0$. Se $f$
+è continua, $F(t)=\int_a^tf(x)\,dx$ è l'\textbf{unica} primitiva di $f$ che si annulla in $a$:
+\[
+  \begin{cases}F'(t)=f(t)\\F(a)=0\end{cases}\quad\overset{\exists!}{\Longrightarrow}\quad F(t)=\int_a^tf(x)\,dx .
+\]
+
+\lab{Strategia}
+Ho $f$ continua su $[a,b]$ e voglio calcolare $\int_a^bf(x)\,dx$: cerco una primitiva $G(x)$ di $f(x)$ e calcolo $G(b)-G(a)$.
+
+\lab{Attenzione}
+Non sempre la primitiva si trova in forma esplicita: $e^{x^2}$, $\operatorname{sen}(x^2)$, $\cos(x^2)$ sono continue ma non hanno primitive
+esplicite (scritte con funzioni elementari). Le primitive esistono comunque: per esempio $G(t)=\int_a^te^{x^2}\,dx$ è una primitiva di $e^{x^2}$.
+
+%====================================================================
+\subsection{Tabella degli integrali elementari}
+%====================================================================
+Si ottiene leggendo la tabella delle derivate da destra a sinistra (derivare $\to$, integrare $\leftarrow$).
+\[
+  \renewcommand{\arraystretch}{1.6}
+  \begin{array}{c|c@{\qquad\qquad}c|c}
+  f(x)&f'(x)&f(x)&\int f(x)\,dx\\\hline
+  x^n&nx^{n-1}&x^\alpha,\ \alpha\neq-1&\dfrac{x^{\alpha+1}}{\alpha+1}+c\\
+  x^\alpha&\alpha x^{\alpha-1}&\dfrac1x&\log|x|+c\\
+  e^x&e^x&e^x&e^x+c\\
+  \log|x|&1/x&\operatorname{sen}x&-\cos x+c\\
+  \operatorname{sen}x&\cos x&\cos x&\operatorname{sen}x+c\\
+  \cos x&-\operatorname{sen}x&\dfrac1{\cos^2x}&\operatorname{tg}x+c\\
+  \operatorname{tg}x&1/\cos^2x&\dfrac1{1+x^2}&\operatorname{arctg}x+c\\
+  \operatorname{arctg}x&1/(1+x^2)&&
+  \end{array}
+\]
+
+%====================================================================
+\section{Metodi di integrazione}
+\subsection{Primi esempi ed errori tipici}
+%====================================================================
+\lab{Esempio}
+\[
+  \int_1^3(x^2-3x+2)\,dx=\left[\frac{x^3}3-\frac{3x^2}2+2x\right]_1^3
+\]
+(termine per termine: $x^2\mapsto\frac{x^3}3$, $-3x\mapsto-\frac{3x^2}2$, $2\mapsto2x$), quindi
+\[
+  =\left(9-\frac{27}2+6\right)-\left(\frac13-\frac32+2\right)=\frac32-\frac56=\frac23 .
+\]
+
+\lab{Esempio}
+\[
+  \int_0^1(e^x+x)\,dx=\left[e^x+\frac{x^2}2\right]_0^1=e+\frac12-1-0=e-\frac12 .
+\]
+
+\lab{Errore tipico 1}
+\[
+  \int_0^{\pi/2}\frac{dx}{\cos^2x}=\Big[\operatorname{tg}x\Big]_0^{\pi/2}=\ ?
+\]
+La funzione $\frac1{\cos^2x}$ non è definita in $x=\frac\pi2$ e non è integrabile su $[0,\frac\pi2]$, perché non è limitata:
+$\lim_{x\to(\pi/2)^-}\frac1{\cos^2x}=+\infty$.
+
+Dalla derivata $[\log|x-a|]'=\frac1{x-a}$ (per $x\neq a$) segue
+\[
+  \int\frac{dx}{x-a}=\log|x-a|+c,\qquad c\in\R .
+\]
+
+\lab{Errore tipico 2 (vero o falso?)}
+\[
+  \int_0^3\frac{dx}{x-1}=\Big[\log|x-1|\Big]_0^3=\log2-\log1=\log2 .
+\]
+Falso: l'integrale non esiste, perché $f(x)=\frac1{x-1}$ ha un asintoto verticale in $x=1\in[0,3]$.
+
+\lab{Esempio (l'intervallo non contiene $x=1$)}
+\[
+  \int_2^8\frac{dx}{x-1}=\Big[\log|x-1|\Big]_2^8=\log7-\log1=\log7,
+\]
+\[
+  \int_{-70}^0\frac{dx}{x-1}=\Big[\log|x-1|\Big]_{-70}^0=\log1-\log71=-\log71 .
+\]
+
+%====================================================================
+\subsection{Integrali di funzioni razionali}
+%====================================================================
+\subsubsection{Integrali del tipo $\int\frac{dx}{ax-b}$}
+Sia $a\neq0$. Allora
+\[
+  \int\frac{dx}{ax-b}=\int\frac{dx}{a\left(x-\frac ba\right)}=\frac1a\int\frac{dx}{x-\frac ba}=\frac1a\log\left|x-\frac ba\right|+c .
+\]
+Scrivendo la costante come $c=\frac1a\log|a|+d$, con $d\in\R$:
+\[
+  \frac1a\log\left|x-\frac ba\right|+\frac1a\log|a|+d=\frac1a\log\left(|a|\cdot\left|x-\frac ba\right|\right)+d=\frac1a\log|ax-b|+d .
+\]
+\lab{Formula}
+\[
+  \int\frac{dx}{ax-b}=\frac1a\log|ax-b|+c,\qquad a\neq0,\ c\in\R .
+\]
+
+\subsubsection{Numeratore di grado $\ge1$: divisione tra polinomi}
+Per $\int\frac{P_n(x)}{ax-b}\,dx$, con $P_n$ polinomio di grado $n$, si divide:
+\[
+  \int\frac{P_n(x)}{ax-b}\,dx=\int\left[P_{n-1}(x)+\frac Q{ax-b}\right]dx=\ldots
+\]
+\lab{Esempio}
+$\displaystyle\int\frac{x^2+2}{x-2}\,dx$. Con un trucco algebrico:
+\[
+  \frac{x^2+2}{x-2}=\frac{x^2-4+6}{x-2}=\frac{(x+2)(x-2)+6}{x-2}=x+2+\frac6{x-2}.
+\]
+Con la divisione: $(x^2+0x+2):(x-2)$ dà quoziente $x+2$ e resto $6$ (si sottrae $x^2-2x$ e resta $2x+2$; si sottrae $2x-4$ e resta $6$). Quindi
+\[
+  \int\frac{x^2+2}{x-2}\,dx=\frac{x^2}2+2x+6\log|x-2|+c .
+\]
+
+\lab{Esempio}
+\[
+  \frac{x^2+2x}{x-2}=\frac{x(x-2)+4x}{x-2}=x+\frac{4x}{x-2}=x+\frac{4(x-2)+8}{x-2}=x+4+\frac8{x-2}
+\]
+(divisione: quoziente $x+4$, resto $8$), quindi $\displaystyle\int\frac{x^2+2x}{x-2}\,dx=\frac{x^2}2+4x+8\log|x-2|+c$.
+
+\subsubsection{Integrali del tipo $\int\frac{dx}{x^2+ax+b}$}
+Se $P_2$ è un polinomio di secondo grado, ci si riduce sempre al caso monico (coefficiente di $x^2$ uguale a $1$), per esempio
+$\int\frac{dx}{2x^2-4}=\frac12\int\frac{dx}{x^2-2}$. Si studia quindi $\int\frac{dx}{x^2+ax+b}$, distinguendo tre casi:
+\[
+  x^2+ax+b=\begin{cases}(x-\alpha)^2&\text{radici reali coincidenti }(\Delta=0),\\(x-x_0)(x-x_1)&\text{radici reali distinte }(\Delta>0),\\
+  \text{non si scompone in }\R&\text{radici complesse coniugate }(\Delta<0).\end{cases}
+\]
+
+\lab{Caso $\Delta=0$: radici coincidenti}
+\[
+  \left(\frac1{\alpha-x}\right)'=\big[(\alpha-x)^{-1}\big]'=-1\cdot(\alpha-x)^{-2}\cdot(-1)=\frac1{(\alpha-x)^2}=\frac1{(x-\alpha)^2},
+\]
+quindi
+\[
+  \int\frac{dx}{(x-\alpha)^2}=\frac1{\alpha-x}+c,\qquad c\in\R .
+\]
+
+\lab{Errore tipico 3}
+\[
+  \int_0^6\frac{dx}{x^2-10x+25}=\int_0^6\frac{dx}{(x-5)^2}=\left[\frac1{5-x}\right]_0^6=\frac1{5-6}-\frac15=-\frac65\qquad\text{sbagliato!}
+\]
+L'integranda non è limitata su $[0,6]$ (asintoto verticale in $x=5$), quindi l'integrale non esiste. Lo si capisce anche dal segno: l'integranda è
+positiva, ma il ``risultato'' è negativo.
+
+\lab{Caso $\Delta>0$: due radici reali distinte $x_0,x_1$}
+Cerco $A,B\in\R$ tali che (fratti semplici)
+\[
+  \frac1{(x-x_0)(x-x_1)}=\frac A{x-x_0}+\frac B{x-x_1}=\frac{A(x-x_1)+B(x-x_0)}{(x-x_0)(x-x_1)}=\frac{(A+B)x-Ax_1-Bx_0}{(x-x_0)(x-x_1)}.
+\]
+Uguagliando i numeratori, $(A+B)x-Ax_1-Bx_0=0\cdot x+1$, cioè
+\[
+  \begin{cases}A+B=0\\Ax_1+Bx_0=-1 .\end{cases}
+\]
+\emph{Metodo rapido.} Moltiplico per $(x-x_0)$ e pongo $x=x_0$; poi moltiplico per $(x-x_1)$ e pongo $x=x_1$:
+\[
+  \frac1{x-x_1}=A+\frac{B(x-x_0)}{x-x_1}\ \xrightarrow{x=x_0}\ A=\frac1{x_0-x_1},\qquad
+  \frac1{x-x_0}=\frac{A(x-x_1)}{x-x_0}+B\ \xrightarrow{x=x_1}\ B=\frac1{x_1-x_0}.
+\]
+Quindi
+\[
+  \frac1{(x-x_0)(x-x_1)}=\frac1{x_1-x_0}\left[\frac1{x-x_1}-\frac1{x-x_0}\right]
+\]
+e
+\[
+  \int\frac{dx}{(x-x_0)(x-x_1)}=\frac1{x_1-x_0}\Big[\log|x-x_1|-\log|x-x_0|\Big]+c=\frac1{x_1-x_0}\log\left|\frac{x-x_1}{x-x_0}\right|+c,
+  \qquad c\in\R ,
+\]
+con $x_0,x_1$ radici reali e distinte. Attenzione all'ordine: $x_1$ compare per primo sia nel coefficiente sia al numeratore del logaritmo.
+
+\lab{Caso $\Delta<0$: nessuna radice reale}
+Completo il quadrato ($\Delta=a^2-4b<0$):
+\[
+  \begin{aligned}
+  x^2+ax+b&=x^2+2\cdot\frac a2x+\left(\frac a2\right)^2+\left[b-\left(\frac a2\right)^2\right]=\left(x+\frac a2\right)^2+\left(b-\frac{a^2}4\right)
+  =\left(x+\frac a2\right)^2+\left(-\frac\Delta4\right)\\
+  &=\left(\frac{2x+a}2\right)^2+\left(\frac{\sqrt{-\Delta}}2\right)^2=\left(\frac{\sqrt{-\Delta}}2\right)^2\left[\left(\frac{2x+a}{\sqrt{-\Delta}}\right)^2+1\right].
+  \end{aligned}
+\]
+Quindi
+\[
+  \frac1{x^2+ax+b}=\left(\frac2{\sqrt{-\Delta}}\right)^2\frac1{\left(\frac{2x+a}{\sqrt{-\Delta}}\right)^2+1}.
+\]
+D'altra parte, per la regola della catena,
+\[
+  \left[\operatorname{arctg}\left(\frac{2x+a}{\sqrt{-\Delta}}\right)\right]'=\frac1{\left(\frac{2x+a}{\sqrt{-\Delta}}\right)^2+1}\cdot\frac2{\sqrt{-\Delta}},
+\]
+perciò
+\[
+  \frac1{x^2+ax+b}=\frac2{\sqrt{-\Delta}}\left[\frac2{\sqrt{-\Delta}}\cdot\frac1{\left(\frac{2x+a}{\sqrt{-\Delta}}\right)^2+1}\right]
+  =\frac2{\sqrt{-\Delta}}\left[\operatorname{arctg}\left(\frac{2x+a}{\sqrt{-\Delta}}\right)\right]' .
+\]
+\[
+  \int\frac{dx}{x^2+ax+b}=\frac2{\sqrt{-\Delta}}\operatorname{arctg}\left(\frac{2x+a}{\sqrt{-\Delta}}\right)+c,\qquad c\in\R,\quad-\Delta=4b-a^2 .
+\]
+
+\lab{Esempio}
+$\displaystyle\int_{-3}^{-2}\frac{dx}{x^2+6x+10}$. Qui $\Delta=36-40=-4<0$, quindi $-\Delta=4$ e
+\[
+  \int_{-3}^{-2}\frac{dx}{x^2+6x+10}=\left[\frac2{\sqrt4}\operatorname{arctg}\left(\frac{2x+6}{\sqrt4}\right)\right]_{-3}^{-2}
+  =\Big[\operatorname{arctg}(x+3)\Big]_{-3}^{-2}=\operatorname{arctg}1-\operatorname{arctg}0=\frac\pi4 .
+\]
+
+\subsubsection{Numeratore di primo grado}
+Se il numeratore ha grado $n\ge2$, prima si divide:
+\[
+  \frac{P_n(x)}{x^2+ax+b}=\underbrace{P_{n-2}(x)}_{\text{so integrarlo}}+\frac{R_1(x)}{x^2+ax+b},
+\]
+con $R_1$ di grado al più $1$. Resta da capire come integrare $\frac{\alpha x+\beta}{x^2+ax+b}$.
+
+\lab{Idea}
+Scrivo il numeratore come multiplo della derivata del denominatore più una costante:
+\[
+  \alpha x+\beta=Q(2x+a)+S,\qquad Q,S\in\R .
+\]
+Allora
+\[
+  \int\frac{\alpha x+\beta}{x^2+ax+b}\,dx=Q\int\frac{2x+a}{x^2+ax+b}\,dx+S\underbrace{\int\frac{dx}{x^2+ax+b}}_{\text{lo so fare}} .
+\]
+Poiché $2x+a=(x^2+ax+b)'$ e $[\log|f(x)|]'=\frac{f'(x)}{f(x)}$,
+\[
+  \int\frac{\alpha x+\beta}{x^2+ax+b}\,dx=Q\log|x^2+ax+b|+S\int\frac{dx}{x^2+ax+b} .
+\]
+Per trovare $Q$ e $S$: $\alpha x+\beta=2Qx+(aQ+S)$, quindi
+\[
+  \begin{cases}2Q=\alpha\\aQ+S=\beta\end{cases}\qquad\Longrightarrow\qquad Q=\frac\alpha2,\quad S=\beta-\frac{a\alpha}2 .
+\]
+\lab{Formula}
+\[
+  \int\frac{\alpha x+\beta}{x^2+ax+b}\,dx=\frac\alpha2\log|x^2+ax+b|+\left(\beta-\frac{a\alpha}2\right)\int\frac{dx}{x^2+ax+b} .
+\]
+
+\lab{Esempio}
+$\displaystyle\int\frac{4x+2}{x^2-3x+2}\,dx$, con $\alpha=4$, $\beta=2$, $a=-3$, $b=2$.
+
+\emph{Metodo 1 (formula).} $Q=2$, $S=2-\frac{4\cdot(-3)}2=8$:
+\[
+  \int\frac{4x+2}{x^2-3x+2}\,dx=2\log|x^2-3x+2|+8\int\frac{dx}{x^2-3x+2}=2\log|x^2-3x+2|+8\log\left|\frac{x-2}{x-1}\right|+c .
+\]
+\emph{Metodo 2 (fratti semplici).} $x^2-3x+2=(x-1)(x-2)$ e
+\[
+  \frac{4x+2}{(x-1)(x-2)}=\frac A{x-1}+\frac B{x-2},\qquad A=\frac{4x+2}{x-2}\Big|_{x=1}=-6,\qquad B=\frac{4x+2}{x-1}\Big|_{x=2}=10,
+\]
+\[
+  \int\frac{4x+2}{x^2-3x+2}\,dx=\int\left[\frac{-6}{x-1}+\frac{10}{x-2}\right]dx=-6\log|x-1|+10\log|x-2|+c,\qquad c\in\R .
+\]
+I due risultati coincidono: $2\log|x-1|+2\log|x-2|+8\log|x-2|-8\log|x-1|=-6\log|x-1|+10\log|x-2|$.
+
+%====================================================================
+\subsection{Verso il metodo di sostituzione}
+%====================================================================
+\lab{Esempio}
+\[
+  \int_0^{\pi/2}\cos x\,dx=\Big[\operatorname{sen}x\Big]_0^{\pi/2}=\operatorname{sen}\frac\pi2-\operatorname{sen}0=1,
+\]
+cioè l'area sotto il grafico di $\cos x$ tra $0$ e $\frac\pi2$ vale $1$.
+
+E $\displaystyle\int_0^{\pi/4}\cos(2x)\,dx$? Vediamo come le trasformazioni agiscono sul grafico:
+\begin{itemize}[nosep]
+  \item $2f(x)$: grafico dilatato verticalmente di un fattore $2$; $\frac12f(x)$: compresso verticalmente;
+  \item $f(2x)$: grafico \textbf{compresso orizzontalmente} di un fattore $\frac12$; $f\!\left(\frac12x\right)$: dilatato orizzontalmente di un fattore $2$;
+  \item in generale $f(ax)$ comprime se $a>1$ e dilata se $0<a<1$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+  \draw[->] (-0.1,0)--(1.9,0); \draw[->] (0,-0.1)--(0,1.25);
+  \draw[thick,domain=0:1.5708,samples=40] plot (\x,{cos(\x r)});
+  \draw[thick,dashed,domain=0:0.7854,samples=30] plot (\x,{cos(2*\x r)});
+  \node[below] at (0.7854,0) {$\frac\pi4$}; \node[below] at (1.5708,0) {$\frac\pi2$}; \node[left] at (0,1) {$1$};
+  \node[right] at (1.0,0.75) {$\cos x$}; \node[right] at (0.45,0.35) {$\cos(2x)$};
+\end{tikzpicture}
+\end{center}
+Il grafico di $\cos(2x)$ su $[0,\frac\pi4]$ è quello di $\cos x$ su $[0,\frac\pi2]$ compresso in orizzontale: abbiamo \textbf{dimezzato le basi}, quindi
+l'area si dimezza:
+\[
+  \int_0^{\pi/4}\cos(2x)\,dx=\frac12\int_0^{\pi/2}\cos y\,dy=\frac12 .
+\]
+In modo informale: ``$\displaystyle\int f(ax)\,dx=\frac1a\int f(y)\,dy$''.
+
+\lab{Attenzione}
+E $\int\cos(x^2)\,dx$? Non ha una primitiva elementare. La chiave del metodo di sostituzione sarà la regola della catena:
+\[
+  [f(g(x))]'=f'(g(x))\,g'(x) .
+\]
+
+%====================================================================
+\subsection{Riepilogo delle formule}
+%====================================================================
+\[
+  \renewcommand{\arraystretch}{1.9}
+  \begin{array}{ll}
+  \displaystyle\int_a^bf(x)\,dx=G(b)-G(a)&(G\text{ primitiva qualsiasi, }f\text{ continua})\\
+  \displaystyle\int\frac{dx}{ax-b}=\frac1a\log|ax-b|+c&(a\neq0)\\
+  \displaystyle\int\frac{dx}{(x-\alpha)^2}=\frac1{\alpha-x}+c&(\Delta=0)\\
+  \displaystyle\int\frac{dx}{(x-x_0)(x-x_1)}=\frac1{x_1-x_0}\log\left|\frac{x-x_1}{x-x_0}\right|+c&(\Delta>0)\\
+  \displaystyle\int\frac{dx}{x^2+ax+b}=\frac2{\sqrt{-\Delta}}\operatorname{arctg}\frac{2x+a}{\sqrt{-\Delta}}+c&(\Delta<0)\\
+  \displaystyle\int\frac{\alpha x+\beta}{x^2+ax+b}\,dx=\frac\alpha2\log|x^2+ax+b|&\\
+  \displaystyle\qquad\qquad+\left(\beta-\frac{a\alpha}2\right)\int\frac{dx}{x^2+ax+b}&
+  \end{array}
+\]
+Prima di applicare $G(b)-G(a)$, controllare sempre che l'integranda sia definita e limitata su tutto $[a,b]$: niente asintoti verticali
+nell'intervallo.

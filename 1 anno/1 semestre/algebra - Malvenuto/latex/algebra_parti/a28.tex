@@ -1,0 +1,377 @@
+\section{Prodotto di matrici e composizione}
+\voce{$L_{AB}=L_A\circ L_B$}
+\lab{Continuo:}
+\[
+  L:M_n(\R)\to\mathcal L(\R^n,\R^n),\qquad A\mapsto L_A,\quad L_A:\R^n\to\R^n,\ x\mapsto Ax;
+\]
+\[
+  B\mapsto L_B,\qquad AB\mapsto L_{AB}=L_A\circ L_B .
+\]
+\begin{spieg}
+Al prodotto di matrici corrisponde la composizione: per ogni $x\in\R^n$,
+$L_{AB}(x)=(AB)x=A(Bx)=L_A\big(L_B(x)\big)=(L_A\circ L_B)(x)$, per l'associatività del prodotto righe per colonne. Inoltre $L_{I_n}=\mathrm{id}_{\R^n}$.
+Quindi $L$ rispetta anche il prodotto: oltre a essere un isomorfismo di spazi vettoriali, è un isomorfismo tra l'anello $(M_n(\R),+,\cdot)$ e l'anello
+$(\operatorname{End}(\R^n),+,\circ)$. In particolare $A$ è invertibile se e solo se $L_A$ lo è, e $(L_A)^{-1}=L_{A^{-1}}$.
+\end{spieg}
+
+\voce{Esercizi sulle applicazioni lineari}
+\begin{eserc}
+\textbf{Esercizio.} Sia $\R_2[t]=\{a_0+a_1t+a_2t^2\mid a_0,a_1,a_2\in\R\}$ e siano
+\[
+  T:\R^3\to\R_2[t],\quad\begin{bmatrix}x\\y\\z\end{bmatrix}\mapsto x+(2y-x)\,t+z\,t^2;\qquad\qquad
+  S:\R_2[t]\to\R^2,\quad p(t)\mapsto\begin{bmatrix}p(0)\\p(1)\end{bmatrix}.
+\]
+Calcolare $\operatorname{Ker}(S\circ T)$ e $\operatorname{Im}(S\circ T)$ e la matrice associata a $S\circ T$.
+\end{eserc}
+\lab{Svolgimento:}
+Se $p(t)=T(x,y,z)=x+(2y-x)t+zt^2$, allora $p(0)=x$ e $p(1)=x+(2y-x)+z=2y+z$. Quindi
+\[
+  S\circ T:\R^3\to\R^2,\qquad\begin{bmatrix}x\\y\\z\end{bmatrix}\mapsto\begin{bmatrix}x\\2y+z\end{bmatrix}
+  =\underbrace{\begin{bmatrix}1&0&0\\0&2&1\end{bmatrix}}_{A}\begin{bmatrix}x\\y\\z\end{bmatrix},
+\]
+e la matrice associata è $A$ (le sue colonne sono $(S\circ T)(e_1),(S\circ T)(e_2),(S\circ T)(e_3)$).
+\begin{itemize}[nosep]
+  \item $\operatorname{Ker}(S\circ T)$: $x=0$ e $2y+z=0$, cioè $z=-2y$: $\operatorname{Ker}(S\circ T)=\operatorname{Span}\left(\begin{bmatrix}0\\1\\-2\end{bmatrix}\right)$,
+        di dimensione $1$.
+  \item $\operatorname{Im}(S\circ T)$: $A$ ha $2$ pivot, quindi $\operatorname{rg}A=2$ e $\operatorname{Im}(S\circ T)=\R^2$.
+\end{itemize}
+Controllo con il teorema delle dimensioni: $\dim\R^3=3=1+2$.
+
+\begin{eserc}
+\textbf{Esercizio.} Sia $a\in\R$ e
+\[
+  T_a:\R_2[t]\to\R^3,\qquad p(t)\mapsto\begin{bmatrix}p(0)\\p(a)\\p(1)\end{bmatrix}.
+\]
+Per quali $a\in\R$ l'applicazione $T_a$ è un isomorfismo?
+\end{eserc}
+\lab{Svolgimento:}
+$T_a$ è lineare, perché $(p+q)(c)=p(c)+q(c)$ e $(\lambda p)(c)=\lambda p(c)$. Nella base $(1,t,t^2)$ di $\R_2[t]$, il polinomio $p=a_0+a_1t+a_2t^2$ ha
+coordinate $(a_0,a_1,a_2)$ e
+\[
+  T_a(p)=\begin{bmatrix}a_0\\a_0+a_1a+a_2a^2\\a_0+a_1+a_2\end{bmatrix}
+  =\underbrace{\begin{bmatrix}1&0&0\\1&a&a^2\\1&1&1\end{bmatrix}}_{M_a}\begin{bmatrix}a_0\\a_1\\a_2\end{bmatrix}.
+\]
+Le dimensioni sono uguali ($3$), quindi $T_a$ è un isomorfismo $\iff$ è iniettiva $\iff M_a$ è invertibile $\iff\det M_a\neq0$. Sviluppando secondo
+Laplace lungo la prima riga:
+\[
+  \det M_a=1\cdot\det\begin{bmatrix}a&a^2\\1&1\end{bmatrix}=a-a^2=a(1-a).
+\]
+Quindi $T_a$ è un isomorfismo $\iff a\neq0$ e $a\neq1$. Per $a=0$ o $a=1$ due componenti coincidono: per esempio con $a=0$ il polinomio
+$p(t)=t(t-1)=t^2-t\neq0$ ha $T_0(p)=0$, quindi $T_0$ non è iniettiva.
+
+\begin{eserc}
+\textbf{Esercizio.} Sia $T:V\to V$ un'applicazione lineare con $T\circ T=0$. Calcolare $(\mathrm{id}_V+T)^{-1}$.
+\end{eserc}
+\lab{Svolgimento:}
+Provo con $\mathrm{id}_V-T$, come per $(1+x)(1-x)=1-x^2$:
+\[
+  (\mathrm{id}_V+T)\circ(\mathrm{id}_V-T)=\mathrm{id}_V-T+T-T\circ T=\mathrm{id}_V-0=\mathrm{id}_V,
+\]
+e allo stesso modo $(\mathrm{id}_V-T)\circ(\mathrm{id}_V+T)=\mathrm{id}_V$. Qui si usano le proprietà distributive dell'anello
+$(\operatorname{End}(V),+,\circ)$ e la linearità di $T$. Quindi $\mathrm{id}_V+T$ è invertibile e
+\[
+  (\mathrm{id}_V+T)^{-1}=\mathrm{id}_V-T .
+\]
+
+\par\vspace{0pt plus 10\baselineskip}\penalty-300\vspace{0pt plus -10\baselineskip}
+\section{Autovalori e autovettori}
+\voce{Endomorfismi}
+\lab{Autovalori ed autovettori:}
+Se la matrice $A$ è quadrata, allora $L_A:\R^n\to\R^n$.
+
+\lab{Def:}
+Un \textbf{endomorfismo} di $V$ su $K$ è $T:V\to V$ un'applicazione lineare di $V$ in sé.
+
+\lab{Es:}
+Sia $A$ $n\times n$, allora $L_A:\R^n\to\R^n$ è un endomorfismo di $\R^n$.
+
+\voce{Autovettori e autovalori di un endomorfismo}
+\lab{Def:}
+Un \textbf{autovettore} per un endomorfismo $T:V\to V$ è (se esiste) un vettore $v\neq0_V$ tale che esiste $\lambda\in\R$:
+\[
+  \boxed{T(v)=\lambda v}
+\]
+\gr{[cioè il trasformato di $v$ tramite $T$ è un multiplo scalare di $v$.]}
+
+Un \textbf{autovalore} di $T$ (se esiste) è uno scalare $\lambda\in\R$ tale che:
+\begin{itemize}[nosep]
+  \item $\exists\,v\neq0$, $v\in V$, con $T(v)=\lambda v$.
+\end{itemize}
+Si dice che tale $v$ è un autovettore \textbf{relativo} all'autovalore $\lambda$.
+
+\lab{Oss:}
+Se si prende il vettore nullo $0_V$ si ha $T(0_V)=0_V=\lambda\cdot0_V$ per ogni $\lambda$, ma così non si saprebbe lo scalare relativo all'autovettore:
+per questo si chiede $v\neq0_V$.
+
+\voce{Autovettori e autovalori di una matrice}
+\lab{Def:}
+Sia $A$ $n\times n$ a coefficienti in un campo ($\R$). Un autovettore per $A$ è un autovettore per $L_A$, cioè $v\in\R^n$, $v\neq0$, tale che esiste
+$\lambda\in\R$ con $Av=\lambda v$.
+
+Un autovalore per $A$ (se esiste) è $\lambda$ tale che esiste $v\in\R^n$, $v\neq\begin{bmatrix}0\\\vdots\\0\end{bmatrix}$, con $Av=\lambda v$.
+
+\lab{Oss:}
+Un autovalore può essere $\lambda=0$. Per esempio se $A$ non ha rango pieno, $AX=0$ ammette almeno una soluzione $v\neq\begin{bmatrix}0\\\vdots\\0\end{bmatrix}$
+e $Av=\begin{bmatrix}0\\\vdots\\0\end{bmatrix}$, cioè $v\in\operatorname{Ker}(A)$; allora $Av=0\cdot v=\begin{bmatrix}0\\\vdots\\0\end{bmatrix}$.
+\begin{spieg}
+Quindi $0$ è un autovalore di $A$ $\iff\operatorname{Ker}A\neq\{0\}\iff A$ non è invertibile, e gli autovettori relativi a $0$ sono i vettori non nulli
+del nucleo. Un autovettore non nullo è obbligatorio, l'autovalore nullo invece è permesso.
+\end{spieg}
+
+\lab{Oss: \gr{(dalla dispensa di Galletti)}}
+Se $v$ è un autovettore relativo a $\lambda$ e $\beta\neq0$, anche $w=\beta v$ è un autovettore relativo a $\lambda$:
+\[
+  T(w)=T(\beta v)=\beta\,T(v)=\beta\lambda v=\lambda w .
+\]
+
+\lab{Prop: \gr{(dalla dispensa di Galletti)}}
+Un autovettore $v$ è relativo a un solo autovalore.
+
+\lab{Dim:}
+Se $T(v)=\lambda v$ e $T(v)=\mu v$, allora $(\lambda-\mu)v=0_V$; poiché $v\neq0_V$, deve essere $\lambda-\mu=0$, cioè $\lambda=\mu$.
+
+\par\vspace{0pt plus 10\baselineskip}\penalty-300\vspace{0pt plus -10\baselineskip}
+\section{Spettro e autospazi}
+\voce{Lo spettro}
+\lab{Def:}
+Lo \textbf{spettro} di un endomorfismo $T:V\to V$ è
+\[
+  \operatorname{Spec}(T)=\{\lambda\in\R:\ \lambda\text{ è autovalore di }T\}.
+\]
+Per una matrice $A$, $\operatorname{Spec}(A)=\operatorname{Spec}(L_A)$.
+
+\lab{Es:}
+Data
+\[
+  A=\begin{bmatrix}3&0&0&0\\0&3&0&0\\0&0&3&0\\0&0&0&3\end{bmatrix}=3\cdot I_4,\qquad
+  A\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=\begin{bmatrix}3x_1\\3x_2\\3x_3\\3x_4\end{bmatrix}=3\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=L_A(x).
+\]
+Quindi $Av=3v$ per ogni $v\in\R^4$: $\R^4\setminus\{0\}$ è l'insieme degli autovettori relativi all'autovalore $3$, e $\operatorname{Spec}(A)=\{3\}$.
+\begin{nota}
+Negli appunti il primo elemento della diagonale sembra un $1$: deve essere $3$, perché $A=3\cdot I_4$ e nel prodotto compare $3x_1$.
+\end{nota}
+
+\voce{Gli autospazi}
+\lab{Def:}
+Se $\lambda$ è un autovalore per $A$ si definisce l'\textbf{autospazio} relativo a $\lambda$ come
+\[
+  V_\lambda=\{v\in\R^n:\ Av=\lambda v\},
+\]
+che oltre agli autovettori relativi a $\lambda$ contiene anche $0\in\R^n$.
+
+\lab{Def:}
+Se $T:V\to V$ è un endomorfismo di $V$ e $\lambda$ un autovalore di $T$, si definisce \textbf{autospazio} per $T$ relativo a $\lambda$ il sottoinsieme di
+$V$:
+\[
+  V_\lambda:=\{v\in V:\ T(v)=\lambda v\}\neq\{0\}.
+\]
+
+\lab{Prop:}
+$V_\lambda\le V$.
+
+\lab{Dim:}
+$V_\lambda=\{v\in V:\ T(v)=\lambda v\}$, e
+\[
+  T(v)=\lambda v\iff T(v)-\lambda v=0_V\iff(T-\lambda\,\mathrm{id}_V)(v)=0_V\qquad(\mathrm{id}_V(v)=v)
+\]
+$\iff v\in\operatorname{Ker}(T-\lambda\,\mathrm{id}_V)$. Sappiamo che il nucleo di un'applicazione lineare è un sottospazio. Quindi
+\[
+  V_\lambda=\operatorname{Ker}(T-\lambda\,\mathrm{id}_V)\le V .
+\]
+\begin{spieg}
+$T-\lambda\,\mathrm{id}_V$ è lineare perché $\mathcal L(V,V)$ è uno spazio vettoriale: è la somma di $T$ e di $-\lambda$ volte l'identità. Poiché
+$\lambda$ è un autovalore, c'è almeno un $v\neq0$ in $V_\lambda$, quindi $\dim V_\lambda\ge1$.
+\end{spieg}
+
+\lab{Per le matrici:}
+Se prendo $V_\lambda=\{v\in\R^n:\ Av=\lambda v\}$:
+\[
+  Av=\lambda v\iff Av-\lambda v=0_{\R^n}\iff(A-\lambda I_n)v=0_{\R^n},
+\]
+cioè $v$ è soluzione del S.L.O. associato a $(A-\lambda I_n)$,
+quindi
+\[
+  V_\lambda=\operatorname{Ker}(A-\lambda I_n).
+\]
+\begin{spieg}
+Si scrive $\lambda v=\lambda I_nv$ per poter raccogliere $v$: $A-\lambda$ non ha senso (matrice meno numero), $A-\lambda I_n$ sì. Quindi una base di
+$V_\lambda$ si trova risolvendo con Gauss il sistema omogeneo $(A-\lambda I_n)X=0$.
+\end{spieg}
+
+\voce{Matrici diagonali e scalari}
+\lab{Es:}
+\[
+  A=\begin{bmatrix}d_1&&0\\&\ddots&\\0&&d_n\end{bmatrix},\qquad
+  L_A(X)=AX=\begin{bmatrix}d_1&&0\\&\ddots&\\0&&d_n\end{bmatrix}\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=\begin{bmatrix}d_1x_1\\d_2x_2\\\vdots\\d_nx_n\end{bmatrix}.
+\]
+Se invece $A$ è qualsiasi:
+\[
+  A=\begin{bmatrix}a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{n1}&\cdots&a_{nn}\end{bmatrix},\qquad
+  AX=\begin{bmatrix}a_{11}x_1+\cdots+a_{1n}x_n\\\vdots\\a_{n1}x_1+\cdots+a_{nn}x_n\end{bmatrix}.
+\]
+Per $A$ diagonale:
+\[
+  A\cdot e_1=A^{(1)}=\begin{bmatrix}d_1\\0\\\vdots\\0\end{bmatrix}=d_1\begin{bmatrix}1\\0\\\vdots\\0\end{bmatrix}\ \Longrightarrow\ d_1\in\operatorname{Spec}(A)
+\]
+e $e_1$ è autovettore relativo all'autovalore $d_1$. Allo stesso modo $Ae_i=d_ie_i$, quindi
+\[
+  \operatorname{Spec}(A)=\{d_1,\ldots,d_n\}.
+\]
+\begin{spieg}
+Non ci sono altri autovalori: $A-\lambda I_n$ è diagonale con elementi $d_i-\lambda$, quindi $\det(A-\lambda I_n)=(d_1-\lambda)\cdots(d_n-\lambda)$, che si
+annulla solo per $\lambda=d_i$ (vedi il polinomio caratteristico, più avanti). Se alcuni $d_i$ sono uguali, lo spettro ha meno di $n$ elementi.
+\end{spieg}
+
+\lab{Oss:}
+$A=\alpha\cdot I_n$, matrice \textbf{scalare}, è una matrice speciale: ha $V_\alpha=\R^n$.
+\begin{itemize}[nosep]
+  \item Se $A$ è scalare, $A=\alpha I_n$, allora $A^k=\alpha^kI_n$, poiché $\alpha I_n\cdot\alpha I_n=\alpha^2I_n^2=\alpha^2I_n$.
+  \item Se $A=\begin{bmatrix}d_1&&0\\&\ddots&\\0&&d_n\end{bmatrix}$ è diagonale,
+        $A\cdot A=\begin{bmatrix}d_1^2&&0\\&\ddots&\\0&&d_n^2\end{bmatrix}$ e
+        $A^k=\begin{bmatrix}d_1^k&&0\\&\ddots&\\0&&d_n^k\end{bmatrix}$.
+\end{itemize}
+\begin{spieg}
+Per questo le matrici diagonali sono comode: le potenze si calcolano elemento per elemento sulla diagonale. Lo scopo della diagonalizzazione è
+ricondursi a questo caso.
+\end{spieg}
+
+\par\vspace{0pt plus 10\baselineskip}\penalty-300\vspace{0pt plus -10\baselineskip}
+\section{Diagonalizzazione e polinomio caratteristico}
+\voce{La matrice di un endomorfismo in una base}
+\lab{Diagonalizzazione}
+Prendiamo $T:V\to V$ un endomorfismo di $V$. Supponiamo di avere una base $B=(v_1,\ldots,v_n)$ per $V$. Se conosco i trasformati della base
+conosco $T$, e se conosco $T$ allora conosco $T(v_1)$, $T(v_2)$, \ldots, $T(v_n)$:
+\[
+  \begin{aligned}
+  T(v_1)&=a_{11}v_1+a_{21}v_2+\cdots+a_{n1}v_n\in V\\
+  T(v_2)&=a_{12}v_1+a_{22}v_2+\cdots+a_{n2}v_n\in V\\
+  &\ \ \vdots\\
+  T(v_n)&=a_{1n}v_1+a_{2n}v_2+\cdots+a_{nn}v_n .
+  \end{aligned}
+\]
+Allora rappresento $T$ con
+\[
+  A_B=\begin{bmatrix}a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{n1}&\cdots&a_{nn}\end{bmatrix}\in M_n(K),
+  \qquad\qquad
+  \begin{array}{ccc}
+    V&\xrightarrow{\ T\ }&V\\
+    {\scriptstyle F_B}\big\downarrow&&\big\downarrow{\scriptstyle F_B}\\
+    \R^n&\xrightarrow{\ L_A\ }&\R^n
+  \end{array}
+\]
+\begin{nota}
+Negli appunti i coefficienti sono scritti $T(v_1)=a_{11}v_1+a_{12}v_2+\cdots+a_{1n}v_n$: con la matrice scritta sotto, le coordinate di $T(v_j)$ vanno
+nella colonna $j$, quindi $T(v_j)=a_{1j}v_1+\cdots+a_{nj}v_n$.
+\end{nota}
+\begin{spieg}
+Il quadrato dice che $F_B\circ T=L_A\circ F_B$: calcolare $T$ su $v$ e prendere le coordinate dà lo stesso risultato che prendere le coordinate di $v$
+e moltiplicarle per $A$. La colonna $j$ di $A$ è $F_B(T(v_j))$, come per $L_A$ la colonna $j$ è $Ae_j$.
+\end{spieg}
+
+\voce{Base di autovettori e forma diagonale}
+Se ho $T:V\to V$ e $F=(f_1,\ldots,f_n)$ base di vettori di $V$ tale che
+\[
+  T(f_1)=d_1f_1,\qquad T(f_2)=d_2f_2,\qquad\ldots,\qquad T(f_n)=d_nf_n,
+\]
+cioè $F$ è una base di autovettori, la matrice $A$ associata alla base $F=(f_1,\ldots,f_n)$ ha forma diagonale:
+\[
+  A=\begin{bmatrix}d_1&0&\cdots&0\\0&d_2&\cdots&0\\0&0&\ddots&0\\0&0&\cdots&d_n\end{bmatrix}.
+\]
+
+\lab{Prop: \gr{(dalla dispensa di Galletti)}}
+Un endomorfismo $T:V\to V$ è \textbf{diagonalizzabile} (cioè esiste una base $F$ di $V$ in cui la matrice associata a $T$ è diagonale) se e solo se
+esiste una base di $V$ fatta di autovettori di $T$.
+
+\lab{Dim:}
+($\Leftarrow$) È quanto visto sopra: se $T(f_j)=d_jf_j$, la colonna $j$ della matrice ha $d_j$ al posto $j$ e $0$ altrove.
+($\Rightarrow$) Se nella base $F=(f_1,\ldots,f_n)$ la matrice è diagonale con elementi $d_1,\ldots,d_n$, la colonna $j$ dice che
+$T(f_j)=d_jf_j$; poiché $f_j\neq0$ (è in una base), $f_j$ è un autovettore.
+
+\lab{Prop: \gr{(dalla dispensa di Galletti)}}
+Autovettori relativi ad autovalori distinti sono linearmente indipendenti.
+
+\lab{Dim:}
+Per induzione sul numero $k$ di autovettori $v_1,\ldots,v_k$, con $T(v_i)=\lambda_iv_i$ e $\lambda_i$ distinti. Per $k=1$: $v_1\neq0$ è
+indipendente. Supponiamo vero per $k-1$ e sia $c_1v_1+\cdots+c_kv_k=0$. Applicando $T$ si ha $c_1\lambda_1v_1+\cdots+c_k\lambda_kv_k=0$;
+moltiplicando invece la prima relazione per $\lambda_k$ si ha $c_1\lambda_kv_1+\cdots+c_k\lambda_kv_k=0$. Sottraendo:
+\[
+  c_1(\lambda_1-\lambda_k)v_1+\cdots+c_{k-1}(\lambda_{k-1}-\lambda_k)v_{k-1}=0 .
+\]
+Per ipotesi induttiva $c_i(\lambda_i-\lambda_k)=0$ per $i<k$, e poiché $\lambda_i\neq\lambda_k$ si ha $c_1=\cdots=c_{k-1}=0$. Resta $c_kv_k=0$ con
+$v_k\neq0$, quindi anche $c_k=0$.
+\begin{spieg}
+Conseguenza: se $T$ ha $n=\dim V$ autovalori distinti, scegliendo un autovettore per ciascuno si trovano $n$ vettori indipendenti, cioè una base di
+autovettori, e $T$ è diagonalizzabile.
+\end{spieg}
+
+\voce{Il polinomio caratteristico}
+\lab{Visto:}
+Se $\lambda$ è autovalore allora $V_\lambda=\{v\in\R^n:\ Av=\lambda v\}=\operatorname{Ker}(A-\lambda I_n)$.
+
+$\lambda$ è autovalore per $A$
+\[
+  \iff A-\lambda I_n\text{ non ha rango }n\iff A-\lambda I_n\text{ non è invertibile}\iff\det(A-\lambda I_n)=0 .
+\]
+\textbf{Polinomio caratteristico} di $A$: $p_A(\lambda)=\det(A-\lambda I_n)$, è un polinomio (in $\lambda$).
+\begin{spieg}
+Il primo $\iff$: $\lambda$ è autovalore $\iff$ esiste $v\neq0$ in $\operatorname{Ker}(A-\lambda I_n)$ $\iff$ il sistema omogeneo $(A-\lambda I_n)X=0$ ha
+soluzioni non nulle $\iff\operatorname{rg}(A-\lambda I_n)<n$. Gli altri due sono condizioni della ricapitolazione sull'invertibilità. Quindi
+\[
+  \operatorname{Spec}(A)=\{\text{soluzioni reali di }p_A(\lambda)=0\}.
+\]
+\end{spieg}
+
+\lab{Oss: \gr{(dalla dispensa di Galletti)}}
+\[
+  A-\lambda I_n=\begin{bmatrix}a_{11}-\lambda&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}-\lambda&\cdots&a_{2n}\\\vdots&&\ddots&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}-\lambda\end{bmatrix}
+\]
+(si toglie $\lambda$ solo sulla diagonale), e $p_A(\lambda)$:
+\begin{itemize}[nosep]
+  \item è un polinomio di grado $n$ in $\lambda$;
+  \item il coefficiente di $\lambda^n$ è $(-1)^n$;
+  \item il coefficiente di $\lambda^{n-1}$ è $(-1)^{n-1}\operatorname{tr}(A)$, dove $\operatorname{tr}(A)=a_{11}+\cdots+a_{nn}$ è la \textbf{traccia};
+  \item il termine noto è $p_A(0)=\det A$.
+\end{itemize}
+Per $n=2$: $p_A(\lambda)=\lambda^2-\operatorname{tr}(A)\,\lambda+\det A$.
+
+\lab{Def: \gr{(dalla dispensa di Galletti)}}
+Due matrici $A,A'\in M_n(\R)$ sono \textbf{simili} se esiste una matrice invertibile $G\in M_n(\R)$ con $A'=G^{-1}AG$. Le matrici che rappresentano lo
+stesso endomorfismo $T$ in basi diverse sono simili.
+
+\lab{Prop: \gr{(dalla dispensa di Galletti)}}
+Se $A$ e $A'$ sono simili, allora $p_A(\lambda)=p_{A'}(\lambda)$; in particolare hanno lo stesso spettro.
+
+\lab{Dim:}
+Se $A'=G^{-1}AG$, allora $G^{-1}(A-\lambda I_n)G=G^{-1}AG-\lambda G^{-1}I_nG=A'-\lambda I_n$. Per il teorema di Binet ($\det(MN)=\det M\det N$):
+\[
+  \det(A'-\lambda I_n)=\det(G^{-1})\det(A-\lambda I_n)\det(G)=\det(A-\lambda I_n),
+\]
+perché $\det(G^{-1})\det(G)=\det(G^{-1}G)=\det I_n=1$.
+\begin{spieg}
+Quindi il polinomio caratteristico di un endomorfismo $T$, $p_T(\lambda)=\det(A-\lambda I_n)$ con $A$ matrice di $T$ in una base qualsiasi, non dipende
+dalla base scelta, e $\operatorname{Spec}(T)=\operatorname{Spec}(A)$. Il teorema di Binet si vedrà con le proprietà del determinante.
+\end{spieg}
+
+\par\vspace{0pt plus 10\baselineskip}\penalty-300\vspace{0pt plus -10\baselineskip}
+\voce{Esempio: una rotazione senza autovalori}
+\lab{Es:}
+Calcolare lo spettro di
+\[
+  T:\R^2\to\R^2,\qquad\begin{bmatrix}x\\y\end{bmatrix}\mapsto T\left(\begin{bmatrix}x\\y\end{bmatrix}\right)=\begin{bmatrix}y\\-x\end{bmatrix}.
+\]
+\[
+  T=L_A,\qquad A=\begin{bmatrix}0&1\\-1&0\end{bmatrix},\qquad A\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}y\\-x\end{bmatrix}.
+\]
+$\operatorname{Spec}(T)=\operatorname{Spec}(A)=$ soluzioni di $\det(A-\lambda I_2)=0$:
+\[
+  A-\lambda\begin{bmatrix}1&0\\0&1\end{bmatrix}=\begin{bmatrix}0&1\\-1&0\end{bmatrix}-\begin{bmatrix}\lambda&0\\0&\lambda\end{bmatrix}
+  =\begin{bmatrix}-\lambda&1\\-1&-\lambda\end{bmatrix},
+\]
+\[
+  \det(A-\lambda I)=\det\begin{bmatrix}-\lambda&1\\-1&-\lambda\end{bmatrix}=\lambda^2+1=p_A(\lambda).
+\]
+$\lambda^2+1=0$ non ha soluzioni reali, quindi $\operatorname{Spec}(T)=\operatorname{Spec}(A)=\emptyset$.
+\begin{spieg}
+Geometricamente $T$ è la rotazione di $90^\circ$ in senso orario: nessun vettore non nullo viene mandato in un suo multiplo, quindi non ci sono
+autovettori. Senza autovalori reali $T$ non è diagonalizzabile su $\R$ (su $\C$ invece $\lambda=\pm i$).
+\end{spieg}

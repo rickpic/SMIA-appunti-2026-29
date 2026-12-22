@@ -1,0 +1,216 @@
+\pg{13}
+\textsc{Esempio:}\quad $A=\N$,\ \ $I=\{1,2\}$,\ \ $A_1=\{n\text{ pari}\}$,\ \ $A_2=\{n\text{ dispari}\}$
+
+Facendo una partizione, un elemento non può appartenere a più partizioni ma solo ad una.
+
+\textcircled{\small1}\ \ $A$ con $a\rho b\iff a=b$
+\[
+  [a]=\{a\}\qquad A=\bigcup_{a\in A}\{a\}=\bigcup_{a\in A}[a]\quad\text{e}\quad[a]\cap[b]=\emptyset\ \text{con } a\neq b
+\]
+\textcircled{\small2}\ \ se $a\rho b$ $\forall a,b\in A$ ($\rho=A\times A$), allora $[a]=A$
+
+\voce{Insieme quoziente; equivalenze e partizioni}
+\h{DEFINIZIONE:}
+\[
+  A/\rho=\{[a]\mid a\in A\}\qquad\text{(insieme quoziente)}
+\]
+$A$ insieme, $\rho$ una relazione di equivalenza su $A$, $A/\rho=\{[a]\mid a\in A\}$ è partizione di $A$.
+
+\begin{minipage}[t]{0.5\textwidth}
+Th ($\rho$ di equivalenza):
+\begin{enumerate}[nosep]
+  \item $[a]\neq\emptyset$\quad $\forall a\in A$
+  \item $A=\bigcup_{a\in A}[a]$
+  \item $[a]\cap[b]=\emptyset$\quad $\forall[a]\neq[b]$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{enumerate}[nosep]
+  \item $a\in[a]$ per $\rho$ riflessiva
+  \item $x\in A$ nella sua classe di equivalenza.\\
+        $x\in[x]\subseteq\bigcup_{a\in A}[a]$, quindi $A\subseteq\bigcup_{a\in A}[a]$\\
+        (l'altra inclusione vale per costruzione)
+\end{enumerate}
+\end{minipage}
+
+
+\pg{14}
+3) $\to$ supponiamo per assurdo che $[a]\cap[b]\neq\emptyset$; allora esiste $c\in[a]$ e $c\in[b]$. $a\rho c$ e $c\rho b$ e
+quindi $a\rho b$ ma quindi $[a]=[b]$.\quad (contro $[a]\neq[b]$)
+
+\medskip
+$\to$ Sia $F=\{A_\alpha:\ \alpha\in I\}$ una partizione di $A$ e definiamo la relazione su $A$:
+\[
+  a\rho_F b\iff\exists\,\alpha\in I:\ a,b\in A_\alpha
+\]
+\begin{enumerate}[nosep]
+  \item $\rho_F$ è una relazione di equivalenza su $A$ (due elementi sono in relazione se stanno nello stesso pezzo).
+  \item $A/\rho_F=F$
+\end{enumerate}
+
+\textsc{Esempio:}\quad $A=\N^*$,\quad $A_1=\{2k:\ k\ge1\}$,\quad $A_2=\{2k-1:\ k\ge1\}$
+\[
+  a\rho_F b\iff(a+b)\text{ è pari}
+\]
+\textbf{1) Dimostrazione:}
+\begin{itemize}[nosep]
+  \item $\rho_F$ riflessiva: $F$ è una partizione quindi $a\in A_\alpha$ ma allora $a\rho_F a$ $\forall a\in A$
+  \item $\rho_F$ simmetrica: se $a\rho_F b$ allora $\exists\,\alpha\in I:\ a,b\in A_\alpha\Rightarrow b,a\in A_\alpha\Rightarrow b\rho_F a$
+  \item $\rho_F$ transitiva:
+\end{itemize}
+\[
+  a\rho_F b\iff\exists\,\alpha\in I:\ a,b\in A_\alpha\qquad\qquad
+  b\rho_F c\iff\exists\,\beta\in I:\ b,c\in A_\beta
+\]
+allora $b\in A_\alpha\cap A_\beta\neq\emptyset$ e poiché $F$ partizione $\alpha=\beta$ ovvero $a,c\in A_\alpha\Rightarrow a\rho_F c$
+
+\pg{15}
+\textbf{2)} $a\in A$ allora $a\in A_\alpha$ per qualche $\alpha\in I$ poiché $F$ partizione
+\[
+  \to\text{allora}\quad[a]_{\rho_F}=\{b\in A:\ b\in A_\alpha\}=A_\alpha
+\]
+Arriviamo a dire che\quad $\{\text{relazioni di equivalenza}\}\longleftrightarrow\{\text{partizioni}\}$
+\begin{spieg}
+È il risultato centrale di questa parte: dare una relazione di equivalenza su $A$ e dare una partizione di $A$ sono la
+stessa cosa. Dalla relazione ottengo le classi (partizione $A/\rho$); dalla partizione ottengo $\rho_F$ (``stare nello
+stesso pezzo''). Le due costruzioni sono una l'inversa dell'altra.
+\end{spieg}
+\begin{eserc}
+\textbf{Esercizi:}\quad $A=\{1,2,3,4,5,6\}$
+\[
+  A_1=\{1,2\}\qquad A_2=\{6,4\}\qquad A_3=\{5\}\qquad A_4=\{3\}
+\]
+La condizione $\rho_F$ è\quad $[1]=[2]=A_1=\{1,2\}$
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.5]
+  \draw[->] (-0.5,0) -- (7,0); \draw[->] (0,-0.5) -- (0,7);
+  \foreach \x in {1,...,6} {\draw (\x,0.1) -- (\x,-0.1) node[below] {\scriptsize\x};
+     \draw (0.1,\x) -- (-0.1,\x) node[left] {\scriptsize\x};}
+  \foreach \p in {(1,1),(2,1),(1,2),(2,2),(3,3),(4,4),(6,4),(5,5),(4,6),(6,6)} \fill \p circle (3pt);
+\end{tikzpicture}
+\end{center}
+È simmetrica, transitiva e riflessiva.
+\end{eserc}
+
+\begin{eserc}
+\textcircled{\small2}\ \ $A=\Z$,\quad $a\rho b\iff|a|=|b|$
+\begin{itemize}[nosep]
+  \item $|a|=|a|\Rightarrow a\rho a$ $\forall a\in\Z$
+  \item Se $|a|=|b|$, allora $|b|=|a|$, $a\rho b\Rightarrow b\rho a$
+  \item Se $a\rho b$ e $b\rho c$, $a\rho c$
+\end{itemize}
+\[
+  [1]=\{\pm1\}\qquad[2]=\{\pm2\}\ \ldots\qquad[0]=\{0\}\qquad
+  \Z=\bigcup_{k\ge0}[k]=\{0\}\cup\Big(\bigcup_{k>0}\{k,-k\}\Big)
+\]
+\end{eserc}
+
+\pg{16}
+\begin{eserc}
+\textbf{Esercizio}\quad\textcircled{\small3}\ \ $A=\R$,\quad $a\rho b\iff b-a$ multiplo di $2\pi$ (intero), con $k\in\Z$
+
+$\rho$ è di equivalenza?
+\begin{itemize}[nosep]
+  \item $b=a$, $a-a=0\cdot2\pi=$ multiplo di $2\pi$:\quad $a\rho a$
+  \item $a\rho b$, $b-a=$ multiplo di $2\pi$, allora $a-b=2\pi\cdot(-k)$, ancora intero:\quad $b\rho a$
+  \item se $a\rho b\Rightarrow b-a=2\pi k$; se $b\rho c$, $c-b=2\pi h$, allora
+        \[
+          c-a=c-b+b-a=2\pi h+2\pi k\ \Rightarrow\ c-a=2\pi(h+k)
+        \]
+        Vale la proprietà transitiva, $a\rho c$
+\end{itemize}
+\[
+  [0]=\{b\in\R:\ 0\rho b\}=\{b\in\R:\ b-0=2\pi k,\ k\in\Z\}=\{2\pi k:\ k\in\Z\}
+\]
+\[
+  [\pi]=\{b\in\R:\ \pi\rho b\}=\{b-\pi=2\pi k,\ k\in\Z\}=\{(2k+1)\pi:\ k\in\Z\}
+\]
+Posso continuare per tutto $\R$.\qquad $\R=\bigcup_{a\in\R}[a]$
+\end{eserc}
+
+
+\section{Funzioni}
+\h{Funzioni:}
+$A,B$ insiemi con $f:A\to B$ è un modo di associare a ciascun elemento $a\in A$ uno e un solo elemento di $B$.
+Prende un input da $A$ e restituisce un elemento di $B$.
+
+\textsc{Notazione:} l'elemento di $B$ associato ad $a\in A$ lo denotiamo $f(a)$ ($f(a)\in B$)
+
+$A$ si dice dominio. $B$ si dice codominio di $f$.
+
+$f(a)\in B$ è immagine di $a\in A$ tramite $f$. La controimmagine di $y\in B$ è l'insieme $\{x\in A\mid f(x)=y\}=f^{-1}(y)$
+
+\pg{17}
+$a\in A$, $f(a)\in B$
+
+$y\in B$, $f^{-1}(y)\subseteq A$\quad (che potrebbe essere vuoto)
+
+\voce{Immagine, controimmagine e grafico}
+In generale $X\subseteq A$, poniamo $f(X)=\{f(x):\ x\in X\}\subseteq B$: si dice l'immagine di $X$.
+
+Se $X=A$, $f(A)$ si dice immagine di $f$.
+
+$f(A)=$ insieme di tutte le possibili immagini di elementi di $A$. Se $Y\subseteq B$ allora
+$f^{-1}(Y)=\{x\in A:\ f(x)\in Y\}$ è controimmagine di $Y$.
+\[
+  G_f=\{(a,f(a)):\ a\in A\}\subset A\times B
+\]
+È una relazione di $A$ in $B$ con una proprietà: $\forall a\in A\ \exists!\,(a,b)\in G_f$, sappiamo che $b=f(a)$
+\begin{spieg}
+Quindi una funzione è un caso particolare di relazione: quella in cui ogni $a$ compare in \emph{esattamente una} coppia. Così
+tutto quello che segue resta dentro il linguaggio degli insiemi.
+
+Attenzione: $f^{-1}(y)$ qui è un \emph{insieme} e ha senso per ogni $f$; non vuol dire che esista la funzione inversa.
+\end{spieg}
+\textcircled{\small1}\ \ $f:\Z\to\Z$,\quad $f(x)=x^2$
+
+{\color{red!65!black}\textbf{???}}
+\[
+  \forall m\in\N\quad f^{-1}(m^2)=\{\pm m\}
+\]
+\[
+  f^{-1}(\N)=\bigcup_{y\in\N}f^{-1}(y)=\Big(\bigcup_{\substack{y\in\N\\ y=m^2}}f^{-1}(y)\Big)\cup
+  \Big(\bigcup_{\substack{y\in\N\\ y\neq m^2}}\underbrace{f^{-1}(y)}_{=\emptyset}\Big)
+  =\bigcup_{m\in\N}f^{-1}(m^2)=\bigcup_{m\in\N}\{\pm m\}=\Z
+\]
+
+\begin{spieg}
+Avevi messo ``???'', ecco il ragionamento. Vogliamo sapere quali interi hanno il quadrato in $\N$. Divido i naturali $y$ in
+due gruppi: i quadrati perfetti ($y=m^2$) e tutti gli altri. Se $y$ non è un quadrato nessun intero ha quel quadrato,
+quindi $f^{-1}(y)=\emptyset$ e quel pezzo sparisce. Se $y=m^2$ le soluzioni di $x^2=m^2$ sono $x=\pm m$. Sommando
+tutto si trovano tutti gli interi, cioè $f^{-1}(\N)=\Z$: giusto, perché il quadrato di ogni intero è in $\N$.
+\end{spieg}
+\textcircled{\small2}\ \ $f:\Z\to\Z$,\quad $f(x)=6x$
+\[
+  f^{-1}(15)=\{x\in\Z:\ 2x=5\}=\emptyset\qquad 2x=5\ \text{ha soluzione}\ x=\frac52\notin\Z
+\]
+
+\pg{18}
+\voce{Funzioni iniettive e suriettive}
+\h{Funzioni iniettive e suriettive:}
+\textbf{def:} $f:A\to B$ una funzione
+\begin{itemize}[nosep]
+  \item $f$ si dice iniettiva: se $f(a_1)=f(a_2)\Rightarrow a_1=a_2$
+  \item $f$ si dice suriettiva se $\forall b\in B\ \exists\,a\in A:\ f(a)=b$
+\end{itemize}
+\h{Ripasso:}
+$(A,B,\rho)$ relazione da $A$ a $B$.
+
+$(A,A,\rho)$ relazione su $A$. $\to$ Una coppia data da un insieme $A$ e un sottoinsieme $\rho$ del prodotto cartesiano
+$A\times A$, $\rho\subseteq A\times A$
+
+Una relazione di equivalenza su $A$, $\rho$ verifica le proprietà:
+\begin{itemize}[nosep]
+  \item riflessività
+  \item simmetria
+  \item transitività.
+\end{itemize}
+Per esempio prendendo le persone in un'aula, dico che $a\rho a'\iff a$ e $a'$ sono nati nello stesso anno.
+
+La classe di $a$ mod $\rho$ è l'insieme di tutti gli elementi $b$ di $A$: $a\rho b$.
+\[
+  \bigcup_{a\in A}[a]_\rho=A\ \to\ \text{l'unione delle classi è l'insieme stesso.}
+\]
+{\color{red!65!black}Se ho delle proprietà di un certo gruppo di persone, prendo un elemento della classe che le rappresenta
+tutte: si chiama \emph{rappresentante} della classe, e il gruppo è la classe d'equivalenza.}
+
