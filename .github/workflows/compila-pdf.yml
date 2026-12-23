@@ -1,0 +1,114 @@
+# Ricompila i PDF quando qualcuno modifica i sorgenti LaTeX su GitHub.
+#
+# Per ogni materia (la cartella che contiene «latex/»):
+#   - se nel push è cambiato qualcosa in «latex/» ma NON i PDF della materia,
+#     compila ogni file latex/*.tex che contiene \documentclass (2 volte, per indice e riferimenti)
+#     e mette il PDF nella cartella della materia, con lo stesso nome del .tex;
+#   - se nel push sono cambiati anche i PDF (per esempio un aggiornamento fatto dal Mac),
+#     non fa niente, perché i PDF sono già aggiornati.
+#
+# Lanciandolo a mano (Actions → Compila i PDF → Run workflow) compila tutto
+# senza caricare niente: i PDF si scaricano come «artifact» per controllarli.
+
+name: Compila i PDF
+
+on:
+  push:
+    branches: [main]
+    paths: ['**/latex/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compila-pdf
+  cancel-in-progress: false
+
+jobs:
+  compila:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - name: Prerequisiti
+        run: command -v git >/dev/null || (apt-get update -qq && apt-get install -y -qq git)
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compila
+        shell: bash
+        env:
+          PRIMA: ${{ github.event.before }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          mkdir -p /tmp/pdf
+
+          # File cambiati in questo push (se non si può sapere, si considera cambiato tutto)
+          if [ "$EVENTO" = push ] && [ -n "${PRIMA//0/}" ] && git cat-file -e "$PRIMA" 2>/dev/null; then
+            git diff --name-only "$PRIMA" HEAD > /tmp/cambiati
+          else
+            git ls-files > /tmp/cambiati
+          fi
+
+          errori=0
+          while IFS= read -r -d '' latex; do
+            materia=$(dirname "$latex"); materia=${materia#./}
+            if [ "$EVENTO" = push ]; then
+              grep -qF -- "$materia/latex/" /tmp/cambiati || continue
+              if grep -F -- "$materia/" /tmp/cambiati | grep -v -- "/latex/" | grep -q '\.pdf$'; then
+                echo "== $materia: PDF già aggiornati in questo push, salto"; continue
+              fi
+            fi
+            for tex in "$materia"/latex/*.tex; do
+              grep -q '\\documentclass' "$tex" || continue
+              nome=$(basename "$tex" .tex)
+              echo "== Compilo $materia/$nome"
+              ok=1
+              for giro in 1 2; do
+                (cd "$materia/latex" && pdflatex -interaction=nonstopmode -halt-on-error "$nome.tex" > "/tmp/pdf/$nome.log" 2>&1) || ok=0
+                [ $ok = 1 ] || break
+              done
+              if [ $ok = 1 ]; then
+                cp -f "$materia/latex/$nome.pdf" "$materia/$nome.pdf"
+                cp -f "$materia/latex/$nome.pdf" "/tmp/pdf/$nome.pdf"
+                echo "   fatto"
+              else
+                echo "::error::Errore nel compilare $materia/latex/$nome.tex"
+                grep -A5 '^!' "/tmp/pdf/$nome.log" | head -30 || tail -30 "/tmp/pdf/$nome.log"
+                errori=1
+              fi
+            done
+            # file di lavoro di pdflatex: non vanno nel repository
+            (cd "$materia/latex" && rm -f *.aux *.log *.out *.toc *.pdf *.fls *.fdb_latexmk)
+          done < <(find . -type d -name latex -not -path './.git/*' -print0)
+
+          echo "ERRORI=$errori" >> "$GITHUB_ENV"
+
+      - name: Carica i PDF su GitHub
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.pdf'
+          if git diff --cached --quiet; then echo "Nessun PDF cambiato"; exit 0; fi
+          git commit -q -m "PDF ricompilati in automatico"
+          git pull -q --rebase
+          git push -q
+          git log -1 --stat --format=%s
+
+      - name: PDF da scaricare
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-e-log
+          path: /tmp/pdf/
+          if-no-files-found: ignore
+
+      - name: Esito
+        shell: bash
+        run: '[ "$ERRORI" = 0 ] || { echo "Almeno un file non si compila: guarda il log qui sopra."; exit 1; }'

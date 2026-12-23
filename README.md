@@ -33,3 +33,10 @@ pdflatex "algebra con esempi ed esercizi.tex"
 - **Barra in alto:** in ogni pagina mostra capitolo e argomento; è definita in `intestazione.tex`.
 
 Per proporre una correzione: fai una modifica (o una pull request) sui file in `latex/`.
+
+## PDF ricompilati in automatico
+
+Quando qualcuno modifica un file in `latex/` su GitHub, i PDF di quella materia vengono ricompilati da soli e caricati al posto dei vecchi. Ci vogliono alcuni minuti; l'avanzamento si vede nella scheda **Actions**.
+
+- Se il file non si compila, i PDF restano quelli di prima e nella scheda Actions compare una croce rossa con l'errore.
+- I file `estratto.tex` dei Teoremi però non si rigenerano su GitHub. Quindi una modifica a una lezione arriva subito nel PDF completo, ma nel PDF dei Teoremi arriva solo al successivo aggiornamento degli appunti.
