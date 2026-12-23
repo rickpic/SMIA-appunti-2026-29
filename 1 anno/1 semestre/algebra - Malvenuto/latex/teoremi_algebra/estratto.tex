@@ -6210,3 +6210,146 @@ Quindi il polinomio caratteristico di un endomorfismo $T$, $p_T(\lambda)=\det(A-
 dalla base scelta, e $\operatorname{Spec}(T)=\operatorname{Spec}(A)$. Il teorema di Binet si vedrà con le proprietà del determinante.
 
 \par\vspace{0pt plus 10\baselineskip}\penalty-300\vspace{0pt plus -10\baselineskip}
+\section{Molteplicità algebrica e geometrica}
+\voce{Come si trovano gli autovalori}
+\lab{La diagonalizzazione:}
+Come posso farlo in un altro modo? Come trovo gli autovalori?
+
+La ricerca degli autovalori per una matrice $A\in M_n(\R)$ si fa studiando le radici del \textbf{polinomio caratteristico} di $A$. Il polinomio
+$p_A(\lambda)$, con $\lambda$ indeterminata, è
+\[
+  p_A(\lambda)=\det(A-\lambda I).
+\]
+Si cercano le soluzioni di $\det(A-\lambda I)=0$ perché, se $\lambda_0\in\R$ è tale che $\det(A-\lambda_0I)=0$, allora $A-\lambda_0I$ è singolare,
+non è invertibile, e ciò equivale al fatto che il sistema lineare omogeneo $(A-\lambda_0I)X=0$ ha soluzioni non banali. Ognuna delle soluzioni non
+banali di $(A-\lambda_0I)X=0$ è un autovettore relativo all'autovalore $\lambda_0$: infatti, se $X_0$ è una soluzione, allora
+\[
+  (A-\lambda_0I)X_0=0\iff AX_0-\lambda_0IX_0=0\iff AX_0-\lambda_0X_0=0\iff AX_0=\lambda_0X_0 .
+\]
+Se $X_0\neq0_{\R^n}$, $X_0$ è un autovettore. Ci sono soluzioni?
+
+Non sempre: $p_A(\lambda)$ può non avere radici reali (come per la rotazione della sez.~63, con $p_A(\lambda)=\lambda^2+1$). Se invece
+$\det(A-\lambda_0I)=0$, le soluzioni non banali ci sono sempre, e formano l'autospazio $V_{\lambda_0}$ tolto lo $0$.
+
+\voce{Molteplicità di una radice}
+\lab{Def:}
+Sia dato $p(x)\in\R[x]$ e sia $a$ una sua radice, cioè $p(a)=0$. Allora dal teorema di Ruffini sappiamo che $p(x)$ è multiplo di $(x-a)$. Si chiama
+\textbf{molteplicità algebrica della radice $a$ di $p(x)$} il più grande $n$ tale che
+\[
+  (x-a)^n\mid p(x),\qquad (x-a)^{n+1}\nmid p(x).
+\]
+In modo equivalente, $p(x)=(x-a)^n\cdot q(x)$ con $(x-a)\nmid q(x)$.
+
+\voce{Molteplicità algebrica e geometrica di un autovalore}
+\lab{Def:}
+Si chiama \textbf{molteplicità algebrica} di un autovalore $\lambda_0$ di $A\in M_n(\R)$ la molteplicità di $\lambda_0$ come radice del polinomio
+caratteristico:
+\[
+  m_a(\lambda_0)=\text{molteplicità di }\lambda_0\text{ per }p_A(\lambda).
+\]
+Si chiama \textbf{molteplicità geometrica} di $\lambda_0$ la dimensione dell'autospazio relativo a $\lambda_0$:
+\[
+  m_g(\lambda_0)=\dim_\R V_{\lambda_0},\qquad V_{\lambda_0}=\{X\in\R^n:\ AX=\lambda_0X\}.
+\]
+
+\lab{Oss:}
+$\dim V_{\lambda_0}\geq1$ se $\lambda_0$ è un autovalore, quindi $m_g(\lambda_0)=\dim V_{\lambda_0}\geq1$. In generale
+\[
+  1\leq m_g(\lambda_0)\leq m_a(\lambda_0).
+\]
+
+Perché $m_g\leq m_a$: sia $g=m_g(\lambda_0)$ e sia $(v_1,\ldots,v_g)$ una base di $V_{\lambda_0}$; la completo a una base $B=(v_1,\ldots,v_n)$ di $\R^n$.
+Poiché $Av_i=\lambda_0v_i$ per $i\leq g$, le prime $g$ colonne della matrice di $L_A$ nella base $B$ sono $\lambda_0e_1,\ldots,\lambda_0e_g$:
+\[
+  A'=\begin{bmatrix}\lambda_0I_g&*\\0&C\end{bmatrix}.
+\]
+$A'$ è simile ad $A$, quindi (sez.~63) $p_A(\lambda)=p_{A'}(\lambda)=(\lambda_0-\lambda)^g\,p_C(\lambda)$, sviluppando il determinante con Laplace
+lungo le prime $g$ colonne. Quindi $(\lambda-\lambda_0)^g$ divide $p_A$, cioè $m_a(\lambda_0)\geq g$.
+
+\section{Criterio di diagonalizzabilità}
+\voce{Il teorema}
+\lab{Teorema:}
+Sia $T:V\to V$ un endomorfismo, con $\dim V=n$. Sono equivalenti:
+\begin{enumerate}[nosep]
+  \item[(1)] $T$ è diagonalizzabile (esiste una base $B$ di autovettori per $T$);
+  \item[(2)] $T$ ha tutti i suoi autovalori in $K$ ($\R$), e in più per ogni $\lambda_0\in\operatorname{Spec}(T)$ vale $m_g(\lambda_0)=m_a(\lambda_0)$;
+  \item[(3)] $\operatorname{Spec}(T)=\{\lambda_1,\lambda_2,\ldots,\lambda_k\}\neq\emptyset$ ha $k$ autovalori e
+  \[
+    m_g(\lambda_1)+\cdots+m_g(\lambda_k)=n .
+  \]
+\end{enumerate}
+
+``Tutti gli autovalori in $K$'' vuol dire che $p_T(\lambda)$ si spezza completamente in fattori di primo grado su $K$:
+$p_T(\lambda)=\pm(\lambda-\lambda_1)^{m_a(\lambda_1)}\cdots(\lambda-\lambda_k)^{m_a(\lambda_k)}$, quindi $m_a(\lambda_1)+\cdots+m_a(\lambda_k)=n$.
+
+Idea della dimostrazione. Mettendo insieme le basi degli autospazi $V_{\lambda_1},\ldots,V_{\lambda_k}$ si trovano
+$m_g(\lambda_1)+\cdots+m_g(\lambda_k)$ vettori indipendenti (per la proposizione della sez.~63, autovettori di autovalori distinti sono indipendenti).
+Quindi c'è una base di autovettori esattamente quando questa somma è $n$: è $(1)\iff(3)$. Per $(2)\iff(3)$: si ha sempre
+$\sum m_g(\lambda_i)\leq\sum m_a(\lambda_i)\leq n$, perché $m_g\leq m_a$ e il grado di $p_T$ è $n$; la somma delle $m_g$ vale $n$ solo se tutte le
+disuguaglianze sono uguaglianze, cioè se $p_T$ si spezza e $m_g(\lambda_i)=m_a(\lambda_i)$ per ogni $i$.
+
+\lab{Oss: \gr{(dalla dispensa di Galletti)}}
+\begin{itemize}[nosep]
+  \item Se $p_T(\lambda)$ non ha radici reali, allora $T$ non è diagonalizzabile su $\R$.
+  \item Se $p_T(\lambda)$ ha $n$ radici reali distinte, allora $T$ è diagonalizzabile: ogni $m_a(\lambda_i)=1$, quindi $m_g(\lambda_i)=1=m_a(\lambda_i)$.
+\end{itemize}
+
+\section{Determinante e operazioni di riga}
+\voce{Come cambia il determinante con le operazioni elementari}
+\lab{Teorema:}
+Siano $L_{ij}(a)$, $L_{ij}$, $L_i(c)$ le operazioni elementari di riga (sez.~46). Allora:
+\[
+  \begin{aligned}
+  &\text{se }A\xrightarrow{\ L_{ij}(a)\ }A' &&\det A=\det A';\\
+  &\text{se }A\xrightarrow{\ L_{ij}\ }A' &&\det A=-\det A';\\
+  &\text{se }A\xrightarrow{\ L_i(c)\ }A' &&\det A'=c\det A .
+  \end{aligned}
+\]
+
+Negli appunti la terza operazione è scritta $L_{ij}(c)$: è $L_i(c)$, che moltiplica la riga $i$ per $c\neq0$. $L_{ij}(a)$ somma alla riga $i$ la riga
+$j$ moltiplicata per $a$, $L_{ij}$ scambia le righe $i$ e $j$.
+
+Siccome $\det A=\det A^t$ (sez.~58), le proprietà (A), (B), (C) del determinante valgono anche per le righe. Indico con $a_i$ la riga $i$.
+\begin{itemize}[nosep]
+  \item $L_i(c)$: è la proprietà (B), omogeneità nella riga $i$.
+  \item $L_{ij}(a)$: per linearità nella riga $i$,
+  \[
+    \det[\ldots,a_i+a\,a_j,\ldots,a_j,\ldots]=\det A+a\det[\ldots,a_j,\ldots,a_j,\ldots]=\det A+0,
+  \]
+  per la (A) (due righe uguali).
+  \item $L_{ij}$: per la (A) e la linearità,
+  $0=\det[\ldots,a_i+a_j,\ldots,a_i+a_j,\ldots]=\det[\ldots,a_i,\ldots,a_j,\ldots]+\det[\ldots,a_j,\ldots,a_i,\ldots]$ (i due termini con righe
+  uguali sono $0$), quindi scambiare due righe cambia il segno.
+\end{itemize}
+
+\voce{Calcolo del determinante con Gauss}
+
+Una matrice triangolare superiore ha determinante uguale al prodotto degli elementi sulla diagonale (sviluppando con Laplace lungo la prima colonna,
+che ha un solo elemento non nullo). Quindi per calcolare $\det A$ si riduce $A$ a scala con le operazioni di riga, tenendo conto dei cambi di segno
+(scambi) e dei fattori (moltiplicazioni di righe). Con la matrice dell'esempio di Laplace (sez.~59):
+\[
+  \begin{bmatrix}1&0&2\\3&-1&1\\0&1&2\end{bmatrix}
+  \xrightarrow{\ L_{21}(-3)\ }
+  \begin{bmatrix}1&0&2\\0&-1&-5\\0&1&2\end{bmatrix}
+  \xrightarrow{\ L_{32}(1)\ }
+  \begin{bmatrix}1&0&2\\0&-1&-5\\0&0&-3\end{bmatrix},
+\]
+due operazioni $L_{ij}(a)$, che non cambiano il determinante: $\det A=1\cdot(-1)\cdot(-3)=3$, come con Laplace. Si vede anche perché
+$\det A\neq0\iff A$ è invertibile: la ridotta a scala ha tutti i pivot sulla diagonale esattamente quando $\operatorname{rg}A=n$.
+
+\voce{Il teorema di Binet}
+\lab{Teorema (Binet): \gr{(dalla dispensa di Galletti)}}
+Date $A,B\in M_n(K)$, allora $\det(A\cdot B)=\det(A)\cdot\det(B)$.
+
+\lab{Conseguenze: \gr{(dalla dispensa di Galletti)}}
+\begin{itemize}[nosep]
+  \item Se $A,B\in GL_n(K)$ (cioè sono invertibili), allora $\det(AB)=\det A\det B\neq0$, quindi $AB\in GL_n(K)$. Inoltre $I_n\in GL_n(K)$ perché
+  $\det I_n=1\neq0$, ed è l'elemento neutro.
+  \item Se $A\in GL_n(K)$, allora $\det(A^{-1})=\dfrac1{\det A}$, perché $\det(A)\det(A^{-1})=\det(AA^{-1})=\det(I_n)=1$.
+\end{itemize}
+Quindi $GL_n(K)=\{A\in M_n(K):\ A\text{ è invertibile}\}=\{A:\ \det A\neq0\}$ è un gruppo rispetto al prodotto di matrici (\textbf{gruppo
+generale lineare}).
+
+Il teorema di Binet è quello che si è usato nella sez.~63 per dire che matrici simili hanno lo stesso polinomio caratteristico. Attenzione: in
+generale $\det(A+B)\neq\det A+\det B$ (per esempio $\det(I_2+I_2)=\det(2I_2)=4\neq2$).
+
